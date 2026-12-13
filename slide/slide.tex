@@ -296,19 +296,21 @@ Bary.\ + Chebyshev & $\Oh(n)$ & $\Oh(n)$\\
 \item \textbf{Nút Chebyshev}
 \begin{itemize}
 \item \hyperlink{dp2a}{2a Ta được chọn cái gì?}
-\item \hyperlink{dp2b}{2b Ví dụ 3 nút}
-\item \hyperlink{dp2c}{2c Đa thức $T_k$}
-\item \hyperlink{dp2d}{2d Nút $=$ nghiệm $T_{n+1}$}
-\item \hyperlink{dp2e}{2e Chứng minh tối ưu}
+\item \hyperlink{dp2b}{2b Ví dụ 2 nút, vì sao $\ge\frac12$}
+\item \hyperlink{dp2c}{2c Ví dụ 3 nút}
+\item \hyperlink{dp2d}{2d Đa thức $T_k$}
+\item \hyperlink{dp2e}{2e Công thức $\to$ nửa đường tròn}
+\item \hyperlink{dp2f}{2f Nút $=$ nghiệm $T_{n+1}$}
 \end{itemize}
 \end{itemize}
 \column{.48\textwidth}
 \begin{itemize}
 \item[] \begin{itemize}
-\item \hyperlink{dp2f}{2f Đoạn $[a,b]$, cận sai số}
-\item \hyperlink{dp2g}{2g Bảng số hàm Runge}
-\item \hyperlink{dp2h}{2h Thầy hỏi vặn (1/2)}
-\item \hyperlink{dp2i}{2i Thầy hỏi vặn (2/2)}
+\item \hyperlink{dp2g}{2g Chứng minh tối ưu}
+\item \hyperlink{dp2h}{2h Đoạn $[a,b]$, cận sai số}
+\item \hyperlink{dp2i}{2i Bảng số hàm Runge}
+\item \hyperlink{dp2j}{2j Thầy hỏi vặn (1/2)}
+\item \hyperlink{dp2k}{2k Thầy hỏi vặn (2/2)}
 \end{itemize}
 \item \hyperlink{dp3}{Dự phòng 3: Chebyshev và spline, $|x|$}
 \item \hyperlink{dp4}{Dự phòng 4: dữ liệu, môi trường}
@@ -328,7 +330,7 @@ Cho $x$ không trùng nút, đặt $c=\dfrac{f(x)-p_n(x)}{q_{n+1}(x)}$, $F(z)=f(
 \textbf{Hệ quả, tuyến tính từng khúc} ($n=1$ trên mỗi khúc): $|q_2|=|(x-x_i)(x-x_i-h)|\le h^2/4$ tại trung điểm $\Rightarrow\norm{f-g}\le\frac{h^2}{8}\norm{f''}$. Bậc đa thức không tăng theo số nút nên không có Runge.
 \end{frame}
 
-%---------------- Dự phòng 2: Chebyshev chi tiết (2a–2j) ----------------
+%---------------- Dự phòng 2: Chebyshev chi tiết (2a–2k) ----------------
 \begin{frame}{Dự phòng 2a · Chebyshev: ta được chọn cái gì?}\label{dp2a}\veMucLuc
 \[
 f(x)-p_n(x)=\underbrace{\frac{f^{(n+1)}(\eta)}{(n+1)!}}_{\text{do hàm, không chọn được}}\cdot\underbrace{(x-x_0)(x-x_1)\cdots(x-x_n)}_{q_{n+1}(x)\text{: chỉ phụ thuộc nút}}
@@ -343,7 +345,43 @@ f(x)-p_n(x)=\underbrace{\frac{f^{(n+1)}(\eta)}{(n+1)!}}_{\text{do hàm, không c
 \end{block}
 \end{frame}
 
-\begin{frame}{Dự phòng 2b · Ví dụ 3 nút trên $[-1,1]$: kéo nút vào trong}\label{dp2b}\veMucLuc
+\begin{frame}{Dự phòng 2b · Ví dụ 2 nút: vì sao không thể nhỏ hơn $\frac12$}\label{dp2b}\veMucLuc
+\begin{columns}[T]
+\column{.5\textwidth}\small
+Nút $\pm a$ $\Rightarrow$ $q_2=x^2-a^2$. Hai chỗ cao:\\
+giữa $|q_2(0)|=a^2$, \ đầu mút $q_2(\pm1)=1-a^2$.\\[.12cm]
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$a$ & Giữa & Đầu mút & $\norm{q_2}$\\
+\midrule
+1 (ở hai đầu) & 1 & 0 & 1\\
+0,9 & 0,81 & 0,19 & 0,81\\
+\textbf{0,707} & \textbf{0,5} & \textbf{0,5} & \hl{0,5}\\
+0,5 & 0,25 & 0,75 & 0,75\\
+\bottomrule
+\end{tabular}\\[.12cm]
+Kéo nút vào: giữa hạ, đầu mút lên. Tốt nhất khi \hl{bằng nhau}: $a=\frac1{\sqrt2}$, \ $q_2=x^2-\frac12=\frac12T_2$.
+\column{.48\textwidth}
+\centering
+\begin{tikzpicture}[xscale=1.9,yscale=1.25]
+\draw[->,gray] (-1.15,0)--(1.2,0) node[right,font=\scriptsize]{$x$};
+\draw[gray!70,dashed] (-1,.5)--(1,.5) (-1,-.5)--(1,-.5);
+\node[left,font=\scriptsize] at (-1,.5){$\frac12$};\node[left,font=\scriptsize] at (-1,-.5){$-\frac12$};
+\draw[gray,thick,domain=-1:1,samples=60] plot (\x,{\x*\x-1});
+\draw[do,thick,domain=-1:1,samples=60] plot (\x,{\x*\x-0.5});
+\foreach \t/\v in {-1/.5,0/-.5,1/.5} \fill[navy] (\t,\v) circle (.035);
+\node[gray,font=\scriptsize] at (0,-1.22){$x^2-1$: đỉnh 1};
+\node[do,font=\scriptsize] at (0,.85){$x^2-\frac12$: $+\frac12,-\frac12,+\frac12$};
+\end{tikzpicture}
+\begin{block}{Không cách nào dưới $\frac12$}\footnotesize
+Giả sử $\tilde q=x^2+bx+c$ có $|\tilde q|<\frac12$. Đặt $d=(x^2-\frac12)-\tilde q$: $x^2$ triệt tiêu, $d$ là \textbf{đường thẳng}.\\
+Tại $x=-1,0,1$: $d$ có dấu $+,\,-,\,+$.\\
+Đường thẳng không đổi dấu 2 lần. \hl{Vô lý.}
+\end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Dự phòng 2c · Ví dụ 3 nút trên $[-1,1]$: kéo nút vào trong}\label{dp2c}\veMucLuc
 \begin{columns}[T]
 \column{.48\textwidth}\small
 Nút $-a,\,0,\,a$ $\Rightarrow$ $q_3=x(x^2-a^2)$. Hai loại đỉnh:\\
@@ -377,7 +415,7 @@ Kéo vào: bướu hạ, đầu mút vồng lên. Tốt nhất khi \hl{hai đỉ
 \end{columns}
 \end{frame}
 
-\begin{frame}{Dự phòng 2c · Đa thức có mọi đỉnh bằng nhau: $T_k$}\label{dp2c}\veMucLuc
+\begin{frame}{Dự phòng 2d · Đa thức có mọi đỉnh bằng nhau: $T_k$}\label{dp2d}\veMucLuc
 \begin{columns}[T]
 \column{.56\textwidth}\small
 \textbf{Định nghĩa}: $x=\cos\theta$, $\theta\in[0,\pi]$, \ $T_k(x)=\cos(k\theta)$ (Holmes ĐL 5.10).\\[.1cm]
@@ -412,35 +450,60 @@ $T_4$ & $8x^4-8x^2+1$\\
 \end{columns}
 \end{frame}
 
-\begin{frame}{Dự phòng 2d · Chọn nút $=$ nghiệm $T_{n+1}$ $\Rightarrow q_{n+1}=T_{n+1}/2^n$}\label{dp2d}\veMucLuc
+\begin{frame}{Dự phòng 2e · Từ công thức nút đến hình: trung điểm các cung}\label{dp2e}\veMucLuc
+\begin{columns}[T]
+\column{.55\textwidth}\small
+$x_i=\cos\theta_i$, \quad $\theta_i=\frac{(2i-1)\pi}{2(n+1)}=\big(i-\frac12\big)\cdot\frac{\pi}{n+1}$
+\begin{enumerate}\setlength\itemsep{1pt}
+\item \textbf{Chia cung}: nửa đường tròn (góc $0\to\pi$) chia $n{+}1$ cung, mỗi cung $\frac{\pi}{n+1}$. Cung $i$ từ $(i{-}1)\frac{\pi}{n+1}$ đến $i\frac{\pi}{n+1}$.
+\item \textbf{Lấy giữa}: $(i-\frac12)\frac{\pi}{n+1}$ là \hl{trung điểm} cung $i$.
+\item \textbf{Chiếu xuống}: điểm ở góc $\theta$ là $(\cos\theta,\sin\theta)$, chiếu xuống trục $x$ được $\cos\theta=x_i$.
+\end{enumerate}
+\begin{tabular}{@{}lll@{}}
+\toprule
+& Góc trung điểm & Nút $\cos\theta_i$\\
+\midrule
+3 nút & $30^\circ,90^\circ,150^\circ$ & $0{,}866;\ 0;\ -0{,}866$\\
+4 nút & $22{,}5^\circ,67{,}5^\circ,\dots$ & $\pm0{,}924;\ \pm0{,}383$\\
+\bottomrule
+\end{tabular}\\[.1cm]
+\footnotesize Vì $T_{n+1}(\cos\theta)=\cos((n{+}1)\theta)$: \textbf{đầu cung} $\to$ $\cos=\pm1$ (đỉnh của $q$), \ \textbf{giữa cung} $\to$ $\cos=0$ (nút).
+\column{.43\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.75]
+\draw[gray] (-1.1,0)--(1.1,0);
+\draw[navy,thick] (1,0) arc (0:180:1);
+\foreach \j in {0,...,4}{\pgfmathsetmacro{\a}{\j*45}
+  \draw[gray!60] (0,0)--({cos(\a)},{sin(\a)});
+  \draw[gray!60] ({cos(\a)},0)--({cos(\a)},-.06);}
+\foreach \i in {1,...,4}{
+  \pgfmathsetmacro{\t}{(2*\i-1)*22.5}
+  \draw[do!70,dashed] ({cos(\t)},{sin(\t)})--({cos(\t)},0);
+  \fill[navy] ({cos(\t)},{sin(\t)}) circle (.03);
+  \fill[do] ({cos(\t)},0) circle (.04);}
+\node[font=\tiny,gray] at (.62,.17){$45^\circ$};
+\foreach \l/\x in {0{,}29/.85,0{,}71/.35,0{,}71/-.35,0{,}29/-.85} \node[font=\tiny,gray] at (\x,-.17){\l};
+\end{tikzpicture}\\[.05cm]
+{\footnotesize 4 cung bằng nhau ($45^\circ$), nhưng \textbf{bóng} trên trục $x$ dài $0{,}29;\,0{,}71;\,0{,}71;\,0{,}29$. Gần hai đầu cung gần như dựng đứng nên bóng ngắn $\Rightarrow$ \hl{nút dày ở hai đầu}.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Dự phòng 2f · Chọn nút $=$ nghiệm $T_{n+1}$ $\Rightarrow q_{n+1}=T_{n+1}/2^n$}\label{dp2f}\veMucLuc
 \small
 \begin{itemize}
 \item $2^{-n}T_{n+1}$ có hệ số đầu 1 (vì $T_{n+1}$ có hệ số đầu $2^n$).
 \item Chọn nút $x_i=\cos\frac{(2i-1)\pi}{2(n+1)}$, $i=1..n{+}1$. Khi đó $q_{n+1}$ và $2^{-n}T_{n+1}$: \textbf{cùng bậc, cùng hệ số đầu, cùng $n+1$ nghiệm} $\Rightarrow$ hiệu có bậc $\le n$ mà có $n+1$ nghiệm $\Rightarrow$ \hl{bằng nhau}.
 \item Vậy $\norm{q_{n+1}}=2^{-n}\norm{T_{n+1}}=2^{-n}$, mọi đỉnh bằng nhau.
 \end{itemize}
-\begin{columns}[T]
-\column{.5\textwidth}
 \begin{block}{Kiểm tra}
-$n=2$: $T_3/4=x^3-\frac34x$, \ $\norm{q_3}=\frac14$ (khớp 2b).\\
+$n=2$: $T_3/4=x^3-\frac34x$, \ $\norm{q_3}=\frac14$ (khớp 2c).\\
 5 nút: $0,\ \pm0{,}588,\ \pm0{,}951$; \ $\norm{q_5}=\frac1{16}=0{,}0625$ (cách đều: $0{,}113$).\\
 13 nút: $2^{-12}=2{,}4\cdot10^{-4}$ (cách đều: $4{,}0\cdot10^{-3}$, gấp 16).
 \end{block}
-\column{.46\textwidth}\centering
-\begin{tikzpicture}[scale=1.5]
-\draw[gray] (-1,0)--(1,0);
-\draw[navy,thick] (1,0) arc (0:180:1);
-\foreach \i in {1,...,5}{
-  \pgfmathsetmacro{\t}{(2*\i-1)*180/10}
-  \draw[do!70,dashed] ({cos(\t)},{sin(\t)})--({cos(\t)},0);
-  \fill[navy] ({cos(\t)},{sin(\t)}) circle (.03);
-  \fill[do] ({cos(\t)},0) circle (.04);}
-\end{tikzpicture}\\
-{\footnotesize 5 cung bằng nhau, lấy trung điểm, chiếu xuống.}
-\end{columns}
+{\footnotesize Vị trí các nút trên hình: xem 2e (trung điểm các cung chiếu xuống).}
 \end{frame}
 
-\begin{frame}{Dự phòng 2e · Không cách đặt nút nào tốt hơn (chứng minh)}\label{dp2e}\veMucLuc
+\begin{frame}{Dự phòng 2g · Không cách đặt nút nào tốt hơn (chứng minh)}\label{dp2g}\veMucLuc
 \small
 \textbf{Làm với 3 nút.} Giả sử có $q_3$ hệ số đầu 1 với $\norm{q_3}<\frac14$. Xét $D=\frac14T_3-q_3$.
 \begin{itemize}
@@ -463,7 +526,7 @@ $\Rightarrow$ $D$ đổi dấu 3 lần $\Rightarrow$ 3 nghiệm, nhưng bậc $\
 {\footnotesize Mấu chốt: đỉnh bằng nhau và luân phiên dấu. Đa thức nào ``thấp hơn hẳn'' phải cắt nó giữa mỗi cặp đỉnh, số lần cắt vượt quá bậc.}
 \end{frame}
 
-\begin{frame}{Dự phòng 2f · Đoạn $[a,b]$ bất kỳ và cận sai số}\label{dp2f}\veMucLuc
+\begin{frame}{Dự phòng 2h · Đoạn $[a,b]$ bất kỳ và cận sai số}\label{dp2h}\veMucLuc
 \small
 \textbf{Đổi biến} $x=\frac{a+b}2+\frac{b-a}2t$, $t\in[-1,1]$: mỗi thừa số $x-x_i=\frac{b-a}2(t-t_i)$
 \[
@@ -486,7 +549,7 @@ Có $(n+1)!$ ở mẫu và $\frac14$ mũ $n+1$. Nếu $\norm{f^{(n+1)}}$ không 
 \end{columns}
 \end{frame}
 
-\begin{frame}{Dự phòng 2g · Kiểm chứng bằng số: hàm Runge $1/(1+25x^2)$}\label{dp2g}\veMucLuc
+\begin{frame}{Dự phòng 2i · Kiểm chứng bằng số: hàm Runge $1/(1+25x^2)$}\label{dp2i}\veMucLuc
 \small
 \begin{center}
 \begin{tabular}{rccrcc}
@@ -510,7 +573,7 @@ Số nút & Cách đều & Chebyshev & Gấp & Cách đều & Chebyshev\\
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Dự phòng 2h · Thầy hỏi vặn (1/2)}\label{dp2h}\veMucLuc
+\begin{frame}{Dự phòng 2j · Thầy hỏi vặn (1/2)}\label{dp2j}\veMucLuc
 \small
 \hoi{``Tối ưu'' là sai số nhỏ nhất?}{Không. Nhỏ nhất cho \textbf{thừa số $\norm{q_{n+1}}$}, tức cho \emph{cận} sai số khi chỉ biết cận của $f^{(n+1)}$. Với một hàm cụ thể có thể có bộ nút khác tốt hơn chút.}
 \hoi{Sao lấy nghiệm của $T_{n+1}$, không lấy điểm cực trị (có cả đầu mút)?}{Nút phải là nghiệm của $q_{n+1}$. Điểm cực trị $\cos\frac{j\pi}{n}$ (Chebyshev loại 2) cũng tốt: 13 nút cho $\norm{q}=4{,}8\cdot10^{-4}$, gấp 2 lần tối ưu nhưng vẫn nhỏ hơn cách đều 8 lần. Dùng khi cần nút ở đầu mút.}
@@ -518,7 +581,7 @@ Số nút & Cách đều & Chebyshev & Gấp & Cách đều & Chebyshev\\
 \hoi{Nút ngoài cùng có nằm ở đầu mút?}{Không: 3 nút là $\pm0{,}866$; 4 nút $\pm0{,}924$, $\pm0{,}383$. ``Dày ở hai đầu'' là khoảng cách gần biên nhỏ hơn (0,54 so với 0,77).}
 \end{frame}
 
-\begin{frame}{Dự phòng 2i · Thầy hỏi vặn (2/2)}\label{dp2i}\veMucLuc
+\begin{frame}{Dự phòng 2k · Thầy hỏi vặn (2/2)}\label{dp2k}\veMucLuc
 \small
 \hoi{Dữ liệu đo sẵn trên lưới cách đều thì sao?}{Không chọn được nút nên không dùng được Chebyshev; dùng nội suy từng khúc (spline). Chebyshev chỉ dùng khi \textbf{được chọn chỗ đo}.}
 \hoi{Ngoài sai số, nút Chebyshev còn lợi gì?}{Ổn định khi dữ liệu có sai số làm tròn. Hằng số Lebesgue (sai số dữ liệu bị khuếch đại tối đa bao nhiêu lần), 13 nút: cách đều \textbf{89}, Chebyshev \textbf{2,6}; 21 nút: $1{,}1\cdot10^{4}$ so với 2,9.}
