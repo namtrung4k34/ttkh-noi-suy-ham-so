@@ -1,0 +1,4 @@
+PDF.js 6.5.438 (bản legacy, chạy được trên trình duyệt cũ) của Mozilla, giấy phép Apache-2.0 (xem LICENSE).
+Tải từ https://github.com/mozilla/pdf.js/releases, đã bỏ file .map, debugger, file mẫu và các ngôn ngữ trừ tiếng Việt, tiếng Anh.
+Dùng để trình chiếu docs/slide.pdf: tools/site.py sinh docs/trinh-chieu.html chuyển tới web/viewer.html?file=../../slide.pdf.
+Không sửa file nào trong thư mục này.

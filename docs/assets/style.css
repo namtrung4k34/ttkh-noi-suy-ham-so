@@ -88,6 +88,7 @@ summary{cursor:pointer;padding:.7rem 1rem;font-weight:600;list-style:none}summar
 summary::before{content:"▸";color:var(--navy);margin-right:.5rem;display:inline-block;transition:transform .15s}
 details[open] summary::before{transform:rotate(90deg)}
 details .ans{padding:0 1rem .8rem 2.2rem}
+kbd{background:#fff;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-family:inherit;font-size:.85em}
 .kichban{background:var(--card);border-radius:10px;padding:.4rem 1.2rem 1rem;box-shadow:0 0 0 1px #00000012}.kichban h3{color:var(--navy);margin:1.3rem 0 .4rem}.kichban hr{border:0;border-top:1px solid var(--line)}
 .star{color:#d48b00}
 .qtools{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.8rem 0}

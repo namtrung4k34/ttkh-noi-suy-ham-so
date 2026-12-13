@@ -126,6 +126,7 @@ summary{cursor:pointer;padding:.7rem 1rem;font-weight:600;list-style:none}summar
 summary::before{content:"▸";color:var(--navy);margin-right:.5rem;display:inline-block;transition:transform .15s}
 details[open] summary::before{transform:rotate(90deg)}
 details .ans{padding:0 1rem .8rem 2.2rem}
+kbd{background:#fff;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-family:inherit;font-size:.85em}
 .kichban{background:var(--card);border-radius:10px;padding:.4rem 1.2rem 1rem;box-shadow:0 0 0 1px #00000012}.kichban h3{color:var(--navy);margin:1.3rem 0 .4rem}.kichban hr{border:0;border-top:1px solid var(--line)}
 .star{color:#d48b00}
 .qtools{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.8rem 0}
@@ -168,7 +169,8 @@ thumbs=''.join(f'<button data-k="{k}" class="{"bk" if k>=13 else ""}" title="{ht
 import json
 body=f'''<h1>Slide thuyết trình</h1>
 <p>11 trang chính (khoảng 8 phút) và 13 trang dự phòng (từ trang 13) để trả lời câu hỏi; trang 13 là mục lục dự phòng, 9 trang giải thích chi tiết nút Chebyshev có <a href="van-dap.html#kich-ban">kịch bản nói sẵn</a>. Mỗi trang có liên kết sang đúng mục trong báo cáo.</p>
-<div class="btns" style="margin:.2rem 0 1rem"><a class="btn red" id="present" href="trinh-chieu.html">▶ Trình chiếu toàn màn hình</a><a class="btn" href="{GH}/blob/main/slide/slide.pdf">Bản PDF gốc</a><a class="btn" href="{GH}/blob/main/slide/slide.tex">Mã nguồn Beamer</a></div>
+<div class="btns" style="margin:.2rem 0 1rem"><a class="btn red" id="present" href="trinh-chieu.html">▶ Trình chiếu (đủ {NSL} trang, bấm được liên kết)</a><a class="btn" href="slide.pdf" download>Tải bản PDF</a><a class="btn" href="{GH}/blob/main/slide/slide.tex">Mã nguồn Beamer</a></div>
+<p class="mut" style="margin:-.4rem 0 1rem;font-size:.92rem">Trình chiếu dùng trình xem PDF.js của Mozilla, mở thẳng file PDF của slide nên giữ mọi liên kết trong slide (mục lục dự phòng, nút quay về). Trong trình xem, mở nút <b>»</b> (Công cụ) ở góc phải, chọn <b>Chế độ trình chiếu</b>, hoặc bấm <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd> để toàn màn hình; mũi tên hoặc chuột trái để sang trang, <kbd>Esc</kbd> để thoát.</p>
 <div class="viewer"><img id="sl" src="slide/s-01.webp" alt="Trang 1"></div>
 <div class="ctl"><button id="prev">← Trước</button><b id="num"></b><button id="next">Sau →</button></div>
 <p style="text-align:center;margin:-.3rem 0 1rem" id="cap"></p>
@@ -186,6 +188,15 @@ document.addEventListener('keydown',e=>{{if(e.key==='ArrowLeft')go(i-1);if(e.key
 go(i);
 </script>'''
 page('slide.html','Slide',body,wide=True)
+
+# ================= TRÌNH CHIẾU =================
+# Dùng trình xem PDF.js (Mozilla, Apache-2.0, vendored ở docs/pdfjs) mở thẳng slide.pdf: đủ trang, giữ liên kết nội bộ.
+shutil.copy(REPO+'/slide/slide.pdf',D+'/slide.pdf')
+VIEW='pdfjs/web/viewer.html?file=../../slide.pdf'
+open(D+'/trinh-chieu.html','w').write(f'''<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Trình chiếu – Nội suy hàm số – Nhóm 17</title>
+<script>var n=parseInt(location.hash.slice(1))||1;location.replace('{VIEW}#page='+n+'&zoom=page-fit&pagemode=none');</script>
+</head><body><p>Đang mở trình xem slide… Nếu không tự mở, bấm <a href="{VIEW}#page=1&zoom=page-fit&pagemode=none">vào đây</a>.</p></body></html>''')
 
 # ================= THÍ NGHIỆM =================
 def rcsv(n): return list(csv.reader(open(f'{REPO}/code/bang/{n}.csv',encoding='utf8')))
@@ -301,7 +312,7 @@ body=f'''<section class="hero">
 <div class="tiles">
 <a class="tile" href="bao-cao.html"><b>Báo cáo</b><span>Đầy đủ 4 phần, công thức, chứng minh, bảng, hình; có mục lục.</span></a>
 <a class="tile" href="slide.html"><b>Slide</b><span>25 trang (11 chính + 13 dự phòng), mỗi trang dẫn tới mục báo cáo.</span></a>
-<a class="tile" href="trinh-chieu.html"><b>Trình chiếu</b><span>Toàn màn hình, phóng to, dùng được bút trình chiếu.</span></a>
+<a class="tile" href="trinh-chieu.html"><b>Trình chiếu</b><span>Mở slide PDF trong trình xem PDF.js, đủ mọi trang và liên kết, có chế độ toàn màn hình.</span></a>
 <a class="tile" href="thi-nghiem.html"><b>Thí nghiệm</b><span>11 thí nghiệm T1–T10: hình, bảng số liệu, phân tích.</span></a>
 <a class="tile" href="ma-nguon.html"><b>Mã nguồn</b><span>Python tô màu, có số dòng, nhảy theo tên hàm.</span></a>
 <a class="tile" href="{GH}/blob/main/tai-lieu/noi-suy-ham.pdf"><b>Bài giảng nền tảng</b><span>14 trang PDF: đi từ nghiệm đa thức, Rolle tới Runge, spline, Chebyshev.</span></a>
