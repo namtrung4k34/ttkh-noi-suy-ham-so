@@ -25,6 +25,7 @@ Chủ đề: mục 5.5 *Function Interpolation* trong sách M. H. Holmes, *Intro
 - `docs/`: trang web GitHub Pages; `tools/`: công cụ sinh trang web
 - [`tai-lieu/noi-suy-ham.pdf`](tai-lieu/noi-suy-ham.pdf): bài giảng nền tảng 14 trang (đọc trước báo cáo nếu chưa nắm Rolle, Runge, Chebyshev)
 - `van-dap/cau-hoi-van-dap.md`: bộ câu hỏi ôn vấn đáp của nhóm
+- `van-dap/kich-ban-du-phong-chebyshev.md`: lời nói sẵn và cách đáp cho 9 trang dự phòng về nút Chebyshev (slide từ trang 13)
 
 ## Chạy lại thí nghiệm
 

@@ -126,6 +126,7 @@ summary{cursor:pointer;padding:.7rem 1rem;font-weight:600;list-style:none}summar
 summary::before{content:"▸";color:var(--navy);margin-right:.5rem;display:inline-block;transition:transform .15s}
 details[open] summary::before{transform:rotate(90deg)}
 details .ans{padding:0 1rem .8rem 2.2rem}
+.kichban{background:var(--card);border-radius:10px;padding:.4rem 1.2rem 1rem;box-shadow:0 0 0 1px #00000012}.kichban h3{color:var(--navy);margin:1.3rem 0 .4rem}.kichban hr{border:0;border-top:1px solid var(--line)}
 .star{color:#d48b00}
 .qtools{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.8rem 0}
 .qtools button{font:inherit;padding:.35rem .9rem;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
@@ -161,12 +162,12 @@ body=re.sub(r'(<table[\s\S]*?</table>)',r'<div class="tw">\1</div>',body)
 page('bao-cao.html','Báo cáo',body,katex=True,wide=True)
 
 # ================= SLIDE =================
-TIT=['Bìa: tên đề tài, GVHD, thành viên','I. Bài toán: bảng tra và nội suy','II.1 Định lý sai số','II.2 Hiện tượng Runge','II.2b Đồ thị q(x): cách đều và Chebyshev','II.3 Nút Chebyshev','II.4 Thuật toán barycentric','III.1 Bậc hội tụ','III.2 Khí quyển chuẩn 1976','III.3 Độ phức tạp, thời gian chạy','Kết luận','Cảm ơn, nhận câu hỏi','Dự phòng 1: chứng minh ĐL 5.2','Dự phòng 2: Chebyshev, cực tiểu','Dự phòng 3: Chebyshev vs spline, |x|','Dự phòng 4: dữ liệu, môi trường']
-SEC=['','#bài-toán','#định-lý-sai-số-của-đa-thức-nội-suy','#sec:runge','#sec:runge','#sec:cheb','#sec:bary','#kết-quả-với-hàm-thử','#kết-quả-với-dữ-liệu-khí-quyển-chuẩn','#sec:t8','#kết-luận','','#định-lý-sai-số-của-đa-thức-nội-suy','#sec:cheb','#kết-quả-với-hàm-thử','#dữ-liệu']
+TIT=['Bìa: tên đề tài, GVHD, thành viên','I. Bài toán: bảng tra và nội suy','II.1 Định lý sai số','II.2 Hiện tượng Runge','II.2b Đồ thị q(x): cách đều và Chebyshev','II.3 Nút Chebyshev','II.4 Thuật toán barycentric','III.1 Bậc hội tụ','III.2 Khí quyển chuẩn 1976','III.3 Độ phức tạp, thời gian chạy','Kết luận','Cảm ơn, nhận câu hỏi','Mục lục các trang dự phòng','Dự phòng 1: chứng minh ĐL 5.2','Dự phòng 2a: Chebyshev, ta được chọn gì','Dự phòng 2b: ví dụ 3 nút','Dự phòng 2c: đa thức T_k','Dự phòng 2d: nút = nghiệm T_{n+1}','Dự phòng 2e: chứng minh tối ưu','Dự phòng 2f: đoạn [a,b], cận sai số','Dự phòng 2g: bảng số hàm Runge','Dự phòng 2h: thầy hỏi vặn (1/2)','Dự phòng 2i: thầy hỏi vặn (2/2)','Dự phòng 3: Chebyshev vs spline, |x|','Dự phòng 4: dữ liệu, môi trường']
+SEC=['','#bài-toán','#định-lý-sai-số-của-đa-thức-nội-suy','#sec:runge','#sec:runge','#sec:cheb','#sec:bary','#kết-quả-với-hàm-thử','#kết-quả-với-dữ-liệu-khí-quyển-chuẩn','#sec:t8','#kết-luận','','van-dap.html#kich-ban','#định-lý-sai-số-của-đa-thức-nội-suy','#sec:phuluc','#sec:phuluc','#sec:phuluc','#sec:phuluc','#sec:phuluc','#sec:cheb','#sec:phuluc','van-dap.html#kich-ban','van-dap.html#kich-ban','#kết-quả-với-hàm-thử','#dữ-liệu']
 thumbs=''.join(f'<button data-k="{k}" class="{"bk" if k>=13 else ""}" title="{html.escape(TIT[k-1])}"><img loading="lazy" src="slide/s-{k:02d}.webp" alt="Trang {k}"><i>{k}</i></button>' for k in range(1,NSL+1))
 import json
 body=f'''<h1>Slide thuyết trình</h1>
-<p>11 trang chính (khoảng 8 phút) và 4 trang dự phòng (từ trang 13) để trả lời câu hỏi. Mỗi trang có liên kết sang đúng mục trong báo cáo.</p>
+<p>11 trang chính (khoảng 8 phút) và 13 trang dự phòng (từ trang 13) để trả lời câu hỏi; trang 13 là mục lục dự phòng, 9 trang giải thích chi tiết nút Chebyshev có <a href="van-dap.html#kich-ban">kịch bản nói sẵn</a>. Mỗi trang có liên kết sang đúng mục trong báo cáo.</p>
 <div class="btns" style="margin:.2rem 0 1rem"><a class="btn red" id="present" href="trinh-chieu.html">▶ Trình chiếu toàn màn hình</a><a class="btn" href="{GH}/blob/main/slide/slide.pdf">Bản PDF gốc</a><a class="btn" href="{GH}/blob/main/slide/slide.tex">Mã nguồn Beamer</a></div>
 <div class="viewer"><img id="sl" src="slide/s-01.webp" alt="Trang 1"></div>
 <div class="ctl"><button id="prev">← Trước</button><b id="num"></b><button id="next">Sau →</button></div>
@@ -176,7 +177,7 @@ body=f'''<h1>Slide thuyết trình</h1>
 const N={NSL},T={json.dumps(TIT,ensure_ascii=False)},S={json.dumps(SEC,ensure_ascii=False)};let i=Math.min(N,Math.max(1,parseInt(location.hash.slice(1))||1));
 const im=document.getElementById('sl'),num=document.getElementById('num'),cap=document.getElementById('cap'),bs=[...document.querySelectorAll('.thumbs button')];
 function go(k){{i=Math.min(N,Math.max(1,k));im.src='slide/s-'+String(i).padStart(2,'0')+'.webp';num.textContent=i+' / '+N;
- cap.innerHTML='<b>'+T[i-1]+'</b>'+(S[i-1]?' · <a href="bao-cao.html'+S[i-1]+'">Đọc phần này trong báo cáo →</a>':'');
+ cap.innerHTML='<b>'+T[i-1]+'</b>'+(S[i-1]?(S[i-1].startsWith('#')?' · <a href="bao-cao.html'+S[i-1]+'">Đọc phần này trong báo cáo →</a>':' · <a href="'+S[i-1]+'">Xem kịch bản nói →</a>'):'');
  bs.forEach((b,j)=>b.classList.toggle('on',j===i-1));document.getElementById('present').href='trinh-chieu.html#'+i;history.replaceState(null,'','#'+i);}}
 document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
 bs.forEach(b=>b.onclick=()=>{{go(+b.dataset.k);window.scrollTo({{top:0,behavior:'smooth'}});}});
@@ -258,6 +259,8 @@ body=f'''<h1>Mã nguồn</h1><p>Mã Python của nhóm, tô màu cú pháp, có 
 page('ma-nguon.html','Mã nguồn',body,wide=True)
 
 # ================= VẤN ĐÁP =================
+KB=subprocess.run(['pandoc','-f','markdown+hard_line_breaks','-t','html',f'{REPO}/van-dap/kich-ban-du-phong-chebyshev.md'],capture_output=True,text=True,check=True).stdout
+KB=re.sub(r'<h1[^>]*>.*?</h1>','',KB,flags=re.S).replace('<h2','<h3').replace('</h2>','</h3>')
 md=open(f'{REPO}/van-dap/cau-hoi-van-dap.md',encoding='utf8').read()
 def inl(s):
     s=html.escape(s); s=re.sub(r'\*\*(.+?)\*\*',r'<b>\1</b>',s); s=re.sub(r'`(.+?)`',r'<code>\1</code>',s); s=re.sub(r'(?<!\w)\*(.+?)\*(?!\w)',r'<i>\1</i>',s)
@@ -275,6 +278,8 @@ for b in blocks[1:]:
 body=f'''<h1>Bộ câu hỏi vấn đáp</h1><p>{inl(intro)}</p>
 <div class="qtools"><button id="all">Mở tất cả</button><button id="none">Đóng tất cả</button><button id="star">Chỉ câu <span class="star">★</span> ({ns})</button><span class="mut">{nq} câu</span></div>
 {out}
+<h2 id="kich-ban">Kịch bản trang dự phòng: nút Chebyshev</h2>
+<div class="kichban">{KB}</div>
 <script>
 const ds=[...document.querySelectorAll('details')];
 document.getElementById('all').onclick=()=>ds.forEach(d=>d.open=true);
@@ -295,7 +300,7 @@ body=f'''<section class="hero">
 <p>Ngoài phần đã học (Lagrange, spline), nhóm trình bày: <a href="bao-cao.html#định-lý-sai-số-của-đa-thức-nội-suy">định lý sai số và chứng minh</a>, <a href="bao-cao.html#sec:runge">hiện tượng Runge</a>, <a href="bao-cao.html#sec:cheb">nút Chebyshev</a>, <a href="bao-cao.html#sec:bary">thuật toán barycentric</a>, và kiểm chứng trên <a href="thi-nghiem.html#T10b">dữ liệu khí quyển chuẩn 1976</a>.</p></div>
 <div class="tiles">
 <a class="tile" href="bao-cao.html"><b>Báo cáo</b><span>Đầy đủ 4 phần, công thức, chứng minh, bảng, hình; có mục lục.</span></a>
-<a class="tile" href="slide.html"><b>Slide</b><span>16 trang (11 chính + 4 dự phòng), mỗi trang dẫn tới mục báo cáo.</span></a>
+<a class="tile" href="slide.html"><b>Slide</b><span>25 trang (11 chính + 13 dự phòng), mỗi trang dẫn tới mục báo cáo.</span></a>
 <a class="tile" href="trinh-chieu.html"><b>Trình chiếu</b><span>Toàn màn hình, phóng to, dùng được bút trình chiếu.</span></a>
 <a class="tile" href="thi-nghiem.html"><b>Thí nghiệm</b><span>11 thí nghiệm T1–T10: hình, bảng số liệu, phân tích.</span></a>
 <a class="tile" href="ma-nguon.html"><b>Mã nguồn</b><span>Python tô màu, có số dòng, nhảy theo tên hàm.</span></a>

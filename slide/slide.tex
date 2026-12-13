@@ -27,6 +27,10 @@
 \newcommand{\norm}[1]{\lVert #1\rVert_\infty}
 \newcommand{\Oh}{\mathcal{O}}
 \newcommand{\hl}[1]{\textcolor{do}{\textbf{#1}}}
+% một cặp hỏi–đáp ở trang thầy hỏi vặn
+\newcommand{\hoi}[2]{{\color{do}\textbf{Hỏi:} #1}\par\vspace{.03cm}\hspace*{.4cm}\parbox{\dimexpr\linewidth-.4cm}{#2}\par\vspace{.16cm}}
+% nút quay về mục lục trang dự phòng, góc trên phải
+\newcommand{\veMucLuc}{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north east,font=\tiny] at ([xshift=-.25cm,yshift=-.12cm]current page.north east){\hyperlink{dp-muc-luc}{\colorbox{white}{\color{navy}$\uparrow$ mục lục}}};\end{tikzpicture}}
 
 \title{Nội suy hàm số: sai số, tốc độ hội tụ và ứng dụng}
 \subtitle{Mục 5.5 \emph{Function Interpolation} (M.\,H. Holmes)}
@@ -283,7 +287,36 @@ Bary.\ + Chebyshev & $\Oh(n)$ & $\Oh(n)$\\
 
 %================ DỰ PHÒNG ================
 \appendix
-\begin{frame}{Dự phòng 1: chứng minh ĐL 5.2 đầy đủ}
+\begin{frame}{Trang dự phòng}\label{dp-muc-luc}
+\small Bấm để nhảy tới trang cần dùng khi trả lời câu hỏi.
+\begin{columns}[T]
+\column{.48\textwidth}
+\begin{itemize}
+\item \hyperlink{dp1}{Dự phòng 1: chứng minh ĐL 5.2}
+\item \textbf{Nút Chebyshev}
+\begin{itemize}
+\item \hyperlink{dp2a}{2a Ta được chọn cái gì?}
+\item \hyperlink{dp2b}{2b Ví dụ 3 nút}
+\item \hyperlink{dp2c}{2c Đa thức $T_k$}
+\item \hyperlink{dp2d}{2d Nút $=$ nghiệm $T_{n+1}$}
+\item \hyperlink{dp2e}{2e Chứng minh tối ưu}
+\end{itemize}
+\end{itemize}
+\column{.48\textwidth}
+\begin{itemize}
+\item[] \begin{itemize}
+\item \hyperlink{dp2f}{2f Đoạn $[a,b]$, cận sai số}
+\item \hyperlink{dp2g}{2g Bảng số hàm Runge}
+\item \hyperlink{dp2h}{2h Thầy hỏi vặn (1/2)}
+\item \hyperlink{dp2i}{2i Thầy hỏi vặn (2/2)}
+\end{itemize}
+\item \hyperlink{dp3}{Dự phòng 3: Chebyshev và spline, $|x|$}
+\item \hyperlink{dp4}{Dự phòng 4: dữ liệu, môi trường}
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Dự phòng 1: chứng minh ĐL 5.2 đầy đủ}\label{dp1}\veMucLuc
 \small
 Cho $x$ không trùng nút, đặt $c=\dfrac{f(x)-p_n(x)}{q_{n+1}(x)}$, $F(z)=f(z)-p_n(z)-c\,q_{n+1}(z)$.
 \begin{enumerate}
@@ -295,18 +328,206 @@ Cho $x$ không trùng nút, đặt $c=\dfrac{f(x)-p_n(x)}{q_{n+1}(x)}$, $F(z)=f(
 \textbf{Hệ quả, tuyến tính từng khúc} ($n=1$ trên mỗi khúc): $|q_2|=|(x-x_i)(x-x_i-h)|\le h^2/4$ tại trung điểm $\Rightarrow\norm{f-g}\le\frac{h^2}{8}\norm{f''}$. Bậc đa thức không tăng theo số nút nên không có Runge.
 \end{frame}
 
-\begin{frame}{Dự phòng 2: tính chất cực tiểu và $T_k=\cos(k\arccos x)$}
-\small
-\textbf{$T_k=\cos(k\theta)$, $x=\cos\theta$}: $\cos((k+1)\theta)+\cos((k-1)\theta)=2\cos\theta\cos(k\theta)$ — cùng truy hồi, cùng $T_0,T_1$.
-
-\textbf{Hệ quả}: $|T_k|\le1$; đạt $\pm1$ luân phiên tại $k+1$ điểm $\cos(j\pi/k)$; nghiệm $\cos\frac{(2i-1)\pi}{2k}$; hệ số đầu $2^{k-1}$.
-
-\textbf{Cực tiểu}: giả sử $P$ bậc $k$, hệ số đầu 1, $\max|P|<2^{1-k}$. $D=2^{1-k}T_k-P$ có bậc $\le k-1$. Tại $y_j=\cos(j\pi/k)$: $D(y_j)$ cùng dấu $(-1)^j$, $j=0..k$ $\Rightarrow$ $k$ lần đổi dấu $\Rightarrow$ $k$ nghiệm $\Rightarrow D\equiv0$. Mâu thuẫn.
-
-\textbf{Đổi đoạn}: $x=\frac{a+b}2+\frac{b-a}2z$ nhân $q_{n+1}$ với $\big(\frac{b-a}2\big)^{n+1}$, nên $\norm{q_{n+1}}=2\big(\frac{b-a}4\big)^{n+1}$.
+%---------------- Dự phòng 2: Chebyshev chi tiết (2a–2j) ----------------
+\begin{frame}{Dự phòng 2a · Chebyshev: ta được chọn cái gì?}\label{dp2a}\veMucLuc
+\[
+f(x)-p_n(x)=\underbrace{\frac{f^{(n+1)}(\eta)}{(n+1)!}}_{\text{do hàm, không chọn được}}\cdot\underbrace{(x-x_0)(x-x_1)\cdots(x-x_n)}_{q_{n+1}(x)\text{: chỉ phụ thuộc nút}}
+\]
+\begin{itemize}
+\item Muốn sai số nhỏ ở \textbf{mọi} $x$ $\Rightarrow$ làm nhỏ \hl{đỉnh cao nhất} $\norm{q_{n+1}}=\max_{[-1,1]}|q_{n+1}(x)|$. Đây là bài toán \textbf{minimax}.
+\item Ràng buộc duy nhất: $q_{n+1}$ có bậc $n+1$ và \textbf{hệ số đầu bằng 1} (khai triển tích luôn ra $x^{n+1}+\dots$).
+\item Câu hỏi: trong mọi đa thức bậc $n+1$ hệ số đầu 1, cái nào có $\max|\cdot|$ trên $[-1,1]$ nhỏ nhất? Nghiệm của nó là nút tốt nhất.
+\end{itemize}
+\begin{block}{Ba ý sẽ chứng minh}
+(1) Tối ưu khi mọi đỉnh \textbf{bằng nhau, đổi dấu luân phiên} \quad (2) đa thức đó là $T_{n+1}/2^n$ \quad (3) không cách nào nhỏ hơn $2^{-n}$.
+\end{block}
 \end{frame}
 
-\begin{frame}{Dự phòng 3: so Chebyshev với spline, và khi giả thiết sai}
+\begin{frame}{Dự phòng 2b · Ví dụ 3 nút trên $[-1,1]$: kéo nút vào trong}\label{dp2b}\veMucLuc
+\begin{columns}[T]
+\column{.48\textwidth}\small
+Nút $-a,\,0,\,a$ $\Rightarrow$ $q_3=x(x^2-a^2)$. Hai loại đỉnh:\\
+bướu trong $\dfrac{2a^3}{3\sqrt3}$, đầu mút $|q_3(\pm1)|=1-a^2$.\\[.15cm]
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$a$ & Bướu & Đầu mút & $\norm{q_3}$\\
+\midrule
+1 (cách đều) & 0,385 & 0 & 0,385\\
+0,9 & 0,281 & 0,190 & 0,281\\
+\textbf{0,866} & \textbf{0,250} & \textbf{0,250} & \hl{0,250}\\
+0,8 & 0,197 & 0,360 & 0,360\\
+0,5 & 0,048 & 0,750 & 0,750\\
+\bottomrule
+\end{tabular}\\[.15cm]
+Kéo vào: bướu hạ, đầu mút vồng lên. Tốt nhất khi \hl{hai đỉnh bằng nhau}: $a=\sqrt3/2$, giảm 35\%.
+\column{.5\textwidth}
+\centering
+\begin{tikzpicture}[xscale=2.3,yscale=4.2]
+\draw[->,gray] (-1.1,0)--(1.15,0) node[right,font=\scriptsize]{$x$};
+\draw[gray!60] (-1,-.42)--(-1,.42) (1,-.42)--(1,.42);
+\draw[gray!70,dashed] (-1,.25)--(1,.25) (-1,-.25)--(1,-.25);
+\node[left,font=\scriptsize] at (-1,.25){$0{,}25$};
+\draw[gray,thick,domain=-1:1,samples=80] plot (\x,{\x*\x*\x-\x});
+\draw[do,thick,domain=-1:1,samples=80] plot (\x,{\x*\x*\x-0.75*\x});
+\foreach \t in {-0.866,0,0.866} \fill[do] (\t,0) circle (.025);
+\node[gray,font=\scriptsize] at (-.45,.47){cách đều: $x^3-x$};
+\node[do,font=\scriptsize] at (.5,-.43){Chebyshev: $x^3-\frac34x$};
+\end{tikzpicture}\\
+{\footnotesize Đường đỏ: 4 đỉnh $-\frac14,+\frac14,-\frac14,+\frac14$ tại $x=-1,-\frac12,\frac12,1$.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Dự phòng 2c · Đa thức có mọi đỉnh bằng nhau: $T_k$}\label{dp2c}\veMucLuc
+\begin{columns}[T]
+\column{.56\textwidth}\small
+\textbf{Định nghĩa}: $x=\cos\theta$, $\theta\in[0,\pi]$, \ $T_k(x)=\cos(k\theta)$ (Holmes ĐL 5.10).\\[.1cm]
+\textbf{Là đa thức}: $\cos((k{+}1)\theta)+\cos((k{-}1)\theta)=2\cos\theta\cos(k\theta)$
+\[
+\Rightarrow\ T_{k+1}=2x\,T_k-T_{k-1},\quad T_0=1,\ T_1=x.
+\]
+\textbf{Bốn tính chất} (đọc thẳng từ $\cos$):
+\begin{enumerate}
+\item $|T_k|\le1$ trên $[-1,1]$.
+\item Chạm $\pm1$ luân phiên tại $k{+}1$ điểm $\cos\frac{j\pi}{k}$, \textbf{kể cả hai đầu mút}.
+\item $k$ nghiệm $\cos\frac{(2i-1)\pi}{2k}$.
+\item Hệ số đầu $2^{k-1}$ (mỗi bước nhân $2x$).
+\end{enumerate}
+\column{.42\textwidth}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+$T_0$ & $1$\\
+$T_1$ & $x$\\
+$T_2$ & $2x^2-1$\\
+$T_3$ & $4x^3-3x$\\
+$T_4$ & $8x^4-8x^2+1$\\
+\bottomrule
+\end{tabular}\\[.2cm]
+\begin{tikzpicture}[xscale=1.9,yscale=.8]
+\draw[->,gray] (-1.1,0)--(1.15,0);
+\draw[gray!70,dashed] (-1,1)--(1,1) (-1,-1)--(1,-1);
+\draw[navy,thick,domain=0:180,samples=120,variable=\t] plot ({cos(\t)},{cos(4*\t)});
+\foreach \t in {-0.924,-0.383,0.383,0.924} \fill[do] (\t,0) circle (.035);
+\node[font=\scriptsize,navy] at (0,1.45){$T_4$: 5 đỉnh $\pm1$, 4 nghiệm};
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Dự phòng 2d · Chọn nút $=$ nghiệm $T_{n+1}$ $\Rightarrow q_{n+1}=T_{n+1}/2^n$}\label{dp2d}\veMucLuc
+\small
+\begin{itemize}
+\item $2^{-n}T_{n+1}$ có hệ số đầu 1 (vì $T_{n+1}$ có hệ số đầu $2^n$).
+\item Chọn nút $x_i=\cos\frac{(2i-1)\pi}{2(n+1)}$, $i=1..n{+}1$. Khi đó $q_{n+1}$ và $2^{-n}T_{n+1}$: \textbf{cùng bậc, cùng hệ số đầu, cùng $n+1$ nghiệm} $\Rightarrow$ hiệu có bậc $\le n$ mà có $n+1$ nghiệm $\Rightarrow$ \hl{bằng nhau}.
+\item Vậy $\norm{q_{n+1}}=2^{-n}\norm{T_{n+1}}=2^{-n}$, mọi đỉnh bằng nhau.
+\end{itemize}
+\begin{columns}[T]
+\column{.5\textwidth}
+\begin{block}{Kiểm tra}
+$n=2$: $T_3/4=x^3-\frac34x$, \ $\norm{q_3}=\frac14$ (khớp 2b).\\
+5 nút: $0,\ \pm0{,}588,\ \pm0{,}951$; \ $\norm{q_5}=\frac1{16}=0{,}0625$ (cách đều: $0{,}113$).\\
+13 nút: $2^{-12}=2{,}4\cdot10^{-4}$ (cách đều: $4{,}0\cdot10^{-3}$, gấp 16).
+\end{block}
+\column{.46\textwidth}\centering
+\begin{tikzpicture}[scale=1.5]
+\draw[gray] (-1,0)--(1,0);
+\draw[navy,thick] (1,0) arc (0:180:1);
+\foreach \i in {1,...,5}{
+  \pgfmathsetmacro{\t}{(2*\i-1)*180/10}
+  \draw[do!70,dashed] ({cos(\t)},{sin(\t)})--({cos(\t)},0);
+  \fill[navy] ({cos(\t)},{sin(\t)}) circle (.03);
+  \fill[do] ({cos(\t)},0) circle (.04);}
+\end{tikzpicture}\\
+{\footnotesize 5 cung bằng nhau, lấy trung điểm, chiếu xuống.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Dự phòng 2e · Không cách đặt nút nào tốt hơn (chứng minh)}\label{dp2e}\veMucLuc
+\small
+\textbf{Làm với 3 nút.} Giả sử có $q_3$ hệ số đầu 1 với $\norm{q_3}<\frac14$. Xét $D=\frac14T_3-q_3$.
+\begin{itemize}
+\item $x^3$ triệt tiêu $\Rightarrow$ $D$ có \textbf{bậc $\le2$}.
+\item Tại $-1,-\frac12,\frac12,1$: $\frac14T_3=-\frac14,+\frac14,-\frac14,+\frac14$ mà $|q_3|<\frac14$
+\end{itemize}
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+$x$ & $-1$ & $-\frac12$ & $\frac12$ & $1$\\
+\midrule
+$\frac14T_3(x)$ & $-\frac14$ & $+\frac14$ & $-\frac14$ & $+\frac14$\\
+dấu của $D(x)$ & $-$ & $+$ & $-$ & $+$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$\Rightarrow$ $D$ đổi dấu 3 lần $\Rightarrow$ 3 nghiệm, nhưng bậc $\le2$ $\Rightarrow D\equiv0$ $\Rightarrow\norm{q_3}=\frac14$. \hl{Mâu thuẫn.}
+
+\textbf{Tổng quát} (Holmes ĐL 5.9): dùng $n+2$ điểm $\cos\frac{j\pi}{n+1}$; $D=2^{-n}T_{n+1}-q_{n+1}$ bậc $\le n$ nhưng đổi dấu $n+1$ lần $\Rightarrow D\equiv0$.\\[.1cm]
+{\footnotesize Mấu chốt: đỉnh bằng nhau và luân phiên dấu. Đa thức nào ``thấp hơn hẳn'' phải cắt nó giữa mỗi cặp đỉnh, số lần cắt vượt quá bậc.}
+\end{frame}
+
+\begin{frame}{Dự phòng 2f · Đoạn $[a,b]$ bất kỳ và cận sai số}\label{dp2f}\veMucLuc
+\small
+\textbf{Đổi biến} $x=\frac{a+b}2+\frac{b-a}2t$, $t\in[-1,1]$: mỗi thừa số $x-x_i=\frac{b-a}2(t-t_i)$
+\[
+\Rightarrow\ x_i=\tfrac{a+b}2+\tfrac{b-a}2\cos\tfrac{(2i-1)\pi}{2(n+1)},\qquad \norm{q_{n+1}}=\Big(\tfrac{b-a}2\Big)^{n+1}2^{-n}=2\Big(\tfrac{b-a}4\Big)^{n+1}.
+\]
+\textbf{Cận sai số} (Holmes ĐL 5.7–5.8):
+\[
+\norm{f-p_n}\le\frac{2}{(n+1)!}\Big(\frac{b-a}4\Big)^{n+1}\norm{f^{(n+1)}}.
+\]
+\begin{columns}[T]
+\column{.5\textwidth}
+\begin{block}{Ví dụ 3 nút trên $[0,1]$}
+Chebyshev: $0{,}067;\ 0{,}5;\ 0{,}933$, \ $\norm{q_3}=\frac1{32}=0{,}031$.\\
+Cách đều $0;\,0{,}5;\,1$: $0{,}048$.
+\end{block}
+\column{.46\textwidth}
+\begin{block}{Vì sao giảm theo hàm mũ}
+Có $(n+1)!$ ở mẫu và $\frac14$ mũ $n+1$. Nếu $\norm{f^{(n+1)}}$ không lớn quá nhanh thì nhanh hơn mọi $h^p$.
+\end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Dự phòng 2g · Kiểm chứng bằng số: hàm Runge $1/(1+25x^2)$}\label{dp2g}\veMucLuc
+\small
+\begin{center}
+\begin{tabular}{rccrcc}
+\toprule
+& \multicolumn{3}{c}{$\norm{q_{n+1}}$} & \multicolumn{2}{c}{Sai số lớn nhất}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Số nút & Cách đều & Chebyshev & Gấp & Cách đều & Chebyshev\\
+\midrule
+5 & $1{,}1\cdot10^{-1}$ & $6{,}3\cdot10^{-2}$ & 1,8 & 0,44 & 0,40\\
+9 & $1{,}9\cdot10^{-2}$ & $3{,}9\cdot10^{-3}$ & 4,8 & 1,05 & 0,17\\
+13 & $4{,}0\cdot10^{-3}$ & $2{,}4\cdot10^{-4}$ & 16 & 3,66 & \hl{0,069}\\
+17 & $9{,}4\cdot10^{-4}$ & $1{,}5\cdot10^{-5}$ & 62 & 14,4 & 0,033\\
+21 & $2{,}3\cdot10^{-4}$ & $9{,}5\cdot10^{-7}$ & 245 & 59,8 & 0,015\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item Cách đều: $f^{(n+1)}/(n+1)!$ lớn dần, $\norm{q}$ không bù nổi $\Rightarrow$ sai số \textbf{tăng}.
+\item Chebyshev: $\norm{q}$ giảm đủ nhanh $\Rightarrow$ sai số \textbf{giảm}; cứ thêm 8 nút giảm khoảng 5 lần (45 nút: $1{,}3\cdot10^{-4}$).
+\item Sai số thật không gấp đúng cột ``Gấp'' vì $\eta$ khác nhau ở hai cách đặt nút.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Dự phòng 2h · Thầy hỏi vặn (1/2)}\label{dp2h}\veMucLuc
+\small
+\hoi{``Tối ưu'' là sai số nhỏ nhất?}{Không. Nhỏ nhất cho \textbf{thừa số $\norm{q_{n+1}}$}, tức cho \emph{cận} sai số khi chỉ biết cận của $f^{(n+1)}$. Với một hàm cụ thể có thể có bộ nút khác tốt hơn chút.}
+\hoi{Sao lấy nghiệm của $T_{n+1}$, không lấy điểm cực trị (có cả đầu mút)?}{Nút phải là nghiệm của $q_{n+1}$. Điểm cực trị $\cos\frac{j\pi}{n}$ (Chebyshev loại 2) cũng tốt: 13 nút cho $\norm{q}=4{,}8\cdot10^{-4}$, gấp 2 lần tối ưu nhưng vẫn nhỏ hơn cách đều 8 lần. Dùng khi cần nút ở đầu mút.}
+\hoi{Chebyshev hội tụ với mọi hàm?}{Không. Định lý Faber (1914): không bộ nút nào hội tụ với \emph{mọi} hàm liên tục. Cần $f$ đủ trơn. Với $|x|$ vẫn hội tụ nhưng chỉ bậc 1: 21 nút $2{,}8\cdot10^{-2}$, 41 nút $1{,}5\cdot10^{-2}$.}
+\hoi{Nút ngoài cùng có nằm ở đầu mút?}{Không: 3 nút là $\pm0{,}866$; 4 nút $\pm0{,}924$, $\pm0{,}383$. ``Dày ở hai đầu'' là khoảng cách gần biên nhỏ hơn (0,54 so với 0,77).}
+\end{frame}
+
+\begin{frame}{Dự phòng 2i · Thầy hỏi vặn (2/2)}\label{dp2i}\veMucLuc
+\small
+\hoi{Dữ liệu đo sẵn trên lưới cách đều thì sao?}{Không chọn được nút nên không dùng được Chebyshev; dùng nội suy từng khúc (spline). Chebyshev chỉ dùng khi \textbf{được chọn chỗ đo}.}
+\hoi{Ngoài sai số, nút Chebyshev còn lợi gì?}{Ổn định khi dữ liệu có sai số làm tròn. Hằng số Lebesgue (sai số dữ liệu bị khuếch đại tối đa bao nhiêu lần), 13 nút: cách đều \textbf{89}, Chebyshev \textbf{2,6}; 21 nút: $1{,}1\cdot10^{4}$ so với 2,9.}
+\hoi{Vì sao $T_k$ là đa thức, hệ số đầu $2^{k-1}$?}{Từ $\cos((k{+}1)\theta)+\cos((k{-}1)\theta)=2\cos\theta\cos k\theta$ ra truy hồi $T_{k+1}=2xT_k-T_{k-1}$; mỗi bước nhân $2x$, bắt đầu từ $T_1=x$.}
+\hoi{Sao Chebyshev đi ngang ở $10^{-15}$ (hình T2)?}{Đó là sai số làm tròn của số thực 64 bit ($\approx2{,}2\cdot10^{-16}$), không giảm thêm được.}
+\hoi{Tóm tắt một câu?}{Chỉ $q_{n+1}$ là ta chọn được; nghiệm của $T_{n+1}$ làm mọi đỉnh của $q_{n+1}$ bằng nhau và bằng $2^{-n}$, và không đa thức hệ số đầu 1 nào có đỉnh thấp hơn.}
+\end{frame}
+
+\begin{frame}{Dự phòng 3: so Chebyshev với spline, và khi giả thiết sai}\label{dp3}\veMucLuc
 \begin{columns}[T]
 \column{.5\textwidth}
 \includegraphics[width=\textwidth]{T5_Runge.png}\\
@@ -317,7 +538,7 @@ Cho $x$ không trùng nút, đặt $c=\dfrac{f(x)-p_n(x)}{q_{n+1}(x)}$, $F(z)=f(
 \end{columns}
 \end{frame}
 
-\begin{frame}{Dự phòng 4: dữ liệu và môi trường}
+\begin{frame}{Dự phòng 4: dữ liệu và môi trường}\label{dp4}\veMucLuc
 \small
 \begin{itemize}
 \item \textbf{Nguồn}: \emph{U.S. Standard Atmosphere, 1976}, NOAA-S/T 76-1562, NASA-TM-X-74335. Mép tầng $H=0,11,20,32,47,51,71$ km; $L=-6{,}5;0;1;2{,}8;0;-2{,}8;-2$ K/km; $T_0=288{,}15$ K, $P_0=101\,325$ Pa.
