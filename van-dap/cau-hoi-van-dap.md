@@ -79,7 +79,7 @@ Mọi đa thức bậc k có hệ số đầu bằng 1 đều có max|P| ≥ 2^{
 
 **22. ★ Vì sao nghiệm của T_{n+1} là nút tối ưu?**
 q_{n+1} có hệ số đầu bằng 1, nên theo tính chất cực tiểu thì ‖q_{n+1}‖ ≥ 2^{−n}. Dấu bằng xảy ra khi q_{n+1} = 2^{−n}T_{n+1}, tức các nút là nghiệm của T_{n+1}.
-Nói cho dễ hình dung: sai số bằng f^{(n+1)}(η)/(n+1)! nhân q_{n+1}(x), và chỉ q_{n+1} là ta chọn được qua vị trí nút, nên ta muốn đỉnh cao nhất của |q_{n+1}| thấp nhất. Ví dụ ba nút: cách đều −1, 0, 1 cho q = x³ − x, đỉnh 0,385; nút Chebyshev 0, ±√3/2 cho q = x³ − 0,75x = T_3/4, bốn đỉnh bằng nhau 0,25 tại −1, −½, ½, 1. Còn đỉnh nào cao hơn thì xê dịch nút để hạ nó xuống được; khi mọi đỉnh bằng nhau và đổi dấu luân phiên thì hết cách, và đó chính là điều chứng minh ở câu 21 dùng. Hàm Runge 13 nút: sai số 3,66 (cách đều) so với 0,069 (Chebyshev). Giải thích từng bước ở Phụ lục cuối báo cáo.
+Nói cho dễ hình dung: sai số bằng f^{(n+1)}(η)/(n+1)! nhân q_{n+1}(x), và chỉ q_{n+1} là ta chọn được qua vị trí nút, nên ta muốn đỉnh cao nhất của |q_{n+1}| thấp nhất. Ví dụ ba nút: cách đều −1, 0, 1 cho q = x³ − x, đỉnh 0,385; nút Chebyshev 0, ±√3/2 cho q = x³ − 0,75x = T_3/4, bốn đỉnh bằng nhau 0,25 tại −1, −½, ½, 1. Còn đỉnh nào cao hơn thì xê dịch nút để hạ nó xuống được; khi mọi đỉnh bằng nhau và đổi dấu luân phiên thì hết cách, và đó chính là điều chứng minh ở câu 21 dùng. Hàm Runge 13 nút: sai số 3,66 (cách đều) so với 0,069 (Chebyshev). Giải thích từng bước ở Phụ lục A cuối báo cáo.
 
 **23. Công thức nút trên [a, b]? Hình dung?**
 x_i = (a+b)/2 + (b−a)/2 · cos((2i−1)π/(2(n+1))). Chia nửa đường tròn thành các góc bằng nhau rồi chiếu xuống trục hoành: nút dày ở hai đầu, đúng chỗ Runge bị phình.

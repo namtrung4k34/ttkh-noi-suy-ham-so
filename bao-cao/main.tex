@@ -179,7 +179,7 @@ Nếu $f\in C^4[a,b]$ thì $\norm{f-s}\le\dfrac{5}{384}h^4\norm{f^{(4)}}$, và c
 \begin{dl}[Holmes, Định lý 5.6, spline tự nhiên]
 Nếu $f\in C^4[a,b]$ thì sai số của spline tự nhiên là $\Oh(h^2)$ trên toàn đoạn, nhưng là $\Oh(h^4)$ ở phần bên trong, cách xa hai đầu mút.
 \end{dl}
-Lý do: điều kiện $s''=0$ ở hai đầu nói chung là \emph{sai} (ví dụ $f=\cos 2\pi x$ có $f''(0)=-4\pi^2\ne0$). Sai lệch này chỉ ảnh hưởng tới vài khúc sát biên, nhưng sai số \emph{lớn nhất} lại nằm đúng ở đó, nên bậc hội tụ đo trên cả đoạn tụt từ 4 xuống 2. Thí nghiệm T7 (Hình~\ref{fig:t6t7}) cho thấy trực tiếp điều này.
+Lý do: điều kiện $s''=0$ ở hai đầu nói chung là \emph{sai} (ví dụ $f=\cos 2\pi x$ có $f''(0)=-4\pi^2\ne0$). Sai lệch này chỉ ảnh hưởng tới vài khúc sát biên, nhưng sai số \emph{lớn nhất} lại nằm đúng ở đó, nên bậc hội tụ đo trên cả đoạn tụt từ 4 xuống 2. Thí nghiệm T7 (Hình~\ref{fig:t6t7}) cho thấy trực tiếp điều này. Phụ lục B dựng lại spline bậc ba từ ví dụ ba điểm tính tay, giải thích hệ phương trình cho $M_i$ và vì sao hằng số là $5/384$.
 
 \subsection{Nút Chebyshev}\label{sec:cheb}
 Hướng thứ hai: vẫn dùng một đa thức bậc $n$, nhưng chọn nút để $\norm{q_{n+1}}$ nhỏ nhất. Xét trước đoạn $[-1,1]$.
@@ -218,7 +218,7 @@ và với các nút này
 \end{dl}
 Hình~\ref{fig:t9} kiểm chứng điều này bằng số: với nút Chebyshev, $\norm{q_{n+1}}$ đo được trùng với $2^{-n}$ ở mọi số nút từ 2 đến 40, còn với nút cách đều thì luôn lớn hơn và khoảng cách giữa hai đường tăng dần khi thêm nút.
 
-Phần Phụ lục ở cuối báo cáo giải thích lại các bước trên, bắt đầu từ ví dụ ba nút tính được bằng tay.
+Phụ lục A ở cuối báo cáo giải thích lại các bước trên, bắt đầu từ ví dụ ba nút tính được bằng tay.
 
 \textbf{Ý nghĩa hình học}: chia nửa đường tròn trên $[a,b]$ thành các góc bằng nhau rồi chiếu xuống trục hoành; các nút dày ở hai đầu, đúng chỗ $|q_{n+1}|$ của nút cách đều bị phình to. Có $(n+1)!$ ở mẫu số nên với hàm trơn mà đạo hàm cấp cao không tăng quá nhanh, sai số giảm \textbf{theo hàm mũ}, nhanh hơn mọi $h^p$.
 
@@ -319,7 +319,7 @@ Spline kẹp & 23 & 16\\
 Chebyshev & 10 & 9\\
 \bottomrule
 \end{tabular}
-\caption{T3. Sách in 1397 cho dòng đầu; tính lại $n\ge1+\pi/(\sqrt2\cdot10^{-2})\approx223{,}1$ cho 224, khớp thực nghiệm.}
+\caption{T3. Sách in 1397 cho dòng đầu; tính lại $n\ge1+\pi/(\sqrt2\cdot10^{-2})\approx223{,}1$ cho 224, khớp thực nghiệm.}\label{tab:t3}
 \end{table}
 Chặn của Định lý~\ref{dl:54} là chặt (đạt được), nên số đo trùng lý thuyết. Hai chặn còn lại chỉ là điều kiện đủ nên thực tế cần ít nút hơn.
 
@@ -420,8 +420,8 @@ Tuyến tính (NumPy) & 0,013 ms & 0,026 ms & 0,085 ms\\
 
 %==================== PHỤ LỤC ====================
 \newpage
-\section*{Phụ lục. Vì sao đặt nút Chebyshev là tối ưu}\label{sec:phuluc}
-\addcontentsline{toc}{section}{Phụ lục. Vì sao đặt nút Chebyshev là tối ưu}
+\section*{Phụ lục A. Vì sao đặt nút Chebyshev là tối ưu}\label{sec:phuluc}
+\addcontentsline{toc}{section}{Phụ lục A. Vì sao đặt nút Chebyshev là tối ưu}
 Phụ lục này trình bày lại mục~\ref{sec:cheb} theo từng bước, bắt đầu bằng một ví dụ ba nút tính được bằng tay, sau đó mới tổng quát hoá. Phần này không đưa vào phần thuyết trình để giữ đúng thời lượng; trên slide chỉ có trang ``Thừa số ta chọn được'' và trang dự phòng về tính chất cực tiểu.
 
 \textbf{Bước 1. Ta được chọn cái gì?} Theo Định lý sai số~\eqref{eq:saiso},
@@ -512,6 +512,94 @@ Khoảng cách giữa hai cách đặt nút tăng nhanh theo số nút. Sai số
 
 \begin{ytuong}
 Tóm tắt để trả lời vấn đáp: Sai số nội suy là $\frac{f^{(n+1)}(\eta)}{(n+1)!}$ nhân với $q_{n+1}(x)=\prod(x-x_i)$; thừa số đầu do hàm quyết định, chỉ $q_{n+1}$ là ta chọn được qua vị trí nút, nên ta muốn $\max|q_{n+1}|$ nhỏ nhất. Với nút cách đều, $|q_{n+1}|$ có bướu rất cao gần hai đầu (13 nút: gấp khoảng 300 lần ở giữa); chọn nút là nghiệm của $T_{n+1}$ thì $q_{n+1}=T_{n+1}/2^n$, mọi đỉnh bằng nhau và bằng $1/2^n$. Không cách đặt nút nào cho giá trị nhỏ hơn, vì nếu có thì hiệu của hai đa thức có bậc $\le n$ mà đổi dấu $n+1$ lần, vô lý. Với hàm Runge, 13 nút cách đều cho sai số 3,66, còn 13 nút Chebyshev chỉ 0,069.
+\end{ytuong}
+
+\newpage
+\section*{Phụ lục B. Spline bậc ba: từ một ví dụ ba điểm đến sai số $\Oh(h^4)$}\label{sec:phuluc-b}
+\addcontentsline{toc}{section}{Phụ lục B. Spline bậc ba: từ ví dụ ba điểm đến sai số}
+Spline bậc ba đã học ở Chương 3 trên lớp nên trên slide không có trang riêng. Phụ lục này dựng lại nó theo thứ tự: ví dụ tính tay trước, công thức chung sau, rồi mới tới sai số (mục~\ref{sec:nhaclai} và Định lý 5.5, 5.6 ở mục 2.4). Mọi con số đều kiểm lại bằng \texttt{scipy.interpolate.CubicSpline}.
+
+\textbf{Bước 1. Vì sao cần spline.} Đa thức bậc cao qua nút cách đều có thể dao động mạnh (hiện tượng Runge). Cách tránh là chia đoạn thành $n$ khúc ngắn và dùng đa thức bậc thấp trên mỗi khúc. Đường gấp khúc (bậc 1) đơn giản nhưng gãy góc tại nút và chỉ có bậc hội tụ 2: muốn sai số $10^{-4}$ với $\cos2\pi x$ cần 224 nút. Dùng đa thức bậc ba trên mỗi khúc và bắt các khúc nối với nhau thật trơn ($s$, $s'$, $s''$ liên tục) thì được spline bậc ba: loại kẹp chỉ cần 16 nút cho cùng độ chính xác (Bảng~\ref{tab:t3}).
+
+\textbf{Bước 2. Đếm ẩn và đếm điều kiện.} Có $n$ khúc, mỗi khúc là một đa thức bậc ba với 4 hệ số, nên có $4n$ ẩn. Các điều kiện:
+\begin{itemize}[leftmargin=*]
+\item \emph{Đi qua dữ liệu}: mỗi khúc phải đi qua \emph{cả hai} đầu của nó, tức $2n$ phương trình. Một nút bên trong là đầu phải của khúc này và đầu trái của khúc kia, nên \textbf{được tính hai lần}. Đây là chỗ hay đếm thiếu: có $n+1$ điểm dữ liệu nhưng có tới $2n$ phương trình.
+\item \emph{Nối trơn}: tại mỗi nút trong ($n-1$ nút), $s'$ hai bên bằng nhau và $s''$ hai bên bằng nhau, thêm $2(n-1)$ phương trình.
+\end{itemize}
+Tổng cộng $2n+2(n-1)=4n-2$, thiếu đúng 2. Hai phương trình còn lại là \textbf{điều kiện biên}, mỗi đầu một cái. Với ba điểm ($n=2$): 8 ẩn; đi qua dữ liệu 4 (nút giữa dùng hai lần), nối $s'$ và $s''$ tại nút giữa 2, cộng 2 điều kiện biên là đủ 8.
+
+\textbf{Bước 3. Ví dụ tính tay: spline tự nhiên qua $(0,0)$, $(1,1)$, $(2,0)$.} Đây cũng là Bài 8 trong tập bài tập của học phần. Spline tự nhiên lấy điều kiện biên $s''(0)=s''(2)=0$. Thay vì giải 8 ẩn, ta tìm một ẩn duy nhất là độ cong tại nút giữa, $M_1=s''(1)$:
+\begin{itemize}[leftmargin=*]
+\item Trên $[0,1]$, $s$ là bậc ba nên $s''$ là \emph{bậc nhất}, đi từ $s''(0)=0$ tới $s''(1)=M_1$, tức $s''(x)=M_1x$.
+\item Lấy nguyên hàm hai lần: $s(x)=\frac{M_1}6x^3+cx+d$. Từ $s(0)=0$ được $d=0$; từ $s(1)=1$ được $c=1-\frac{M_1}6$.
+\item Dữ liệu đối xứng qua $x=1$ nên spline cũng đối xứng, và hai khúc nối trơn khi $s'(1)=0$: $\frac{M_1}2+c=0$, tức $\frac{M_1}2+1-\frac{M_1}6=0$, nên $M_1=-3$ và $c=\frac32$.
+\end{itemize}
+Kết quả: $s(x)=\frac32x-\frac12x^3$ trên $[0,1]$, và $s(x)=s(2-x)$ trên $[1,2]$. Kiểm tra: $s(1)=1$, $s'(1)=0$, $s''(1)=-3$, $s''(0)=0$; tại $x=0{,}5$ spline cho $0{,}6875$, còn đường gấp khúc cho $0{,}5$.
+
+\textbf{Bước 4. Công thức chung cho các $M_i$.} Ví dụ trên cho thấy cách làm: chỉ cần biết độ cong $M_i=s''(x_i)$ tại các nút. Trên khúc $[x_i,x_{i+1}]$ (độ dài $h$), $s''$ là đường thẳng nối $M_i$ với $M_{i+1}$. Lấy nguyên hàm hai lần và chọn hai hằng số để $s(x_i)=y_i$, $s(x_{i+1})=y_{i+1}$, rồi tính đạo hàm tại nút $x_i$ từ hai phía:
+\[
+s'(x_i^-)=\frac{y_i-y_{i-1}}{h}+\frac h6\,(M_{i-1}+2M_i),\qquad
+s'(x_i^+)=\frac{y_{i+1}-y_i}{h}-\frac h6\,(2M_i+M_{i+1}).
+\]
+Cho hai giá trị bằng nhau (điều kiện nối $s'$) và nhân hai vế với $6/h$:
+\[
+M_{i-1}+4M_i+M_{i+1}=\frac{6}{h^2}\,(y_{i-1}-2y_i+y_{i+1}),\qquad i=1,\dots,n-1.
+\]
+Điều kiện $s''$ liên tục đã tự đúng vì ta dùng chung một giá trị $M_i$ cho cả hai khúc. Thử lại với ví dụ: $h=1$, $M_0=M_2=0$ cho $4M_1=6(0-2+0)$, tức $M_1=-3$, khớp Bước 3.
+
+\textbf{Vì sao có $1/h^2$.} Kéo giãn ví dụ theo chiều ngang gấp đôi: các điểm $(0,0)$, $(2,1)$, $(4,0)$, tức $h=2$. Công thức cho $4M_1=\frac64(-2)$, nên $M_1=-0{,}75$, đúng bằng $-3/4$. Đường cong có cùng hình dạng, chỉ bị kéo dài ra (giá trị tại $x=1$ vẫn là $0{,}6875$), và kéo dài trục $x$ gấp 2 thì độ cong giảm $2^2=4$ lần. Thừa số $1/h^2$ chính là để ghi nhận điều đó: $M$ là đạo hàm cấp hai, đơn vị là ``$y$ chia $x^2$''. Có thể đọc phương trình như sau: vế phải là $6$ lần \emph{sai phân cấp hai} $(y_{i-1}-2y_i+y_{i+1})/h^2$, một xấp xỉ của $f''(x_i)$ (với $\cos2\pi x$, $h=0{,}05$, $x_i=0{,}3$: sai phân cho 12,10, còn $f''=12{,}20$); vế trái là $6$ lần trung bình có trọng số $\frac{M_{i-1}+4M_i+M_{i+1}}6$. Vậy mỗi phương trình nói ``độ cong của spline tại nút xấp xỉ độ cong mà dữ liệu cho thấy''.
+
+\textbf{Bước 5. Hai phương trình biên.} Ba lựa chọn thường gặp (Holmes mục 5.4):
+\begin{itemize}[leftmargin=*]
+\item \emph{Tự nhiên}: $M_0=M_n=0$. Không cần thêm thông tin, nhưng nói chung là sai (Bước 8).
+\item \emph{Kẹp}: $s'(a)=f'(a)$, $s'(b)=f'(b)$. Dùng công thức $s'(x_0^+)$ ở Bước 4 được $2M_0+M_1=\frac6h\bigl(\frac{y_1-y_0}{h}-f'(a)\bigr)$, tương tự ở đầu $b$. Cần biết đạo hàm ở hai đầu.
+\item \emph{Not-a-knot}: bắt $s'''$ liên tục tại $x_1$ và $x_{n-1}$, tức hai khúc đầu là cùng một đa thức, hai khúc cuối cũng vậy. Không cần đạo hàm. Đây là mặc định của \texttt{CubicSpline}.
+\end{itemize}
+Với cả ba cách, ma trận chỉ có ba đường chéo, mỗi hàng dạng $1,\,4,\,1$. Phần tử trên đường chéo (4) lớn hơn tổng hai phần tử còn lại (2), nên hệ luôn có nghiệm duy nhất và giải ổn định bằng thuật toán Thomas trong $\Oh(n)$ phép tính.
+
+\textbf{Bước 6. Sai số đo được.} Bảng~\ref{tab:plb-sai} cho $\cos2\pi x$ trên $[0,1]$. Mỗi lần số khúc gấp đôi ($h$ giảm một nửa), sai số của spline kẹp giảm khoảng 16 lần ($=2^4$, bậc 4), của spline tự nhiên chỉ giảm 4 lần ($=2^2$, bậc 2). Nhưng nếu chỉ đo ở giữa đoạn thì spline tự nhiên cũng giảm 16 lần và trùng với spline kẹp.
+\begin{table}[H]
+\centering\small
+\caption{Spline bậc ba của $\cos2\pi x$ trên $[0,1]$: sai số lớn nhất theo số nút. ``Giữa đoạn'' là sai số lớn nhất trên $[0{,}25;\,0{,}75]$.}\label{tab:plb-sai}
+\begin{tabular}{rcccccc}
+\toprule
+& & \multicolumn{2}{c}{Tự nhiên} & & & Cận Định lý 5.5\\
+\cmidrule(lr){3-4}
+Số nút & $h$ & Cả đoạn & Giữa đoạn & Kẹp & Not-a-knot & $\frac5{384}h^4\norm{f^{(4)}}$\\
+\midrule
+11 & 0,1 & $2{,}0\cdot10^{-2}$ & $1{,}3\cdot10^{-3}$ & $4{,}3\cdot10^{-4}$ & $3{,}5\cdot10^{-3}$ & $2{,}0\cdot10^{-3}$\\
+21 & 0,05 & $4{,}9\cdot10^{-3}$ & $2{,}6\cdot10^{-5}$ & $2{,}6\cdot10^{-5}$ & $2{,}6\cdot10^{-4}$ & $1{,}3\cdot10^{-4}$\\
+41 & 0,025 & $1{,}2\cdot10^{-3}$ & $1{,}6\cdot10^{-6}$ & $1{,}6\cdot10^{-6}$ & $1{,}7\cdot10^{-5}$ & $7{,}9\cdot10^{-6}$\\
+81 & 0,0125 & $3{,}0\cdot10^{-4}$ & $9{,}9\cdot10^{-8}$ & $9{,}9\cdot10^{-8}$ & $1{,}1\cdot10^{-6}$ & $5{,}0\cdot10^{-7}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+Sai số thật của spline kẹp luôn bằng khoảng 0,2 lần cận lý thuyết, nên cận đúng và không quá thô. Not-a-knot cũng bậc 4 nhưng hằng số lớn hơn khoảng 10 lần, vì nó phải tự đoán độ dốc ở hai đầu.
+
+\textbf{Bước 7. Vì sao spline kẹp đạt $h^4$, và hằng số $5/384$ từ đâu ra.} Một đa thức bậc ba trên một khúc được xác định bởi 4 số: giá trị và độ dốc ở hai đầu. Gọi $m_i=s'(x_i)$ là độ dốc của spline tại nút. Tách sai số trên mỗi khúc làm hai phần:
+\begin{enumerate}[leftmargin=*]
+\item \emph{Nếu độ dốc đúng}, $m_i=f'(x_i)$, thì khúc đó là nội suy Hermite bậc ba (Holmes mục 5.5.6). Dạng mở rộng của Định lý 5.2 cho nút lặp (mỗi đầu mút đếm hai lần) cho
+\(
+|f-H|\le\frac{\norm{f^{(4)}}}{4!}\max\,(x-x_i)^2(x-x_{i+1})^2=\frac{\norm{f^{(4)}}}{24}\cdot\frac{h^4}{16}=\frac{h^4}{384}\norm{f^{(4)}}.
+\)
+\item \emph{Độ dốc bị lệch} $e_i=m_i-f'(x_i)$. Phần chênh $s-H$ là đa thức bậc ba bằng 0 ở hai đầu và có độ dốc $e_i$, $e_{i+1}$; viết $t=(x-x_i)/h$ thì nó bằng $h\bigl[e_i\,t(1-t)^2-e_{i+1}\,t^2(1-t)\bigr]$, nên không vượt quá $h\max|e|\cdot t(1-t)\le\frac h4\max|e|$.
+\end{enumerate}
+Còn lại là ước lượng $e_i$. Các độ dốc của spline thoả một hệ giống hệ của $M_i$ ở Bước 4: $m_{i-1}+4m_i+m_{i+1}=\frac3h(y_{i+1}-y_{i-1})$, với $m_0=f'(a)$, $m_n=f'(b)$ đã biết. Thay $f'$ vào vế trái, phần dư $r_i$ bằng 0 với mọi đa thức bậc $\le4$, và khai triển Taylor (phần dư dạng tích phân) cho $|r_i|\le\frac{h^3}{12}\norm{f^{(4)}}$. Sai lệch $e_i$ thoả $e_{i-1}+4e_i+e_{i+1}=-r_i$; tại chỗ $|e_i|$ lớn nhất ta có $4|e_i|-2|e_i|\le|r_i|$, nên $|e_i|\le\frac{h^3}{24}\norm{f^{(4)}}$. Cộng hai phần:
+\[
+\norm{f-s}\le\frac{h^4}{384}\norm{f^{(4)}}+\frac h4\cdot\frac{h^3}{24}\norm{f^{(4)}}=\Bigl(\frac1{384}+\frac4{384}\Bigr)h^4\norm{f^{(4)}}=\frac{5}{384}h^4\norm{f^{(4)}},
+\]
+đúng hằng số của Định lý 5.5. Như vậy bậc 4 đến từ chỗ: trên mỗi khúc, đa thức bậc ba ``đúng'' sai cỡ $h^4$, và độ dốc spline tự tìm chỉ lệch cỡ $h^3$, nhân với độ dài khúc $h$ lại thành $h^4$.
+
+\textbf{Bước 8. Vì sao spline tự nhiên tụt về $h^2$.} Với $\cos2\pi x$, độ cong thật ở đầu mút là $f''(0)=-4\pi^2\approx-39{,}5$, nhưng spline tự nhiên ép $M_0=0$: lệch $39{,}5$, và con số này \emph{không nhỏ đi} khi $h$ giảm. Sai lệch lan vào trong qua hệ ba đường chéo, nhưng tắt rất nhanh. Với 21 nút, $M_i-f''(x_i)$ tại bốn nút đầu là
+\[
+39{,}5;\quad -11{,}0;\quad 2{,}6;\quad -0{,}96,
+\]
+mỗi bước vào trong nhỏ đi khoảng 4 lần và đổi dấu. Lý do: xa biên, sai lệch thoả gần đúng $e_{i-1}+4e_i+e_{i+1}=0$, nghiệm dạng $\lambda^i$ với $\lambda^2+4\lambda+1=0$, tức $\lambda=-2+\sqrt3\approx-0{,}27$. Vì thế chỉ vài khúc sát biên bị ảnh hưởng, và bên trong spline tự nhiên tốt như spline kẹp (Bảng~\ref{tab:plb-sai}, cột giữa đoạn). Ở khúc đầu tiên, $s''$ sai cỡ $39{,}5$ trên đoạn dài $h$; lấy nguyên hàm hai lần (với $s$ đúng tại hai đầu khúc) thì $s$ sai cỡ $39{,}5\cdot h^2$ nhân một hằng số nhỏ. Đo được: sai số lớn nhất $\approx0{,}05\cdot39{,}5\cdot h^2$ ở cả $h=0{,}1$ ($2{,}0\cdot10^{-2}$) và $h=0{,}05$ ($4{,}9\cdot10^{-3}$). Đó là bậc 2, và sát biên gấp khoảng 190 lần giữa đoạn (thí nghiệm T7, Hình~\ref{fig:t6t7}). Nếu $f''(a)=f''(b)=0$ thật thì điều kiện tự nhiên lại đúng và spline tự nhiên có bậc 4.
+
+\textbf{Bước 9. Khi giả thiết $f\in C^4$ không đúng.} Mọi ước lượng trên đều cần $f^{(4)}$ bị chặn. Với $|x|$ (T6) hay mật độ không khí gãy ở mép tầng (T10b), spline chỉ còn bậc khoảng 1 và không hơn đường gấp khúc. Cách sửa là đặt nút đúng tại chỗ gãy và dựng spline riêng cho từng khúc trơn: sai số khí quyển giảm khoảng 5000 lần và lại có bậc 4.
+
+\begin{ytuong}
+Tóm tắt để trả lời vấn đáp: Spline bậc ba có $4n$ ẩn; đi qua dữ liệu cho $2n$ phương trình (nút trong dùng hai lần), nối trơn $s'$, $s''$ cho $2(n-1)$, còn thiếu 2 nên cần điều kiện biên. Chọn ẩn là độ cong $M_i$ thì mỗi nút trong cho một phương trình $M_{i-1}+4M_i+M_{i+1}=\frac6{h^2}(y_{i-1}-2y_i+y_{i+1})$, hệ ba đường chéo giải trong $\Oh(n)$; ví dụ $(0,0),(1,1),(2,0)$ cho $M_1=-3$. Spline kẹp có sai số $\frac5{384}h^4\norm{f^{(4)}}$: $\frac1{384}$ do nội suy Hermite trên từng khúc, $\frac4{384}$ do độ dốc tại nút lệch cỡ $h^3$. Spline tự nhiên ép $s''=0$ ở biên, lệch $39{,}5$ với $\cos2\pi x$, nên sát biên chỉ còn bậc 2 (gấp khoảng 190 lần giữa đoạn), còn bên trong vẫn bậc 4.
 \end{ytuong}
 
 %==================== TLTK ====================
