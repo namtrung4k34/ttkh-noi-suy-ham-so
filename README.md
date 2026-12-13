@@ -3,7 +3,7 @@
 Bài tập lớn học phần **Tính toán khoa học (IT4110)**, Trường Công nghệ Thông tin và Truyền thông, Đại học Bách khoa Hà Nội.
 Chủ đề: mục 5.5 *Function Interpolation* trong sách M. H. Holmes, *Introduction to Scientific Computing and Data Analysis* (Springer, 2016).
 
-**Giảng viên hướng dẫn:** TS. Tạ Duy Hoàng · **Nhóm 17**
+**Giảng viên hướng dẫn:** TS. Tạ Duy Hoàng · **Nhóm 20**
 
 | Họ và tên | MSSV |
 |---|---|

@@ -1,4 +1,4 @@
-# Bộ câu hỏi vấn đáp – Nhóm 17, Nội suy hàm số (Holmes 5.5)
+# Bộ câu hỏi vấn đáp – Nhóm 20, Nội suy hàm số (Holmes 5.5)
 
 Cách dùng: mỗi bạn che phần trả lời, tự trả lời thành tiếng trong 30 giây, rồi mở ra so. Câu đánh dấu ★ là câu thầy dễ hỏi xoáy nhất. **Ai cũng phải trả lời được mọi câu**, không chỉ phần mình nói.
 

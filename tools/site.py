@@ -22,16 +22,16 @@ def page(fn,title,body,katex=False,wide=False,extra=''):
     k='<link rel="stylesheet" href="assets/katex/katex.min.css">' if katex else ''
     s=f'''<!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} – Nội suy hàm số – Nhóm 17</title>
+<title>{title} – Nội suy hàm số – Nhóm 20</title>
 <link rel="stylesheet" href="assets/style.css">{k}{extra}</head>
 <body>
-<header class="top"><div class="bar"><a class="brand" href="index.html"><span>Nội suy hàm số</span><small>IT4110 · Nhóm 17</small></a>
+<header class="top"><div class="bar"><a class="brand" href="index.html"><span>Nội suy hàm số</span><small>IT4110 · Nhóm 20</small></a>
 <input type="checkbox" id="mn"><label for="mn" class="burger">☰</label>
 <nav>{nav}<a href="{GH}" class="gh">GitHub ↗</a></nav></div></header>
 <main class="{"wide" if wide else ""}">
 {body}
 </main>
-<footer>Nhóm 17 · Tính toán khoa học (IT4110) · Trường CNTT&amp;TT, Đại học Bách khoa Hà Nội · GVHD: TS. Tạ Duy Hoàng<br>
+<footer>Nhóm 20 · Tính toán khoa học (IT4110) · Trường CNTT&amp;TT, Đại học Bách khoa Hà Nội · GVHD: TS. Tạ Duy Hoàng<br>
 <a href="{GH}">Mã nguồn trên GitHub</a> · Báo cáo gốc LaTeX: <a href="{GH}/blob/main/bao-cao/main.tex">main.tex</a> · <a href="{GH}/blob/main/bao-cao/main.pdf">PDF</a></footer>
 </body></html>'''
     open(f'{D}/{fn}','w').write(s)
@@ -153,7 +153,7 @@ body=f'''<div class="pdfbar"><a class="btn" href="{GH}/blob/main/bao-cao/main.pd
 <div class="doc"><aside class="toc" id="toc">{toc_html}</aside>
 <article>
 <div style="text-align:center;margin-bottom:1.2rem"><h1 style="border:0;margin:0;font-size:1.7rem">Nội suy hàm số: sai số, tốc độ hội tụ và ứng dụng</h1>
-<p class="mut" style="margin:.3rem 0">Báo cáo bài tập lớn IT4110 · Mục 5.5 <em>Function Interpolation</em> (M. H. Holmes) · GVHD: TS. Tạ Duy Hoàng · Nhóm 17</p>
+<p class="mut" style="margin:.3rem 0">Báo cáo bài tập lớn IT4110 · Mục 5.5 <em>Function Interpolation</em> (M. H. Holmes) · GVHD: TS. Tạ Duy Hoàng · Nhóm 20</p>
 <p style="font-size:.93rem">Đỗ Quang Vinh (202516941) · Nguyễn Thanh Tùng (202516937) · Trần Minh Phú (202526876) · Nguyễn Trần Nam Trung (202516925)</p></div>
 {h}
 </article></div>
@@ -194,7 +194,7 @@ page('slide.html','Slide',body,wide=True)
 shutil.copy(REPO+'/slide/slide.pdf',D+'/slide.pdf')
 VIEW='pdfjs/web/viewer.html?file=../../slide.pdf'
 open(D+'/trinh-chieu.html','w').write(f'''<!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><title>Trình chiếu – Nội suy hàm số – Nhóm 17</title>
+<html lang="vi"><head><meta charset="utf-8"><title>Trình chiếu – Nội suy hàm số – Nhóm 20</title>
 <script>var n=parseInt(location.hash.slice(1))||1;location.replace('{VIEW}#page='+n+'&zoom=page-fit&pagemode=none');</script>
 </head><body><p>Đang mở trình xem slide… Nếu không tự mở, bấm <a href="{VIEW}#page=1&zoom=page-fit&pagemode=none">vào đây</a>.</p></body></html>''')
 
@@ -303,7 +303,7 @@ page('van-dap.html','Vấn đáp',body)
 body=f'''<section class="hero">
 <p>Đại học Bách khoa Hà Nội · Trường CNTT&amp;TT · Tính toán khoa học (IT4110)</p>
 <h1>Nội suy hàm số: sai số, tốc độ hội tụ và ứng dụng</h1>
-<p>Mục 5.5 <em>Function Interpolation</em>, sách của M. H. Holmes · GVHD: TS. Tạ Duy Hoàng · Nhóm 17</p>
+<p>Mục 5.5 <em>Function Interpolation</em>, sách của M. H. Holmes · GVHD: TS. Tạ Duy Hoàng · Nhóm 20</p>
 <div class="btns"><a class="btn red" href="trinh-chieu.html">▶ Trình chiếu</a><a class="btn" href="bao-cao.html">Đọc báo cáo</a><a class="btn" href="slide.html">Xem slide</a></div>
 </section>
 <div class="card"><h2 style="margin-top:0">Câu hỏi của đề tài</h2>
