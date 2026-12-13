@@ -64,7 +64,7 @@ def build():
         if l: num[l]=str(k+1)
     def fixref(m):
         ref=m.group(2); return m.group(1)+num.get(ref,m.group(3))+'</a>'
-    h=re.sub(r'(<a href="#([^"]+)"[^>]*data-reference-type="ref"[^>]*>)([^<]*)</a>',fixref,h)
+    h=re.sub(r'(<a\s+href="#([^"]+)"[^>]*data-reference-type="ref"[^>]*>)([^<]*)</a>',fixref,h)
     h=h.replace('<em>Proof.</em>','<em>Chứng minh.</em>')
     # trích dẫn
     def cite(m):

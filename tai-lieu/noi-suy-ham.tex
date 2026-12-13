@@ -1,0 +1,556 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\usepackage{graphicx,booktabs,array,enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../code/hinh/}}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\theoremstyle{definition}
+\newtheorem{dn}{Định nghĩa}[section]
+\newtheorem{dl}[dn]{Định lý}
+\newtheorem{hq}[dn]{Hệ quả}
+\newtheorem{vd}[dn]{Ví dụ}
+\renewcommand{\proofname}{Chứng minh}
+
+\newtcolorbox{ytuong}{colback=blue!4,colframe=blue!50!black,title=Ý tưởng chính,fonttitle=\bfseries,breakable}
+\newtcolorbox{tudung}{colback=orange!6,colframe=orange!70!black,title=Tự làm trước khi đọc tiếp,fonttitle=\bfseries,breakable}
+\newtcolorbox{luuy}{colback=red!4,colframe=red!60!black,title=Lưu ý,fonttitle=\bfseries,breakable}
+
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+
+\title{\textbf{Nội suy hàm (Function Interpolation)}\\[4pt]
+\large Bài giảng đi từ nền tảng, bám mục 5.5 sách Holmes\\
+\textit{Introduction to Scientific Computing and Data Analysis}}
+\author{Soạn cho project Tính toán khoa học (IT4110), HUST kỳ 20261}
+\date{7/12/2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section*{Cách đọc tài liệu này}
+Tài liệu đi theo đúng thứ tự logic: mỗi mục chỉ dùng những gì đã có ở các mục trước.
+\begin{itemize}[leftmargin=*]
+\item \textbf{Mục 1–2}: bài toán và các công cụ nền (đa thức, định lý Rolle). Đây là chỗ để \emph{hiểu tận gốc}; mọi định lý về sau đều dựng từ đây.
+\item \textbf{Mục 3}: công thức sai số của đa thức nội suy, định lý quan trọng nhất của cả bài. Từ nó giải thích được hiện tượng Runge (mục 4).
+\item \textbf{Mục 5–7}: ba cách khắc phục: chia nhỏ (tuyến tính từng khúc, spline) và chọn điểm khéo (Chebyshev).
+\item \textbf{Mục 8–10}: so sánh và nối lý thuyết với code trong \texttt{loi.py}, \texttt{thi\_nghiem.py}.
+\end{itemize}
+Các khung cam \emph{Tự làm trước khi đọc tiếp} là câu hỏi nhỏ, nên thử 2–3 phút rồi mới đọc lời giải ngay bên dưới. Đáp số các câu tự kiểm tra cuối bài nằm ở Phụ lục.
+
+\textbf{Quy ước ký hiệu.} Sách dùng $n+1$ điểm $x_1,\dots,x_{n+1}$ để dựng đa thức bậc $n$. Tài liệu này giữ quy ước đó. Riêng trong code, tham số \texttt{n} là \emph{số điểm}.
+
+%=====================================================
+\section{Bài toán}
+
+Cho một hàm $f$ xác định trên đoạn $[a,b]$ và các điểm (gọi là \textbf{nút}, node) $a\le x_1<x_2<\dots<x_{n+1}\le b$. Ta biết các giá trị $y_i=f(x_i)$.
+
+\begin{dn}
+Một \textbf{hàm nội suy} (interpolating function) là một hàm $g$ dễ tính (đa thức, đường gấp khúc, spline\dots) thoả mãn
+\[ g(x_i)=y_i,\qquad i=1,\dots,n+1. \]
+\end{dn}
+
+Ở chương 3 trên lớp, dữ liệu thường là số đo thực nghiệm, không có $f$. Mục 5.5 của sách thì khác: \textbf{$f$ có công thức}, nên ta đo được $g$ sai bao nhiêu ở \emph{giữa} các nút. Tại nút thì sai số bằng 0 theo định nghĩa, nên mọi câu hỏi đều nằm ở chỗ $g$ làm gì giữa các nút.
+
+\textbf{Hai thước đo sai số} dùng trong sách và trong code:
+\[
+\text{sai số max: } \norm{f-g}=\max_{a\le x\le b}|f(x)-g(x)|,\qquad
+\text{sai số diện tích: } E=\int_a^b|f(x)-g(x)|\,dx \quad (5.38).
+\]
+Code tính hai đại lượng này trên 10\,001 điểm rải đều trong $[a,b]$.
+
+\textbf{Câu hỏi xuyên suốt.} Gọi $h=x_{i+1}-x_i$ là khoảng cách giữa hai nút (với nút cách đều). Khi tăng số nút, $h\to0$:
+\begin{enumerate}[label=(\alph*)]
+\item Sai số có tiến về 0 không? (\emph{Không phải lúc nào cũng có}, xem mục 4.)
+\item Nếu có thì nhanh tới mức nào?
+\end{enumerate}
+
+\begin{dn}[Bậc hội tụ]
+Phương pháp có \textbf{bậc hội tụ $p$} nếu sai số $\le C\,h^p$ với $C$ không phụ thuộc $h$. Khi đó, nếu gấp đôi số nút ($h$ giảm một nửa) thì sai số giảm khoảng $2^p$ lần: bậc 2 giảm 4 lần, bậc 4 giảm 16 lần.
+\end{dn}
+
+\textbf{Cách đọc bậc hội tụ trên đồ thị.} Nếu $\text{sai số}\approx C h^p$ thì $\log(\text{sai số})\approx \log C + p\log h$. Vẽ trên trục log–log sẽ được một \emph{đường thẳng} với độ dốc bằng $p$. Đây là lý do mọi hình trong project đều vẽ trên trục log–log.
+
+%=====================================================
+\section{Nền tảng}
+
+\subsection{Đa thức bậc $n$ có tối đa $n$ nghiệm}
+
+\begin{dl}\label{dl:nghiem}
+Nếu một đa thức $P$ có bậc $\le n$ mà có $n+1$ nghiệm phân biệt thì $P\equiv 0$.
+\end{dl}
+\begin{proof}
+Nếu $P(r)=0$ thì chia $P$ cho $(x-r)$ được $P(x)=(x-r)Q(x)$ với $\deg Q=\deg P-1$. Mỗi nghiệm phân biệt tách ra được một nhân tử như vậy. Một đa thức khác 0 bậc $d$ tách được nhiều nhất $d$ nhân tử bậc nhất, nên có nhiều nhất $d\le n$ nghiệm. Có $n+1$ nghiệm thì nó phải là đa thức 0.
+\end{proof}
+
+\subsection{Đa thức nội suy tồn tại và duy nhất}
+
+\begin{dl}\label{dl:tontai}
+Với $n+1$ nút phân biệt, có \textbf{đúng một} đa thức $p_n$ bậc $\le n$ thoả $p_n(x_i)=y_i$ với mọi $i$.
+\end{dl}
+\begin{proof}
+\emph{Tồn tại} (dựng trực tiếp theo Lagrange). Với mỗi $i$, đặt
+\[
+\ell_i(x)=\prod_{j\ne i}\frac{x-x_j}{x_i-x_j}\qquad(5.30).
+\]
+Tử số triệt tiêu tại mọi nút $x_j$ với $j\ne i$; tại $x=x_i$ thì tử bằng mẫu nên $\ell_i(x_i)=1$. Tóm lại $\ell_i(x_k)=1$ nếu $k=i$, bằng 0 nếu $k\ne i$. Mỗi $\ell_i$ là tích của $n$ nhân tử bậc nhất nên có bậc $n$. Đặt
+\[
+p_n(x)=\sum_{i=1}^{n+1}y_i\,\ell_i(x)\qquad(5.29).
+\]
+Tại nút $x_k$ chỉ còn lại số hạng $i=k$, nên $p_n(x_k)=y_k$.
+
+\emph{Duy nhất.} Nếu $p$ và $\tilde p$ cùng thoả mãn thì $p-\tilde p$ có bậc $\le n$ và triệt tiêu tại $n+1$ nút, nên theo Định lý~\ref{dl:nghiem} thì $p-\tilde p\equiv0$.
+\end{proof}
+
+\begin{ytuong}
+Tính duy nhất có hệ quả thực tế: Lagrange, Newton, giải hệ Vandermonde hay dạng barycentric (mục 10) đều cho \emph{cùng một đa thức}. Chúng chỉ khác nhau ở chi phí tính toán và độ ổn định số.
+\end{ytuong}
+
+\begin{vd}
+Ba điểm $(0,1),(1,3),(2,2)$. Ta có $\ell_1=\frac{(x-1)(x-2)}{(0-1)(0-2)}=\frac{(x-1)(x-2)}{2}$, $\ell_2=\frac{x(x-2)}{(1)(-1)}=-x(x-2)$, $\ell_3=\frac{x(x-1)}{(2)(1)}=\frac{x(x-1)}{2}$. Suy ra
+$p_2=1\cdot\ell_1+3\ell_2+2\ell_3=-\tfrac32x^2+\tfrac72x+1$. Kiểm tra: $p_2(0)=1$, $p_2(1)=-1{,}5+3{,}5+1=3$, $p_2(2)=-6+7+1=2$.
+\end{vd}
+
+\subsection{Định lý Rolle và dạng mở rộng}
+
+\begin{dl}[Rolle]
+Nếu $g$ liên tục trên $[\alpha,\beta]$, khả vi trên $(\alpha,\beta)$ và $g(\alpha)=g(\beta)$ thì có $\xi\in(\alpha,\beta)$ với $g'(\xi)=0$.
+\end{dl}
+Hình dung: đi từ độ cao $g(\alpha)$ về lại đúng độ cao đó thì phải có lúc lên đỉnh hoặc xuống đáy, và ở đó tiếp tuyến nằm ngang.
+
+\begin{dl}[Rolle mở rộng]\label{dl:rolle}
+Nếu $g$ có đạo hàm đến cấp $k$ và có $k+1$ nghiệm phân biệt trong $[a,b]$ thì có $\eta\in(a,b)$ với $g^{(k)}(\eta)=0$.
+\end{dl}
+\begin{proof}
+Giữa hai nghiệm liền nhau của $g$, Rolle cho một nghiệm của $g'$. Có $k+1$ nghiệm thì có $k$ khoảng, nên $g'$ có ít nhất $k$ nghiệm phân biệt. Lặp lại: $g''$ có ít nhất $k-1$ nghiệm, \dots, $g^{(k)}$ có ít nhất 1 nghiệm.
+\end{proof}
+
+\subsection{Ký hiệu}
+\begin{itemize}[leftmargin=*]
+\item $f\in C^k[a,b]$: $f$ có đạo hàm đến cấp $k$ và các đạo hàm này liên tục trên $[a,b]$.
+\item $\norm{f^{(k)}}=\max_{a\le x\le b}|f^{(k)}(x)|$: độ lớn nhất của đạo hàm cấp $k$.
+\item $q_{n+1}(x)=(x-x_1)(x-x_2)\cdots(x-x_{n+1})$ \quad (5.26): \textbf{đa thức nút}. Đây là đa thức bậc $n+1$, hệ số cao nhất bằng 1 (gọi là đa thức \emph{monic}), triệt tiêu tại mọi nút.
+\end{itemize}
+
+%=====================================================
+\section{Sai số của đa thức nội suy}
+
+\begin{dl}[Holmes 5.2]\label{dl:52}
+Nếu $f\in C^{n+1}[a,b]$ thì với mỗi $x\in[a,b]$ có một $\eta\in(a,b)$ (phụ thuộc $x$) sao cho
+\[
+\boxed{\;f(x)-p_n(x)=\frac{f^{(n+1)}(\eta)}{(n+1)!}\,q_{n+1}(x)\;}\qquad(5.25)
+\]
+\end{dl}
+
+\begin{proof}
+Nếu $x$ là một nút thì hai vế đều bằng 0. Xét $x$ không phải nút, khi đó $q_{n+1}(x)\ne0$. Đặt hằng số
+\[
+c=\frac{f(x)-p_n(x)}{q_{n+1}(x)}
+\]
+và hàm phụ theo biến $z$:
+\[
+F(z)=f(z)-p_n(z)-c\,q_{n+1}(z).
+\]
+\textbf{Đếm nghiệm của $F$.} Tại mỗi nút $x_i$: $f(x_i)=p_n(x_i)$ và $q_{n+1}(x_i)=0$, nên $F(x_i)=0$, được $n+1$ nghiệm. Tại $z=x$: $F(x)=f(x)-p_n(x)-c\,q_{n+1}(x)=0$ do cách chọn $c$, thêm 1 nghiệm. Vậy $F$ có $n+2$ nghiệm phân biệt.
+
+\textbf{Áp dụng Rolle mở rộng} với $k=n+1$: có $\eta$ sao cho $F^{(n+1)}(\eta)=0$.
+
+\textbf{Tính $F^{(n+1)}$.} $p_n$ có bậc $\le n$ nên $p_n^{(n+1)}\equiv0$. $q_{n+1}$ là đa thức monic bậc $n+1$, nên đạo hàm cấp $n+1$ của nó là hằng số $(n+1)!$ (chỉ còn lại từ $x^{n+1}$). Do đó
+\[
+0=F^{(n+1)}(\eta)=f^{(n+1)}(\eta)-c\,(n+1)!\;\Longrightarrow\; c=\frac{f^{(n+1)}(\eta)}{(n+1)!}.
+\]
+Thay lại định nghĩa của $c$ là được (5.25).
+\end{proof}
+
+\begin{ytuong}
+Mẹo của chứng minh: chọn hằng số $c$ sao cho $F$ có \emph{thêm} đúng một nghiệm tại điểm $x$ đang xét. Có $n+2$ nghiệm thì Rolle ép đạo hàm cấp $n+1$ phải bằng 0 ở đâu đó, và đạo hàm cấp $n+1$ ``nhìn thấy'' $f$ nhưng không ``nhìn thấy'' $p_n$.
+\end{ytuong}
+
+Công thức (5.25) tách sai số thành \textbf{hai thừa số độc lập}:
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+$\dfrac{f^{(n+1)}(\eta)}{(n+1)!}$ & phụ thuộc \textbf{hàm} $f$ (nó ``cong'' đến mức nào) \\[8pt]
+$q_{n+1}(x)$ & phụ thuộc \textbf{vị trí các nút} và điểm $x$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Ta không điều khiển được $f$, nhưng \emph{chọn được nút}. Mục 7 (Chebyshev) chính là chọn nút để thừa số thứ hai nhỏ nhất.
+
+Vì không biết $\eta$ nằm đâu, ta lấy giá trị lớn nhất của từng thừa số:
+
+\begin{hq}[Holmes 5.3]
+\[
+|f(x)-p_n(x)|\le\frac{1}{(n+1)!}\,\norm{f^{(n+1)}}\,\norm{q_{n+1}}.
+\]
+\end{hq}
+Hai định lý này đúng cả khi nút \emph{không} cách đều.
+
+\begin{vd}[Tính $\norm{q_2}$, trường hợp hai nút]
+$q_2(x)=(x-x_1)(x-x_1-h)$. Đây là parabol triệt tiêu ở hai nút, có cực trị tại trung điểm $x_1+h/2$, giá trị $(h/2)(-h/2)=-h^2/4$. Vậy $\norm{q_2}=h^2/4$ trên đoạn $[x_1,x_2]$. Kết quả này dùng lại ở mục 5.
+\end{vd}
+
+Với nút cách đều, sách cho bảng $\norm{q_{n+1}}$ (Bảng 5.5) và một chặn đơn giản $\norm{q_{n+1}}\le\frac14 n!\,h^{n+1}$ (5.27). Thay vào Hệ quả:
+\[
+|f(x)-p_n(x)|\le\frac{1}{4(n+1)}\norm{f^{(n+1)}}\,h^{n+1}\qquad(5.28).
+\]
+
+\begin{vd}[Sách tr.204]
+$f(x)=\cos(2\pi x)$, đa thức bậc 2 qua 3 nút cách đều. Cần $h$ bao nhiêu để sai số $\le10^{-6}$? Ta có $f'''(x)=(2\pi)^3\sin(2\pi x)$ nên $\norm{f'''}=(2\pi)^3$. Bảng 5.5: $\norm{q_3}=\frac{2}{9}\sqrt3\,h^3$. Chặn sai số: $\frac{1}{3!}(2\pi)^3\frac{2\sqrt3}{9}h^3=\sqrt3\left(\frac{2\pi h}{3}\right)^3\le10^{-6}$, suy ra $h\le 3^{5/6}/(200\pi)\approx0{,}0040$.
+\end{vd}
+
+%=====================================================
+\section{Hiện tượng Runge: thêm điểm có thể làm tệ hơn}
+
+Hàm Runge $f(x)=\dfrac{1}{1+25x^2}$ trên $[-1,1]$ là một hàm rất trơn, hình cái chuông. Dựng đa thức qua $N$ nút \emph{cách đều}:
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Số nút $N$ & Sai số max, nút cách đều & Sai số max, nút Chebyshev (mục 7)\\
+\midrule
+5 & 0,438 & 0,402\\
+9 & 1,05 & 0,171\\
+13 & 3,66 & 0,069\\
+17 & 14,4 & 0,033\\
+21 & 59,8 & 0,015\\
+\bottomrule
+\end{tabular}
+\end{center}
+Với nút cách đều, sai số \textbf{tăng} theo số nút. Hình~\ref{fig:runge}: đa thức bám tốt ở giữa nhưng dao động mạnh ở gần hai đầu.
+
+\begin{figure}[h]
+\centering\includegraphics[width=.8\textwidth]{T4_runge.png}
+\caption{Hàm Runge với 13 nút: cách đều (dao động ở hai đầu) và Chebyshev (bám sát).}\label{fig:runge}
+\end{figure}
+
+Công thức (5.25) giải thích được hiện tượng này bằng hai thừa số của nó.
+
+\subsection*{Thừa số 1: $q_{n+1}$ rất lớn ở gần hai đầu đoạn}
+
+\begin{tudung}
+5 nút cách đều trên $[-1,1]$: $-1;\,-0{,}5;\,0;\,0{,}5;\,1$. Tính $|q(0{,}25)|$ và $|q(0{,}75)|$.
+\end{tudung}
+
+Lời giải:
+\[
+|q(0{,}25)|=1{,}25\cdot0{,}75\cdot0{,}25\cdot0{,}25\cdot0{,}75\approx0{,}0439,\qquad
+|q(0{,}75)|=1{,}75\cdot1{,}25\cdot0{,}75\cdot0{,}25\cdot0{,}25\approx0{,}1025.
+\]
+Ở gần đầu đoạn, $|q|$ lớn gấp khoảng 2,3 lần. \textbf{Vì sao?} $|q(x)|$ là \emph{tích các khoảng cách} từ $x$ tới mọi nút. Đứng ở giữa thì mọi nút đều tương đối gần. Đứng ở gần đầu $x=1$ thì các nút ở đầu bên kia cách xa gần 2 đơn vị, và các khoảng cách lớn đó nhân vào tích.
+
+Tăng số nút thì chênh lệch này bùng nổ (tính bằng code):
+\begin{center}
+\begin{tabular}{rccc}
+\toprule
+Số nút & $\max|q|$ ở giữa ($|x|<0{,}2$) & $\max|q|$ trên cả đoạn & Tỉ số đầu / giữa\\
+\midrule
+5 & $4{,}0\cdot10^{-2}$ & $1{,}1\cdot10^{-1}$ & 2,8\\
+9 & $7{,}4\cdot10^{-4}$ & $1{,}9\cdot10^{-2}$ & 25\\
+13 & $1{,}3\cdot10^{-5}$ & $4{,}0\cdot10^{-3}$ & 305\\
+21 & $5{,}2\cdot10^{-9}$ & $2{,}3\cdot10^{-4}$ & 45\,000\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Thừa số 2: đạo hàm cấp cao của hàm Runge tăng rất nhanh}
+Khai triển $f(x)=\frac{1}{1+25x^2}=\sum_{m\ge0}(-25)^m x^{2m}$ (khi $|x|<1/5$). Hệ số của $x^{k}$ trong chuỗi Taylor bằng $f^{(k)}(0)/k!$, nên với $k=2m$:
+\[
+|f^{(k)}(0)|=k!\cdot5^{k}.
+\]
+Do đó, khi $n+1$ chẵn, $\dfrac{\norm{f^{(n+1)}}}{(n+1)!}\ge5^{n+1}$: thừa số thứ nhất tăng theo cấp số nhân. Với nút cách đều, $\norm{q_{n+1}}$ giảm \emph{chậm hơn} $5^{-(n+1)}$ (với 21 nút: $2{,}3\cdot10^{-4}$, trong khi $5^{-21}\approx2\cdot10^{-15}$). Tích của hai thừa số tăng, và thực nghiệm cho thấy sai số thật cũng tăng theo.
+
+\begin{luuy}
+Hàm \emph{trơn} (có mọi đạo hàm) chưa đủ để đa thức nội suy hội tụ. Điều quan trọng là đạo hàm cấp cao \emph{lớn đến mức nào}. Với $\cos(2\pi x)$ thì $\norm{f^{(k)}}=(2\pi)^k$, chỉ tăng theo cấp số nhân, nên bị $k!$ ở mẫu số ``đè'' xuống. Với hàm Runge thì $\norm{f^{(k)}}$ tăng như $k!\,5^k$.
+\end{luuy}
+
+Có hai hướng khắc phục:
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Không dùng một đa thức bậc cao}: chia đoạn thành nhiều khúc, mỗi khúc dùng đa thức bậc thấp (mục 5–6).
+\item \textbf{Vẫn dùng một đa thức, nhưng chọn nút khéo} để $\norm{q_{n+1}}$ nhỏ nhất (mục 7).
+\end{enumerate}
+
+%=====================================================
+\section{Nội suy tuyến tính từng khúc}
+
+Nối các điểm $(x_i,y_i)$ liền nhau bằng đoạn thẳng. Trên đoạn $[x_i,x_{i+1}]$:
+\[
+g_i(x)=y_i+\frac{y_{i+1}-y_i}{h}(x-x_i)\qquad(5.9).
+\]
+
+\begin{dl}[Holmes 5.4]
+Nếu $f\in C^2[a,b]$ thì $\;|f(x)-g(x)|\le\dfrac{h^2}{8}\norm{f''}$ với mọi $x\in[a,b]$.
+\end{dl}
+\begin{proof}
+Trên mỗi đoạn $[x_i,x_{i+1}]$, $g_i$ chính là đa thức nội suy bậc 1 qua 2 nút. Áp dụng Hệ quả 5.3 với $n=1$ và $\norm{q_2}=h^2/4$ (ví dụ ở mục 3):
+\[
+|f-g_i|\le\frac{1}{2!}\max|f''|\cdot\frac{h^2}{4}=\frac{h^2}{8}\max|f''|.
+\]
+Mọi đoạn đều thoả, nên thoả trên cả $[a,b]$.
+\end{proof}
+
+\textbf{Điểm mấu chốt}: tăng số nút \emph{không} làm tăng bậc đa thức (luôn là bậc 1), nên đạo hàm dùng trong chặn luôn là $f''$, không phình lên như ở mục 4. Sai số luôn hội tụ, với \textbf{bậc 2}.
+
+\begin{vd}[Sách tr.206, và một chỗ sách tính nhầm]
+$f=\cos(2\pi x)$ trên $[0,1]$, cần sai số $\le10^{-4}$. Ta có $\norm{f''}=4\pi^2$, nên cần $\frac{h^2}{8}4\pi^2=\frac{\pi^2h^2}{2}\le10^{-4}$, tức $h\le\frac{\sqrt2\cdot10^{-2}}{\pi}\approx0{,}004502$. Với $N$ nút thì $h=1/(N-1)$, suy ra
+\[
+N\ge1+\frac{\pi}{\sqrt2\cdot10^{-2}}\approx223{,}1\;\Rightarrow\;N\ge224.
+\]
+Sách viết $N\ge1+\sqrt2\,\pi^2\cdot10^2\approx1397$, lớn gấp $2\pi$ lần giá trị đúng: sách viết $\sqrt2\,\pi^2$ ở chỗ đúng ra là $\pi/\sqrt2$. Thí nghiệm T3 xác nhận: cần đúng \textbf{224} nút.
+\end{vd}
+
+Hàm nào cho sai số 0 với mọi $h$? Cần $f''\equiv0$, tức $f$ là hàm bậc nhất.
+
+%=====================================================
+\section{Spline bậc ba}
+
+Đường gấp khúc hội tụ nhưng có ``góc'' tại các nút (đạo hàm nhảy) và chỉ đạt bậc 2. Spline bậc ba dùng đa thức bậc 3 trên từng khúc và \emph{nối trơn} các khúc với nhau.
+
+\begin{dn}
+Với $N$ nút, \textbf{spline bậc ba} $s(x)$ là một hàm mà: trên mỗi đoạn $[x_i,x_{i+1}]$ nó là một đa thức bậc 3; $s(x_i)=y_i$; và $s,s',s''$ liên tục trên $[a,b]$.
+\end{dn}
+
+\textbf{Đếm ẩn và điều kiện} (đây là lý do phải có ``điều kiện biên''):
+\begin{itemize}[leftmargin=*]
+\item $N-1$ khúc, mỗi khúc 4 hệ số: tổng cộng $4(N-1)$ ẩn.
+\item Mỗi khúc đi qua 2 đầu mút của nó: $2(N-1)$ phương trình.
+\item Tại $N-2$ nút bên trong, $s'$ và $s''$ liên tục: $2(N-2)$ phương trình.
+\item Tổng cộng $4N-6$ phương trình, \textbf{còn thiếu 2}, tức cần thêm 2 điều kiện ở hai đầu:
+\end{itemize}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Loại & Điều kiện thêm & Ghi chú\\
+\midrule
+Tự nhiên (natural) & $s''(a)=s''(b)=0$ & Không cần biết thêm gì về $f$\\
+Kẹp (clamped) & $s'(a)=f'(a)$, $s'(b)=f'(b)$ & Phải biết đạo hàm của $f$ ở hai đầu\\
+Not-a-knot & $s'''$ liên tục tại $x_2$ và $x_{N-1}$ & Mặc định của MATLAB và scipy\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Spline tự nhiên có một tính chất tối ưu (Holmes ĐL 5.1): trong mọi hàm $C^2$ đi qua các nút, nó là hàm có $\int_a^b (g'')^2dx$ nhỏ nhất, tức ``ít cong'' nhất. Tên ``spline'' lấy từ thanh gỗ dẻo mà thợ đóng tàu uốn qua các chốt.
+
+\begin{dl}[Holmes 5.5, spline kẹp]
+Nếu $f\in C^4[a,b]$ thì
+\[
+\norm{f-s}\le\frac{5}{384}h^4\norm{f^{(4)}},\qquad
+\norm{f'-s'}\le\frac{1}{24}h^3\norm{f^{(4)}},\qquad
+\norm{f''-s''}\le\frac13h^2\norm{f^{(4)}}.
+\]
+\end{dl}
+Chứng minh dài và không cần cho project (Hall và Meyer, 1976). Cần nắm: sai số \textbf{bậc 4}, và spline kẹp xấp xỉ được \emph{cả đạo hàm} của $f$.
+
+\begin{dl}[Holmes 5.6, spline tự nhiên]
+Nếu $f\in C^4[a,b]$ thì sai số của spline tự nhiên là $O(h^2)$ trên toàn đoạn, nhưng là $O(h^4)$ ở phần bên trong; vùng ``xấu'' ở sát hai đầu co lại khi tăng số nút.
+\end{dl}
+Lý do: điều kiện $s''=0$ ở hai đầu nói chung \emph{sai} (với $\cos(2\pi x)$ thì $f''(0)=-4\pi^2\ne0$), và sai lệch đó chỉ ảnh hưởng tới vài khúc gần biên.
+
+\begin{vd}[Sách tr.208]
+$\cos(2\pi x)$, spline kẹp, sai số $\le10^{-4}$: $\frac{5}{384}h^4(2\pi)^4\le10^{-4}$ cho $h\le0{,}0471$, tức $N\ge23$ nút. Thí nghiệm T3: thực tế cần 16 nút (vì đây chỉ là chặn trên).
+\end{vd}
+
+%=====================================================
+\section{Nội suy tại điểm Chebyshev}
+
+Quay lại hướng thứ hai: vẫn dùng một đa thức bậc $n$, nhưng \textbf{chọn nút} sao cho $\norm{q_{n+1}}$ nhỏ nhất. Để đơn giản, xét đoạn $[-1,1]$ trước.
+
+\subsection{Đa thức Chebyshev}
+\begin{dn}
+$T_0(x)=1$, $T_1(x)=x$, $T_{n+1}(x)=2x\,T_n(x)-T_{n-1}(x)$ \quad (5.37).
+\end{dn}
+Vài đa thức đầu: $T_2=2x^2-1$, $T_3=4x^3-3x$, $T_4=8x^4-8x^2+1$. Từ công thức truy hồi suy ra $T_n$ có bậc $n$ và hệ số cao nhất là $2^{n-1}$ (mỗi bước nhân thêm $2x$).
+
+\begin{dl}[Holmes 5.10]
+Với $x\in[-1,1]$: $T_n(x)=\cos(n\arccos x)$.
+\end{dl}
+\begin{proof}
+Đặt $x=\cos\theta$ và $C_n=\cos(n\theta)$. Công thức cộng cho
+$\cos((n+1)\theta)+\cos((n-1)\theta)=2\cos\theta\cos(n\theta)$, tức $C_{n+1}=2x\,C_n-C_{n-1}$: \emph{cùng công thức truy hồi} với $T_n$. Hai điều kiện đầu cũng trùng: $C_0=1$, $C_1=\cos\theta=x$. Vậy $C_n=T_n$ với mọi $n$.
+\end{proof}
+
+Từ dạng cos đọc ra ngay ba tính chất:
+\begin{enumerate}[leftmargin=*]
+\item $|T_n(x)|\le1$ trên $[-1,1]$.
+\item $T_n$ đạt $\pm1$ \textbf{luân phiên dấu} tại $n+1$ điểm $y_k=\cos(k\pi/n)$, $k=0,\dots,n$: $T_n(y_k)=\cos(k\pi)=(-1)^k$.
+\item Nghiệm của $T_n$: $\cos(n\theta)=0$ khi $\theta=\frac{(2i-1)\pi}{2n}$, nên các nghiệm là $z_i=\cos\frac{(2i-1)\pi}{2n}$, $i=1,\dots,n$.
+\end{enumerate}
+
+\subsection{Tính chất cực tiểu (minimax)}
+\begin{dl}[Holmes 5.9]
+Mọi đa thức monic $P$ bậc $n\ge1$ thoả $\max_{[-1,1]}|P|\ge2^{1-n}$. Đa thức $2^{1-n}T_n$ đạt đúng giá trị này.
+\end{dl}
+\begin{proof}
+Vế sau: $2^{1-n}T_n$ là monic (vì hệ số cao nhất của $T_n$ là $2^{n-1}$) và có max bằng $2^{1-n}$ theo tính chất 1.
+
+Vế trước, chứng minh bằng phản chứng. Giả sử có $P$ monic bậc $n$ với $\max|P|<2^{1-n}$. Xét $D=2^{1-n}T_n-P$. Hai đa thức đều monic bậc $n$ nên hạng tử $x^n$ triệt tiêu: $\deg D\le n-1$. Tại $n+1$ điểm $y_k$:
+\[
+D(y_k)=2^{1-n}(-1)^k-P(y_k),
+\]
+và vì $|P(y_k)|<2^{1-n}$ nên $D(y_k)$ cùng dấu với $(-1)^k$. Vậy $D$ đổi dấu $n$ lần, nên theo định lý giá trị trung gian $D$ có ít nhất $n$ nghiệm. Đa thức bậc $\le n-1$ có $n$ nghiệm thì $D\equiv0$ (Định lý~\ref{dl:nghiem}), tức $P=2^{1-n}T_n$, có max đúng bằng $2^{1-n}$: mâu thuẫn.
+\end{proof}
+
+\subsection{Chọn nút}
+$q_{n+1}$ là đa thức monic bậc $n+1$. Theo Định lý 5.9, mọi cách chọn nút đều cho $\norm{q_{n+1}}\ge2^{-n}$, và đạt dấu bằng khi $q_{n+1}=2^{-n}T_{n+1}$, tức khi \textbf{các nút là nghiệm của $T_{n+1}$}.
+
+\begin{dl}[Holmes 5.7]
+Trên $[a,b]$, các nút làm $\norm{q_{n+1}}$ nhỏ nhất là
+\[
+x_i=\tfrac12\bigl[a+b+(b-a)z_i\bigr],\qquad z_i=\cos\frac{(2i-1)\pi}{2(n+1)},\quad i=1,\dots,n+1.
+\]
+\end{dl}
+Đây là phép đổi biến tuyến tính từ $[-1,1]$ sang $[a,b]$: $z=-1\mapsto a$, $z=1\mapsto b$.
+
+\textbf{Hình học} (Hình 5.16 trong sách): vẽ nửa đường tròn trên đoạn, đặt $n+1$ điểm cách đều \emph{theo góc}, rồi chiếu xuống trục $x$. Điểm chiếu dày ở hai đầu, thưa ở giữa: dồn nút về đúng chỗ mà ở mục 4 ta thấy $|q|$ bị phình to.
+
+\begin{dl}[Holmes 5.8]
+Với nút Chebyshev:
+\[
+|f(x)-p_n(x)|\le\frac{1}{2^n(n+1)!}\left(\frac{b-a}{2}\right)^{n+1}\norm{f^{(n+1)}}.
+\]
+\end{dl}
+\begin{proof}
+Với $x=\frac{a+b}2+\frac{b-a}2z$ thì $x-x_i=\frac{b-a}{2}(z-z_i)$, nên
+$q_{n+1}(x)=\left(\frac{b-a}{2}\right)^{n+1}\prod(z-z_i)=\left(\frac{b-a}{2}\right)^{n+1}2^{-n}T_{n+1}(z)$. Lấy max và thay vào Hệ quả 5.3.
+\end{proof}
+
+\begin{vd}[Sách tr.212]
+$\cos(2\pi x)$ trên $[0,1]$: chặn bằng $\frac{\pi^{n+1}}{2^n(n+1)!}$. Với $n=8$ được $3{,}2\cdot10^{-4}$, với $n=9$ được $5{,}0\cdot10^{-5}$. Vậy cần $n\ge9$ (10 nút) để sai số $\le10^{-4}$; thực tế (T3) 9 nút là đủ. So sánh: tuyến tính từng khúc cần 224 nút, spline kẹp 16 nút.
+\end{vd}
+
+\begin{luuy}
+Chặn 5.8 giảm \emph{theo hàm mũ} chỉ khi $\norm{f^{(n+1)}}$ không tăng quá nhanh. Với hàm Runge, $\norm{f^{(n+1)}}\sim(n+1)!\,5^{n+1}$ nên chặn 5.8 \emph{không chứng minh được} hội tụ. Nhưng thực nghiệm vẫn thấy hội tụ (bảng ở mục 4, Hình~\ref{fig:t5}), vì đây chỉ là một chặn trên khá thô. Giải thích đầy đủ cần giải tích phức (hàm Runge có cực tại $x=\pm i/5$), xem Trefethen, \emph{Approximation Theory and Approximation Practice} (2012). Không cần cho project.
+\end{luuy}
+
+%=====================================================
+\section{So sánh: Chebyshev hay spline?}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=.49\textwidth]{T5_Runge.png}\hfill
+\includegraphics[width=.49\textwidth]{T5_tanh.png}
+\caption{Sai số $E$ theo số nút. Trái: hàm Runge. Phải: $\tanh(100x-30)$.}\label{fig:t5}
+\end{figure}
+
+\begin{itemize}[leftmargin=*]
+\item Hàm Runge: spline tốt hơn cho tới khoảng 55–60 nút, sau đó Chebyshev lao xuống theo hàm mũ và chạm khoảng $10^{-16}$ (sai số làm tròn của máy) ở khoảng 180 nút.
+\item $\tanh(100x-30)$ (bậc thang rất dốc tại $x=0{,}3$): Chebyshev chỉ vượt lên ở khoảng 350 nút.
+\item Kết luận của sách: Chebyshev \emph{có thể} hội tụ nhanh hơn rất nhiều, nhưng chỉ khi đạo hàm cấp cao của $f$ không quá lớn, và điều này khó biết trước. Spline thì ổn định, dễ dự đoán: luôn là bậc 4 (hoặc 2 ở sát biên).
+\end{itemize}
+
+\textbf{Ý tưởng khác} (5.5.6): \emph{nội suy Hermite} dùng thêm $f'(x_i)$ tại mọi nút, cũng đạt $O(h^4)$. \emph{Nội suy giữ đơn điệu} (Akima, Fritsch–Butland; trong scipy là \texttt{PchipInterpolator}): nếu dữ liệu tăng thì hàm nội suy cũng tăng, không ``vọt'' quá như spline. Hay dùng trong tài chính.
+
+%=====================================================
+\section{Bảng tổng kết}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{p{3.3cm}p{4.6cm}p{2.9cm}p{4.0cm}}
+\toprule
+Phương pháp & Chặn sai số & Bậc & Cần gì ở $f$\\
+\midrule
+Đa thức, nút cách đều & $\frac{1}{4(n+1)}\norm{f^{(n+1)}}h^{n+1}$ & có thể phân kỳ & $C^{n+1}$, đạo hàm cao không quá lớn\\
+Tuyến tính từng khúc & $\frac18h^2\norm{f''}$ & 2 & $C^2$\\
+Spline kẹp & $\frac{5}{384}h^4\norm{f^{(4)}}$ & 4 & $C^4$, biết $f'(a),f'(b)$\\
+Spline tự nhiên & $O(h^2)$, giữa đoạn $O(h^4)$ & 2 (4 bên trong) & $C^4$\\
+Đa thức, nút Chebyshev & $\frac{1}{2^n(n+1)!}(\frac{b-a}2)^{n+1}\norm{f^{(n+1)}}$ & hàm mũ (nếu $f$ đủ ``tốt'') & như trên\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[h]
+\centering\includegraphics[width=.75\textwidth]{T2_hoi_tu_loglog.png}
+\caption{T2: $\cos(2\pi x)$. Độ dốc đo được: tuyến tính 1,97; spline tự nhiên 2,03; spline kẹp 4,03. Chebyshev chạm mức $10^{-15}$ ở khoảng 20 nút.}
+\end{figure}
+
+Vì sao spline tự nhiên đo được bậc 2 chứ không phải 4? Vì sai số \emph{max} rơi vào sát hai đầu, đúng như ĐL 5.6. Vì sao Chebyshev dừng ở $10^{-15}$? Vì đó là độ chính xác của số thực dấu phẩy động 64 bit (machine epsilon khoảng $2{,}2\cdot10^{-16}$): sai số làm tròn, không phải sai số của phương pháp.
+
+%=====================================================
+\section{Từ lý thuyết đến code}
+
+\subsection{\texttt{loi.py}}
+\texttt{chebyshev\_points(a, b, n)} cài đặt đúng Định lý 5.7 với \texttt{n} là số nút:
+\[
+z_i=\cos\frac{(2i-1)\pi}{2n},\quad x_i=\tfrac12[a+b+(b-a)z_i].
+\]
+\texttt{lagrange\_eval(x, y, xx)} cài đặt đúng (5.29)–(5.30): hai vòng lặp lồng nhau, ngoài theo $i$, trong theo $j\ne i$. Chi phí $O(n^2)$ cho \emph{mỗi} điểm cần tính.
+
+\subsection{Dạng barycentric (scipy dùng)}
+Đặt $w_i=1/\prod_{j\ne i}(x_i-x_j)$ (tính một lần, $O(n^2)$). Khi đó $\ell_i(x)=q(x)\dfrac{w_i}{x-x_i}$, nên
+\[
+p(x)=q(x)\sum_i\frac{w_i\,y_i}{x-x_i}.
+\]
+Áp dụng cho $f\equiv1$ (đa thức nội suy của hằng số 1 chính là 1, theo tính duy nhất): $1=q(x)\sum_i\frac{w_i}{x-x_i}$. Chia hai đẳng thức cho nhau, $q(x)$ triệt tiêu:
+\[
+p(x)=\frac{\sum_i \frac{w_i y_i}{x-x_i}}{\sum_i\frac{w_i}{x-x_i}}.
+\]
+Mỗi điểm chỉ tốn $O(n)$ phép tính, và ổn định số tốt. Còn cách giải hệ Vandermonde thì không nên dùng: ma trận Vandermonde có \textbf{số điều kiện} (Ch2 trên lớp) tăng theo hàm mũ với $n$.
+
+\subsection{Mỗi thí nghiệm kiểm định lý nào}
+\begin{center}
+\begin{tabular}{lp{11.5cm}}
+\toprule
+T0 & \texttt{lagrange\_eval} lệch với scipy $6{,}7\cdot10^{-16}$: cài đặt đúng (Định lý~\ref{dl:tontai}: cùng một đa thức).\\
+T1 & $\cos$, 6 nút: sai số thật 0,191 / 0,095 / 0,0094 so với chặn 0,197 (ĐL 5.4) và 0,0325 (ĐL 5.5).\\
+T2 & Đồ thị log–log: kiểm bậc 2, bậc 4, hội tụ mũ.\\
+T3 & Số nút cần cho sai số $10^{-4}$: 224 / 16 / 9 so với lý thuyết 224 (sách in nhầm 1397) / 23 / 10.\\
+T4 & Hiện tượng Runge: mục 4.\\
+T5 & Chebyshev với spline: mục 8.\\
+T6 & $f=|x|$ không thuộc $C^2$: cả ba phương pháp tụt về bậc 1. Giả thiết ``$f\in C^k$'' trong định lý là cần thiết.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[h]
+\centering\includegraphics[width=.7\textwidth]{T6_abs.png}
+\caption{T6: với $|x|$, mọi phương pháp chỉ còn bậc 1 (chỉ dùng số nút chẵn, để $x=0$ không phải là nút).}
+\end{figure}
+
+%=====================================================
+\section{Câu hỏi tự kiểm tra}
+\begin{enumerate}[leftmargin=*]
+\item Vì sao chứng minh ĐL 5.2 cần $F$ có đúng $n+2$ nghiệm, không phải $n+1$?
+\item Vì sao $q_{n+1}^{(n+1)}=(n+1)!$?
+\item Tự chứng minh $\norm{q_2}=h^2/4$ và suy ra ĐL 5.4.
+\item Gấp đôi số nút thì sai số của tuyến tính từng khúc, spline kẹp giảm bao nhiêu lần?
+\item Đếm số ẩn và số phương trình của spline bậc ba với 5 nút.
+\item Vì sao nút Chebyshev dày ở hai đầu? Liên hệ với bảng $|q|$ ở mục 4.
+\item Tính $T_3(\cos\theta)$ bằng truy hồi và kiểm tra nó bằng $\cos3\theta$.
+\item Vì sao hàm Runge trơn mà đa thức trên nút cách đều vẫn phân kỳ?
+\item Vì sao đồ thị Chebyshev trong T2 nằm ngang ở khoảng $10^{-15}$?
+\item Spline kẹp tốt hơn spline tự nhiên ở đâu? Khi nào không dùng được spline kẹp?
+\end{enumerate}
+
+\appendix
+\section{Đáp án ngắn}
+\begin{enumerate}[leftmargin=*]
+\item Rolle mở rộng với $k=n+1$ cần $k+1=n+2$ nghiệm thì mới chắc chắn $F^{(n+1)}$ có nghiệm. Nghiệm thứ $n+2$ là điểm $x$, có được nhờ cách chọn $c$.
+\item $q_{n+1}=x^{n+1}+(\text{bậc thấp hơn})$; đạo hàm cấp $n+1$ của $x^{n+1}$ là $(n+1)!$, các hạng tử bậc thấp hơn biến mất.
+\item Xem ví dụ ở mục 3 và chứng minh ở mục 5.
+\item 4 lần ($2^2$) và 16 lần ($2^4$).
+\item 4 khúc nên có 16 ẩn; 8 phương trình đi qua nút; 3 nút trong, mỗi nút 2 điều kiện, được 6; tổng 14; thiếu 2 nên cần điều kiện biên.
+\item Để $\norm{q_{n+1}}$ nhỏ nhất; $|q|$ của nút cách đều lớn nhất ở gần hai đầu, nên cần nhiều nút ở đó để ``ghìm'' lại.
+\item $T_3=2xT_2-T_1=4x^3-3x$; $4\cos^3\theta-3\cos\theta=\cos3\theta$ (công thức nhân ba).
+\item $|f^{(k)}|$ tăng như $k!\,5^k$, nhanh hơn tốc độ giảm của $\norm{q}$ với nút cách đều.
+\item Sai số làm tròn của số thực 64 bit (machine epsilon khoảng $2{,}2\cdot10^{-16}$).
+\item Spline kẹp đạt $O(h^4)$ cả ở sát biên; cần biết $f'(a)$, $f'(b)$, nên không dùng được với dữ liệu đo không có đạo hàm.
+\end{enumerate}
+
+\section*{Tài liệu tham khảo}
+\begin{itemize}[leftmargin=*]
+\item M.\,H.~Holmes, \emph{Introduction to Scientific Computing and Data Analysis}, Springer, mục 5.2–5.5 (tr.183–217).
+\item Vũ Văn Thiệu, Ban Hà Bằng, Tạ Duy Hoàng, \emph{Bài giảng Tính toán khoa học}, SoICT – ĐHBK Hà Nội, Chương 3.
+\item L.\,N.~Trefethen, \emph{Approximation Theory and Approximation Practice}, SIAM, 2012.
+\end{itemize}
+\end{document}

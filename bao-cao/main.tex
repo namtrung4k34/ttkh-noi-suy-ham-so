@@ -218,6 +218,8 @@ và với các nút này
 \end{dl}
 Hình~\ref{fig:t9} kiểm chứng điều này bằng số: với nút Chebyshev, $\norm{q_{n+1}}$ đo được trùng với $2^{-n}$ ở mọi số nút từ 2 đến 40, còn với nút cách đều thì luôn lớn hơn và khoảng cách giữa hai đường tăng dần khi thêm nút.
 
+Phần Phụ lục ở cuối báo cáo giải thích lại các bước trên, bắt đầu từ ví dụ ba nút tính được bằng tay.
+
 \textbf{Ý nghĩa hình học}: chia nửa đường tròn trên $[a,b]$ thành các góc bằng nhau rồi chiếu xuống trục hoành; các nút dày ở hai đầu, đúng chỗ $|q_{n+1}|$ của nút cách đều bị phình to. Có $(n+1)!$ ở mẫu số nên với hàm trơn mà đạo hàm cấp cao không tăng quá nhanh, sai số giảm \textbf{theo hàm mũ}, nhanh hơn mọi $h^p$.
 
 \subsection{Thuật toán barycentric}\label{sec:bary}
@@ -415,6 +417,102 @@ Tuyến tính (NumPy) & 0,013 ms & 0,026 ms & 0,085 ms\\
 \item \textbf{Bài học từ dữ liệu thật}: khi dữ liệu có chỗ gãy (khí quyển chuẩn), mọi phương pháp đều tụt về bậc 1. Đặt nút tại chỗ gãy và nội suy từng đoạn trơn giảm sai số khoảng 5000 lần với cùng số giá trị trong bảng.
 \item \textbf{Hướng phát triển}: nội suy giữ tính đơn điệu (PCHIP, Akima) cho dữ liệu không được vọt lố; nội suy dữ liệu có nhiễu đo, khi đó nên dùng hồi quy (bình phương tối thiểu) thay vì nội suy.
 \end{itemize}
+
+%==================== PHỤ LỤC ====================
+\newpage
+\section*{Phụ lục. Vì sao đặt nút Chebyshev là tối ưu}\label{sec:phuluc}
+\addcontentsline{toc}{section}{Phụ lục. Vì sao đặt nút Chebyshev là tối ưu}
+Phụ lục này trình bày lại mục~\ref{sec:cheb} theo từng bước, bắt đầu bằng một ví dụ ba nút tính được bằng tay, sau đó mới tổng quát hoá. Phần này không đưa vào phần thuyết trình để giữ đúng thời lượng; trên slide chỉ có trang ``Thừa số ta chọn được'' và trang dự phòng về tính chất cực tiểu.
+
+\textbf{Bước 1. Ta được chọn cái gì?} Theo Định lý sai số~\eqref{eq:saiso},
+\[
+f(x)-p_n(x)=\frac{f^{(n+1)}(\eta)}{(n+1)!}\cdot q_{n+1}(x),\qquad q_{n+1}(x)=(x-x_0)(x-x_1)\cdots(x-x_n).
+\]
+Thừa số thứ nhất do hàm quyết định, nằm ngoài tầm tay. Thừa số thứ hai chỉ phụ thuộc vị trí các nút. Ta muốn sai số nhỏ ở \emph{mọi} $x$ trong đoạn, nên phải làm nhỏ chỗ $|q_{n+1}|$ cao nhất: chọn nút sao cho $\norm{q_{n+1}}=\max|q_{n+1}(x)|$ nhỏ nhất. Bài toán ``làm cho giá trị lớn nhất nhỏ nhất'' gọi là bài toán \emph{minimax}.
+
+\textbf{Bước 2. Thử bằng tay với ba nút trên $[-1,1]$.} Khi $n=2$ thì $q_3$ là đa thức bậc ba.
+\begin{itemize}[leftmargin=*]
+\item \emph{Nút cách đều} $-1,0,1$: $q_3=x^3-x$. Tại hai đầu $q_3=0$ (đầu mút là nút), nhưng bên trong có hai bướu cao $0{,}385$ tại $x=\pm1/\sqrt3\approx\pm0{,}577$.
+\item \emph{Kéo hai nút ngoài vào trong}: lấy nút $-a,0,a$, khi đó $q_3=x(x^2-a^2)$. Có hai loại đỉnh cạnh tranh nhau: bướu bên trong cao $2a^3/(3\sqrt3)$ và giá trị ở đầu mút $|q_3(\pm1)|=1-a^2$. Kéo $a$ nhỏ lại thì bướu thấp xuống nhưng đầu mút vồng lên (Bảng~\ref{tab:pl-a}).
+\end{itemize}
+\begin{table}[H]
+\centering
+\caption{Ba nút $-a,0,a$ trên $[-1,1]$: chiều cao hai loại đỉnh của $|q_3|$.}\label{tab:pl-a}
+\begin{tabular}{cccc}
+\toprule
+$a$ & Bướu bên trong & Tại đầu mút & $\norm{q_3}$\\
+\midrule
+1 (cách đều) & 0,385 & 0 & 0,385\\
+0,95 & 0,330 & 0,098 & 0,330\\
+0,9 & 0,281 & 0,190 & 0,281\\
+$\sqrt3/2\approx0{,}866$ & \textbf{0,250} & \textbf{0,250} & \textbf{0,250}\\
+0,8 & 0,197 & 0,360 & 0,360\\
+0,7 & 0,132 & 0,510 & 0,510\\
+0,5 & 0,048 & 0,750 & 0,750\\
+\bottomrule
+\end{tabular}
+\end{table}
+Đọc bảng từ trên xuống: lúc đầu bướu bên trong cao nhất nên kéo nút vào thì $\norm{q_3}$ giảm; qua $a\approx0{,}866$ thì đầu mút thành chỗ cao nhất nên kéo tiếp lại làm $\norm{q_3}$ tăng. Tốt nhất là lúc \textbf{hai loại đỉnh cao bằng nhau}: $a=\sqrt3/2$, $\norm{q_3}=0{,}25$. Lý do: nếu còn một đỉnh cao hơn các đỉnh khác thì ta xê dịch nút để hạ đỉnh đó, chấp nhận đỉnh thấp nhô lên một chút, và giá trị lớn nhất vẫn giảm; chỉ khi mọi đỉnh (kể cả hai đầu mút) bằng nhau thì hết cách cải thiện.
+
+Ba nút $-\sqrt3/2,\,0,\,\sqrt3/2$ chính là nút Chebyshev: $\cos\frac{\pi}{6},\cos\frac{\pi}{2},\cos\frac{5\pi}{6}$ trong công thức~\eqref{eq:nutcheb}. Với các nút này $q_3=x^3-\frac34x$, và tại bốn điểm $-1,-\frac12,\frac12,1$ ta có $q_3=-\frac14,+\frac14,-\frac14,+\frac14$: các đỉnh \emph{bằng nhau và đổi dấu luân phiên}. Hình~\ref{fig:t9} (trái) cho thấy đúng hình ảnh này với 13 nút.
+
+\textbf{Bước 3. Đa thức nào có mọi đỉnh bằng nhau? Đa thức Chebyshev.} Đặt $x=\cos\theta$ với $\theta\in[0,\pi]$ thì $T_k(x)=\cos(k\theta)$. Từ đó:
+\begin{itemize}[leftmargin=*]
+\item $|T_k(x)|\le1$, vì cos không vượt quá 1.
+\item Khi $\theta$ chạy từ 0 đến $\pi$, góc $k\theta$ chạy từ 0 đến $k\pi$, nên $\cos(k\theta)$ chạm $+1$ và $-1$ luân phiên $k+1$ lần, tại $x=\cos(j\pi/k)$, $j=0,\dots,k$. Mọi đỉnh cao đúng bằng 1, kể cả hai đầu mút.
+\item Nghiệm: $\cos(k\theta)=0$ khi $k\theta=\frac{(2i-1)\pi}{2}$, tức $x=\cos\frac{(2i-1)\pi}{2k}$. Các góc $\frac{(2i-1)\pi}{2k}$ là trung điểm của $k$ cung bằng nhau trên nửa đường tròn; chiếu xuống trục hoành ta được các nút.
+\item Hệ số cao nhất là $2^{k-1}$, vì mỗi bước truy hồi nhân thêm $2x$. Ví dụ $T_3=4x^3-3x$.
+\end{itemize}
+Đa thức $q_{n+1}$ luôn có hệ số cao nhất bằng 1, nên ta so nó với $2^{-n}T_{n+1}$ (cũng có hệ số cao nhất bằng 1). Nếu chọn nút là $n+1$ nghiệm của $T_{n+1}$ thì $q_{n+1}$ và $2^{-n}T_{n+1}$ là hai đa thức cùng bậc, cùng hệ số cao nhất và cùng $n+1$ nghiệm, nên chúng bằng nhau:
+\[
+q_{n+1}=2^{-n}T_{n+1},\qquad \norm{q_{n+1}}=2^{-n}.
+\]
+Với $n=2$: $q_3=T_3/4=x^3-\frac34x$ và $\norm{q_3}=\frac14$, khớp Bước 2.
+
+\textbf{Bước 4. Vì sao không có cách đặt nút nào tốt hơn.} Làm trước với ba nút. Giả sử có ba nút khác cho $\norm{q_3}<\frac14$. Xét hiệu
+\[
+D(x)=\tfrac14T_3(x)-q_3(x)=\bigl(x^3-\tfrac34x\bigr)-q_3(x).
+\]
+Hai đa thức đều bắt đầu bằng $x^3$ nên $x^3$ triệt tiêu: $D$ có bậc $\le2$. Tại $-1,-\frac12,\frac12,1$, đa thức $\frac14T_3$ bằng $-\frac14,+\frac14,-\frac14,+\frac14$, còn $|q_3|<\frac14$, nên dấu của $D$ lần lượt là $-,+,-,+$. Vậy $D$ đổi dấu 3 lần, tức có ít nhất 3 nghiệm. Đa thức bậc $\le2$ mà có 3 nghiệm thì phải là đa thức 0, tức $q_3=\frac14T_3$ và $\norm{q_3}=\frac14$, mâu thuẫn với giả thiết.
+
+Trường hợp tổng quát giống hệt (Định lý~\ref{dl:minimax}): dùng $n+2$ điểm $\cos\frac{j\pi}{n+1}$, hiệu $D=2^{-n}T_{n+1}-q_{n+1}$ có bậc $\le n$ nhưng đổi dấu $n+1$ lần, nên $D\equiv0$. Mấu chốt của chứng minh chính là điều đã thấy ở Bước 2: các đỉnh của $2^{-n}T_{n+1}$ \emph{bằng nhau và luân phiên dấu}. Một đa thức nào ``thấp hơn hẳn'' cũng phải cắt nó ở giữa mỗi cặp đỉnh liền nhau, và số lần cắt vượt quá bậc cho phép.
+
+\textbf{Bước 5. Chuyển sang đoạn $[a,b]$.} Đặt $x=\frac{a+b}{2}+\frac{b-a}{2}t$ với $t\in[-1,1]$. Mỗi thừa số $x-x_i=\frac{b-a}{2}(t-t_i)$, nên $q_{n+1}$ trên $[a,b]$ bằng $\left(\frac{b-a}{2}\right)^{n+1}$ nhân với $q_{n+1}$ trên $[-1,1]$. Nhỏ nhất vẫn là nút Chebyshev, với
+\[
+\norm{q_{n+1}}=\Bigl(\frac{b-a}{2}\Bigr)^{n+1}2^{-n}=2\Bigl(\frac{b-a}{4}\Bigr)^{n+1}.
+\]
+Ví dụ ba nút trên $[0,1]$: nút Chebyshev là $0{,}067;\ 0{,}5;\ 0{,}933$ và $\norm{q_3}=2\cdot(1/4)^3=1/32\approx0{,}031$; nút cách đều $0;\ 0{,}5;\ 1$ cho $0{,}048$.
+
+\textbf{Bước 6. Kiểm chứng bằng số với hàm Runge.} Bảng~\ref{tab:pl-runge} đặt cạnh nhau $\norm{q_{n+1}}$ và sai số lớn nhất thật sự (tính bằng \texttt{code/thi\_nghiem.py}).
+\begin{table}[H]
+\centering
+\caption{Hàm Runge $1/(1+25x^2)$ trên $[-1,1]$: thừa số $\norm{q_{n+1}}$ và sai số lớn nhất.}\label{tab:pl-runge}
+\begin{tabular}{rccrcc}
+\toprule
+& \multicolumn{3}{c}{$\norm{q_{n+1}}$} & \multicolumn{2}{c}{Sai số lớn nhất}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Số nút & Cách đều & Chebyshev $2^{-n}$ & Gấp & Cách đều & Chebyshev\\
+\midrule
+5 & $1{,}1\cdot10^{-1}$ & $6{,}3\cdot10^{-2}$ & 1,8 & 0,44 & 0,40\\
+9 & $1{,}9\cdot10^{-2}$ & $3{,}9\cdot10^{-3}$ & 4,8 & 1,05 & 0,17\\
+13 & $4{,}0\cdot10^{-3}$ & $2{,}4\cdot10^{-4}$ & 16 & 3,66 & 0,069\\
+17 & $9{,}4\cdot10^{-4}$ & $1{,}5\cdot10^{-5}$ & 62 & 14,4 & 0,033\\
+21 & $2{,}3\cdot10^{-4}$ & $9{,}5\cdot10^{-7}$ & 245 & 59,8 & 0,015\\
+\bottomrule
+\end{tabular}
+\end{table}
+Khoảng cách giữa hai cách đặt nút tăng nhanh theo số nút. Sai số thật không chênh nhau đúng bằng cột ``Gấp'', vì thừa số $f^{(n+1)}(\eta)/(n+1)!$ cũng tham gia và $\eta$ khác nhau ở hai cách. Với hàm Runge thừa số này lớn dần theo $n$ (mục~\ref{sec:runge}): nút cách đều không bù nổi nên sai số tăng, còn nút Chebyshev làm $\norm{q_{n+1}}$ giảm đủ nhanh nên sai số vẫn giảm.
+
+\textbf{Bước 7. Những điều cần nói đúng.}
+\begin{itemize}[leftmargin=*]
+\item ``Tối ưu'' nghĩa là nhỏ nhất \emph{cho thừa số $\norm{q_{n+1}}$}, tức nhỏ nhất cho cận sai số (Holmes, Định lý 5.3) khi ta chỉ biết cận của $f^{(n+1)}$. Với một hàm cụ thể, vẫn có thể có bộ nút khác cho sai số nhỏ hơn một chút.
+\item ``Nút dày ở hai đầu'' là nói khoảng cách giữa các nút gần biên nhỏ hơn ở giữa (bốn nút: $\pm0{,}924$, $\pm0{,}383$, khoảng cách ở biên 0,54, ở giữa 0,77). Nút ngoài cùng không nằm ở đầu mút; với ba nút nó còn dịch vào trong (0,866 thay vì 1).
+\item Nút Chebyshev đòi được chọn vị trí đo. Dữ liệu cho sẵn trên lưới cách đều thì không áp dụng được; khi đó dùng nội suy từng khúc (spline).
+\end{itemize}
+
+\begin{ytuong}
+Tóm tắt để trả lời vấn đáp: Sai số nội suy là $\frac{f^{(n+1)}(\eta)}{(n+1)!}$ nhân với $q_{n+1}(x)=\prod(x-x_i)$; thừa số đầu do hàm quyết định, chỉ $q_{n+1}$ là ta chọn được qua vị trí nút, nên ta muốn $\max|q_{n+1}|$ nhỏ nhất. Với nút cách đều, $|q_{n+1}|$ có bướu rất cao gần hai đầu (13 nút: gấp khoảng 300 lần ở giữa); chọn nút là nghiệm của $T_{n+1}$ thì $q_{n+1}=T_{n+1}/2^n$, mọi đỉnh bằng nhau và bằng $1/2^n$. Không cách đặt nút nào cho giá trị nhỏ hơn, vì nếu có thì hiệu của hai đa thức có bậc $\le n$ mà đổi dấu $n+1$ lần, vô lý. Với hàm Runge, 13 nút cách đều cho sai số 3,66, còn 13 nút Chebyshev chỉ 0,069.
+\end{ytuong}
 
 %==================== TLTK ====================
 \begin{thebibliography}{99}\small
