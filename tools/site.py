@@ -297,8 +297,9 @@ body=f'''<section class="hero">
 <a class="tile" href="bao-cao.html"><b>Báo cáo</b><span>Đầy đủ 4 phần, công thức, chứng minh, bảng, hình; có mục lục.</span></a>
 <a class="tile" href="slide.html"><b>Slide</b><span>16 trang (11 chính + 4 dự phòng), mỗi trang dẫn tới mục báo cáo.</span></a>
 <a class="tile" href="trinh-chieu.html"><b>Trình chiếu</b><span>Toàn màn hình, phóng to, dùng được bút trình chiếu.</span></a>
-<a class="tile" href="thi-nghiem.html"><b>Thí nghiệm</b><span>10 thí nghiệm T1–T10: hình, bảng số liệu, phân tích.</span></a>
+<a class="tile" href="thi-nghiem.html"><b>Thí nghiệm</b><span>11 thí nghiệm T1–T10: hình, bảng số liệu, phân tích.</span></a>
 <a class="tile" href="ma-nguon.html"><b>Mã nguồn</b><span>Python tô màu, có số dòng, nhảy theo tên hàm.</span></a>
+<a class="tile" href="{GH}/blob/main/tai-lieu/noi-suy-ham.pdf"><b>Bài giảng nền tảng</b><span>14 trang PDF: đi từ nghiệm đa thức, Rolle tới Runge, spline, Chebyshev.</span></a>
 <a class="tile" href="van-dap.html"><b>Vấn đáp</b><span>{nq} câu hỏi ôn tập kèm trả lời ngắn.</span></a>
 </div>
 <div class="card"><h2 style="margin-top:0">Kết quả chính</h2><ul>
