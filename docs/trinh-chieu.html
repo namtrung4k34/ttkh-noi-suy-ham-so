@@ -37,7 +37,7 @@ Gõ số rồi <kbd>Enter</kbd>: tới trang đó (ví dụ <kbd>1</kbd><kbd>2</
 <kbd>Q</kbd>: thoát về trang Slide &nbsp; <kbd>?</kbd>: đóng/mở bảng này
 </div></div>
 <script>
-const N=15, pad=k=>String(k).padStart(2,'0');
+const N=16, pad=k=>String(k).padStart(2,'0');
 const stage=document.getElementById('stage'),bar=document.getElementById('bar'),hud=document.getElementById('hud'),help=document.getElementById('help'),start=document.getElementById('start');
 const imgs=[];
 for(let k=1;k<=N;k++){const im=new Image();im.src='slide/s-'+pad(k)+'.webp';im.className='slide';im.alt='Trang '+k;im.draggable=false;stage.appendChild(im);imgs.push(im);}

@@ -231,6 +231,43 @@ def t8(m=1000):
     ax.set_title("Thời gian chạy theo số nút")
     fig.tight_layout(); fig.savefig(HINH / "T8_thoi_gian.png")
 
+# ---------- T9: đồ thị q_{n+1}(x) = Π(x − x_i), nút cách đều vs Chebyshev (ĐL 5.2, 5.9) ----------
+def _q(nut, xx):
+    """q_{n+1}(xx) = Π_i (xx − x_i): thừa số của sai số chỉ phụ thuộc vị trí nút."""
+    return np.prod(xx[:, None] - np.asarray(nut)[None, :], axis=1)
+
+
+def t9(so_nut=13):
+    a, b = -1.0, 1.0
+    xx = np.linspace(a, b, 4001)
+    deu = np.linspace(a, b, so_nut)
+    cheb = chebyshev_points(a, b, so_nut)
+    q_deu, q_cheb = _q(deu, xx), _q(cheb, xx)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 4.8))
+    ax1.plot(xx, q_deu, label=f"Nút cách đều (max = {np.abs(q_deu).max():.2e})")
+    ax1.plot(xx, q_cheb, label=f"Nút Chebyshev (max = {np.abs(q_cheb).max():.2e})")
+    ax1.plot(deu, 0 * deu, "o", ms=4, color="C0"); ax1.plot(cheb, 0 * cheb, "s", ms=4, color="C1")
+    ax1.axhline(2.0 ** (1 - so_nut), color="k", ls=":", lw=1)
+    ax1.axhline(-2.0 ** (1 - so_nut), color="k", ls=":", lw=1, label=r"$\pm 2^{-n}$ (cực tiểu, ĐL 5.9)")
+    ax1.set_title(f"$q_{{n+1}}(x)$ với {so_nut} nút trên [−1, 1]"); ax1.set_xlabel("x"); ax1.legend(fontsize=10)
+    # bên phải: max|q| theo số nút, thang log
+    ns = np.arange(2, 41)
+    m_deu = [np.abs(_q(np.linspace(a, b, k), xx)).max() for k in ns]
+    m_cheb = [np.abs(_q(chebyshev_points(a, b, k), xx)).max() for k in ns]
+    ax2.semilogy(ns, m_deu, "o-", ms=3, label="Nút cách đều")
+    ax2.semilogy(ns, m_cheb, "s-", ms=3, label="Nút Chebyshev")
+    ax2.semilogy(ns, 2.0 ** (1 - ns), "k:", label=r"$2^{-n}$")
+    ax2.set_xlabel("số nút n + 1"); ax2.set_title(r"$\|q_{n+1}\|_\infty$ theo số nút"); ax2.legend()
+    fig.tight_layout(); fig.savefig(HINH / "T9_q_n1.png")
+    # tỉ số max|q| sát biên / ở khúc giữa (báo cáo mục Runge dẫn số này)
+    giua = np.abs(xx) <= (b - a) / (so_nut - 1) / 2 + 1e-12
+    print(f"T9  {so_nut} nút: max|q| cách đều = {np.abs(q_deu).max():.3e}, Chebyshev = {np.abs(q_cheb).max():.3e} "
+          f"(= 2^-n: {2.0**(1-so_nut):.3e}); cách đều biên/giữa = {np.abs(q_deu).max()/np.abs(q_deu[giua]).max():.0f} lần")
+    with open(BANG / "T9.csv", "w") as f:
+        f.write("so_nut,max_q_cach_deu,max_q_chebyshev,2^-n\n")
+        for k, u, v in zip(ns, m_deu, m_cheb):
+            f.write(f"{k},{u:.6e},{v:.6e},{2.0**(1-k):.6e}\n")
+
 # ---------- T10: dữ liệu thật – Khí quyển chuẩn Hoa Kỳ 1976 (xem khi_quyen.py) ----------
 def t10a():
     """Tầng đối lưu 0–11 km: ρ(H) trơn (giải tích) trong một tầng → kiểm chứng các bậc hội tụ."""
@@ -307,5 +344,5 @@ def t10b(b=80000.0):
     fig.tight_layout(); fig.savefig(HINH / "T10b_theo_do_cao.png")
 
 if __name__ == "__main__":
-    t0_kiem_tra_loi(); t1(); t2(); t3(); t4(); t5(); t6(); t7(); t8(); t10a(); t10b()
+    t0_kiem_tra_loi(); t1(); t2(); t3(); t4(); t5(); t6(); t7(); t8(); t9(); t10a(); t10b()
     print("Đã lưu hình vào", HINH)

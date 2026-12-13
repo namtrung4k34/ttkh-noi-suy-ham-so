@@ -157,7 +157,11 @@ Với hàm Runge $f(x)=1/(1+25x^2)$ trên $[-1,1]$ và nút cách đều, sai s�
 \item \textbf{$|q_{n+1}(x)|$ là tích khoảng cách từ $x$ tới mọi nút.} Đứng gần đầu đoạn thì các nút ở đầu kia rất xa, nên $|q_{n+1}|$ ở gần biên lớn hơn ở giữa đoạn rất nhiều: với 13 nút cách đều, lớn nhất ở sát biên gấp khoảng 300 lần lớn nhất ở khúc giữa.
 \item \textbf{Đạo hàm cấp cao của hàm Runge tăng như $k!\,5^k$}: từ khai triển $f(x)=\sum_m(-25)^mx^{2m}$ ta có $|f^{(2m)}(0)|=(2m)!\,5^{2m}$. Do đó với $k$ chẵn, $\norm{f^{(k)}}/k!\ge5^{k}$: thừa số thứ nhất tăng theo cấp số nhân, nhanh hơn tốc độ $\norm{q_{n+1}}$ giảm khi nút cách đều.
 \end{itemize}
-Hàm trơn (có đạo hàm mọi cấp) là chưa đủ để đa thức nội suy hội tụ; điều quan trọng là đạo hàm cấp cao lớn đến mức nào. So sánh: với $\cos(2\pi x)$ thì $\norm{f^{(k)}}=(2\pi)^k$, bị $k!$ ở mẫu số áp đảo nên vẫn hội tụ.
+\begin{figure}[ht]
+\centering\includegraphics[width=\textwidth]{T9_q_n1.png}
+\caption{T9: thừa số $q_{n+1}(x)=\prod(x-x_i)$. Trái: 13 nút trên $[-1,1]$; nút cách đều cho $|q_{13}|$ lớn nhất $4{,}0\cdot10^{-3}$ ở sát biên (gấp 305 lần khúc giữa), nút Chebyshev dao động đều với mọi đỉnh bằng đúng $2^{-12}\approx2{,}44\cdot10^{-4}$. Phải: $\norm{q_{n+1}}$ theo số nút; đường Chebyshev trùng với cận dưới $2^{-n}$ của Định lý~\ref{dl:minimax}.}\label{fig:t9}
+\end{figure}
+Hình~\ref{fig:t9} (trái) cho thấy trực tiếp ý thứ nhất. Hàm trơn (có đạo hàm mọi cấp) là chưa đủ để đa thức nội suy hội tụ; điều quan trọng là đạo hàm cấp cao lớn đến mức nào. So sánh: với $\cos(2\pi x)$ thì $\norm{f^{(k)}}=(2\pi)^k$, bị $k!$ ở mẫu số áp đảo nên vẫn hội tụ.
 
 \subsection{Sai số của nội suy từng khúc}
 \begin{dl}[Holmes, Định lý 5.4]\label{dl:54}
@@ -212,6 +216,8 @@ và với các nút này
 \norm{f-p_n}\le\frac{2}{(n+1)!}\left(\frac{b-a}{4}\right)^{n+1}\norm{f^{(n+1)}}.
 \]
 \end{dl}
+Hình~\ref{fig:t9} kiểm chứng điều này bằng số: với nút Chebyshev, $\norm{q_{n+1}}$ đo được trùng với $2^{-n}$ ở mọi số nút từ 2 đến 40, còn với nút cách đều thì luôn lớn hơn và khoảng cách giữa hai đường tăng dần khi thêm nút.
+
 \textbf{Ý nghĩa hình học}: chia nửa đường tròn trên $[a,b]$ thành các góc bằng nhau rồi chiếu xuống trục hoành; các nút dày ở hai đầu, đúng chỗ $|q_{n+1}|$ của nút cách đều bị phình to. Có $(n+1)!$ ở mẫu số nên với hàm trơn mà đạo hàm cấp cao không tăng quá nhanh, sai số giảm \textbf{theo hàm mũ}, nhanh hơn mọi $h^p$.
 
 \subsection{Thuật toán barycentric}\label{sec:bary}
