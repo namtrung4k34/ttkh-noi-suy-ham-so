@@ -148,7 +148,10 @@ x_i=\tfrac{a+b}2+\tfrac{b-a}2\cos\tfrac{(2i-1)\pi}{2(n+1)}
 \centering
 \begin{tikzpicture}[scale=1.9]
 \draw[gray] (-1,0)--(1,0);
+\foreach \j in {0,...,9}{\pgfmathsetmacro{\a}{\j*20}
+  \draw[gray!55] (0,0)--({cos(\a)},{sin(\a)});}
 \draw[navy,thick] (1,0) arc (0:180:1);
+\node[font=\tiny,gray] at ({.55*cos(30)},{.55*sin(30)}){$20^\circ$};
 \foreach \i in {1,...,9}{
   \pgfmathsetmacro{\t}{(2*\i-1)*180/18}
   \draw[do!70,dashed] ({cos(\t)},{sin(\t)})--({cos(\t)},0);
@@ -157,7 +160,7 @@ x_i=\tfrac{a+b}2+\tfrac{b-a}2\cos\tfrac{(2i-1)\pi}{2(n+1)}
 \node[below,font=\scriptsize] at (-1,0) {$-1$};
 \node[below,font=\scriptsize] at (1,0) {$1$};
 \end{tikzpicture}\\[.1cm]
-{\footnotesize Góc đều trên nửa đường tròn, chiếu xuống: nút dày ở hai đầu.}\\[.2cm]
+{\footnotesize Chia nửa đường tròn thành 9 cung bằng nhau ($20^\circ$), lấy trung điểm mỗi cung, chiếu xuống: nút dày ở hai đầu.}\\[.2cm]
 {\small Runge, 13 nút: cách đều $3{,}66$ $\to$ Chebyshev \hl{0,069}}
 \end{columns}
 \end{frame}
