@@ -163,12 +163,12 @@ body=re.sub(r'(<table[\s\S]*?</table>)',r'<div class="tw">\1</div>',body)
 page('bao-cao.html','Báo cáo',body,katex=True,wide=True)
 
 # ================= SLIDE =================
-TIT=['Bìa: tên đề tài, GVHD, thành viên','I. Bài toán: bảng tra và nội suy','II.1 Định lý sai số','II.2 Hiện tượng Runge','II.2b Đồ thị q(x): cách đều và Chebyshev','II.3 Nút Chebyshev','II.4 Thuật toán barycentric','III.1 Bậc hội tụ','III.2 Khí quyển chuẩn 1976','III.3 Độ phức tạp, thời gian chạy','Kết luận','Cảm ơn, nhận câu hỏi','Mục lục các trang dự phòng','Dự phòng 1: chứng minh ĐL 5.2','Dự phòng 2a: Chebyshev, ta được chọn gì','Dự phòng 2b: ví dụ 2 nút, vì sao không nhỏ hơn 1/2','Dự phòng 2c: ví dụ 3 nút','Dự phòng 2d: đa thức T_k','Dự phòng 2e: công thức nút và trung điểm các cung','Dự phòng 2f: nút = nghiệm T_{n+1}','Dự phòng 2g: chứng minh tối ưu','Dự phòng 2h: đoạn [a,b], cận sai số','Dự phòng 2i: bảng số hàm Runge','Dự phòng 2j: thầy hỏi vặn (1/2)','Dự phòng 2k: thầy hỏi vặn (2/2)','Dự phòng 3: Chebyshev vs spline, |x|','Dự phòng 4: dữ liệu, môi trường']
-SEC=['','#bài-toán','#định-lý-sai-số-của-đa-thức-nội-suy','#sec:runge','#sec:runge','#sec:cheb','#sec:bary','#kết-quả-với-hàm-thử','#kết-quả-với-dữ-liệu-khí-quyển-chuẩn','#sec:t8','#kết-luận','','van-dap.html#kich-ban','#định-lý-sai-số-của-đa-thức-nội-suy','#sec:phuluc','#sec:phuluc','#sec:phuluc','#sec:phuluc','#sec:phuluc','#sec:phuluc','#sec:phuluc','#sec:cheb','#sec:phuluc','van-dap.html#kich-ban','van-dap.html#kich-ban','#kết-quả-với-hàm-thử','#dữ-liệu']
-thumbs=''.join(f'<button data-k="{k}" class="{"bk" if k>=13 else ""}" title="{html.escape(TIT[k-1])}"><img loading="lazy" src="slide/s-{k:02d}.webp" alt="Trang {k}"><i>{k}</i></button>' for k in range(1,NSL+1))
+TIT=['Bìa: tên đề tài, GVHD, thành viên','I. Bài toán: bảng tra và nội suy','II.1 Định lý sai số','II.2 Hiện tượng Runge','II.2b Đồ thị q(x): cách đều và Chebyshev','II.3a Nút Chebyshev: đặt nút ở đâu','II.3b Vì sao Chebyshev tốt nhất, và được gì','II.4 Thuật toán barycentric','III.1 Bậc hội tụ','III.2 Khí quyển chuẩn 1976','III.3 Độ phức tạp, thời gian chạy','Kết luận','Cảm ơn, nhận câu hỏi','Mục lục các trang dự phòng','Dự phòng 1: chứng minh ĐL 5.2','Dự phòng 2a: Chebyshev, ta được chọn gì','Dự phòng 2b: ví dụ 2 nút, vì sao không nhỏ hơn 1/2','Dự phòng 2c: ví dụ 3 nút','Dự phòng 2d: đa thức T_k','Dự phòng 2e: công thức nút và trung điểm các cung','Dự phòng 2f: nút = nghiệm T_{n+1}','Dự phòng 2g: chứng minh tối ưu','Dự phòng 2h: đoạn [a,b], cận sai số','Dự phòng 2i: bảng số hàm Runge','Dự phòng 2j: thầy hỏi vặn (1/2)','Dự phòng 2k: thầy hỏi vặn (2/2)','Dự phòng 3: Chebyshev vs spline, |x|','Dự phòng 4: dữ liệu, môi trường']
+SEC=['','#bài-toán','#định-lý-sai-số-của-đa-thức-nội-suy','#sec:runge','#sec:runge','#sec:cheb','#sec:cheb','#sec:bary','#kết-quả-với-hàm-thử','#kết-quả-với-dữ-liệu-khí-quyển-chuẩn','#sec:t8','#kết-luận','','van-dap.html#kich-ban','#định-lý-sai-số-của-đa-thức-nội-suy','#sec:phuluc','#sec:phuluc','#sec:phuluc','#sec:phuluc','#sec:phuluc','#sec:phuluc','#sec:phuluc','#sec:cheb','#sec:phuluc','van-dap.html#kich-ban','van-dap.html#kich-ban','#kết-quả-với-hàm-thử','#dữ-liệu']
+thumbs=''.join(f'<button data-k="{k}" class="{"bk" if k>=14 else ""}" title="{html.escape(TIT[k-1])}"><img loading="lazy" src="slide/s-{k:02d}.webp" alt="Trang {k}"><i>{k}</i></button>' for k in range(1,NSL+1))
 import json
 body=f'''<h1>Slide thuyết trình</h1>
-<p>11 trang chính (khoảng 8 phút) và 15 trang dự phòng (từ trang 13) để trả lời câu hỏi; trang 13 là mục lục dự phòng, 11 trang giải thích chi tiết nút Chebyshev có <a href="van-dap.html#kich-ban">kịch bản nói sẵn</a>. Mỗi trang có liên kết sang đúng mục trong báo cáo.</p>
+<p>12 trang chính (khoảng 8 phút rưỡi) và 15 trang dự phòng (từ trang 14) để trả lời câu hỏi; trang 14 là mục lục dự phòng, 11 trang giải thích chi tiết nút Chebyshev có <a href="van-dap.html#kich-ban">kịch bản nói sẵn</a>. Mỗi trang có liên kết sang đúng mục trong báo cáo.</p>
 <div class="btns" style="margin:.2rem 0 1rem"><a class="btn red" id="present" href="trinh-chieu.html">▶ Trình chiếu (đủ {NSL} trang, bấm được liên kết)</a><a class="btn" href="slide.pdf" download>Tải bản PDF</a><a class="btn" href="{GH}/blob/main/slide/slide.tex">Mã nguồn Beamer</a></div>
 <p class="mut" style="margin:-.4rem 0 1rem;font-size:.92rem">Trình chiếu dùng trình xem PDF.js của Mozilla, mở thẳng file PDF của slide nên giữ mọi liên kết trong slide (mục lục dự phòng, nút quay về). Trong trình xem, mở nút <b>»</b> (Công cụ) ở góc phải, chọn <b>Chế độ trình chiếu</b>, hoặc bấm <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd> để toàn màn hình; mũi tên hoặc chuột trái để sang trang, <kbd>Esc</kbd> để thoát.</p>
 <div class="viewer"><img id="sl" src="slide/s-01.webp" alt="Trang 1"></div>
@@ -227,11 +227,11 @@ E.append(('T6','Khi giả thiết bị vi phạm: |x|','|x| không có đạo h�
   fig('T6_abs.png','Nội suy |x|.'),'#kết-quả-với-hàm-thử','t6'))
 E.append(('T7','Sai số theo vị trí: spline tự nhiên và kẹp','21 nút, cos(2πx): ở giữa đoạn hai spline sai như nhau (2,6·10⁻⁵), sát hai đầu spline tự nhiên sai 4,9·10⁻³, gấp khoảng 190 lần, vì điều kiện s″ = 0 ở biên là sai.',
   fig('T7_spline_vi_tri.png','Sai số theo x.'),'#sai-số-của-nội-suy-từng-khúc','t7'))
-E.append(('T9','Thừa số q<sub>n+1</sub>(x): vì sao chọn nút Chebyshev','q<sub>n+1</sub>(x) = ∏(x − x<sub>i</sub>) chỉ phụ thuộc vị trí nút. 13 nút cách đều: |q| sát biên gấp 305 lần ở giữa. Nút Chebyshev: mọi đỉnh bằng đúng 2<sup>−n</sup>, nhỏ nhất có thể (ĐL 5.9).',
-  fig('T9_q_n1.png','Trái: q₁₃(x) với nút cách đều và Chebyshev. Phải: max|q| theo số nút.'),'#sec:runge','t9'))
 t8=rcsv('T8'); t8s=[t8[0]]+[r for r in t8[1:] if r[0] in ('10','39','100','251','399','1003','2522','4000')]
 E.append(('T8','Thời gian chạy: kiểm chứng độ phức tạp','Dựng hàm nội suy rồi tính tại m = 1000 điểm, mỗi cấu hình chạy 3 lần lấy thời gian nhỏ nhất (giây). Độ dốc log–log: Lagrange trực tiếp 2,0 (khớp O(mn²)); barycentric với trọng số Chebyshev khoảng 1 (khớp O(mn)).',
   fig('T8_thoi_gian.png','Thời gian theo số nút (log–log).')+tbl(t8s,['n','Lagrange trực tiếp','Barycentric O(n²)','Bary. Chebyshev O(n)','Spline (SciPy)','Tuyến tính (NumPy)'],'Ô trống: bỏ qua vì quá chậm.'),'#sec:t8','t8'))
+E.append(('T9','Thừa số q<sub>n+1</sub>(x): vì sao chọn nút Chebyshev','q<sub>n+1</sub>(x) = ∏(x − x<sub>i</sub>) chỉ phụ thuộc vị trí nút. 13 nút cách đều: |q| sát biên gấp 305 lần ở giữa. Nút Chebyshev: mọi đỉnh bằng đúng 2<sup>−n</sup>, nhỏ nhất có thể (ĐL 5.9).',
+  fig('T9_q_n1.png','Trái: q₁₃(x) với nút cách đều và Chebyshev. Phải: max|q| theo số nút.'),'#sec:runge','t9'))
 E.append(('T10a','Dữ liệu thật: mật độ không khí trong tầng đối lưu','0–11 km, ρ là hàm trơn: dữ liệu thật cho đúng các bậc lý thuyết dự đoán. Chebyshev chạm 10⁻¹⁵ chỉ với khoảng 12 nút.',
   fig('T10a_tang_doi_luu.png','Sai số tương đối lớn nhất của ρ theo số nút.')+tbl(rcsv('T10a'),['Phương pháp','Bậc đo được']),'#kết-quả-với-dữ-liệu-khí-quyển-chuẩn','t10a'))
 E.append(('T10b','Dữ liệu thật: bảng tra 0–80 km','Nhiệt độ bị gãy ở mép các tầng nên spline trên cả dải không hơn tuyến tính (bậc 1). Spline riêng từng tầng giảm sai số khoảng 5000 lần và lấy lại bậc 4.',
@@ -289,7 +289,7 @@ for b in blocks[1:]:
 body=f'''<h1>Bộ câu hỏi vấn đáp</h1><p>{inl(intro)}</p>
 <div class="qtools"><button id="all">Mở tất cả</button><button id="none">Đóng tất cả</button><button id="star">Chỉ câu <span class="star">★</span> ({ns})</button><span class="mut">{nq} câu</span></div>
 {out}
-<h2 id="kich-ban">Kịch bản trang dự phòng: nút Chebyshev</h2>
+<h2 id="kich-ban">Kịch bản nói: nút Chebyshev (trang II.3a, II.3b và dự phòng)</h2>
 <div class="kichban">{KB}</div>
 <script>
 const ds=[...document.querySelectorAll('details')];
@@ -311,7 +311,7 @@ body=f'''<section class="hero">
 <p>Ngoài phần đã học (Lagrange, spline), nhóm trình bày: <a href="bao-cao.html#định-lý-sai-số-của-đa-thức-nội-suy">định lý sai số và chứng minh</a>, <a href="bao-cao.html#sec:runge">hiện tượng Runge</a>, <a href="bao-cao.html#sec:cheb">nút Chebyshev</a>, <a href="bao-cao.html#sec:bary">thuật toán barycentric</a>, và kiểm chứng trên <a href="thi-nghiem.html#T10b">dữ liệu khí quyển chuẩn 1976</a>.</p></div>
 <div class="tiles">
 <a class="tile" href="bao-cao.html"><b>Báo cáo</b><span>Đầy đủ 4 phần, công thức, chứng minh, bảng, hình; có mục lục.</span></a>
-<a class="tile" href="slide.html"><b>Slide</b><span>27 trang (11 chính + 15 dự phòng), mỗi trang dẫn tới mục báo cáo.</span></a>
+<a class="tile" href="slide.html"><b>Slide</b><span>28 trang (12 chính + 15 dự phòng), mỗi trang dẫn tới mục báo cáo.</span></a>
 <a class="tile" href="trinh-chieu.html"><b>Trình chiếu</b><span>Mở slide PDF trong trình xem PDF.js, đủ mọi trang và liên kết, có chế độ toàn màn hình.</span></a>
 <a class="tile" href="thi-nghiem.html"><b>Thí nghiệm</b><span>11 thí nghiệm T1–T10: hình, bảng số liệu, phân tích.</span></a>
 <a class="tile" href="ma-nguon.html"><b>Mã nguồn</b><span>Python tô màu, có số dòng, nhảy theo tên hàm.</span></a>

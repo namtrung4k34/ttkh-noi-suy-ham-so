@@ -66,13 +66,17 @@ def bac_hoi_tu(ns, errs):
 
 # ---------- T0: kiểm tra phần lõi của nhóm với thư viện ----------
 def t0_kiem_tra_loi():
-    a, b, n = -1.0, 1.0, 7
+    a, b, n = -1.0, 1.0, 30
     x = chebyshev_points(a, b, n)
+    y = f_runge(x)
     xx = np.linspace(a, b, 201)
-    lech = np.max(np.abs(lagrange_eval(x, f_runge(x), xx)
-                         - BarycentricInterpolator(x, f_runge(x))(xx)))
-    print(f"T0  lagrange_eval lệch so với scipy: {lech:.2e} (mong đợi < 1e-12)")
-    print(f"T0  điểm Chebyshev n=7: {np.round(np.sort(x), 4)}")
+    chuan = BarycentricInterpolator(x, y)(xx)
+    lech_lag = np.max(np.abs(lagrange_eval(x, y, xx) - chuan))
+    lech_bary = np.max(np.abs(bary_eval(x, y, bary_weights(x), xx) - chuan))
+    print(f"T0  {n} nút Chebyshev, hàm Runge, lệch so với scipy (mong đợi < 1e-12):")
+    print(f"T0    Lagrange trực tiếp: {lech_lag:.2e}")
+    print(f"T0    barycentric:        {lech_bary:.2e}")
+    print(f"T0  điểm Chebyshev n=7: {np.round(np.sort(chebyshev_points(a, b, 7)), 4)}")
 
 # ---------- T1: Hình 5.14, 5.15 (cos, 6 điểm) ----------
 def t1():

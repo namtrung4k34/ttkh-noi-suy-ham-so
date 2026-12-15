@@ -131,37 +131,77 @@ Hàm trơn chưa đủ, đạo hàm cấp cao phải không quá lớn.
 \end{itemize}
 \end{frame}
 
-\begin{frame}{II.3 Nút Chebyshev: đặt nút để $\norm{q_{n+1}}$ nhỏ nhất}
+\begin{frame}{II.3a Nút Chebyshev: đặt nút ở đâu?}
 \begin{columns}[T]
-\column{.55\textwidth}\small
-\begin{itemize}
-\item $T_0=1,\ T_1=x,\ T_{k+1}=2xT_k-T_{k-1}$; trên $[-1,1]$: $T_k(x)=\cos(k\arccos x)$.
-\item \textbf{Tính chất cực tiểu}: mọi đa thức bậc $k$ hệ số đầu 1 có $\max|P|\ge2^{1-k}$, đạt bằng khi $P=2^{1-k}T_k$.\\
-{\footnotesize (Phản chứng: hiệu đổi dấu $k$ lần nhưng bậc $\le k-1$.)}
-\item $q_{n+1}$ có hệ số đầu 1 $\Rightarrow$ chọn nút = nghiệm $T_{n+1}$:
-\[
-x_i=\tfrac{a+b}2+\tfrac{b-a}2\cos\tfrac{(2i-1)\pi}{2(n+1)}
-\]
-\item Sai số $\le\dfrac{2}{(n+1)!}\Big(\dfrac{b-a}4\Big)^{n+1}\norm{f^{(n+1)}}$: \hl{giảm theo hàm mũ}.
-\end{itemize}
-\column{.43\textwidth}
+\column{.5\textwidth}
 \centering
-\begin{tikzpicture}[scale=1.9]
-\draw[gray] (-1,0)--(1,0);
+\begin{tikzpicture}[scale=2.45]
+\draw[gray] (-1.05,0)--(1.05,0);
 \foreach \j in {0,...,9}{\pgfmathsetmacro{\a}{\j*20}
   \draw[gray!55] (0,0)--({cos(\a)},{sin(\a)});}
 \draw[navy,thick] (1,0) arc (0:180:1);
-\node[font=\tiny,gray] at ({.55*cos(30)},{.55*sin(30)}){$20^\circ$};
+\node[font=\scriptsize,gray] at ({.55*cos(30)},{.55*sin(30)}){$20^\circ$};
 \foreach \i in {1,...,9}{
   \pgfmathsetmacro{\t}{(2*\i-1)*180/18}
   \draw[do!70,dashed] ({cos(\t)},{sin(\t)})--({cos(\t)},0);
-  \fill[navy] ({cos(\t)},{sin(\t)}) circle (.025);
-  \fill[do] ({cos(\t)},0) circle (.035);}
+  \fill[navy] ({cos(\t)},{sin(\t)}) circle (.022);
+  \fill[do] ({cos(\t)},0) circle (.032);}
 \node[below,font=\scriptsize] at (-1,0) {$-1$};
+\node[below,font=\scriptsize] at (0,0) {$0$};
 \node[below,font=\scriptsize] at (1,0) {$1$};
-\end{tikzpicture}\\[.1cm]
-{\footnotesize Chia nửa đường tròn thành 9 cung bằng nhau ($20^\circ$), lấy trung điểm mỗi cung, chiếu xuống: nút dày ở hai đầu.}\\[.2cm]
-{\small Runge, 13 nút: cách đều $3{,}66$ $\to$ Chebyshev \hl{0,069}}
+\end{tikzpicture}\\[.05cm]
+{\footnotesize 9 nút: 9 cung bằng nhau, mỗi cung $20^\circ$.}
+\column{.48\textwidth}\small
+Trong sai số chỉ có $q_{n+1}(x)=\prod(x-x_i)$ là do mình chọn. Cách đặt $n+1$ nút trên $[-1,1]$:
+\begin{enumerate}\setlength\itemsep{1pt}
+\item Chia nửa đường tròn thành $n+1$ cung bằng nhau.
+\item Lấy \textbf{điểm giữa} mỗi cung.
+\item Chiếu thẳng xuống trục: được các nút.
+\end{enumerate}
+\vspace{.02cm}
+\begin{block}{Ví dụ 3 nút}\small
+3 cung $60^\circ$, điểm giữa ở $30^\circ,\ 90^\circ,\ 150^\circ$.\\
+Chiếu xuống: $\cos30^\circ=0{,}866;\ \ 0;\ \ -0{,}866$.
+\end{block}
+\vspace{.02cm}
+\hl{Nút dày ở hai đầu}, đúng chỗ đa thức trên nút cách đều bị lỗi (Runge).\\[.06cm]
+{\scriptsize Công thức nút: \hyperlink{dp2e}{dự phòng 2e}; đoạn $[a,b]$: \hyperlink{dp2h}{2h}; $T_k$: \hyperlink{dp2d}{2d}.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{II.3b Vì sao Chebyshev tốt nhất, và được gì?}
+\begin{columns}[T]
+\column{.5\textwidth}\small
+\textbf{Tốt nhất:} mọi cách đặt $n+1$ nút đều có $\max|q_{n+1}|\ge2^{-n}$.
+Nút Chebyshev đạt \hl{đúng $2^{-n}$}, và mọi đỉnh của $|q|$ bằng nhau.\\[.15cm]
+Ví dụ 2 nút trên $[-1,1]$:\\[.05cm]
+\centering
+\begin{tikzpicture}[xscale=1.75,yscale=1.05]
+\draw[->,gray] (-1.15,0)--(1.2,0) node[right,font=\scriptsize]{$x$};
+\draw[gray!70,dashed] (-1,.5)--(1,.5) (-1,-.5)--(1,-.5);
+\node[left,font=\scriptsize] at (-1,.5){$\frac12$};\node[left,font=\scriptsize] at (-1,-.5){$-\frac12$};
+\draw[gray,thick,domain=-1:1,samples=60] plot (\x,{\x*\x-1});
+\draw[do,thick,domain=-1:1,samples=60] plot (\x,{\x*\x-0.5});
+\foreach \t/\v in {-1/.5,0/-.5,1/.5} \fill[navy] (\t,\v) circle (.035);
+\node[gray,font=\scriptsize] at (0,-1.25){nút $\pm1$: $x^2-1$, đỉnh $1$};
+\node[do,font=\scriptsize] at (0,.85){nút $\pm0{,}707$: $x^2-\frac12$, đỉnh $\frac12$};
+\end{tikzpicture}\\[.05cm]
+\raggedright{\scriptsize Vì sao không thể dưới $\frac12$: \hyperlink{dp2b}{dự phòng 2b}; tổng quát: \hyperlink{dp2g}{2g}.}
+\column{.48\textwidth}\small
+\textbf{Được gì:} sai số giảm \hl{theo hàm mũ} khi tăng số nút (với $f$ trơn).\\[.2cm]
+Hàm Runge $\frac1{1+25x^2}$, \textbf{13 nút}:\\[.1cm]
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & $\max|q_{13}|$ & Sai số\\
+\midrule
+Cách đều & $4{,}0\cdot10^{-3}$ & $3{,}66$\\
+Chebyshev & $2{,}4\cdot10^{-4}=2^{-12}$ & \hl{0,069}\\
+\bottomrule
+\end{tabular}\\[.2cm]
+\raggedright
+Cùng số nút, chỉ đổi chỗ đặt: sai số giảm khoảng \textbf{50 lần}.\\[.1cm]
+{\scriptsize Bảng đầy đủ: \hyperlink{dp2i}{dự phòng 2i}.}
 \end{columns}
 \end{frame}
 

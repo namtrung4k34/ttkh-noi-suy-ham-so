@@ -173,7 +173,7 @@ Trên mỗi đoạn $[x_i,x_{i+1}]$, $g$ là đa thức nội suy bậc 1 qua 2 
 Điểm mấu chốt: tăng số nút \emph{không} làm tăng bậc đa thức trên mỗi khúc, nên đạo hàm trong chặn luôn là $f''$, không phình to như ở hiện tượng Runge. Sai số luôn hội tụ, với \textbf{bậc 2}: giảm $h$ đi 2 lần thì sai số giảm 4 lần.
 
 \begin{dl}[Holmes, Định lý 5.5, spline kẹp]
-Nếu $f\in C^4[a,b]$ thì $\norm{f-s}\le\dfrac{5}{384}h^4\norm{f^{(4)}}$, và còn có $\norm{f'-s'}\le\frac1{24}h^3\norm{f^{(4)}}$, $\norm{f''-s''}\le\frac13h^2\norm{f^{(4)}}$~\cite{hall}.
+Nếu $f\in C^4[a,b]$ thì $\norm{f-s}\le\dfrac{5}{384}h^4\norm{f^{(4)}}$, và còn có $\norm{f'-s'}\le\frac1{24}h^3\norm{f^{(4)}}$, $\norm{f''-s''}\le\frac38h^2\norm{f^{(4)}}$~\cite{hall}.
 \end{dl}
 
 \begin{dl}[Holmes, Định lý 5.6, spline tự nhiên]
@@ -273,7 +273,7 @@ Spline kẹp & $\frac5{384}h^4\norm{f^{(4)}}$ & 4 & $\Oh(n)$ & $\Oh(\log n)$\\
 \item \textbf{Phần cứng}: máy ảo trên đám mây, CPU Intel Xeon @ 2,10 GHz (4 lõi ảo), RAM 15 GiB. Thời gian chạy ở mục~\ref{sec:t8} đo trên máy này, nên chỉ có ý nghĩa so sánh tương đối giữa các phương pháp.
 \item \textbf{Phần mềm}: Ubuntu 24.04.5, Python 3.13.18, NumPy 2.5.3, SciPy 1.18.1~\cite{scipy}, Matplotlib 3.11.2.
 \item \textbf{Mã nguồn}: \texttt{loi.py} (nút Chebyshev, Lagrange trực tiếp, barycentric do nhóm tự cài), \texttt{khi\_quyen.py} (mô hình khí quyển chuẩn), \texttt{thi\_nghiem.py} (các thí nghiệm T0–T10). Spline dùng \texttt{scipy.interpolate.CubicSpline}. Toàn bộ mã nguồn, báo cáo và slide ở \url{https://github.com/vylkdajia/ttkh-noi-suy-ham-so}.
-\item \textbf{Kiểm tra cài đặt (T0)}: barycentric và Lagrange trực tiếp của nhóm lệch so với \texttt{scipy.interpolate.BarycentricInterpolator} tối đa $1{,}6\cdot10^{-15}$ (30 nút Chebyshev, hàm Runge), đúng bằng mức sai số làm tròn.
+\item \textbf{Kiểm tra cài đặt (T0)}: barycentric và Lagrange trực tiếp của nhóm lệch so với \texttt{scipy.interpolate.BarycentricInterpolator} tối đa $1{,}0\cdot10^{-15}$ (Lagrange trực tiếp) và $8{,}9\cdot10^{-16}$ (barycentric) với 30 nút Chebyshev, hàm Runge, đúng bằng mức sai số làm tròn.
 \end{itemize}
 
 \subsection{Dữ liệu}

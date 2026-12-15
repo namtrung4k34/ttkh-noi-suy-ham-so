@@ -1,6 +1,6 @@
-# Kịch bản các trang dự phòng về nút Chebyshev
+# Kịch bản nói về nút Chebyshev: trang chính II.3a, II.3b và các trang dự phòng
 
-Các trang này nằm sau trang "Cảm ơn" (từ trang 13 của slide), không tính vào 8 phút trình bày. Chỉ mở khi thầy hỏi về Chebyshev. Trang 13 là mục lục dự phòng: bấm tên trang để nhảy tới, và mỗi trang dự phòng có nút "↑ mục lục" ở góc trên bên phải để quay lại.
+Các trang dự phòng nằm sau trang "Cảm ơn" (từ trang 14 của slide), không tính vào thời gian trình bày. Chỉ mở khi thầy hỏi về Chebyshev. Trang 14 là mục lục dự phòng: bấm tên trang để nhảy tới, và mỗi trang dự phòng có nút "↑ mục lục" ở góc trên bên phải để quay lại.
 
 Cách dùng: mỗi trang có một đoạn **Nói** khoảng 30 giây, đọc thành lời được, và vài cặp **Thầy hỏi / Đáp**. Nếu thầy chỉ hỏi một ý, mở đúng trang đó, nói đoạn **Nói** rồi dừng. Nếu thầy hỏi "vì sao Chebyshev tối ưu" từ đầu, đi lần lượt 2a → 2b → 2c → 2d → 2e → 2f → 2g (khoảng 4 phút). Nếu thầy chỉ cho 1 phút, nói 2a rồi 2b: ví dụ 2 nút đã chứa đủ ý chứng minh.
 
@@ -8,7 +8,21 @@ Tóm tắt một câu cần thuộc: *Trong công thức sai số, chỉ có tí
 
 ---
 
-## Trang 13 · Mục lục dự phòng
+## Trang 6 · II.3a Nút Chebyshev: đặt nút ở đâu? (phần chính, khoảng 40 giây)
+
+**Nói:** "Định lý sai số có thừa số q(x), là tích các (x − xᵢ). Đây là phần duy nhất mình chọn được, vì nó chỉ phụ thuộc vị trí nút. Cách đặt nút của Chebyshev là như hình: chia nửa đường tròn thành n + 1 cung bằng nhau, lấy điểm giữa mỗi cung, rồi chiếu thẳng xuống trục. Ví dụ 3 nút: ba cung 60 độ, điểm giữa ở 30, 90 và 150 độ, chiếu xuống được 0,866; 0 và −0,866. Nhìn hình thấy nút dày ở hai đầu, đúng chỗ mà đa thức trên nút cách đều bị lỗi trong hiện tượng Runge."
+
+Nếu thầy hỏi công thức nút: mở dự phòng 2e. Hỏi trên đoạn [a, b]: 2h. Hỏi Tₖ là gì: 2d.
+
+## Trang 7 · II.3b Vì sao Chebyshev tốt nhất, và được gì? (phần chính, khoảng 40 giây)
+
+**Nói:** "Vì sao cách này tốt nhất? Chebyshev chứng minh mọi cách đặt n + 1 nút đều làm max |q| ít nhất là 2 mũ trừ n, và nút Chebyshev đạt đúng mức đó, mọi đỉnh của |q| bằng nhau. Ví dụ đơn giản nhất là 2 nút: đặt ở ±1 thì q = x² − 1, đỉnh bằng 1; kéo vào ±0,707 thì q = x² − ½, ba đỉnh đều bằng ½, và không cách nào thấp hơn được. Được gì: với hàm trơn, sai số giảm theo hàm mũ. Với hàm Runge 13 nút, chỉ đổi chỗ đặt nút, sai số giảm từ 3,66 còn 0,069, khoảng 50 lần."
+
+Nếu thầy hỏi "chứng minh đi": dự phòng 2b (2 nút), rồi 2g (tổng quát). Hỏi số liệu: 2i.
+
+* * *
+
+## Trang 14 · Mục lục dự phòng
 
 **Nói:** "Dạ, phần này nhóm em để ở trang dự phòng, em mở đúng trang ạ."
 
