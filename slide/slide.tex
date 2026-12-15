@@ -188,7 +188,7 @@ Ví dụ 2 nút trên $[-1,1]$:\\[.05cm]
 \end{tikzpicture}\\[.05cm]
 \raggedright{\scriptsize Vì sao không thể dưới $\frac12$: \hyperlink{dp2b}{dự phòng 2b}; tổng quát: \hyperlink{dp2g}{2g}.}
 \column{.48\textwidth}\small
-\textbf{Được gì:} sai số giảm \hl{theo hàm mũ} khi tăng số nút (với $f$ trơn).\\[.2cm]
+\textbf{Được gì:} sai số giảm \hl{theo hàm mũ} khi tăng số nút (với $f$ giải tích trên $[a,b]$).\\[.2cm]
 Hàm Runge $\frac1{1+25x^2}$, \textbf{13 nút}:\\[.1cm]
 \centering
 \begin{tabular}{@{}lcc@{}}
@@ -274,7 +274,7 @@ Spline $\ln\rho$ cả dải & $2{,}6\cdot10^{-3}$ & $1{,}3\cdot10^{-3}$\\
 \bottomrule
 \end{tabular}\\[.15cm]
 \begin{itemize}
-\item Qua chỗ gãy: vi phạm $f\in C^4$, mọi cách tụt về \textbf{bậc 1}.
+\item Qua chỗ gãy: vi phạm $f\in C^4$, spline bậc ba tụt về \textbf{bậc 1}, tuyến tính từng khúc vẫn bậc 2.
 \item Đặt nút tại mép tầng, nội suy từng tầng: \hl{giảm \textasciitilde5000 lần}, lại bậc 4.
 \end{itemize}
 \end{columns}
@@ -310,7 +310,7 @@ Bary.\ + Chebyshev & $\Oh(n)$ & $\Oh(n)$\\
 \item Sai số = (phần do hàm) $\times$ (phần do nút). Từ đó suy ra Runge, nội suy từng khúc, nút Chebyshev.
 \item \textbf{Chọn phương pháp}
 \begin{itemize}
-\item Được chọn nút, hàm trơn: \hl{Chebyshev + barycentric} (hội tụ hàm mũ, $\Oh(n)$/điểm).
+\item Được chọn nút, hàm giải tích: \hl{Chebyshev + barycentric} (hội tụ hàm mũ, $\Oh(n)$/điểm).
 \item Dữ liệu trên lưới cho sẵn: \hl{spline bậc ba} (kẹp nếu biết đạo hàm ở biên).
 \item Không dùng đa thức bậc cao với nút cách đều.
 \end{itemize}

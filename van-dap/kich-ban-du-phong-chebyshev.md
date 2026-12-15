@@ -16,7 +16,7 @@ Nếu thầy hỏi công thức nút: mở dự phòng 2e. Hỏi trên đoạn [
 
 ## Trang 7 · II.3b Vì sao Chebyshev tốt nhất, và được gì? (phần chính, khoảng 40 giây)
 
-**Nói:** "Vì sao cách này tốt nhất? Chebyshev chứng minh mọi cách đặt n + 1 nút đều làm max |q| ít nhất là 2 mũ trừ n, và nút Chebyshev đạt đúng mức đó, mọi đỉnh của |q| bằng nhau. Ví dụ đơn giản nhất là 2 nút: đặt ở ±1 thì q = x² − 1, đỉnh bằng 1; kéo vào ±0,707 thì q = x² − ½, ba đỉnh đều bằng ½, và không cách nào thấp hơn được. Được gì: với hàm trơn, sai số giảm theo hàm mũ. Với hàm Runge 13 nút, chỉ đổi chỗ đặt nút, sai số giảm từ 3,66 còn 0,069, khoảng 50 lần."
+**Nói:** "Vì sao cách này tốt nhất? Chebyshev chứng minh mọi cách đặt n + 1 nút đều làm max |q| ít nhất là 2 mũ trừ n, và nút Chebyshev đạt đúng mức đó, mọi đỉnh của |q| bằng nhau. Ví dụ đơn giản nhất là 2 nút: đặt ở ±1 thì q = x² − 1, đỉnh bằng 1; kéo vào ±0,707 thì q = x² − ½, ba đỉnh đều bằng ½, và không cách nào thấp hơn được. Được gì: với hàm giải tích trên [a, b], sai số giảm theo hàm mũ. Với hàm Runge 13 nút, chỉ đổi chỗ đặt nút, sai số giảm từ 3,66 còn 0,069, khoảng 50 lần."
 
 Nếu thầy hỏi "chứng minh đi": dự phòng 2b (2 nút), rồi 2g (tổng quát). Hỏi số liệu: 2i.
 

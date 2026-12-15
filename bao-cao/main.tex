@@ -220,7 +220,7 @@ Hình~\ref{fig:t9} kiểm chứng điều này bằng số: với nút Chebyshev
 
 Phụ lục A ở cuối báo cáo giải thích lại các bước trên, bắt đầu từ ví dụ ba nút tính được bằng tay.
 
-\textbf{Ý nghĩa hình học}: chia nửa đường tròn trên $[a,b]$ thành các góc bằng nhau rồi chiếu xuống trục hoành; các nút dày ở hai đầu, đúng chỗ $|q_{n+1}|$ của nút cách đều bị phình to. Có $(n+1)!$ ở mẫu số nên với hàm trơn mà đạo hàm cấp cao không tăng quá nhanh, sai số giảm \textbf{theo hàm mũ}, nhanh hơn mọi $h^p$.
+\textbf{Ý nghĩa hình học}: chia nửa đường tròn trên $[a,b]$ thành các góc bằng nhau rồi chiếu xuống trục hoành; các nút dày ở hai đầu, đúng chỗ $|q_{n+1}|$ của nút cách đều bị phình to. Với hàm \emph{giải tích} trên $[a,b]$ (như $\cos x$, $e^x$, cả hàm Runge), sai số giảm \textbf{theo hàm mũ}, nhanh hơn mọi $h^p$; với $\cos x$ hay $e^x$ thấy ngay từ $(n+1)!$ ở mẫu số. Nếu $f$ chỉ khả vi $k$ lần thì sai số chỉ giảm cỡ $n^{-k}$.
 
 \subsection{Thuật toán barycentric}\label{sec:bary}
 Tính trực tiếp công thức~\eqref{eq:lagrange} tại một điểm $x$ cần $n+1$ đa thức $\ell_i$, mỗi cái là tích $n$ thừa số: chi phí $\Oh(n^2)$ \emph{cho mỗi điểm}. Với bảng tra phải tính hàng triệu điểm thì quá chậm. Dạng barycentric~\cite{berrut} giảm chi phí này xuống $\Oh(n)$.
@@ -414,7 +414,7 @@ Tuyến tính (NumPy) & 0,013 ms & 0,026 ms & 0,085 ms\\
 \item \textbf{Sai số của đa thức nội suy là tích của hai thừa số}: một phụ thuộc hàm, một phụ thuộc vị trí nút (Định lý 5.2). Từ công thức này giải thích được mọi kết quả khác: hiện tượng Runge, vì sao nội suy từng khúc luôn hội tụ, và vì sao nút Chebyshev tối ưu.
 \item \textbf{Lý thuyết và thực nghiệm khớp nhau} trên cả hàm thử lẫn dữ liệu thật: bậc đo được 1,97–1,99 cho tuyến tính, 3,97–4,03 cho spline kẹp; spline tự nhiên chỉ đạt bậc 2 do sai số dồn ở hai đầu.
 \item \textbf{Chọn phương pháp}: hàm trơn và được chọn nút thì dùng Chebyshev kết hợp barycentric (chính xác nhất, $\Oh(n)$ mỗi điểm); dữ liệu cho sẵn trên lưới cách đều thì dùng spline bậc ba (kẹp nếu biết đạo hàm ở hai đầu); không dùng đa thức bậc cao với nút cách đều.
-\item \textbf{Bài học từ dữ liệu thật}: khi dữ liệu có chỗ gãy (khí quyển chuẩn), mọi phương pháp đều tụt về bậc 1. Đặt nút tại chỗ gãy và nội suy từng đoạn trơn giảm sai số khoảng 5000 lần với cùng số giá trị trong bảng.
+\item \textbf{Bài học từ dữ liệu thật}: khi dữ liệu có chỗ gãy (khí quyển chuẩn), spline bậc ba trên cả dải tụt về bậc 1, còn nội suy tuyến tính từng khúc vẫn giữ bậc 2 vì mọi mép tầng đều là nút. Đặt nút tại chỗ gãy và nội suy từng đoạn trơn giảm sai số khoảng 5000 lần với cùng số giá trị trong bảng.
 \item \textbf{Hướng phát triển}: nội suy giữ tính đơn điệu (PCHIP, Akima) cho dữ liệu không được vọt lố; nội suy dữ liệu có nhiễu đo, khi đó nên dùng hồi quy (bình phương tối thiểu) thay vì nội suy.
 \end{itemize}
 

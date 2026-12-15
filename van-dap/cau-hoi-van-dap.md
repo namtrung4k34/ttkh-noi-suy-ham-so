@@ -125,7 +125,7 @@ U.S. Standard Atmosphere 1976 (NOAA-S/T 76-1562, NASA-TM-X-74335). Nhóm cài l�
 Có mô hình thì biết giá trị đúng ở mọi độ cao, nên đo được sai số thật của từng cách nội suy. Số đo có nhiễu thì không biết đâu là giá trị đúng.
 
 **36. ★ Vì sao spline trên cả dải 0–80 km không hơn tuyến tính?**
-Nhiệt độ tuyến tính trong từng tầng nên bị gãy tại mép tầng, kéo theo dρ/dH nhảy. ρ không thuộc C⁴, vi phạm giả thiết của định lý spline, nên mọi cách đều tụt về bậc 1 (giống thí nghiệm |x|).
+Nhiệt độ tuyến tính trong từng tầng nên bị gãy tại mép tầng, kéo theo dρ/dH nhảy. ρ không thuộc C⁴, vi phạm giả thiết của định lý spline, nên spline bậc ba tụt về bậc 1 (giống thí nghiệm |x|): bước 1 km → 0,5 km, sai số ρ chỉ giảm từ 3,0·10⁻³ xuống 1,4·10⁻³. Nội suy tuyến tính từng khúc vẫn giữ bậc 2 (3,5·10⁻³ xuống 8,7·10⁻⁴, giảm 4 lần), vì nó không ép đạo hàm liên tục và mọi mép tầng (11, 20, 32, 47, 51, 71 km) đều là nút.
 
 **37. ★ Cách sửa và hiệu quả?**
 Dựng spline riêng từng tầng, luôn có nút tại mép tầng. Với bảng bước 1 km, sai số giảm từ 2,6·10⁻³ xuống 5,2·10⁻⁷, tức khoảng 5000 lần, và lấy lại bậc 4.
