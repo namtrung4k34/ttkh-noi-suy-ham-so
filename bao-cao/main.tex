@@ -320,17 +320,6 @@ Tính 1 điểm & $\Oh(n)$ (barycentric) & $\Oh(\log n)$\\
 \end{itemize}
 Tóm lại: được chọn nút và $f$ giải tích thì dùng Chebyshev; dữ liệu cho sẵn, hoặc $f$ chỉ trơn từng khúc, thì dùng spline bậc ba (hoặc nội suy tuyến tính nếu dữ liệu có nhiều chỗ gãy).
 
-\subsection{Các ý tưởng khác}\label{sec:ytuongkhac}
-Mục 5.5.6 của sách~\cite{holmes} điểm qua một số hướng ngoài ba phương pháp chính. Báo cáo nêu hai hướng hay gặp nhất.
-
-\textbf{Nội suy Hermite bậc ba từng khúc.} Nếu biết cả giá trị $f(x_i)$ lẫn đạo hàm $f'(x_i)$ tại mọi nút, trên mỗi khúc $[x_i,x_{i+1}]$ lấy đa thức bậc ba $H$ khớp $f$ và $f'$ ở hai đầu (4 điều kiện, 4 hệ số). Không cần giải hệ phương trình nào, mỗi khúc dựng độc lập. Dạng mở rộng của Định lý~\ref{dl:52} cho nút lặp cho
-\[
-\norm{f-H}\le\frac{h^4}{384}\norm{f^{(4)}},
-\]
-tức bậc 4 như spline kẹp với hằng số nhỏ hơn ($1/384$ so với $5/384$; xem Phụ lục B, Bước 7). Đổi lại phải biết $f'$ tại mọi nút, và $H''$ nói chung bị nhảy tại nút (chỉ thuộc $C^1$), trong khi spline thuộc $C^2$.
-
-\textbf{Nội suy giữ đơn điệu.} Spline bậc ba có thể ``vọt lố'': dữ liệu tăng nhưng spline giữa hai nút lại giảm hoặc vượt quá giá trị nút. Với dữ liệu phải giữ tính tăng hay tính dương (đường cong lãi suất, hàm phân phối tích luỹ), điều này không chấp nhận được~\cite{hagan}. PCHIP~\cite{fritsch} dùng cùng dạng Hermite bậc ba từng khúc nhưng \emph{tự chọn} độ dốc $m_i$ từ dữ liệu sao cho trên khúc nào dữ liệu đơn điệu thì hàm nội suy cũng đơn điệu. Phương pháp Akima~\cite{akima} chọn độ dốc từ năm điểm lân cận để giảm dao động, nhưng không bảo đảm đơn điệu. Cả hai chỉ thuộc $C^1$, và vì độ dốc được chọn để giữ hình dạng chứ không để khớp $f'$, với hàm trơn chúng đạt bậc thấp hơn spline kẹp. Trong scipy là \texttt{PchipInterpolator} và \texttt{Akima1DInterpolator}~\cite{scipy}.
-
 \subsection{Tổng kết lý thuyết}
 \begin{table}[H]
 \centering\small
@@ -499,7 +488,7 @@ Tuyến tính (NumPy) & 0,013 ms & 0,026 ms & 0,085 ms\\
 \item \textbf{Lý thuyết và thực nghiệm khớp nhau} trên cả hàm thử lẫn dữ liệu thật: bậc đo được 1,97–1,99 cho tuyến tính, 3,97–4,03 cho spline kẹp; spline tự nhiên chỉ đạt bậc 2 do sai số dồn ở hai đầu.
 \item \textbf{Chọn phương pháp}: hàm trơn và được chọn nút thì dùng Chebyshev kết hợp barycentric (chính xác nhất, $\Oh(n)$ mỗi điểm); dữ liệu cho sẵn trên lưới cách đều thì dùng spline bậc ba (kẹp nếu biết đạo hàm ở hai đầu); không dùng đa thức bậc cao với nút cách đều.
 \item \textbf{Bài học từ dữ liệu thật}: khi dữ liệu có chỗ gãy (khí quyển chuẩn), spline bậc ba trên cả dải tụt về bậc 1, còn nội suy tuyến tính từng khúc vẫn giữ bậc 2 vì mọi mép tầng đều là nút. Đặt nút tại chỗ gãy và nội suy từng đoạn trơn giảm sai số khoảng 5000 lần với cùng số giá trị trong bảng.
-\item \textbf{Hướng phát triển}: nội suy giữ tính đơn điệu (PCHIP, Akima) cho dữ liệu không được vọt lố; nội suy dữ liệu có nhiễu đo, khi đó nên dùng hồi quy (bình phương tối thiểu) thay vì nội suy.
+\item \textbf{Hướng phát triển}: nội suy giữ tính đơn điệu cho dữ liệu không được vọt lố; nội suy dữ liệu có nhiễu đo, khi đó nên dùng hồi quy (bình phương tối thiểu) thay vì nội suy.
 \end{itemize}
 
 %==================== PHỤ LỤC ====================
@@ -699,8 +688,6 @@ Tóm tắt để trả lời vấn đáp: Spline bậc ba có $4n$ ẩn; đi qua
 \bibitem{hagan} P.~S. Hagan, G.~West, Interpolation methods for curve construction, \emph{Applied Mathematical Finance}, 13(2):89--129, 2006.
 \bibitem{ussa} NOAA, NASA, USAF, \emph{U.S. Standard Atmosphere, 1976}, NOAA-S/T 76-1562, NASA-TM-X-74335, U.S. Government Printing Office, Washington D.C., 1976.
 \bibitem{scipy} P.~Virtanen và cộng sự, SciPy 1.0: fundamental algorithms for scientific computing in Python, \emph{Nature Methods}, 17:261--272, 2020.
-\bibitem{fritsch} F.~N. Fritsch, R.~E. Carlson, Monotone piecewise cubic interpolation, \emph{SIAM Journal on Numerical Analysis}, 17(2):238--246, 1980.
-\bibitem{akima} H.~Akima, A new method of interpolation and smooth curve fitting based on local procedures, \emph{Journal of the ACM}, 17(4):589--602, 1970.
 \end{thebibliography}
 
 \end{document}
