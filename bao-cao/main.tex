@@ -163,54 +163,6 @@ Với hàm Runge $f(x)=1/(1+25x^2)$ trên $[-1,1]$ và nút cách đều, sai s�
 \end{figure}
 Hình~\ref{fig:t9} (trái) cho thấy trực tiếp ý thứ nhất. Hàm trơn (có đạo hàm mọi cấp) là chưa đủ để đa thức nội suy hội tụ; điều quan trọng là đạo hàm cấp cao lớn đến mức nào. So sánh: với $\cos(2\pi x)$ thì $\norm{f^{(k)}}=(2\pi)^k$, bị $k!$ ở mẫu số áp đảo nên vẫn hội tụ.
 
-\subsubsection{Vì sao thêm nút lại tệ hơn}\label{sec:runge-tang}
-Theo hệ quả của Định lý~\ref{dl:52} (Holmes 5.3),
-\[
-\norm{f-p_n}\le\underbrace{\frac{\norm{f^{(n+1)}}}{(n+1)!}}_{A_n}\cdot\underbrace{\norm{q_{n+1}}}_{B_n}.
-\]
-Ta ước lượng riêng từng thừa số khi đặt $n+1$ nút cách đều trên $[-1,1]$, bước $h=2/n$.
-
-\textbf{Thừa số nút $B_n$ giảm, nhưng chậm.} Lấy $x=x_1+h/2$, điểm giữa hai nút đầu tiên. Khoảng cách từ $x$ tới nút $x_1$ là $h/2$, tới nút $x_i$ ($i\ge2$) là $(i-\tfrac32)h$, nên
-\[
-\Bigl|q_{n+1}\bigl(x_1+\tfrac h2\bigr)\Bigr|=\frac{h^{n+1}}{2}\prod_{j=1}^{n}\Bigl(j-\frac12\Bigr)=\frac{h^{n+1}}{2}\cdot\frac{(2n)!}{4^n\,n!}.
-\]
-Dùng công thức Stirling $m!\approx\sqrt{2\pi m}\,(m/e)^m$ cho $(2n)!$ và $n!$, rồi thay $h=2/n$, ta được
-\[
-B_n\ \ge\ \Bigl|q_{n+1}\bigl(x_1+\tfrac h2\bigr)\Bigr|\approx\Bigl(\frac2e\Bigr)^{n+1}\frac{e}{\sqrt2\,n}.
-\]
-Vì $2/e\approx0{,}74<1$ nên $B_n$ giảm theo cấp số nhân, nhưng công bội chỉ khoảng 0,74. Giá trị lớn nhất thật của $|q_{n+1}|$ nằm sát biên hơn một chút và cao hơn giá trị tại $x_1+h/2$ khoảng 1,1 đến 1,5 lần (Bảng~\ref{tab:runge-tang}), cùng một bậc độ lớn.
-
-\textbf{Thừa số hàm $A_n$ tăng nhanh hơn.} Hàm Runge có hai cực điểm phức $x=\pm i/5$, cách đoạn $[-1,1]$ chỉ $1/5$. Viết $f(x)=\operatorname{Re}\dfrac{1}{1+5ix}$ rồi đạo hàm $k$ lần:
-\[
-|f^{(k)}(x)|\le\frac{k!\,5^k}{(1+25x^2)^{(k+1)/2}},
-\]
-dấu bằng xảy ra tại $x=0$ khi $k$ chẵn (khớp với $|f^{(2m)}(0)|=(2m)!\,5^{2m}$ ở mục~\ref{sec:runge}). Do đó $A_n\le5^{n+1}$, bằng đúng $5^{n+1}$ khi $n+1$ chẵn và rất gần $5^{n+1}$ khi $n+1$ lẻ: thừa số này tăng với công bội 5.
-
-\textbf{Ghép hai thừa số.} $(n+1)!$ ở mẫu số của $A_n$ triệt tiêu với $(n+1)!$ trong $f^{(n+1)}$, còn lại
-\[
-A_nB_n\approx5^{n+1}\Bigl(\frac2e\Bigr)^{n+1}\frac{e}{\sqrt2\,n}=\Bigl(\frac{10}{e}\Bigr)^{n+1}\frac{e}{\sqrt2\,n},\qquad\frac{10}{e}\approx3{,}68>1.
-\]
-Cận sai số tăng theo cấp số nhân: thừa số nút giảm với công bội $0{,}74$ không bù được thừa số hàm tăng với công bội 5.
-
-\begin{table}[H]
-\centering\small
-\caption{Hàm Runge trên $[-1,1]$: hai thừa số của cận sai số và sai số lớn nhất thật. Cột Stirling là $(2/e)^{n+1}e/(\sqrt2\,n)$; $A_n$ tính đúng từ công thức đạo hàm ở trên.}\label{tab:runge-tang}
-\begin{tabular}{rcccccc}
-\toprule
-& \multicolumn{4}{c}{Nút cách đều} & \multicolumn{2}{c}{Nút Chebyshev}\\
-\cmidrule(lr){2-5}\cmidrule(lr){6-7}
-Số nút & $B_n$ đo & Stirling & Cận $A_nB_n$ & Sai số thật & Cận $A_n2^{-n}$ & Sai số thật\\
-\midrule
-5 & $1{,}1\cdot10^{-1}$ & $1{,}0\cdot10^{-1}$ & $3{,}0\cdot10^{2}$ & 0,44 & $1{,}6\cdot10^{2}$ & 0,40\\
-13 & $4{,}0\cdot10^{-3}$ & $3{,}0\cdot10^{-3}$ & $4{,}5\cdot10^{6}$ & 3,66 & $2{,}7\cdot10^{5}$ & 0,069\\
-21 & $2{,}3\cdot10^{-4}$ & $1{,}5\cdot10^{-4}$ & $1{,}1\cdot10^{11}$ & 59,8 & $4{,}3\cdot10^{8}$ & 0,015\\
-\bottomrule
-\end{tabular}
-\end{table}
-Với 5, 13 và 21 nút, $A_n$ lần lượt bằng $2{,}6\cdot10^3$, $1{,}1\cdot10^9$ và $4{,}5\cdot10^{14}$.
-
-\textbf{Đọc kết quả cho đúng.} Đây chỉ là \emph{cận trên}. Nó cho biết Định lý~\ref{dl:52} \emph{không bảo đảm} đa thức nội suy hội tụ, nhưng tự nó không chứng minh sai số thật tăng. Sai số thật tăng (0,44; 3,66; 59,8) là điều thí nghiệm của nhóm cho thấy (Hình~\ref{fig:t4t5}). Bằng chứng rõ nhất là cột Chebyshev: với nút Chebyshev, $B_n=2^{-n}$ (Định lý~\ref{dl:minimax}) nên cận vẫn là $A_n2^{-n}\approx5\cdot(5/2)^{n}$ và vẫn tăng, trong khi sai số thật giảm (0,40; 0,069; 0,015). Muốn chứng minh nút Chebyshev hội tụ với hàm Runge thì cần công cụ khác (giải tích phức, dựa vào khoảng cách từ cực điểm $\pm i/5$ tới đoạn), nằm ngoài phạm vi báo cáo.
-
 \subsection{Sai số của nội suy từng khúc}
 \begin{dl}[Holmes, Định lý 5.4]\label{dl:54}
 Nếu $f\in C^2[a,b]$ thì nội suy tuyến tính từng khúc thoả $\norm{f-g}\le\dfrac{h^2}{8}\norm{f''}$.
