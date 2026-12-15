@@ -141,8 +141,8 @@ T tuyến tính từng khúc, và mọi mép tầng (11, 20, 32, 47, 51, 71 km) 
 **40. ★ Nếu phải chọn một phương pháp cho bài toán thật, nhóm chọn gì?**
 Được chọn nút và hàm trơn: Chebyshev + barycentric. Dữ liệu cho sẵn trên lưới: spline bậc ba (kẹp hoặc not-a-knot). Dữ liệu có chỗ gãy: đặt nút tại chỗ gãy, nội suy từng đoạn. Không bao giờ dùng đa thức bậc cao với nút cách đều.
 
-**41. Sách in 1397 nút cho bảng tra tuyến tính, nhóm ra 224. Ai đúng?**
-Tính lại: h²/8·(2π)² ≤ 10⁻⁴ cho n ≥ 1 + π/(√2·10⁻²) ≈ 223,1, tức 224 nút. Thực nghiệm cũng đo được 224. Số 1397 trong sách là sai.
+**41. Bảng tra tuyến tính cho cos(2πx) cần bao nhiêu nút để sai số dưới 10⁻⁴?**
+Dùng chặn h²/8·‖f''‖ (Holmes, Định lý 5.4): h²/8·(2π)² ≤ 10⁻⁴ cho n ≥ 1 + π/(√2·10⁻²) ≈ 223,1, tức 224 nút. Thực nghiệm cũng đo được 224, vì chặn h²/8 đạt được (chặt).
 
 **42. Hướng phát triển?**
-Nội suy giữ tính đơn điệu (PCHIP, Akima) để không vọt lố. Với dữ liệu có nhiễu thì chuyển sang hồi quy.
+Nội suy giữ tính đơn điệu, để hàm nội suy không vọt lố khi dữ liệu tăng hoặc giảm đều. Với dữ liệu có nhiễu thì chuyển sang hồi quy.
