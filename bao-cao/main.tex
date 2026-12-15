@@ -173,20 +173,18 @@ Trên mỗi đoạn $[x_i,x_{i+1}]$, $g$ là đa thức nội suy bậc 1 qua 2 
 Điểm mấu chốt: tăng số nút \emph{không} làm tăng bậc đa thức trên mỗi khúc, nên đạo hàm trong chặn luôn là $f''$, không phình to như ở hiện tượng Runge. Sai số luôn hội tụ, với \textbf{bậc 2}: giảm $h$ đi 2 lần thì sai số giảm 4 lần.
 
 \begin{dl}[Holmes, Định lý 5.5, spline kẹp]
-Nếu $f\in C^4[a,b]$ thì $\norm{f-s}\le\dfrac{5}{384}h^4\norm{f^{(4)}}$, và còn có $\norm{f'-s'}\le\frac1{24}h^3\norm{f^{(4)}}$, $\norm{f''-s''}\le\frac38h^2\norm{f^{(4)}}$~\cite{hall}.
+Nếu $f\in C^4[a,b]$ thì $\norm{f-s}\le\dfrac{5}{384}h^4\norm{f^{(4)}}$.
 \end{dl}
+Đây là \textbf{bậc 4}: giảm $h$ đi 2 lần thì sai số giảm $2^4=16$ lần.
 
 \begin{dl}[Holmes, Định lý 5.6, spline tự nhiên]
 Nếu $f\in C^4[a,b]$ thì sai số của spline tự nhiên là $\Oh(h^2)$ trên toàn đoạn, nhưng là $\Oh(h^4)$ ở phần bên trong, cách xa hai đầu mút.
 \end{dl}
-Lý do: điều kiện $s''=0$ ở hai đầu nói chung là \emph{sai} (ví dụ $f=\cos 2\pi x$ có $f''(0)=-4\pi^2\ne0$). Sai lệch này chỉ ảnh hưởng tới vài khúc sát biên, nhưng sai số \emph{lớn nhất} lại nằm đúng ở đó, nên bậc hội tụ đo trên cả đoạn tụt từ 4 xuống 2. Thí nghiệm T7 (Hình~\ref{fig:t6t7}) cho thấy trực tiếp điều này. Phụ lục B dựng lại spline bậc ba từ ví dụ ba điểm tính tay, giải thích hệ phương trình cho $M_i$ và vì sao hằng số là $5/384$.
+Lý do: điều kiện $s''=0$ ở hai đầu nói chung là \emph{sai} (ví dụ $f=\cos 2\pi x$ có $f''(0)=-4\pi^2\ne0$). Sai lệch này chỉ ảnh hưởng tới vài khúc sát biên, nhưng sai số \emph{lớn nhất} lại nằm đúng ở đó, nên bậc hội tụ đo trên cả đoạn tụt từ 4 xuống 2. Thí nghiệm T7 (Hình~\ref{fig:t6t7}) cho thấy trực tiếp điều này. Phụ lục B dựng lại spline bậc ba từ ví dụ ba điểm tính tay, giải thích hệ phương trình cho $M_i$ và vì sao spline kẹp đạt bậc 4.
 
 \begin{dl}[Holmes, Định lý 5.1, spline tự nhiên ít cong nhất]\label{dl:51}
 Trong mọi hàm $g\in C^2[a,b]$ đi qua các điểm dữ liệu, spline bậc ba tự nhiên $s$ là hàm có $\displaystyle\int_a^b (g'')^2\,dx$ nhỏ nhất.
 \end{dl}
-\begin{proof}
-Đặt $e=g-s$, khi đó $e(x_i)=0$ tại mọi nút và $\int_a^b(g'')^2=\int_a^b(s'')^2+2\int_a^b s''e''+\int_a^b(e'')^2$. Tích phân từng phần: $\int_a^b s''e''=\bigl[s''e'\bigr]_a^b-\int_a^b s'''e'$. Số hạng đầu bằng 0 vì $s''(a)=s''(b)=0$. Trên mỗi khúc $[x_i,x_{i+1}]$, $s$ là đa thức bậc ba nên $s'''$ là hằng số $c_i$, do đó $\int_a^b s'''e'=\sum_i c_i\bigl(e(x_{i+1})-e(x_i)\bigr)=0$. Vậy $\int_a^b(g'')^2=\int_a^b(s'')^2+\int_a^b(e'')^2\ge\int_a^b(s'')^2$.
-\end{proof}
 Khi độ dốc $g'$ nhỏ, $g''$ xấp xỉ độ cong, nên spline tự nhiên là đường ``ít cong'' nhất qua các điểm. Tên spline lấy từ thanh gỗ dẻo mà thợ đóng tàu uốn qua các chốt: thanh tự nằm ở dạng có năng lượng uốn nhỏ nhất. Cần phân biệt: đây là tính chất về \emph{độ trơn}, không phải về sai số. Nó không làm spline tự nhiên chính xác hơn spline kẹp; theo Định lý 5.6, spline tự nhiên vẫn chỉ đạt bậc 2 trên cả đoạn.
 
 \subsection{Nút Chebyshev}\label{sec:cheb}
@@ -268,7 +266,7 @@ Hình~\ref{fig:t9} kiểm chứng điều này bằng số: với nút Chebyshev
 
 Phụ lục A ở cuối báo cáo giải thích lại các bước trên, bắt đầu từ ví dụ ba nút tính được bằng tay.
 
-\textbf{Ý nghĩa hình học}: chia nửa đường tròn trên $[a,b]$ thành các góc bằng nhau rồi chiếu xuống trục hoành; các nút dày ở hai đầu, đúng chỗ $|q_{n+1}|$ của nút cách đều bị phình to. Với hàm \emph{giải tích} trên $[a,b]$ (như $\cos x$, $e^x$, cả hàm Runge), sai số giảm \textbf{theo hàm mũ}, nhanh hơn mọi $h^p$; với $\cos x$ hay $e^x$ thấy ngay từ $(n+1)!$ ở mẫu số. Nếu $f$ chỉ khả vi $k$ lần thì sai số chỉ giảm cỡ $n^{-k}$.
+\textbf{Ý nghĩa hình học}: chia nửa đường tròn trên $[a,b]$ thành các góc bằng nhau rồi chiếu xuống trục hoành; các nút dày ở hai đầu, đúng chỗ $|q_{n+1}|$ của nút cách đều bị phình to. Với hàm \emph{giải tích} trên $[a,b]$, tức hàm bằng tổng chuỗi Taylor của nó quanh mỗi điểm (như $\cos x$, $e^x$, cả hàm Runge), sai số giảm \textbf{theo hàm mũ}: mỗi lần thêm một nút, sai số giảm gần như nhân với một số cố định nhỏ hơn 1. Với $\cos x$ hay $e^x$ thấy ngay từ $(n+1)!$ ở mẫu số.
 
 \subsection{Thuật toán barycentric}\label{sec:bary}
 Tính trực tiếp công thức~\eqref{eq:lagrange} tại một điểm $x$ cần $n+1$ đa thức $\ell_i$, mỗi cái là tích $n$ thừa số: chi phí $\Oh(n^2)$ \emph{cho mỗi điểm}. Với bảng tra phải tính hàng triệu điểm thì quá chậm. Dạng barycentric~\cite{berrut} giảm chi phí này xuống $\Oh(n)$.
@@ -315,7 +313,7 @@ Tính 1 điểm & $\Oh(n)$ (barycentric) & $\Oh(\log n)$\\
 \end{table}
 \begin{itemize}[leftmargin=*]
 \item \textbf{Hàm trơn, đạo hàm cấp cao không quá lớn}: Chebyshev thắng. Với $\cos(2\pi x)$, để sai số dưới $10^{-4}$ Chebyshev cần 9 nút, spline kẹp 16 nút, tuyến tính từng khúc 224 nút (Bảng~\ref{tab:t3}).
-\item \textbf{Hàm có đạo hàm cấp cao rất lớn}: khi ít nút, spline tốt hơn. Đo bằng sai số $E$, Chebyshev chỉ vượt spline từ khoảng 60 nút với hàm Runge và khoảng 350--400 nút với $\tanh(100x-30)$ (Hình~\ref{fig:t4t5}).
+\item \textbf{Hàm có đạo hàm cấp cao rất lớn}: khi ít nút, spline tốt hơn. Đo bằng sai số $E=\int_a^b|f-g|\,dx$ (diện tích giữa đồ thị $f$ và $g$), Chebyshev chỉ vượt spline từ khoảng 60 nút với hàm Runge và khoảng 350--400 nút với $\tanh(100x-30)$ (Hình~\ref{fig:t4t5}).
 \item \textbf{Hàm không đủ trơn}: với $|x|$ hay mật độ khí quyển trên cả dải 0--80 km, không phương pháp nào đạt bậc của lý thuyết (Hình~\ref{fig:t6t7}, Bảng~\ref{tab:t10b}). Cách sửa là đặt nút đúng chỗ gãy rồi nội suy riêng từng đoạn trơn.
 \end{itemize}
 Tóm lại: được chọn nút và $f$ giải tích thì dùng Chebyshev; dữ liệu cho sẵn, hoặc $f$ chỉ trơn từng khúc, thì dùng spline bậc ba (hoặc nội suy tuyến tính nếu dữ liệu có nhiều chỗ gãy).
@@ -352,22 +350,8 @@ Spline kẹp & $\frac5{384}h^4\norm{f^{(4)}}$ & 4 & $\Oh(n)$ & $\Oh(\log n)$\\
 \subsection{Dữ liệu}
 \textbf{Hàm thử} (theo sách~\cite{holmes}): $\cos(2\pi x)$ trên $[0,1]$ (hàm trơn, dùng để đo bậc hội tụ); hàm Runge $1/(1+25x^2)$ và $\tanh(100x-30)$ (đạo hàm cấp cao rất lớn); $|x|$ (không có đạo hàm tại 0).
 
-\textbf{Dữ liệu thật: Khí quyển chuẩn Hoa Kỳ 1976}~\cite{ussa} (U.S. Standard Atmosphere, 1976; tài liệu NOAA-S/T 76-1562, NASA-TM-X-74335). Đây là bảng chính thức cho nhiệt độ $T$, áp suất $P$ và mật độ $\rho$ của không khí theo độ cao. Bảng được \emph{tính từ một mô hình}: khí quyển chia thành 7 tầng theo độ cao địa thế vị $H$ (mép tầng tại 11, 20, 32, 47, 51, 71 km); trong mỗi tầng $T$ tuyến tính theo $H$, áp suất suy ra từ phương trình thuỷ tĩnh $dP/dH=-\rho g_0$, và $\rho=PM_0/(R^*T)$ (với $g_0=9{,}80665$ m/s², $R^*=8{,}31432$ J/(mol·K), $M_0=0{,}0289644$ kg/mol). Nhóm cài lại mô hình trong \texttt{khi\_quyen.py} và đối chiếu với các giá trị in trong bảng:
-\begin{table}[H]
-\centering\small
-\begin{tabular}{rrrr}
-\toprule
-$H$ (km) & $P$ tính được (Pa) & $P$ trong bảng (Pa) & Lệch tương đối\\
-\midrule
-11 & 22\,632,06 & 22\,632,1 & $1{,}6\cdot10^{-6}$\\
-20 & 5\,474,889 & 5\,474,89 & $2{,}4\cdot10^{-7}$\\
-32 & 868,0187 & 868,019 & $3{,}6\cdot10^{-7}$\\
-47 & 110,9063 & 110,906 & $2{,}8\cdot10^{-6}$\\
-71 & 3,95642 & 3,95642 & $1{,}1\cdot10^{-7}$\\
-\bottomrule
-\end{tabular}
-\caption{Mô hình của nhóm khớp bảng chuẩn đến số chữ số được in.}\label{tab:ussa}
-\end{table}
+\textbf{Dữ liệu thật: Khí quyển chuẩn Hoa Kỳ 1976}~\cite{ussa} (U.S. Standard Atmosphere, 1976; tài liệu NOAA-S/T 76-1562, NASA-TM-X-74335). Đây là bảng chính thức cho nhiệt độ $T$, áp suất $P$ và mật độ $\rho$ của không khí theo độ cao $H$, được \emph{tính từ một mô hình}: khí quyển chia thành 7 tầng (mép tầng tại 11, 20, 32, 47, 51, 71 km), trong mỗi tầng $T$ thay đổi tuyến tính theo $H$. Nhóm cài lại mô hình này trong \texttt{khi\_quyen.py}, và giá trị tính được khớp với bảng đến mọi chữ số được in.
+
 Vì có mô hình, ta biết giá trị đúng tại \emph{mọi} độ cao, nên đo được sai số thật của từng cách nội suy. Điều này không làm được với dữ liệu đo có nhiễu.
 
 Một đặc điểm quan trọng: tại mép mỗi tầng, $T$ đổi độ dốc (bị ``gãy''), nên $dT/dH$ nhảy, kéo theo $d\rho/dH$ cũng nhảy. Trên cả dải 0–80 km, $\rho$ chỉ liên tục chứ \emph{không} thuộc $C^2$; còn trong từng tầng, $\rho$ là hàm giải tích (trơn mọi cấp).
@@ -392,11 +376,11 @@ Spline kẹp & 23 & 16\\
 Chebyshev & 10 & 9\\
 \bottomrule
 \end{tabular}
-\caption{T3. Sách in 1397 cho dòng đầu; tính lại $n\ge1+\pi/(\sqrt2\cdot10^{-2})\approx223{,}1$ cho 224, khớp thực nghiệm.}\label{tab:t3}
+\caption{T3. Dòng đầu tính từ Định lý~\ref{dl:54}: $n\ge1+\pi/(\sqrt2\cdot10^{-2})\approx223{,}1$, tức 224 nút, khớp thực nghiệm.}\label{tab:t3}
 \end{table}
 Chặn của Định lý~\ref{dl:54} là chặt (đạt được), nên số đo trùng lý thuyết. Hai chặn còn lại chỉ là điều kiện đủ nên thực tế cần ít nút hơn.
 
-\textbf{Hiện tượng Runge (T4, T5).} Với 13 nút, đa thức trên nút cách đều có sai số 3,66; đổi sang nút Chebyshev (vẫn 13 nút) còn 0,069. Khi so Chebyshev với spline bằng đại lượng $E$: với ít nút thì spline tốt hơn, nhưng Chebyshev vượt lên ở khoảng 60 nút với hàm Runge, và phải tới khoảng 350–400 nút với $\tanh(100x-30)$, vì hàm này có đoạn dốc đứng làm đạo hàm cấp cao rất lớn.
+\textbf{Hiện tượng Runge (T4, T5).} Với 13 nút, đa thức trên nút cách đều có sai số 3,66; đổi sang nút Chebyshev (vẫn 13 nút) còn 0,069. Khi so Chebyshev với spline bằng đại lượng $E=\int_a^b|f-g|\,dx$: với ít nút thì spline tốt hơn, nhưng Chebyshev vượt lên ở khoảng 60 nút với hàm Runge, và phải tới khoảng 350–400 nút với $\tanh(100x-30)$, vì hàm này có đoạn dốc đứng làm đạo hàm cấp cao rất lớn.
 
 \begin{figure}[H]
 \centering
@@ -649,19 +633,7 @@ Số nút & $h$ & Cả đoạn & Giữa đoạn & Kẹp & Not-a-knot & $\frac5{3
 \end{table}
 Sai số thật của spline kẹp luôn bằng khoảng 0,2 lần cận lý thuyết, nên cận đúng và không quá thô. Not-a-knot cũng bậc 4 nhưng hằng số lớn hơn khoảng 10 lần, vì nó phải tự đoán độ dốc ở hai đầu.
 
-\textbf{Bước 7. Vì sao spline kẹp đạt $h^4$, và hằng số $5/384$ từ đâu ra.} Một đa thức bậc ba trên một khúc được xác định bởi 4 số: giá trị và độ dốc ở hai đầu. Gọi $m_i=s'(x_i)$ là độ dốc của spline tại nút. Tách sai số trên mỗi khúc làm hai phần:
-\begin{enumerate}[leftmargin=*]
-\item \emph{Nếu độ dốc đúng}, $m_i=f'(x_i)$, thì khúc đó là nội suy Hermite bậc ba (Holmes mục 5.5.6). Dạng mở rộng của Định lý 5.2 cho nút lặp (mỗi đầu mút đếm hai lần) cho
-\(
-|f-H|\le\frac{\norm{f^{(4)}}}{4!}\max\,(x-x_i)^2(x-x_{i+1})^2=\frac{\norm{f^{(4)}}}{24}\cdot\frac{h^4}{16}=\frac{h^4}{384}\norm{f^{(4)}}.
-\)
-\item \emph{Độ dốc bị lệch} $e_i=m_i-f'(x_i)$. Phần chênh $s-H$ là đa thức bậc ba bằng 0 ở hai đầu và có độ dốc $e_i$, $e_{i+1}$; viết $t=(x-x_i)/h$ thì nó bằng $h\bigl[e_i\,t(1-t)^2-e_{i+1}\,t^2(1-t)\bigr]$, nên không vượt quá $h\max|e|\cdot t(1-t)\le\frac h4\max|e|$.
-\end{enumerate}
-Còn lại là ước lượng $e_i$. Các độ dốc của spline thoả một hệ giống hệ của $M_i$ ở Bước 4: $m_{i-1}+4m_i+m_{i+1}=\frac3h(y_{i+1}-y_{i-1})$, với $m_0=f'(a)$, $m_n=f'(b)$ đã biết. Thay $f'$ vào vế trái, phần dư $r_i$ bằng 0 với mọi đa thức bậc $\le4$, và khai triển Taylor (phần dư dạng tích phân) cho $|r_i|\le\frac{h^3}{12}\norm{f^{(4)}}$. Sai lệch $e_i$ thoả $e_{i-1}+4e_i+e_{i+1}=-r_i$; tại chỗ $|e_i|$ lớn nhất ta có $4|e_i|-2|e_i|\le|r_i|$, nên $|e_i|\le\frac{h^3}{24}\norm{f^{(4)}}$. Cộng hai phần:
-\[
-\norm{f-s}\le\frac{h^4}{384}\norm{f^{(4)}}+\frac h4\cdot\frac{h^3}{24}\norm{f^{(4)}}=\Bigl(\frac1{384}+\frac4{384}\Bigr)h^4\norm{f^{(4)}}=\frac{5}{384}h^4\norm{f^{(4)}},
-\]
-đúng hằng số của Định lý 5.5. Như vậy bậc 4 đến từ chỗ: trên mỗi khúc, đa thức bậc ba ``đúng'' sai cỡ $h^4$, và độ dốc spline tự tìm chỉ lệch cỡ $h^3$, nhân với độ dài khúc $h$ lại thành $h^4$.
+\textbf{Bước 7. Vì sao spline kẹp đạt $h^4$.} Trên mỗi khúc, đa thức bậc ba được xác định bởi giá trị và độ dốc ở hai đầu. Giá trị thì spline lấy đúng $f(x_i)$; độ dốc $s'(x_i)$ thì spline tự tìm từ hệ phương trình, và chỉ lệch khỏi $f'(x_i)$ cỡ $h^3$, nhân với độ dài khúc $h$ thành sai số cỡ $h^4$. Vì vậy sai số của spline kẹp cỡ $h^4$, đúng như Bảng~\ref{tab:plb-sai}: số khúc gấp đôi thì sai số giảm 16 lần.
 
 \textbf{Bước 8. Vì sao spline tự nhiên tụt về $h^2$.} Với $\cos2\pi x$, độ cong thật ở đầu mút là $f''(0)=-4\pi^2\approx-39{,}5$, nhưng spline tự nhiên ép $M_0=0$: lệch $39{,}5$, và con số này \emph{không nhỏ đi} khi $h$ giảm. Sai lệch lan vào trong qua hệ ba đường chéo, nhưng tắt rất nhanh. Với 21 nút, $M_i-f''(x_i)$ tại bốn nút đầu là
 \[
@@ -672,7 +644,7 @@ mỗi bước vào trong nhỏ đi khoảng 4 lần và đổi dấu. Lý do: xa
 \textbf{Bước 9. Khi giả thiết $f\in C^4$ không đúng.} Mọi ước lượng trên đều cần $f^{(4)}$ bị chặn. Với $|x|$ (T6) hay mật độ không khí gãy ở mép tầng (T10b), spline chỉ còn bậc khoảng 1 và không hơn đường gấp khúc. Cách sửa là đặt nút đúng tại chỗ gãy và dựng spline riêng cho từng khúc trơn: sai số khí quyển giảm khoảng 5000 lần và lại có bậc 4.
 
 \begin{ytuong}
-Tóm tắt để trả lời vấn đáp: Spline bậc ba có $4n$ ẩn; đi qua dữ liệu cho $2n$ phương trình (nút trong dùng hai lần), nối trơn $s'$, $s''$ cho $2(n-1)$, còn thiếu 2 nên cần điều kiện biên. Chọn ẩn là độ cong $M_i$ thì mỗi nút trong cho một phương trình $M_{i-1}+4M_i+M_{i+1}=\frac6{h^2}(y_{i-1}-2y_i+y_{i+1})$, hệ ba đường chéo giải trong $\Oh(n)$; ví dụ $(0,0),(1,1),(2,0)$ cho $M_1=-3$. Spline kẹp có sai số $\frac5{384}h^4\norm{f^{(4)}}$: $\frac1{384}$ do nội suy Hermite trên từng khúc, $\frac4{384}$ do độ dốc tại nút lệch cỡ $h^3$. Spline tự nhiên ép $s''=0$ ở biên, lệch $39{,}5$ với $\cos2\pi x$, nên sát biên chỉ còn bậc 2 (gấp khoảng 190 lần giữa đoạn), còn bên trong vẫn bậc 4.
+Tóm tắt để trả lời vấn đáp: Spline bậc ba có $4n$ ẩn; đi qua dữ liệu cho $2n$ phương trình (nút trong dùng hai lần), nối trơn $s'$, $s''$ cho $2(n-1)$, còn thiếu 2 nên cần điều kiện biên. Chọn ẩn là độ cong $M_i$ thì mỗi nút trong cho một phương trình $M_{i-1}+4M_i+M_{i+1}=\frac6{h^2}(y_{i-1}-2y_i+y_{i+1})$, hệ ba đường chéo giải trong $\Oh(n)$; ví dụ $(0,0),(1,1),(2,0)$ cho $M_1=-3$. Spline kẹp có sai số $\frac5{384}h^4\norm{f^{(4)}}$, tức bậc 4: độ dốc spline tự tìm tại nút chỉ lệch cỡ $h^3$, nhân với độ dài khúc $h$ thành $h^4$. Spline tự nhiên ép $s''=0$ ở biên, lệch $39{,}5$ với $\cos2\pi x$, nên sát biên chỉ còn bậc 2 (gấp khoảng 190 lần giữa đoạn), còn bên trong vẫn bậc 4.
 \end{ytuong}
 
 %==================== TLTK ====================
@@ -684,7 +656,6 @@ Tóm tắt để trả lời vấn đáp: Spline bậc ba có $4n$ ẩn; đi qua
 \bibitem{schoenberg} I.~J. Schoenberg, Contributions to the problem of approximation of equidistant data by analytic functions, \emph{Quarterly of Applied Mathematics}, 4(1):45--99, 1946.
 \bibitem{berrut} J.-P. Berrut, L.~N. Trefethen, Barycentric Lagrange interpolation, \emph{SIAM Review}, 46(3):501--517, 2004.
 \bibitem{atap} L.~N. Trefethen, \emph{Approximation Theory and Approximation Practice}, SIAM, 2012.
-\bibitem{hall} C.~A. Hall, W.~W. Meyer, Optimal error bounds for cubic spline interpolation, \emph{Journal of Approximation Theory}, 16(2):105--122, 1976.
 \bibitem{hagan} P.~S. Hagan, G.~West, Interpolation methods for curve construction, \emph{Applied Mathematical Finance}, 13(2):89--129, 2006.
 \bibitem{ussa} NOAA, NASA, USAF, \emph{U.S. Standard Atmosphere, 1976}, NOAA-S/T 76-1562, NASA-TM-X-74335, U.S. Government Printing Office, Washington D.C., 1976.
 \bibitem{scipy} P.~Virtanen và cộng sự, SciPy 1.0: fundamental algorithms for scientific computing in Python, \emph{Nature Methods}, 17:261--272, 2020.
