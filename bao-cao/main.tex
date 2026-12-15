@@ -181,6 +181,14 @@ Nếu $f\in C^4[a,b]$ thì sai số của spline tự nhiên là $\Oh(h^2)$ trê
 \end{dl}
 Lý do: điều kiện $s''=0$ ở hai đầu nói chung là \emph{sai} (ví dụ $f=\cos 2\pi x$ có $f''(0)=-4\pi^2\ne0$). Sai lệch này chỉ ảnh hưởng tới vài khúc sát biên, nhưng sai số \emph{lớn nhất} lại nằm đúng ở đó, nên bậc hội tụ đo trên cả đoạn tụt từ 4 xuống 2. Thí nghiệm T7 (Hình~\ref{fig:t6t7}) cho thấy trực tiếp điều này. Phụ lục B dựng lại spline bậc ba từ ví dụ ba điểm tính tay, giải thích hệ phương trình cho $M_i$ và vì sao hằng số là $5/384$.
 
+\begin{dl}[Holmes, Định lý 5.1, spline tự nhiên ít cong nhất]\label{dl:51}
+Trong mọi hàm $g\in C^2[a,b]$ đi qua các điểm dữ liệu, spline bậc ba tự nhiên $s$ là hàm có $\displaystyle\int_a^b (g'')^2\,dx$ nhỏ nhất.
+\end{dl}
+\begin{proof}
+Đặt $e=g-s$, khi đó $e(x_i)=0$ tại mọi nút và $\int_a^b(g'')^2=\int_a^b(s'')^2+2\int_a^b s''e''+\int_a^b(e'')^2$. Tích phân từng phần: $\int_a^b s''e''=\bigl[s''e'\bigr]_a^b-\int_a^b s'''e'$. Số hạng đầu bằng 0 vì $s''(a)=s''(b)=0$. Trên mỗi khúc $[x_i,x_{i+1}]$, $s$ là đa thức bậc ba nên $s'''$ là hằng số $c_i$, do đó $\int_a^b s'''e'=\sum_i c_i\bigl(e(x_{i+1})-e(x_i)\bigr)=0$. Vậy $\int_a^b(g'')^2=\int_a^b(s'')^2+\int_a^b(e'')^2\ge\int_a^b(s'')^2$.
+\end{proof}
+Khi độ dốc $g'$ nhỏ, $g''$ xấp xỉ độ cong, nên spline tự nhiên là đường ``ít cong'' nhất qua các điểm. Tên spline lấy từ thanh gỗ dẻo mà thợ đóng tàu uốn qua các chốt: thanh tự nằm ở dạng có năng lượng uốn nhỏ nhất. Cần phân biệt: đây là tính chất về \emph{độ trơn}, không phải về sai số. Nó không làm spline tự nhiên chính xác hơn spline kẹp; theo Định lý 5.6, spline tự nhiên vẫn chỉ đạt bậc 2 trên cả đoạn.
+
 \subsection{Nút Chebyshev}\label{sec:cheb}
 Hướng thứ hai: vẫn dùng một đa thức bậc $n$, nhưng chọn nút để $\norm{q_{n+1}}$ nhỏ nhất. Xét trước đoạn $[-1,1]$.
 
@@ -246,6 +254,42 @@ Hai lưu ý khi cài đặt (tệp \texttt{loi.py}): khi $n$ lớn, tích trong 
 
 \subsection{Đo bậc hội tụ bằng thực nghiệm}
 Nếu sai số $e(h)\approx C\,h^p$ thì $\log e\approx\log C+p\log h$: trên đồ thị log–log, sai số là một \textbf{đường thẳng có độ dốc $p$}. Nhóm đo $e$ với nhiều giá trị $h$ rồi lấy $p$ là hệ số góc của đường thẳng bình phương tối thiểu đi qua các điểm $(\log h,\log e)$. Nếu sai số giảm theo hàm mũ thì đồ thị log–log cong xuống, không thẳng.
+
+\subsection{Chebyshev hay spline?}\label{sec:sosanh}
+Hai cách làm nhỏ sai số ở trên (chia nhỏ đoạn, hoặc chọn nút) dẫn tới hai lựa chọn thực tế, là nội dung mục 5.5.5 của sách~\cite{holmes}. Bảng~\ref{tab:sosanh} tóm tắt khác biệt; số liệu minh hoạ lấy từ Phần~\ref{sec:thucnghiem}.
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{p{3.3cm}p{5.0cm}p{5.0cm}}
+\toprule
+& Đa thức tại nút Chebyshev & Spline bậc ba\\
+\midrule
+Nút & Phải được chọn nút theo~\eqref{eq:nutcheb} & Dùng được dữ liệu có sẵn, kể cả lưới cách đều\\
+Giả thiết để đạt tốc độ tốt & $f$ giải tích trên $[a,b]$ & $f\in C^4[a,b]$\\
+Tốc độ hội tụ & Hàm mũ theo số nút & Bậc 4 (kẹp), bậc 2 (tự nhiên)\\
+Một chỗ gãy của $f$ & Một đa thức cho cả đoạn nên ảnh hưởng toàn đoạn & Sai số dồn quanh chỗ gãy (Hình~\ref{fig:t10b})\\
+Tính 1 điểm & $\Oh(n)$ (barycentric) & $\Oh(\log n)$\\
+\bottomrule
+\end{tabular}
+\caption{So sánh đa thức nội suy tại nút Chebyshev và spline bậc ba.}\label{tab:sosanh}
+\end{table}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Hàm trơn, đạo hàm cấp cao không quá lớn}: Chebyshev thắng. Với $\cos(2\pi x)$, để sai số dưới $10^{-4}$ Chebyshev cần 9 nút, spline kẹp 16 nút, tuyến tính từng khúc 224 nút (Bảng~\ref{tab:t3}).
+\item \textbf{Hàm có đạo hàm cấp cao rất lớn}: khi ít nút, spline tốt hơn. Đo bằng sai số $E$, Chebyshev chỉ vượt spline từ khoảng 60 nút với hàm Runge và khoảng 350--400 nút với $\tanh(100x-30)$ (Hình~\ref{fig:t4t5}).
+\item \textbf{Hàm không đủ trơn}: với $|x|$ hay mật độ khí quyển trên cả dải 0--80 km, không phương pháp nào đạt bậc của lý thuyết (Hình~\ref{fig:t6t7}, Bảng~\ref{tab:t10b}). Cách sửa là đặt nút đúng chỗ gãy rồi nội suy riêng từng đoạn trơn.
+\end{itemize}
+Tóm lại: được chọn nút và $f$ giải tích thì dùng Chebyshev; dữ liệu cho sẵn, hoặc $f$ chỉ trơn từng khúc, thì dùng spline bậc ba (hoặc nội suy tuyến tính nếu dữ liệu có nhiều chỗ gãy).
+
+\subsection{Các ý tưởng khác}\label{sec:ytuongkhac}
+Mục 5.5.6 của sách~\cite{holmes} điểm qua một số hướng ngoài ba phương pháp chính. Báo cáo nêu hai hướng hay gặp nhất.
+
+\textbf{Nội suy Hermite bậc ba từng khúc.} Nếu biết cả giá trị $f(x_i)$ lẫn đạo hàm $f'(x_i)$ tại mọi nút, trên mỗi khúc $[x_i,x_{i+1}]$ lấy đa thức bậc ba $H$ khớp $f$ và $f'$ ở hai đầu (4 điều kiện, 4 hệ số). Không cần giải hệ phương trình nào, mỗi khúc dựng độc lập. Dạng mở rộng của Định lý~\ref{dl:52} cho nút lặp cho
+\[
+\norm{f-H}\le\frac{h^4}{384}\norm{f^{(4)}},
+\]
+tức bậc 4 như spline kẹp với hằng số nhỏ hơn ($1/384$ so với $5/384$; xem Phụ lục B, Bước 7). Đổi lại phải biết $f'$ tại mọi nút, và $H''$ nói chung bị nhảy tại nút (chỉ thuộc $C^1$), trong khi spline thuộc $C^2$.
+
+\textbf{Nội suy giữ đơn điệu.} Spline bậc ba có thể ``vọt lố'': dữ liệu tăng nhưng spline giữa hai nút lại giảm hoặc vượt quá giá trị nút. Với dữ liệu phải giữ tính tăng hay tính dương (đường cong lãi suất, hàm phân phối tích luỹ), điều này không chấp nhận được~\cite{hagan}. PCHIP~\cite{fritsch} dùng cùng dạng Hermite bậc ba từng khúc nhưng \emph{tự chọn} độ dốc $m_i$ từ dữ liệu sao cho trên khúc nào dữ liệu đơn điệu thì hàm nội suy cũng đơn điệu. Phương pháp Akima~\cite{akima} chọn độ dốc từ năm điểm lân cận để giảm dao động, nhưng không bảo đảm đơn điệu. Cả hai chỉ thuộc $C^1$, và vì độ dốc được chọn để giữ hình dạng chứ không để khớp $f'$, với hàm trơn chúng đạt bậc thấp hơn spline kẹp. Trong scipy là \texttt{PchipInterpolator} và \texttt{Akima1DInterpolator}~\cite{scipy}.
 
 \subsection{Tổng kết lý thuyết}
 \begin{table}[H]
@@ -615,6 +659,8 @@ Tóm tắt để trả lời vấn đáp: Spline bậc ba có $4n$ ẩn; đi qua
 \bibitem{hagan} P.~S. Hagan, G.~West, Interpolation methods for curve construction, \emph{Applied Mathematical Finance}, 13(2):89--129, 2006.
 \bibitem{ussa} NOAA, NASA, USAF, \emph{U.S. Standard Atmosphere, 1976}, NOAA-S/T 76-1562, NASA-TM-X-74335, U.S. Government Printing Office, Washington D.C., 1976.
 \bibitem{scipy} P.~Virtanen và cộng sự, SciPy 1.0: fundamental algorithms for scientific computing in Python, \emph{Nature Methods}, 17:261--272, 2020.
+\bibitem{fritsch} F.~N. Fritsch, R.~E. Carlson, Monotone piecewise cubic interpolation, \emph{SIAM Journal on Numerical Analysis}, 17(2):238--246, 1980.
+\bibitem{akima} H.~Akima, A new method of interpolation and smooth curve fitting based on local procedures, \emph{Journal of the ACM}, 17(4):589--602, 1970.
 \end{thebibliography}
 
 \end{document}
