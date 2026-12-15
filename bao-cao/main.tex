@@ -170,15 +170,18 @@ Nếu $f\in C^2[a,b]$ thì nội suy tuyến tính từng khúc thoả $\norm{f-
 \begin{proof}
 Trên mỗi đoạn $[x_i,x_{i+1}]$, $g$ là đa thức nội suy bậc 1 qua 2 nút, nên theo Hệ quả 5.3 với $n=1$: $|f-g|\le\frac12\norm{f''}\max|q_2|$. Parabol $q_2(x)=(x-x_i)(x-x_i-h)$ đạt cực trị tại trung điểm, $|q_2|=h^2/4$. Nhân lại được $h^2/8$.
 \end{proof}
+{\small Chứng minh từng bước kèm ví dụ: Phụ lục~C, mục C1.}
 Điểm mấu chốt: tăng số nút \emph{không} làm tăng bậc đa thức trên mỗi khúc, nên đạo hàm trong chặn luôn là $f''$, không phình to như ở hiện tượng Runge. Sai số luôn hội tụ, với \textbf{bậc 2}: giảm $h$ đi 2 lần thì sai số giảm 4 lần.
 
 \begin{dl}[Holmes, Định lý 5.5, spline kẹp]
 Nếu $f\in C^4[a,b]$ thì $\norm{f-s}\le\dfrac{5}{384}h^4\norm{f^{(4)}}$, và còn có $\norm{f'-s'}\le\frac1{24}h^3\norm{f^{(4)}}$, $\norm{f''-s''}\le\frac38h^2\norm{f^{(4)}}$~\cite{hall}.
 \end{dl}
+{\small Chứng minh chi tiết cận $\frac5{384}h^4$: Phụ lục~C, mục C2 và C3.}
 
 \begin{dl}[Holmes, Định lý 5.6, spline tự nhiên]
 Nếu $f\in C^4[a,b]$ thì sai số của spline tự nhiên là $\Oh(h^2)$ trên toàn đoạn, nhưng là $\Oh(h^4)$ ở phần bên trong, cách xa hai đầu mút.
 \end{dl}
+{\small Chứng minh chi tiết: Phụ lục~C, mục C4.}
 Lý do: điều kiện $s''=0$ ở hai đầu nói chung là \emph{sai} (ví dụ $f=\cos 2\pi x$ có $f''(0)=-4\pi^2\ne0$). Sai lệch này chỉ ảnh hưởng tới vài khúc sát biên, nhưng sai số \emph{lớn nhất} lại nằm đúng ở đó, nên bậc hội tụ đo trên cả đoạn tụt từ 4 xuống 2. Thí nghiệm T7 (Hình~\ref{fig:t6t7}) cho thấy trực tiếp điều này. Phụ lục B dựng lại spline bậc ba từ ví dụ ba điểm tính tay, giải thích hệ phương trình cho $M_i$ và vì sao hằng số là $5/384$.
 
 \begin{dl}[Holmes, Định lý 5.1, spline tự nhiên ít cong nhất]\label{dl:51}
@@ -632,7 +635,7 @@ Còn lại là ước lượng $e_i$. Các độ dốc của spline thoả một
 \[
 \norm{f-s}\le\frac{h^4}{384}\norm{f^{(4)}}+\frac h4\cdot\frac{h^3}{24}\norm{f^{(4)}}=\Bigl(\frac1{384}+\frac4{384}\Bigr)h^4\norm{f^{(4)}}=\frac{5}{384}h^4\norm{f^{(4)}},
 \]
-đúng hằng số của Định lý 5.5. Như vậy bậc 4 đến từ chỗ: trên mỗi khúc, đa thức bậc ba ``đúng'' sai cỡ $h^4$, và độ dốc spline tự tìm chỉ lệch cỡ $h^3$, nhân với độ dài khúc $h$ lại thành $h^4$.
+đúng hằng số của Định lý 5.5. Chứng minh đầy đủ từng bước ở Phụ lục~C, mục C3. Như vậy bậc 4 đến từ chỗ: trên mỗi khúc, đa thức bậc ba ``đúng'' sai cỡ $h^4$, và độ dốc spline tự tìm chỉ lệch cỡ $h^3$, nhân với độ dài khúc $h$ lại thành $h^4$.
 
 \textbf{Bước 8. Vì sao spline tự nhiên tụt về $h^2$.} Với $\cos2\pi x$, độ cong thật ở đầu mút là $f''(0)=-4\pi^2\approx-39{,}5$, nhưng spline tự nhiên ép $M_0=0$: lệch $39{,}5$, và con số này \emph{không nhỏ đi} khi $h$ giảm. Sai lệch lan vào trong qua hệ ba đường chéo, nhưng tắt rất nhanh. Với 21 nút, $M_i-f''(x_i)$ tại bốn nút đầu là
 \[
@@ -644,6 +647,148 @@ mỗi bước vào trong nhỏ đi khoảng 4 lần và đổi dấu. Lý do: xa
 
 \begin{ytuong}
 Tóm tắt để trả lời vấn đáp: Spline bậc ba có $4n$ ẩn; đi qua dữ liệu cho $2n$ phương trình (nút trong dùng hai lần), nối trơn $s'$, $s''$ cho $2(n-1)$, còn thiếu 2 nên cần điều kiện biên. Chọn ẩn là độ cong $M_i$ thì mỗi nút trong cho một phương trình $M_{i-1}+4M_i+M_{i+1}=\frac6{h^2}(y_{i-1}-2y_i+y_{i+1})$, hệ ba đường chéo giải trong $\Oh(n)$; ví dụ $(0,0),(1,1),(2,0)$ cho $M_1=-3$. Spline kẹp có sai số $\frac5{384}h^4\norm{f^{(4)}}$: $\frac1{384}$ do nội suy Hermite trên từng khúc, $\frac4{384}$ do độ dốc tại nút lệch cỡ $h^3$. Spline tự nhiên ép $s''=0$ ở biên, lệch $39{,}5$ với $\cos2\pi x$, nên sát biên chỉ còn bậc 2 (gấp khoảng 190 lần giữa đoạn), còn bên trong vẫn bậc 4.
+\end{ytuong}
+
+\section*{Phụ lục C. Chứng minh chi tiết sai số của các loại spline}\label{sec:phuluc-c}
+\addcontentsline{toc}{section}{Phụ lục C. Chứng minh chi tiết sai số của các loại spline}
+Phụ lục này chứng minh đầy đủ ba kết quả ở mục 2.4: Định lý 5.4 (đường gấp khúc, bậc 2), Định lý 5.5 (spline kẹp, $\frac5{384}h^4$) và Định lý 5.6 (spline tự nhiên: bậc 2 trên cả đoạn, bậc 4 ở bên trong). Mọi khúc có cùng độ dài $h$, các nút là $x_0<x_1<\dots<x_n$, $y_i=f(x_i)$ và $M_4=\norm{f^{(4)}}$. Chỉ dùng hai công cụ: định lý Rolle (qua Định lý 5.2) và khai triển Taylor. Mọi bất đẳng thức đều đã kiểm lại bằng số với $\cos2\pi x$ (cuối mục C4).
+
+\subsection*{C0. Hai bổ đề dùng nhiều lần}
+\textbf{Bổ đề C.1 (hàm bằng 0 ở hai đầu khúc).} Nếu $e\in C^2[x_i,x_{i+1}]$ và $e(x_i)=e(x_{i+1})=0$ thì trên khúc đó $|e(x)|\le\dfrac{h^2}8\max|e''|$.
+
+\emph{Chứng minh.} Đường thẳng nội suy $e$ tại hai đầu khúc là hàm 0. Áp dụng Định lý 5.2 với $n=1$: $e(x)-0=\frac{e''(\eta)}{2}(x-x_i)(x-x_{i+1})$. Tích $|(x-x_i)(x-x_{i+1})|$ lớn nhất tại trung điểm, bằng $\frac h2\cdot\frac h2=\frac{h^2}4$. Nhân với $\frac12\max|e''|$ được $\frac{h^2}8\max|e''|$. \qed
+
+\textbf{Bổ đề C.2 (hệ $1,4,1$ không khuếch đại sai lệch).} Nếu các số $z_0,\dots,z_n$ thoả $z_{i-1}+4z_i+z_{i+1}=w_i$ với $i=1,\dots,n-1$ thì
+\[
+\max_i|z_i|\le\max\Bigl(|z_0|,\ |z_n|,\ \tfrac12\max_i|w_i|\Bigr).
+\]
+\emph{Chứng minh.} Gọi $k$ là chỉ số có $|z_k|$ lớn nhất. Nếu $k=0$ hoặc $k=n$ thì xong. Nếu $k$ ở bên trong thì $4z_k=w_k-z_{k-1}-z_{k+1}$, nên $4|z_k|\le|w_k|+|z_{k-1}|+|z_{k+1}|\le|w_k|+2|z_k|$. Chuyển vế: $2|z_k|\le|w_k|$, tức $|z_k|\le\frac12|w_k|$. \qed
+
+Ví dụ: với $n=2$, $z_0=z_2=0$, $w_1=6$ thì $4z_1=6$, $z_1=1{,}5\le\frac12\cdot6=3$. Lý do bổ đề đúng là số 4 trên đường chéo lớn hơn tổng $1+1$ hai bên.
+
+\subsection*{C1. Định lý 5.4: đường gấp khúc có sai số $\le\frac{h^2}8\norm{f''}$}
+\textbf{Bước 1.} Trên khúc $[x_i,x_{i+1}]$ đặt $e=f-g$, với $g$ là đoạn thẳng nối $(x_i,y_i)$ và $(x_{i+1},y_{i+1})$. Khi đó $e(x_i)=e(x_{i+1})=0$ và $e''=f''$ (vì $g''=0$).
+
+\textbf{Bước 2.} Bổ đề C.1 cho $|e|\le\frac{h^2}8\max|f''|\le\frac{h^2}8\norm{f''}$ trên khúc này. Bước 1 và 2 đúng với mọi khúc nên đúng trên cả $[a,b]$. \qed
+
+\textbf{Ví dụ: hằng số $\frac18$ không giảm được.} Lấy $f=x^2$ trên $[0,1]$, một khúc, $h=1$. Đoạn thẳng nối là $g=x$; sai số $x^2-x$ tại $x=\frac12$ bằng $-\frac14$. Cận cho $\frac18\cdot1\cdot2=\frac14$: dấu bằng xảy ra.
+
+\subsection*{C2. Nội suy Hermite trên một khúc: sai số $\le\frac{h^4}{384}M_4$}
+Đây là bước đầu của chứng minh spline kẹp (và là kết quả ở mục~\ref{sec:ytuongkhac}). Trên $[x_i,x_{i+1}]$, gọi $H$ là đa thức bậc ba có $H=f$ và $H'=f'$ tại cả hai đầu (4 điều kiện, 4 hệ số).
+
+\textbf{Bước 1.} Cố định $x$ trong khúc, khác hai đầu. Đặt $w(z)=(z-x_i)^2(z-x_{i+1})^2$, chọn hằng số $c$ để $f(x)-H(x)=c\,w(x)$, và xét
+\(
+F(z)=f(z)-H(z)-c\,w(z).
+\)
+
+\textbf{Bước 2 (đếm nghiệm).} $F$ bằng 0 tại $x_i$, $x$, $x_{i+1}$. Theo Rolle, $F'$ có một nghiệm trong $(x_i,x)$ và một nghiệm trong $(x,x_{i+1})$. Ngoài ra $F'(x_i)=F'(x_{i+1})=0$ vì $H'=f'$ ở hai đầu và $w$ có nghiệm kép ở đó. Vậy $F'$ có 4 nghiệm, $F''$ có 3, $F'''$ có 2, $F^{(4)}$ có ít nhất 1 nghiệm $\eta$.
+
+\textbf{Bước 3.} $H^{(4)}=0$ (bậc ba) và $w^{(4)}=4!=24$ (bậc bốn, hệ số cao nhất 1). Do đó $0=f^{(4)}(\eta)-24c$, tức
+\(
+f(x)-H(x)=\frac{f^{(4)}(\eta)}{24}(x-x_i)^2(x-x_{i+1})^2.
+\)
+
+\textbf{Bước 4.} Viết $x=x_i+th$ với $t\in[0,1]$: $(x-x_i)^2(x-x_{i+1})^2=h^4\,t^2(1-t)^2$, lớn nhất tại $t=\frac12$, bằng $\frac{h^4}{16}$. Vậy $|f-H|\le\frac{M_4}{24}\cdot\frac{h^4}{16}=\frac{h^4}{384}M_4$. \qed
+
+Ví dụ: $f=x^4$ trên $[0,1]$ cho $f-H=x^2(x-1)^2$ đúng như Bước 3 (với $f^{(4)}=24$), lớn nhất $\frac1{16}=\frac{24}{384}$: dấu bằng xảy ra.
+
+\subsection*{C3. Định lý 5.5: spline kẹp có sai số $\le\frac5{384}h^4M_4$}
+Ý tưởng: spline kẹp \emph{chính là} nội suy Hermite, chỉ khác là độ dốc tại nút không phải $f'(x_i)$ mà là độ dốc $m_i=s'(x_i)$ do spline tự tìm. Ta đo xem $m_i$ lệch bao nhiêu, rồi cộng hai phần sai số.
+
+\textbf{Bước 1 (spline trên một khúc).} Trên $[x_i,x_{i+1}]$, $s$ là đa thức bậc ba với $s=y$ ở hai đầu và $s'=m_i$, $m_{i+1}$. Tính đạo hàm cấp hai của đa thức đó tại hai đầu khúc (tính trực tiếp từ 4 điều kiện):
+\[
+s''(x_i^+)=\frac{6(y_{i+1}-y_i)}{h^2}-\frac{4m_i+2m_{i+1}}{h},\qquad
+s''(x_{i+1}^-)=-\frac{6(y_{i+1}-y_i)}{h^2}+\frac{2m_i+4m_{i+1}}{h}.
+\]
+
+\textbf{Bước 2 (phương trình cho độ dốc).} Spline có $s''$ liên tục tại nút trong $x_i$: cho $s''(x_i^-)$ (công thức thứ hai, viết cho khúc $[x_{i-1},x_i]$) bằng $s''(x_i^+)$, nhân hai vế với $h$ rồi chia 2:
+\[
+m_{i-1}+4m_i+m_{i+1}=\frac3h\,(y_{i+1}-y_{i-1}),\qquad i=1,\dots,n-1,
+\]
+với $m_0=f'(a)$, $m_n=f'(b)$ cho trước (điều kiện kẹp). Thử với ví dụ ở Phụ lục B, Bước 3: $s'(0)=\frac32$, $s'(1)=0$, $s'(2)=-\frac32$ cho $\frac32+0-\frac32=0=3(0-0)$. Khớp.
+
+\textbf{Bước 3 (độ dốc đúng gần thoả phương trình).} Thay độ dốc đúng $f'(x_i)$ vào, phần dư là
+\[
+r_i=f'(x_{i-1})+4f'(x_i)+f'(x_{i+1})-\frac3h\bigl(f(x_{i+1})-f(x_{i-1})\bigr).
+\]
+Kiểm tra trực tiếp (đặt $x_i=0$): $r_i=0$ với $f=1,x,x^2,x^3$ (và cả $x^4$). Ví dụ với $f=x^3$: $3h^2+0+3h^2-\frac3h\cdot2h^3=0$. Vì vậy, viết $f$ theo khai triển Taylor tại $x_i$ với phần dư dạng tích phân, phần đa thức bậc $\le3$ bị triệt tiêu, chỉ còn phần dư:
+\[
+r_i=\int_{-h}^{h}K(t)\,f^{(4)}(x_i+t)\,dt,\qquad K(t)=\pm\frac{|t|\,(h-|t|)^2}{2h}\ \ (\text{dấu của }t).
+\]
+Do đó $|r_i|\le M_4\displaystyle\int_{-h}^{h}|K|=M_4\cdot2\int_0^h\frac{t(h-t)^2}{2h}\,dt=M_4\cdot\frac1h\cdot\frac{h^4}{12}=\frac{h^3}{12}M_4.$
+(Tích phân $\int_0^h t(h-t)^2dt=\frac{h^4}{12}$ tính bằng cách khai triển $t(h-t)^2=h^2t-2ht^2+t^3$.)
+
+\textbf{Bước 4 (độ lệch độ dốc cỡ $h^3$).} Đặt $e_i=m_i-f'(x_i)$. Lấy phương trình Bước 2 trừ định nghĩa của $r_i$: $e_{i-1}+4e_i+e_{i+1}=-r_i$, với $e_0=e_n=0$ (kẹp đúng). Bổ đề C.2 cho
+\[
+|e_i|\le\tfrac12\max|r_i|\le\frac{h^3}{24}M_4.
+\]
+
+\textbf{Bước 5 (độ dốc lệch làm hàm lệch bao nhiêu).} Trên một khúc, $s-H$ là đa thức bậc ba bằng 0 ở hai đầu, có độ dốc $e_i$, $e_{i+1}$. Với $x=x_i+th$, nó bằng $h\bigl[e_i\,t(1-t)^2-e_{i+1}\,t^2(1-t)\bigr]$ (thử lại: bằng 0 tại $t=0,1$; đạo hàm theo $x$ tại hai đầu là $e_i$, $e_{i+1}$). Do đó
+\[
+\begin{aligned}|s-H|&\le h\max|e|\bigl(t(1-t)^2+t^2(1-t)\bigr)=h\max|e|\;t(1-t)\\&\le\frac h4\max|e|\le\frac h4\cdot\frac{h^3}{24}M_4=\frac{4}{384}h^4M_4.\end{aligned}
+\]
+
+\textbf{Bước 6 (cộng lại).} $|f-s|\le|f-H|+|H-s|\le\frac1{384}h^4M_4+\frac4{384}h^4M_4=\frac5{384}h^4M_4$. \qed
+
+Hai cận cho $s'$ và $s''$ trong Định lý 5.5 ($\frac1{24}h^3$ và $\frac38h^2$) chứng minh theo cùng hướng nhưng dài hơn; nhóm không chép lại ở đây mà dẫn theo~\cite{hall}. Hằng số $\frac5{384}$ là tốt nhất có thể~\cite{hall}.
+
+\subsection*{C4. Định lý 5.6: spline tự nhiên}
+Ở đây dùng ẩn là độ cong $M_i=s''(x_i)$ như Phụ lục B, Bước 4. Spline tự nhiên đặt $M_0=M_n=0$, trong khi độ cong thật là $f''(a)$, $f''(b)$.
+
+\textbf{Bước 1 (sai lệch độ cong).} Đặt $d_i=M_i-f''(x_i)$. Ở hai đầu: $d_0=-f''(a)$, $d_n=-f''(b)$. Hai số này \emph{không} nhỏ đi khi $h$ giảm.
+
+\textbf{Bước 2 (phương trình cho $d_i$).} Spline thoả $M_{i-1}+4M_i+M_{i+1}=\frac6{h^2}(y_{i-1}-2y_i+y_{i+1})$ (Phụ lục B). Đặt phần dư khi thay độ cong đúng:
+\[
+\rho_i=\frac6{h^2}(y_{i-1}-2y_i+y_{i+1})-\bigl(f''(x_{i-1})+4f''(x_i)+f''(x_{i+1})\bigr).
+\]
+Trừ hai đẳng thức: $d_{i-1}+4d_i+d_{i+1}=\rho_i$. Khai triển Taylor tới cấp 4 tại $x_i$ (phần dư Lagrange):
+\begin{itemize}[leftmargin=*]
+\item $y_{i\pm1}=y_i\pm hf'+\frac{h^2}2f''\pm\frac{h^3}6f'''+\frac{h^4}{24}f^{(4)}(\xi_\pm)$, nên $\frac6{h^2}(y_{i-1}-2y_i+y_{i+1})=6f''(x_i)+\frac{h^2}4\bigl(f^{(4)}(\xi_+)+f^{(4)}(\xi_-)\bigr)$.
+\item $f''(x_{i\pm1})=f''\pm hf'''+\frac{h^2}2f^{(4)}(\zeta_\pm)$, nên $f''(x_{i-1})+4f''(x_i)+f''(x_{i+1})=6f''(x_i)+\frac{h^2}2\bigl(f^{(4)}(\zeta_+)+f^{(4)}(\zeta_-)\bigr)$.
+\end{itemize}
+Các số hạng $6f''$ triệt tiêu, còn $|\rho_i|\le\frac{h^2}4\cdot2M_4+\frac{h^2}2\cdot2M_4=\frac32h^2M_4$.
+
+\textbf{Bước 3 (tách $d$ làm hai phần).} Viết $d_i=u_i+v_i$, trong đó
+\begin{itemize}[leftmargin=*]
+\item $u$ thoả $u_{i-1}+4u_i+u_{i+1}=\rho_i$, $u_0=u_n=0$. Bổ đề C.2: $|u_i|\le\frac12\cdot\frac32h^2M_4=\frac34h^2M_4$. Phần này nhỏ cỡ $h^2$.
+\item $v$ thoả $v_{i-1}+4v_i+v_{i+1}=0$, $v_0=d_0$, $v_n=d_n$. Bổ đề C.2: $|v_i|\le\max(|f''(a)|,|f''(b)|)$. Phần này \emph{không} nhỏ, nhưng tắt nhanh khi đi vào trong (Bước 6).
+\end{itemize}
+
+\textbf{Bước 4 (từ sai lệch độ cong sang sai số của hàm).} Trên khúc $[x_i,x_{i+1}]$ đặt $e=s-f$; $e$ bằng 0 ở hai đầu khúc. Gọi $L$ là đoạn thẳng nối $f''(x_i)$ với $f''(x_{i+1})$. Vì $s''$ là đoạn thẳng nối $M_i$ với $M_{i+1}$,
+\[
+|e''|=|s''-f''|\le|s''-L|+|L-f''|\le\max(|d_i|,|d_{i+1}|)+\frac{h^2}8M_4,
+\]
+trong đó $|L-f''|\le\frac{h^2}8M_4$ là Định lý 5.4 áp dụng cho hàm $f''$. Bổ đề C.1 cho
+\[
+|s-f|\le\frac{h^2}8\Bigl(\max(|d_i|,|d_{i+1}|)+\frac{h^2}8M_4\Bigr)\quad\text{trên khúc }[x_i,x_{i+1}].\tag{C.1}
+\]
+
+\textbf{Bước 5 (trên cả đoạn: bậc 2).} Từ Bước 3, $|d_i|\le\max(|f''(a)|,|f''(b)|)+\frac34h^2M_4$. Thay vào (C.1):
+\[
+\norm{s-f}\le\frac{h^2}8\max\bigl(|f''(a)|,|f''(b)|\bigr)+\frac7{64}h^4M_4.
+\]
+Số hạng đầu là $\Oh(h^2)$ và chỉ biến mất khi $f''(a)=f''(b)=0$; khi đó spline tự nhiên lại có bậc 4.
+
+\textbf{Bước 6 (bên trong: bậc 4).} Ta chứng minh phần $v$ giảm ít nhất 3 lần sau mỗi nút đi vào trong. Xét riêng phần sinh ra từ đầu trái ($v_0=A$, $v_n=0$; phần từ đầu phải làm tương tự rồi cộng lại). Đặt $D_i=\max_{j\ge i}|v_j|$. Theo Bổ đề C.2, $D_0=|A|$. Với $i\ge1$, gọi $j\ge i$ là chỉ số có $|v_j|=D_i$; nếu $j=n$ thì $D_i=0$, còn nếu không thì
+\[
+4D_i=4|v_j|\le|v_{j-1}|+|v_{j+1}|\le D_{i-1}+D_i\ \Longrightarrow\ D_i\le\tfrac13D_{i-1}.
+\]
+Vậy $|v_i|\le\dfrac{|f''(a)|}{3^i}+\dfrac{|f''(b)|}{3^{n-i}}$. Nếu $x$ cách hai đầu ít nhất $\delta$ thì khúc chứa $x$ có $i\ge\delta/h-1$ và $n-(i+1)\ge\delta/h-1$, nên (C.1) cho
+\[
+|s(x)-f(x)|\le\frac7{64}h^4M_4+\frac38h^2\,3^{-\delta/h}\bigl(|f''(a)|+|f''(b)|\bigr).
+\]
+Khi $h\to0$, $3^{-\delta/h}$ giảm nhanh hơn mọi lũy thừa của $h$ (ví dụ $\delta=0{,}25$: $h=0{,}05$ cho $3^{-5}\approx4\cdot10^{-3}$, $h=0{,}025$ cho $3^{-10}\approx1{,}7\cdot10^{-5}$), nên số hạng thứ hai nhỏ hơn hẳn $h^4$ và sai số bên trong là $\Oh(h^4)$. \qed
+
+\textbf{Kiểm tra bằng số với $\cos2\pi x$} ($|f''(0)|=|f''(1)|=4\pi^2\approx39{,}5$, $M_4=(2\pi)^4\approx1559$):
+\begin{itemize}[leftmargin=*]
+\item Bốn sai lệch đầu với 21 nút là $39{,}5;\ -11{,}0;\ 2{,}6;\ -0{,}96$, đều nằm dưới cận $\frac34h^2M_4+39{,}5\cdot3^{-i}$ (thực tế mỗi bước giảm khoảng 3 đến 4 lần).
+\item Cả đoạn: sai số đo $2{,}0\cdot10^{-2}$; $4{,}9\cdot10^{-3}$; $1{,}2\cdot10^{-3}$; $3{,}0\cdot10^{-4}$ (11, 21, 41, 81 nút), cận Bước 5 là $6{,}6\cdot10^{-2}$; $1{,}3\cdot10^{-2}$; $3{,}2\cdot10^{-3}$; $7{,}8\cdot10^{-4}$.
+\item Giữa đoạn $[0{,}25;\,0{,}75]$: sai số đo $1{,}3\cdot10^{-3}$; $2{,}6\cdot10^{-5}$; $1{,}6\cdot10^{-6}$; $9{,}9\cdot10^{-8}$, cận Bước 6 là $3{,}6\cdot10^{-2}$; $1{,}4\cdot10^{-3}$; $6{,}7\cdot10^{-5}$; $4{,}2\cdot10^{-6}$. Từ 21 nút trở đi, sai số đo giảm đúng 16 lần mỗi lần $h$ giảm một nửa.
+\end{itemize}
+Các cận ở C4 đúng nhưng chưa sắc (hằng số $\frac32$, $\frac13$ chọn cho dễ chứng minh); điều chúng cho thấy là \emph{bậc}: 2 trên cả đoạn, 4 ở bên trong.
+
+\begin{ytuong}
+Tóm tắt để trả lời vấn đáp: Mọi chứng minh đều có cùng khung. (1) Trên mỗi khúc, một đa thức ``đúng'' (đoạn thẳng, Hermite) sai cỡ $h^2$ hoặc $h^4$ theo Định lý 5.2. (2) Spline thật lệch khỏi đa thức đó vì độ dốc hoặc độ cong tại nút lệch; độ lệch này thoả hệ $1,4,1$, mà hệ này không khuếch đại sai lệch (Bổ đề C.2). Spline kẹp: độ dốc lệch cỡ $h^3$, cộng lại $\frac1{384}+\frac4{384}=\frac5{384}$. Spline tự nhiên: độ cong ở biên lệch một lượng cố định $|f''(a)|$, nên sát biên sai số cỡ $h^2$; nhưng sai lệch giảm ít nhất 3 lần mỗi nút đi vào trong, nên bên trong vẫn bậc 4.
 \end{ytuong}
 
 %==================== TLTK ====================
