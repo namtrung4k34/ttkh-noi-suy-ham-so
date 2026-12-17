@@ -1,0 +1,13 @@
+.lab button,.lab select{font:inherit;color:var(--navy);padding:.45rem .8rem;background:white;border:1px solid #bdcbd9;border-radius:7px;cursor:pointer}
+.lab button[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy)}
+.modes,.params,#stats{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.params{margin:1rem 0;padding:1rem 0;border-block:1px solid var(--line);gap:1rem;align-items:end}
+.params label{font-size:.91rem;font-weight:600}
+.params select,.params input{display:block;width:100%;margin:.25rem 0 0;height:2.55rem;accent-color:var(--navy)}
+#count{flex:1;min-width:140px}
+.lab h2{font-size:1.2rem;margin:.8rem 0}
+#plot svg{display:block;width:100%}
+#stats div{flex:1 1 130px;padding:.4rem .7rem;border-left:4px solid;background:#f5f8fb;font-size:.9rem}
+#stats strong{display:block;font-variant-numeric:tabular-nums;font-size:1.05rem}
+#tip{color:#354963}
+@media(max-width:600px){.lab.card{padding:.8rem}.lab button{font-size:.87rem;padding:.4rem .6rem}.params{gap:.6rem}#case{width:100%}#stats div{font-size:.8rem}}

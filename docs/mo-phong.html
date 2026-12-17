@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mô phỏng – Nội suy hàm số – Nhóm 20</title>
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/lab.css"></head>
+<body>
+<header class="top"><div class="bar"><a class="brand" href="index.html"><span>Nội suy hàm số</span><small>IT4110 · Nhóm 20</small></a>
+<input type="checkbox" id="mn"><label for="mn" class="burger">☰</label>
+<nav><a href="index.html">Trang chủ</a><a href="bao-cao.html">Báo cáo</a><a href="slide.html">Slide</a><a href="thi-nghiem.html">Thí nghiệm</a><a href="mo-phong.html" class=on>Mô phỏng</a><a href="ma-nguon.html">Mã nguồn</a><a href="van-dap.html">Vấn đáp</a><a href="https://github.com/vylkdajia/ttkh-noi-suy-ham-so" class="gh">GitHub ↗</a></nav></div></header>
+<main class="">
+<h1>Phòng thí nghiệm nội suy</h1>
+<div class="lab card">
+  <div class="modes" id="modes">
+    <button value="poly">Vị trí nút</button><button value="q">Đa thức nút</button>
+    <button value="spline">Spline</button><button value="rate">Hội tụ</button>
+    <button value="atm">Khí quyển</button>
+  </div>
+  <div class="params">
+    <label id="case">Hàm thử
+      <select id="fn"><option value="runge">Runge · 1/(1 + 25x²)</option><option value="cos">cos(2πx)</option><option value="abs">|x|</option></select>
+    </label>
+    <label id="steps" hidden>Bước lưới ban đầu
+      <select id="step"><option>4 km</option><option>2 km</option><option selected>1 km</option><option>0,5 km</option></select>
+    </label>
+    <label id="count">Số nút N = <output id="n">13</output>
+      <input id="nodes" type="range" min="3" max="25" value="13">
+    </label>
+    <button id="reset">Đặt lại</button>
+  </div>
+  <h2 id="title"></h2>
+  <div id="plot"></div>
+  <div id="stats" aria-live="polite"></div>
+  <p id="tip"></p>
+  <a id="source">Xem thí nghiệm tương ứng →</a>
+</div>
+<p class="mut">Các đường nội suy được tính trước bằng mã Python của nhóm. Đồ thị dùng 401 điểm, sai số tuyệt đối lớn nhất được đo trên 10.001 điểm. T10b dùng sai số tương đối lớn nhất trên 80.001 điểm của mô hình khí quyển chuẩn 1976.</p>
+<script src="assets/mau.js"></script><script src="assets/lab.js"></script>
+
+</main>
+<footer>Nhóm 20 · Tính toán khoa học (IT4110) · Trường CNTT&amp;TT, Đại học Bách khoa Hà Nội · GVHD: TS. Tạ Duy Hoàng<br>
+<a href="https://github.com/vylkdajia/ttkh-noi-suy-ham-so">Mã nguồn trên GitHub</a> · Báo cáo gốc LaTeX: <a href="https://github.com/vylkdajia/ttkh-noi-suy-ham-so/blob/main/bao-cao/main.tex">main.tex</a> · <a href="bao-cao.pdf">PDF</a></footer>
+</body></html>

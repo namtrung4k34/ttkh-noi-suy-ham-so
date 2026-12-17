@@ -16,7 +16,7 @@ css=open(D+'/assets/katex/katex.min.css').read()
 css=re.sub(r',url\(fonts/[^)]+\.woff\) format\("woff"\)','',css); css=re.sub(r',url\(fonts/[^)]+\.ttf\) format\("truetype"\)','',css)
 open(D+'/assets/katex/katex.min.css','w').write(css)
 
-NAV=[('index.html','Trang chủ'),('bao-cao.html','Báo cáo'),('slide.html','Slide'),('thi-nghiem.html','Thí nghiệm'),('ma-nguon.html','Mã nguồn'),('van-dap.html','Vấn đáp')]
+NAV=[('index.html','Trang chủ'),('bao-cao.html','Báo cáo'),('slide.html','Slide'),('thi-nghiem.html','Thí nghiệm'),('mo-phong.html','Mô phỏng'),('ma-nguon.html','Mã nguồn'),('van-dap.html','Vấn đáp')]
 def page(fn,title,body,katex=False,wide=False,extra=''):
     nav=''.join(f'<a href="{h}"{" class=on" if h==fn else ""}>{t}</a>' for h,t in NAV)
     k='<link rel="stylesheet" href="assets/katex/katex.min.css">' if katex else ''
@@ -50,7 +50,7 @@ nav a{color:#fff;text-decoration:none;padding:.4rem .75rem;border-radius:6px;fon
 nav a:hover{background:#ffffff22;color:#fff}nav a.on{background:#fff;color:var(--navy);font-weight:600}
 nav a.gh{border:1px solid #ffffff66}
 #mn,.burger{display:none}
-@media(max-width:860px){.burger{display:block;font-size:1.5rem;cursor:pointer;padding:0 .3rem}
+@media(max-width:1080px){.burger{display:block;font-size:1.5rem;cursor:pointer;padding:0 .3rem}
  nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;padding:.5rem}
  #mn:checked~nav{display:flex}}
 main{max-width:980px;margin:1.5rem auto;padding:0 1rem}main.wide{max-width:1240px}
@@ -141,6 +141,9 @@ LIGHTBOX='''<div class="lb" id="lb" onclick="this.style.display='none'"><img alt
 <script>document.querySelectorAll('img.zoomable, article figure img').forEach(im=>{im.classList.add('zoomable');im.addEventListener('click',()=>{const lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.style.display='flex';});});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lb').style.display='none';});</script>'''
 
+with open(REPO+'/tools/mo-phong.html', encoding='utf-8') as lab:
+    page('mo-phong.html', 'Mô phỏng', lab.read(), extra='<link rel="stylesheet" href="assets/lab.css">')
+
 # ================= BÁO CÁO =================
 TOCJS='''<script>
 const links=[...document.querySelectorAll('.toc a')];const secs=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));
@@ -215,37 +218,37 @@ def fig(f,c): return f'<figure><img class="zoomable" loading="lazy" src="hinh/{f
 def L(fn,txt): return f'<a href="ma-nguon.html#{fn}">{txt}</a>'
 E=[]
 E.append(('T1','Ví dụ mở đầu: cos(2πx) với 6 điểm', 'So sánh ba cách nội suy từng khúc trên cùng 6 điểm (Hình 5.14–5.15 trong sách). Spline kẹp sai ít hơn tuyến tính khoảng 20 lần.',
-  fig('T1_cos_6_diem.png','Ba cách nội suy cos(2πx) qua 6 điểm.')+tbl(rcsv('T1'),['Phương pháp','Sai số lớn nhất','E (tích phân)','Chặn lý thuyết']),'#sec:bai-toan','t1'))
-E.append(('T2','Bậc hội tụ trên đồ thị log–log','Sai số ≈ C·h<sup>p</sup> nên trên thang log–log là đường thẳng có độ dốc p. Đo được 1,97 / 2,03 / 4,03 cho tuyến tính / spline tự nhiên / spline kẹp; Chebyshev cong xuống (hội tụ hàm mũ) tới giới hạn làm tròn 10<sup>−15</sup>.',
-  fig('T2_hoi_tu_loglog.png','Sai số lớn nhất theo số nút, f = cos(2πx) trên [0, 1].'),'#sec:tol','t2'))
-E.append(('T3','Cần bao nhiêu nút cho sai số 10⁻⁴?','Câu trả lời cho bài toán bảng tra. Sách in 1397 cho dòng đầu, tính lại được 224, khớp thực nghiệm.',
-  tbl(rcsv('T3'),['Phương pháp','Đo thực tế','Theo chặn lý thuyết']),'#sec:tol','t3'))
+  fig('T1_cos_6_diem.png','Ba cách nội suy cos(2πx) qua 6 điểm.')+tbl(rcsv('T1'),['Phương pháp','Sai số lớn nhất','E (tích phân)','Chặn lý thuyết']),'#cùng-sáu-nút-khác-điều-kiện-biên-t1','t1'))
+E.append(('T2','Bậc hội tụ trên đồ thị log–log','Bậc p là độ dốc khi hồi quy log sai số theo log h với h = 1/(N − 1). Hình vẽ dùng trục ngang N nên đường đi xuống khi sai số giảm. Đo được 1,97 / 2,03 / 4,03 cho tuyến tính / spline tự nhiên / spline kẹp; với cos(2πx), sai số Chebyshev giảm đến cỡ 10<sup>−15</sup>.',
+  fig('T2_hoi_tu_loglog.png','Sai số lớn nhất theo số nút, f = cos(2πx) trên [0, 1].'),'#tăng-số-nút-t2','t2'))
+E.append(('T3','Cần bao nhiêu nút cho sai số 10⁻⁴?','Câu trả lời cho bài toán bảng tra. Với cos(2πx), cột đo ghi số nút đầu tiên đạt dung sai trên 10.001 điểm. Cột lý thuyết ghi số nút đủ trên toàn đoạn.',
+  tbl(rcsv('T3'),['Phương pháp','Đo thực tế','Theo chặn lý thuyết']),'#cần-bao-nhiêu-nút-để-đạt-dung-sai-t3','t3'))
 E.append(('T4','Hiện tượng Runge','f = 1/(1+25x²), 13 nút: nút cách đều sai 3,66; đổi sang nút Chebyshev (vẫn 13 nút) chỉ còn 0,069.',
-  fig('T4_runge.png','Đa thức nội suy bậc 12: nút cách đều và nút Chebyshev.'),'#sec:runge','t4'))
+  fig('T4_runge.png','Đa thức nội suy bậc 12: nút cách đều và nút Chebyshev.'),'#sec:positions','t4'))
 E.append(('T5','Chebyshev so với spline','Đo bằng sai số tích phân E. Chebyshev duy trì lợi thế từ 69 nút với Runge và 385 nút với tanh trong các cỡ đã đo.',
   '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.8rem">'+fig('T5_Runge.png','Hàm Runge.')+fig('T5_tanh.png','Hàm tanh(100x − 30).')+'</div>','#sec:sosanh','t5'))
-E.append(('T6','Khi giả thiết bị vi phạm: |x|','|x| không có đạo hàm tại 0, các định lý không còn áp dụng: cả ba phương pháp chỉ còn bậc khoảng 1.',
+E.append(('T6','Khi giả thiết bị vi phạm: |x|','Với |x| và N chẵn, ba phương pháp có bậc đo gần 1. Nếu N lẻ trên lưới đều, 0 là nút và nội suy tuyến tính khớp đúng |x|.',
   fig('T6_abs.png','Nội suy |x|.'),'#độ-trơn-và-ảnh-hưởng-của-điều-kiện-biên','t6'))
-E.append(('T7','Sai số theo vị trí: spline tự nhiên và kẹp','21 nút, cos(2πx): ở giữa đoạn hai spline sai như nhau (2,6·10⁻⁵), sát hai đầu spline tự nhiên sai 4,9·10⁻³, gấp khoảng 191 lần, vì điều kiện s″ = 0 ở biên là sai.',
-  fig('T7_spline_vi_tri.png','Sai số theo x.'),'#sec:spline-error','t7'))
+E.append(('T7','Sai số theo vị trí: spline tự nhiên và kẹp','21 nút, cos(2πx): ở giữa đoạn hai spline sai như nhau (2,6·10⁻⁵), sát hai đầu spline tự nhiên sai 4,9·10⁻³, gấp khoảng 191 lần, vì đạo hàm cấp hai của cos(2πx) khác 0 ở hai đầu.',
+  fig('T7_spline_vi_tri.png','Sai số theo x.'),'#độ-trơn-và-ảnh-hưởng-của-điều-kiện-biên','t7'))
 t8=rcsv('T8'); t8s=[t8[0]]+[r for r in t8[1:] if r[0] in ('10','39','100','251','399','1003','2522','4000')]
 E.append(('T8','Thời gian chạy: kiểm chứng độ phức tạp','Dựng hàm nội suy rồi tính tại m = 1000 điểm, mỗi cấu hình chạy 3 lần lấy thời gian nhỏ nhất (giây). Với 100 nút, tỷ số thời gian Lagrange trực tiếp so với barycentric Chebyshev là 56,7 trên máy ảo và 57,3 trên Dragon. Bảng dưới dùng số đo máy ảo.',
   fig('T8_thoi_gian.png','Thời gian theo số nút (log–log).')+tbl(t8s,['n','Lagrange trực tiếp','Barycentric O(n²)','Bary. Chebyshev O(n)','Spline (SciPy)','Tuyến tính (NumPy)'],'Ô trống: bỏ qua vì quá chậm.'),'#sec:t8','t8'))
 E.append(('T9','Thừa số q<sub>n+1</sub>(x): vì sao chọn nút Chebyshev','q<sub>n+1</sub>(x) = ∏(x − x<sub>i</sub>) chỉ phụ thuộc vị trí nút. 13 nút cách đều: |q| sát biên gấp 305 lần ở giữa. Nút Chebyshev: mọi đỉnh bằng đúng 2<sup>−n</sup>, nhỏ nhất có thể (ĐL 5.9).',
-  fig('T9_q_n1.png','Trái: q₁₃(x) với nút cách đều và Chebyshev. Phải: max|q| theo số nút.'),'#sec:runge','t9'))
+  fig('T9_q_n1.png','Trái: q₁₃(x) với nút cách đều và Chebyshev. Phải: max|q| theo số nút.'),'#sec:positions','t9'))
 E.append(('T10a','Mô hình chuẩn: mật độ không khí trong tầng đối lưu','0–11 km, ρ là hàm trơn: mô hình cho đúng các bậc lý thuyết dự đoán. Chebyshev chạm 10⁻¹⁵ chỉ với khoảng 12 nút.',
-  fig('T10a_tang_doi_luu.png','Sai số tương đối lớn nhất của ρ theo số nút.')+tbl(rcsv('T10a'),['Phương pháp','Bậc đo được']),'#sec:atm','t10a'))
+  fig('T10a_tang_doi_luu.png','Sai số tương đối lớn nhất của ρ theo số nút.')+tbl(rcsv('T10a'),['Phương pháp','Bậc đo được'],'Dấu gạch ngang ở hàng Chebyshev cho biết nhóm không ước lượng một bậc cố định khi sai số chạm ngưỡng làm tròn.'),'#nội-suy-trong-một-tầng-t10a','t10a'))
 E.append(('T10b','Bảng tra khí quyển 0–80 km','Nội suy ln ρ rồi lấy hàm mũ. A dùng lưới đều, B bổ sung mép tầng. C giữ đúng tập nút của B và dựng spline riêng từng tầng. Tại bước 1 km, cả ba dùng 81 nút. Sai số tương đối lớn nhất của C nhỏ hơn B khoảng 5.114 lần.',
   fig('T10b_ABC.png','Sai số trên 80.001 điểm. A và B trùng nhau ở hai lưới mịn.')+
   tbl(rcsv('T10b_ABC'),['Bước (km)','N của A','N của B, C','A','B','C','A/B','B/C','A/C'],'Tỷ số tính trước khi làm tròn.')+
-  fig('T10b_theo_do_cao.png','Sai số tương đối theo độ cao, bảng bước 1 km; nét đứt là mép tầng.')+tbl(rcsv('T10b'),['Bước (km)','Số nút','ρ tuyến tính','ρ spline','ln ρ tuyến tính','ln ρ spline','<span class="hl">ln ρ spline từng tầng</span>','T tuyến tính (K)','T spline (K)'],'Số nút ghi cho lưới đều. Spline từng tầng dùng thêm 4 nút ở bước 4 và 2 km. Sai số của ρ là tương đối, của T là tuyệt đối (K).'),'#sec:atm','t10b'))
+  fig('T10b_theo_do_cao.png','Sai số tương đối theo độ cao, bảng bước 1 km; nét đứt là mép tầng.')+tbl(rcsv('T10b'),['Bước (km)','Số nút','ρ tuyến tính','ρ spline','ln ρ tuyến tính','ln ρ spline','<span class="hl">ln ρ spline từng tầng</span>','T tuyến tính (K)','T spline (K)'],'Số nút ghi cho lưới đều. Spline từng tầng dùng thêm 4 nút ở bước 4 và 2 km. Sai số của ρ là tương đối, của T là tuyệt đối (K).'),'#đối-chứng-trên-toàn-dải-080-km-t10b','t10b'))
 chips=''.join(f'<a href="#{e[0]}">{e[0]}</a>' for e in E)
 cards=''.join(f'''<section class="card exp" id="{e[0]}"><h2><span class="tag">{e[0]}</span>{e[1]}</h2><p>{e[2]}</p>{e[3]}
 <div class="links"><a href="bao-cao.html{e[4]}">Phân tích trong báo cáo →</a>{L(e[5],"Mã nguồn của thí nghiệm →")}</div></section>''' for e in E)
 body=f'''<h1>Thí nghiệm và kết quả</h1>
 <div class="card"><b>Môi trường:</b> máy ảo Intel Xeon 2,10 GHz (4 lõi ảo), RAM 15 GiB, Ubuntu 24.04, Python 3.13, NumPy 2.5, SciPy 1.18, Matplotlib 3.11.<br>
 <b>Dữ liệu:</b> hàm thử theo sách Holmes; mô hình tham chiếu là <i>U.S. Standard Atmosphere, 1976</i> (NOAA-S/T 76-1562, NASA-TM-X-74335), nhóm cài lại mô hình (<a href="ma-nguon.html#khi_quyen">khi_quyen.py</a>) và đối chiếu với bảng gốc, lệch tối đa 3·10⁻⁶.<br>
-<b>Chạy lại:</b> <code>cd code && pip install -r requirements.txt && python thi_nghiem.py</code></div>
+<b>Chạy lại:</b> <code>cd code && pip install -r requirements.txt && python thi_nghiem.py --output lan-do-01</code></div>
 <div class="chips">{chips}</div>{cards}{LIGHTBOX}'''
 page('thi-nghiem.html','Thí nghiệm',body)
 
@@ -279,6 +282,21 @@ md=open(f'{REPO}/van-dap/cau-hoi-van-dap.md',encoding='utf8').read()
 def inl(s):
     s=html.escape(s); s=re.sub(r'\*\*(.+?)\*\*',r'<b>\1</b>',s); s=re.sub(r'`(.+?)`',r'<code>\1</code>',s); s=re.sub(r'(?<!\w)\*(.+?)\*(?!\w)',r'<i>\1</i>',s)
     return s.replace('★','<span class="star">★</span>')
+# Mục gần nhất giải thích từng câu hỏi trong báo cáo.
+refs = {
+    **dict.fromkeys(range(1,5), 'sec:nhaclai'), 5:'ước-lượng-bậc-hội-tụ',
+    **dict.fromkeys(range(6,12), 'sec:runge'), 12:'a.2.-phân-kỳ-trên-lưới-đều-với-hàm-runge',
+    13:'chặn-sai-số-và-tốc-độ-hội-tụ', 14:'sec:runge',
+    **dict.fromkeys(range(15,20), 'sec:spline-error'), 18:'sec:phuluc-b',
+    **dict.fromkeys(range(20,24), 'sec:cheb'), 24:'sec:sosanh', 25:'tăng-số-nút-t2',
+    **dict.fromkeys(range(26,32), 'sec:bary'), 32:'sec:spline-error', 33:'sec:t8',
+    **dict.fromkeys(range(34,40), 'sec:atm'), 40:'sec:choice', 41:'sec:tol',
+    42:'giới-hạn-của-nghiên-cứu-và-hướng-phát-triển',
+    43:'tách-ảnh-hưởng-của-số-nút-và-cách-ghép-spline',
+    44:'vì-sao-mật-độ-liên-tục-nhưng-độ-dốc-thay-đổi-tại-mép-tầng',
+    45:'sec:spline-error', 46:'sec:phuluc',
+    47:'chứng-minh-công-thức-trọng-số-chebyshev', 48:'cần-bao-nhiêu-nút-để-đạt-dung-sai-t3'
+}
 out=''; nq=0; ns=0
 blocks=re.split(r'\n(?=## )',md)
 intro=blocks[0].split('\n',2)[2] if len(blocks[0].split('\n',2))>2 else ''
@@ -288,7 +306,7 @@ for b in blocks[1:]:
     for q in re.findall(r'\*\*(\d+\..*?)\*\*\n(.*?)(?=\n\n\*\*\d+\.|\Z)',rest,re.S):
         nq+=1; st='★' in q[0]; ns+=st
         ans='<br>'.join(inl(x) for x in q[1].strip().split('\n'))
-        out+=f'<details class="{"st" if st else ""}"><summary>{inl(q[0])}</summary><div class="ans">{ans}</div></details>'
+        out+=f'<details class="{"st" if st else ""}"><summary>{inl(q[0])}</summary><div class="ans">{ans}<br><a href="bao-cao.html#{refs[int(q[0].split(".")[0])]}">Đọc phần liên quan trong báo cáo →</a></div></details>'
 body=f'''<h1>Bộ câu hỏi vấn đáp</h1><p>{inl(intro)}</p>
 <div class="qtools"><button id="all">Mở tất cả</button><button id="none">Đóng tất cả</button><button id="star">Chỉ câu <span class="star">★</span> ({ns})</button><span class="mut">{nq} câu</span></div>
 {out}
@@ -317,6 +335,7 @@ body=f'''<section class="hero">
 <a class="tile" href="slide.html"><b>Slide</b><span>28 trang (12 chính, 1 cảm ơn, 1 mục lục và 14 dự phòng), mỗi trang dẫn tới mục báo cáo.</span></a>
 <a class="tile" href="trinh-chieu.html"><b>Trình chiếu</b><span>Mở slide PDF trong trình xem PDF.js, đủ mọi trang và liên kết, có chế độ toàn màn hình.</span></a>
 <a class="tile" href="thi-nghiem.html"><b>Thí nghiệm</b><span>11 thí nghiệm T1–T10: hình, bảng số liệu, phân tích.</span></a>
+<a class="tile" href="mo-phong.html"><b>Mô phỏng tương tác</b><span>Thay số nút, so sánh các đường nội suy và xem đối chứng khí quyển.</span></a>
 <a class="tile" href="ma-nguon.html"><b>Mã nguồn</b><span>Python tô màu, có số dòng, nhảy theo tên hàm.</span></a>
 <a class="tile" href="{GH}/blob/main/tai-lieu/noi-suy-ham.pdf"><b>Bài giảng nền tảng</b><span>14 trang PDF: đi từ nghiệm đa thức, Rolle tới Runge, spline, Chebyshev.</span></a>
 <a class="tile" href="van-dap.html"><b>Vấn đáp</b><span>{nq} câu hỏi ôn tập kèm trả lời ngắn.</span></a>

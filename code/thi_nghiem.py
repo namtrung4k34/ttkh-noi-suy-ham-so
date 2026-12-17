@@ -2,7 +2,7 @@
 
 Phần lõi (chebyshev_points, lagrange_eval) nằm trong loi.py.
 File này chỉ lo: tạo dữ liệu, gọi các phương pháp, đo sai số, vẽ hình vào hinh/.
-Chạy:  python3 thi_nghiem.py        (cần numpy, scipy, matplotlib)
+Chạy:  python3 thi_nghiem.py --output lan-do-01  (cần numpy, scipy, matplotlib)
 """
 from pathlib import Path
 
@@ -314,7 +314,7 @@ def t10a():
     fo = open(BANG / "T10a.csv", "w", encoding="utf-8"); fo.write("phuong_phap,bac_do_duoc\n")
     for k, v in pp.items():
         if k == "Chebyshev":
-            ax.loglog(ns, v, "s-", ms=3, label=k); fo.write(f"{k},ham_mu\n")
+            ax.loglog(ns, v, "s-", ms=3, label=k); fo.write(f"{k},\n")
         else:
             bac = bac_hoi_tu(ns, v); ax.loglog(ns, v, "o-", ms=3, label=f"{k} (bậc ≈ {bac:.2f})")
             fo.write(f"{k},{bac:.2f}\n"); print(f"T10a {k:22s} bậc ≈ {bac:.2f}")

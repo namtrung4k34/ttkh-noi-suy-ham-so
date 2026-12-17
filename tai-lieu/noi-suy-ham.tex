@@ -300,14 +300,14 @@ Trên mỗi đoạn $[x_i,x_{i+1}]$, $g_i$ chính là đa thức nội suy bậc
 Mọi đoạn đều thoả, nên thoả trên cả $[a,b]$.
 \end{proof}
 
-\textbf{Điểm mấu chốt}: tăng số nút \emph{không} làm tăng bậc đa thức (luôn là bậc 1), nên đạo hàm dùng trong chặn luôn là $f''$, không phình lên như ở mục 4. Sai số luôn hội tụ, với \textbf{bậc 2}.
+\textbf{Điểm mấu chốt}: tăng số nút \emph{không} làm tăng bậc đa thức (luôn là bậc 1), nên đạo hàm dùng trong chặn luôn là $f''$, không phình lên như ở mục 4. Với $f\in C^2$, sai số là $O(h^2)$.
 
 \begin{vd}[Sách tr.206, và một chỗ sách tính nhầm]
-$f=\cos(2\pi x)$ trên $[0,1]$, cần sai số $\le10^{-4}$. Ta có $\norm{f''}=4\pi^2$, nên cần $\frac{h^2}{8}4\pi^2=\frac{\pi^2h^2}{2}\le10^{-4}$, tức $h\le\frac{\sqrt2\cdot10^{-2}}{\pi}\approx0{,}004502$. Với $N$ nút thì $h=1/(N-1)$, suy ra
+$f=\cos(2\pi x)$ trên $[0,1]$, cần sai số $\le10^{-4}$. Ta có $\norm{f''}=4\pi^2$, nên chỉ cần $\frac{h^2}{8}4\pi^2=\frac{\pi^2h^2}{2}\le10^{-4}$, tức $h\le\frac{\sqrt2\cdot10^{-2}}{\pi}\approx0{,}004502$. Với $N$ nút thì $h=1/(N-1)$, suy ra
 \[
 N\ge1+\frac{\pi}{\sqrt2\cdot10^{-2}}\approx223{,}1\;\Rightarrow\;N\ge224.
 \]
-Sách viết $N\ge1+\sqrt2\,\pi^2\cdot10^2\approx1397$, lớn gấp $2\pi$ lần giá trị đúng: sách viết $\sqrt2\,\pi^2$ ở chỗ đúng ra là $\pi/\sqrt2$. Thí nghiệm T3 xác nhận: cần đúng \textbf{224} nút.
+Trong T3, nhóm thử lần lượt từ 2 nút. Với 224 nút, sai số lần đầu đạt dung sai trên lưới đo. Cận trên cũng bảo đảm dung sai trên toàn đoạn với số nút này.
 \end{vd}
 
 Hàm nào cho sai số 0 với mọi $h$? Cần $f''\equiv0$, tức $f$ là hàm bậc nhất.
@@ -350,7 +350,7 @@ Nếu $f\in C^4[a,b]$ thì
 \norm{f''-s''}\le\frac38h^2\norm{f^{(4)}}.
 \]
 \end{dl}
-Chứng minh dài và không cần cho project (Hall và Meyer, 1976). Cần nắm: sai số \textbf{bậc 4}, và spline kẹp xấp xỉ được \emph{cả đạo hàm} của $f$.
+Phụ lục B của báo cáo chứng minh cận này trên lưới đều. Kết quả chính là sai số \textbf{bậc 4}, và spline kẹp xấp xỉ được \emph{cả đạo hàm} của $f$.
 
 \begin{dl}[Holmes 5.6, spline tự nhiên]
 Nếu $f\in C^4[a,b]$ thì sai số của spline tự nhiên là $O(h^2)$ trên toàn đoạn, nhưng là $O(h^4)$ ở phần bên trong; vùng ``xấu'' ở sát hai đầu co lại khi tăng số nút.
@@ -358,7 +358,7 @@ Nếu $f\in C^4[a,b]$ thì sai số của spline tự nhiên là $O(h^2)$ trên 
 Lý do: điều kiện $s''=0$ ở hai đầu nói chung \emph{sai} (với $\cos(2\pi x)$ thì $f''(0)=-4\pi^2\ne0$), và sai lệch đó chỉ ảnh hưởng tới vài khúc gần biên.
 
 \begin{vd}[Sách tr.208]
-$\cos(2\pi x)$, spline kẹp, sai số $\le10^{-4}$: $\frac{5}{384}h^4(2\pi)^4\le10^{-4}$ cho $h\le0{,}0471$, tức $N\ge23$ nút. Thí nghiệm T3: thực tế cần 16 nút (vì đây chỉ là chặn trên).
+$\cos(2\pi x)$, spline kẹp, sai số $\le10^{-4}$: $\frac{5}{384}h^4(2\pi)^4\le10^{-4}$ cho $h\le0{,}0471$, tức $N\ge23$ nút. Trong T3, 16 nút là số đầu tiên đạt trên lưới đo.
 \end{vd}
 
 %=====================================================
@@ -426,7 +426,7 @@ $q_{n+1}(x)=\left(\frac{b-a}{2}\right)^{n+1}\prod(z-z_i)=\left(\frac{b-a}{2}\rig
 \end{proof}
 
 \begin{vd}[Sách tr.212]
-$\cos(2\pi x)$ trên $[0,1]$: chặn bằng $\frac{\pi^{n+1}}{2^n(n+1)!}$. Với $n=8$ được $3{,}2\cdot10^{-4}$, với $n=9$ được $5{,}0\cdot10^{-5}$. Vậy cần $n\ge9$ (10 nút) để sai số $\le10^{-4}$; thực tế (T3) 9 nút là đủ. So sánh: tuyến tính từng khúc cần 224 nút, spline kẹp 16 nút.
+$\cos(2\pi x)$ trên $[0,1]$: chặn bằng $\frac{\pi^{n+1}}{2^n(n+1)!}$. Với $n=8$ được $3{,}2\cdot10^{-4}$, với $n=9$ được $5{,}0\cdot10^{-5}$. Cận này bảo đảm sai số $\le10^{-4}$ từ 10 nút. Trong T3, số nút đầu tiên đạt trên lưới đo là 9 với Chebyshev, 224 với tuyến tính và 16 với spline kẹp.
 \end{vd}
 
 \begin{luuy}
@@ -444,9 +444,9 @@ Chặn 5.8 giảm \emph{theo hàm mũ} chỉ khi $\norm{f^{(n+1)}}$ không tăng
 \end{figure}
 
 \begin{itemize}[leftmargin=*]
-\item Hàm Runge: spline tốt hơn cho tới khoảng 55–60 nút, sau đó Chebyshev lao xuống theo hàm mũ và chạm khoảng $10^{-16}$ (sai số làm tròn của máy) ở khoảng 180 nút.
-\item $\tanh(100x-30)$ (bậc thang rất dốc tại $x=0{,}3$): Chebyshev chỉ vượt lên ở khoảng 350 nút.
-\item Kết luận của sách: Chebyshev \emph{có thể} hội tụ nhanh hơn rất nhiều, nhưng chỉ khi đạo hàm cấp cao của $f$ không quá lớn, và điều này khó biết trước. Spline thì ổn định, dễ dự đoán: luôn là bậc 4 (hoặc 2 ở sát biên).
+\item Hàm Runge. Từ 69 nút, sai số tích phân của Chebyshev nhỏ hơn spline tự nhiên ở tất cả các cỡ đã đo trong T5.
+\item Với $\tanh(100x-30)$, vùng chuyển tiếp hẹp quanh $x=0{,}3$ khiến mốc tương ứng tăng lên 385 nút. Cả hai mốc đều phụ thuộc các cỡ được thử.
+\item Cần xét độ trơn và điều kiện biên. Với $f\in C^4$ trên lưới đều, spline kẹp dùng đúng đạo hàm biên có sai số $O(h^4)$. Spline tự nhiên cũng có cận này trên cả đoạn nếu $f^{\prime\prime}$ bằng 0 ở hai đầu.
 \end{itemize}
 
 \textbf{Ý tưởng khác} (5.5.6): \emph{nội suy Hermite} dùng thêm $f'(x_i)$ tại mọi nút, cũng đạt $O(h^4)$. \emph{Nội suy giữ đơn điệu} (Akima, Fritsch–Butland; trong scipy là \texttt{PchipInterpolator}): nếu dữ liệu tăng thì hàm nội suy cũng tăng, không ``vọt'' quá như spline. Hay dùng trong tài chính.
@@ -456,7 +456,7 @@ Chặn 5.8 giảm \emph{theo hàm mũ} chỉ khi $\norm{f^{(n+1)}}$ không tăng
 
 \begin{center}
 \renewcommand{\arraystretch}{1.3}
-\begin{tabular}{p{3.3cm}p{4.6cm}p{2.9cm}p{4.0cm}}
+\begin{tabular}{p{3.3cm}p{4.6cm}p{2.9cm}p{3.9cm}}
 \toprule
 Phương pháp & Chặn sai số & Bậc & Cần gì ở $f$\\
 \midrule
@@ -464,7 +464,7 @@ Phương pháp & Chặn sai số & Bậc & Cần gì ở $f$\\
 Tuyến tính từng khúc & $\frac18h^2\norm{f''}$ & 2 & $C^2$\\
 Spline kẹp & $\frac{5}{384}h^4\norm{f^{(4)}}$ & 4 & $C^4$, biết $f'(a),f'(b)$\\
 Spline tự nhiên & $O(h^2)$, giữa đoạn $O(h^4)$ & 2 (4 bên trong) & $C^4$\\
-Đa thức, nút Chebyshev & $\frac{1}{2^n(n+1)!}(\frac{b-a}2)^{n+1}\norm{f^{(n+1)}}$ & hàm mũ (nếu $f$ đủ ``tốt'') & như trên\\
+Đa thức, nút Chebyshev & $\frac{1}{2^n(n+1)!}(\frac{b-a}2)^{n+1}\norm{f^{(n+1)}}$ & phụ thuộc $f$ & $C^{n+1}$ cho cận này\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -504,10 +504,10 @@ Mỗi điểm chỉ tốn $O(n)$ phép tính, và ổn định số tốt. Còn 
 T0 & \texttt{lagrange\_eval} lệch với scipy $6{,}7\cdot10^{-16}$: cài đặt đúng (Định lý~\ref{dl:tontai}: cùng một đa thức).\\
 T1 & $\cos$, 6 nút: sai số thật 0,191 / 0,095 / 0,0094 so với chặn 0,197 (ĐL 5.4) và 0,0325 (ĐL 5.5).\\
 T2 & Đồ thị log–log: kiểm bậc 2, bậc 4, hội tụ mũ.\\
-T3 & Số nút cần cho sai số $10^{-4}$: 224 / 16 / 9 so với lý thuyết 224 (sách in nhầm 1397) / 23 / 10.\\
+T3 & Số nút đầu tiên đạt $10^{-4}$ trên lưới đo là 224 / 16 / 9. Cận lý thuyết cho các số nút đủ là 224 / 23 / 10.\\
 T4 & Hiện tượng Runge: mục 4.\\
 T5 & Chebyshev với spline: mục 8.\\
-T6 & $f=|x|$ không thuộc $C^2$: cả ba phương pháp tụt về bậc 1. Giả thiết ``$f\in C^k$'' trong định lý là cần thiết.\\
+T6 & Với $f=|x|$ và số nút chẵn, cả ba phương pháp có bậc đo gần 1. Nếu số nút đều là lẻ, nội suy tuyến tính khớp đúng hàm.\\
 \bottomrule
 \end{tabular}
 \end{center}

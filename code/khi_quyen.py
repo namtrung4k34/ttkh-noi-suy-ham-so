@@ -1,4 +1,4 @@
-"""Dữ liệu thật: Khí quyển chuẩn Hoa Kỳ 1976 (U.S. Standard Atmosphere, 1976,
+"""Mô hình tham chiếu: Khí quyển chuẩn Hoa Kỳ 1976 (U.S. Standard Atmosphere, 1976,
 NOAA-S/T 76-1562, NASA-TM-X-74335, U.S. Government Printing Office, Washington D.C.).
 
 Mô hình 7 tầng theo độ cao địa thế vị H (geopotential altitude) 0–84,852 km:

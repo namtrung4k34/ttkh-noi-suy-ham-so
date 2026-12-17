@@ -406,7 +406,7 @@ Barycentric, nút Chebyshev & $\Oh(N)$ & $\Oh(N+mN)$\\
 \subsubsection{Các lưu ý khi cài đặt}
 Trong \texttt{loi.py}, nhóm tách dấu và độ lớn của tích. Đặt $L_i=-\sum_{j\ne i}\log|x_i-x_j|$. Thay $|w_i|$ bằng $\exp(L_i-\max_j L_j)$ giữ nguyên tỷ lệ trong số học chính xác và tránh lấy mũ của số dương rất lớn. Trọng số quá nhỏ vẫn có thể bị làm tròn về 0.
 
-Mã đánh giá theo mảng đánh dấu các vị trí trùng nút, thay hiệu bằng 1 trước khi chia rồi gán lại giá trị nút ở những hàng đó. Cách tính theo mảng cần bộ nhớ cho ma trận $m\times N$, trong khi vòng lặp trên có thể xử lý từng điểm. T0 so sánh các cách tính cùng đa thức, còn T8 đo thời gian. Hai cách tính có thể khớp nhau đến sai số làm tròn ngay cả khi đa thức xấp xỉ hàm gốc kém.
+Với mỗi điểm trùng nút, chương trình trả trực tiếp giá trị tại nút. Chỉ các hàng còn lại mới tham gia phép chia trong công thức barycentric. Cách tính theo mảng cần bộ nhớ cho ma trận $m\times N$, trong khi vòng lặp trên có thể xử lý từng điểm. T0 so sánh các cách tính cùng đa thức, còn T8 đo thời gian. Hai cách tính có thể khớp nhau đến sai số làm tròn ngay cả khi đa thức xấp xỉ hàm gốc kém.
 
 \subsection{Chia miền và ảnh hưởng của điều kiện biên}\label{sec:spline-error}
 

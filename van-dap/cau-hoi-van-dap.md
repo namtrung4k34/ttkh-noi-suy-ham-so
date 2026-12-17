@@ -1,13 +1,13 @@
 # Bộ câu hỏi vấn đáp – Nhóm 20, Nội suy hàm số (Holmes 5.5)
 
-Cách dùng: mỗi bạn che phần trả lời, tự trả lời thành tiếng trong 30 giây, rồi mở ra so. Câu đánh dấu ★ là câu thầy dễ hỏi xoáy nhất. **Ai cũng phải trả lời được mọi câu**, không chỉ phần mình nói.
+Quy ước N là số nút và n = N − 1 là bậc tối đa của đa thức. Mỗi bạn che phần trả lời, tự trả lời thành tiếng trong 30 giây, rồi mở ra so. Câu đánh dấu ★ là câu thầy dễ hỏi xoáy nhất. **Ai cũng phải trả lời được mọi câu**, không chỉ phần mình nói.
 
 ---
 
 ## A. Bài toán và khái niệm
 
 **1. Nội suy khác hồi quy (xấp xỉ bình phương tối thiểu) ở đâu?**
-Nội suy bắt buộc đi qua đúng mọi điểm: g(x_i) = y_i. Hồi quy chỉ cần gần các điểm, sai số tổng nhỏ nhất. Dữ liệu có nhiễu đo thì nên hồi quy, vì nội suy sẽ "học" luôn cả nhiễu.
+Nội suy bắt buộc đi qua đúng mọi điểm: g(x_i) = y_i. Hồi quy chỉ cần gần các điểm, tổng bình phương phần dư nhỏ nhất. Dữ liệu có nhiễu đo thì nên hồi quy, vì nội suy sẽ "học" luôn cả nhiễu.
 
 **2. Vì sao chỉ hỏi sai số ở giữa các nút?**
 Tại nút thì g đúng tuyệt đối theo định nghĩa. Sai số chỉ xuất hiện ở khoảng giữa.
@@ -19,7 +19,7 @@ Có. Nếu p và q cùng bậc ≤ n và cùng qua n+1 điểm thì p − q có 
 Cùng ra MỘT đa thức (do duy nhất). Chỉ khác chi phí tính và độ ổn định khi làm tròn số.
 
 **5. h là gì, "bậc hội tụ p" là gì?**
-h là khoảng cách giữa hai nút liền nhau. Sai số ≈ C·h^p: giảm h đi 2 lần thì sai số giảm 2^p lần (bậc 2 → 4 lần, bậc 4 → 16 lần).
+Trên lưới đều, h = (b − a)/(N − 1). Sai số ≈ C·h^p: giảm h đi 2 lần thì sai số giảm 2^p lần (bậc 2 → 4 lần, bậc 4 → 16 lần).
 
 ## B. Định lý sai số (ĐL 5.2)
 
@@ -27,7 +27,7 @@ h là khoảng cách giữa hai nút liền nhau. Sai số ≈ C·h^p: giảm h 
 f ∈ C^{n+1} thì f(x) − p_n(x) = f^{(n+1)}(η)/(n+1)! · q_{n+1}(x), với q_{n+1}(x) = (x − x_1)…(x − x_{n+1}).
 
 **7. ★ Chứng minh trong 1 phút.**
-Đặt c = (f(x) − p_n(x))/q_{n+1}(x), F(z) = f − p_n − c·q_{n+1}. F có n+2 nghiệm (n+1 nút cộng điểm x). Áp dụng Rolle n+1 lần thì F^{(n+1)}(η) = 0. Mà p_n^{(n+1)} = 0 và q_{n+1}^{(n+1)} = (n+1)!, nên c = f^{(n+1)}(η)/(n+1)!.
+Nếu x là nút, sai số bằng 0. Nếu x khác các nút, đặt c = (f(x) − p_n(x))/q_{n+1}(x), F(z) = f − p_n − c·q_{n+1}. F có n+2 nghiệm (n+1 nút cộng điểm x). Áp dụng Rolle n+1 lần thì F^{(n+1)}(η) = 0. Mà p_n^{(n+1)} = 0 và q_{n+1}^{(n+1)} = (n+1)!, nên c = f^{(n+1)}(η)/(n+1)!.
 
 **8. Vì sao phải xét riêng trường hợp x là nút?**
 Khi đó q_{n+1}(x) = 0 nên không chia được để định nghĩa c. Nhưng hai vế đều bằng 0 nên đúng hiển nhiên.
@@ -54,20 +54,20 @@ Khai triển 1/(1+25x²) = Σ(−25)^m x^{2m} với |x| < 1/5. Hệ số của x
 
 ## D. Nội suy từng khúc và spline
 
-**15. ★ Vì sao nội suy tuyến tính từng khúc luôn hội tụ?**
+**15. ★ Vì sao nội suy tuyến tính từng khúc hội tụ với f ∈ C²?**
 Trên mỗi khúc chỉ là đa thức bậc 1, nên đạo hàm trong chặn luôn là f'' (không tăng bậc như Runge). Chặn sai số h²/8·‖f''‖ → 0 khi h → 0.
 
 **16. Suy ra h²/8.**
 Theo ĐL 5.2 với n = 1: |f − g| ≤ ‖f''‖/2 · max|(x − x_i)(x − x_i − h)|. Max đạt tại trung điểm, bằng h²/4. Nhân lại được h²/8.
 
 **17. Spline tự nhiên khác spline kẹp ở đâu?**
-Tự nhiên: s''(a) = s''(b) = 0. Kẹp: s'(a) = f'(a), s'(b) = f'(b). Kẹp đạt bậc 4 (5/384·h⁴‖f⁽⁴⁾‖). Tự nhiên chỉ đạt bậc 2 trên cả đoạn, nhưng bậc 4 ở bên trong.
+Tự nhiên: s''(a) = s''(b) = 0. Kẹp: s'(a) = f'(a), s'(b) = f'(b). Với f ∈ C⁴ và lưới đều, sai số spline kẹp dùng đúng đạo hàm biên bị chặn bởi (5/384)h⁴‖f⁽⁴⁾‖. Spline tự nhiên có cận O(h²) trên cả đoạn và O(h⁴) ở miền trong. Nếu f″(a) = f″(b) = 0, cận O(h⁴) đúng trên cả đoạn.
 
 **18. ★ Vì sao spline tự nhiên tụt xuống bậc 2?**
-Điều kiện s'' = 0 ở biên nói chung là sai (cos 2πx có f''(0) = −4π² ≠ 0). Lỗi này chỉ ảnh hưởng vài khúc sát biên, nhưng sai số LỚN NHẤT nằm đúng ở đó. Thí nghiệm T7: sát biên sai số gấp khoảng 190 lần ở giữa.
+Điều kiện s'' = 0 ở biên nói chung là sai (cos 2πx có f''(0) = −4π² ≠ 0). Ảnh hưởng của điều kiện biên giảm theo cấp số nhân khi đi sâu vào trong lưới. Thí nghiệm T7: sát biên sai số gấp khoảng 190 lần ở giữa.
 
 **19. Nếu không biết f'(a) thì dùng gì?**
-Not-a-knot (đã học): ép đạo hàm bậc 3 liên tục tại nút thứ 2 và nút áp chót. Vẫn đạt bậc 4 mà không cần biết đạo hàm.
+Not-a-knot (đã học): ép đạo hàm bậc 3 liên tục tại nút thứ 2 và nút áp chót. Với f ∈ C⁴ trên lưới đều đủ mịn, sai số có bậc O(h⁴) mà không cần nhập đạo hàm biên. Phụ lục B chỉ chứng minh cho spline kẹp và tự nhiên.
 
 ## E. Nút Chebyshev
 
@@ -105,7 +105,7 @@ Bước 1 (tính w_i, làm một lần): O(n²). Với nút Chebyshev có công 
 Dạng hai giữ nguyên khi nhân mọi trọng số với cùng một hằng số khác 0. Hệ số đó triệt tiêu giữa tử và mẫu.
 
 **30. Khi t trùng nút thì sao?**
-Chia cho 0. Phải kiểm tra trước: nếu t = x_k thì trả về y_k luôn.
+Trả trực tiếp y_k khi t = x_k. Chỉ tính thương barycentric ở các điểm khác nút.
 
 **31. Vì sao tính w_i bằng tổng logarit?**
 Với n lớn, tích của n hiệu số có thể tràn số (quá lớn) hoặc về 0. Cộng log rồi trừ đi giá trị lớn nhất trước khi lấy mũ thì không bị tràn.
@@ -133,7 +133,7 @@ Giữ cùng 81 nút, nội suy ln ρ rồi lấy hàm mũ. Dựng spline riêng 
 **38. Vì sao nội suy ln ρ chứ không phải ρ?**
 ρ giảm gần như theo hàm mũ khi lên cao, nên ln ρ gần tuyến tính, dễ nội suy hơn.
 
-**39. Vì sao nội suy tuyến tính nhiệt độ T với bước 1 km lại đúng tuyệt đối?**
+**39. Vì sao nội suy tuyến tính nhiệt độ T với bước 1 km lại đúng đến sai số làm tròn?**
 T tuyến tính từng khúc, và mọi mép tầng (11, 20, 32, 47, 51, 71 km) đều là số nguyên km nên trở thành nút. Nội suy tuyến tính khi đó trùng khớp T. Spline thì sai tới 0,55 K vì bị ép phải trơn qua chỗ gãy.
 
 ## H. Câu tổng hợp

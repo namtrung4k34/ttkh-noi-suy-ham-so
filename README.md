@@ -14,6 +14,10 @@ Chủ đề: mục 5.5 *Function Interpolation* trong sách M. H. Holmes, *Intro
 
 **Trang web:** https://vylkdajia.github.io/ttkh-noi-suy-ham-so/ (báo cáo HTML, slide, trình chiếu, thí nghiệm, mã nguồn, vấn đáp; không cần tải file)
 
+[Mô phỏng nội suy](https://vylkdajia.github.io/ttkh-noi-suy-ham-so/mo-phong.html) cho phép thay đổi số nút, so sánh sai số và xem lại đối chứng khí quyển T10b.
+
+Trong báo cáo và slide, N là số nút, n = N − 1 là bậc tối đa của đa thức. Trong các hàm Python, tham số n đếm số nút.
+
 ## Nội dung
 
 - [`bao-cao/main.pdf`](bao-cao/main.pdf): báo cáo (LaTeX: `bao-cao/main.tex`)
@@ -32,6 +36,7 @@ Chủ đề: mục 5.5 *Function Interpolation* trong sách M. H. Holmes, *Intro
 ```bash
 cd code
 pip install -r requirements.txt
+python -m unittest discover -s .
 python thi_nghiem.py --output lan-do-01
 ```
 
@@ -48,6 +53,6 @@ cd ../slide && xelatex slide.tex && xelatex slide.tex
 
 ## Kết quả chính
 
-- Bậc hội tụ đo được khớp lý thuyết: tuyến tính 1,97 (lý thuyết 2), spline tự nhiên 2,03 (2), spline kẹp 4,03 (4); nút Chebyshev hội tụ theo hàm mũ.
+- Bậc hội tụ đo được khớp lý thuyết: tuyến tính 1,97 (lý thuyết 2), spline tự nhiên 2,03 (2), spline kẹp 4,03 (4); với cos(2πx), sai số nội suy Chebyshev giảm đến cỡ 10⁻¹⁵. Với |x| và số nút chẵn, bậc quan sát chỉ khoảng 0,98.
 - Barycentric giảm chi phí tính đa thức nội suy từ O(n²) xuống O(n) mỗi điểm (đo: nhanh hơn 56,7 lần trên máy ảo và 57,3 lần trên Dragon với 100 nút và 1.000 điểm).
 - Dữ liệu khí quyển chuẩn có chỗ gãy tại mép các tầng: với cùng 81 nút, tách spline của ln ρ theo tầng giảm sai số tương đối lớn nhất của mật độ khoảng 5.114 lần so với spline toàn miền. Xem [bảng đối chứng](code/bang/T10b_ABC.csv).

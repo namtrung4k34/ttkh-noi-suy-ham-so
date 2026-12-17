@@ -41,6 +41,8 @@ def bary_weights(x):
     """Trọng số w_i = 1 / Π_{j≠i} (x_i − x_j).  Chi phí O(n²), chỉ tính MỘT lần.
     Mọi w_i cùng nhân một hằng số thì công thức dạng 2 không đổi."""
     x = np.asarray(x, float)
+    if len(np.unique(x)) != len(x):
+        raise ValueError("Các nút nội suy phải phân biệt")
     d = x[:, None] - x[None, :]
     np.fill_diagonal(d, 1.0)
     # tích của n−1 hiệu có thể tràn số (n lớn) nên cộng log rồi mới mũ lên
@@ -63,9 +65,15 @@ def bary_eval(x, y, w, xx):
     x = np.asarray(x, float); y = np.asarray(y, float); xx = np.atleast_1d(np.asarray(xx, float))
     d = xx[:, None] - x[None, :]                 # ma trận (số điểm) × n
     trung = d == 0
-    d[trung] = 1.0                               # tránh chia 0, sửa lại ở dưới
-    c = w / d
-    p = (c @ y) / c.sum(axis=1)
     hang, cot = np.nonzero(trung)
+    if not hang.size:
+        c = w / d
+        return (c @ y) / c.sum(axis=1)
+    # Tại nút trả trực tiếp dữ liệu, chỉ tính thương cho các hàng còn lại.
+    p = np.empty(len(xx))
     p[hang] = y[cot]
+    khac = ~trung.any(axis=1)
+    if khac.any():
+        c = w / d[khac]
+        p[khac] = (c @ y) / c.sum(axis=1)
     return p

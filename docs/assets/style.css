@@ -12,7 +12,7 @@ nav a{color:#fff;text-decoration:none;padding:.4rem .75rem;border-radius:6px;fon
 nav a:hover{background:#ffffff22;color:#fff}nav a.on{background:#fff;color:var(--navy);font-weight:600}
 nav a.gh{border:1px solid #ffffff66}
 #mn,.burger{display:none}
-@media(max-width:860px){.burger{display:block;font-size:1.5rem;cursor:pointer;padding:0 .3rem}
+@media(max-width:1080px){.burger{display:block;font-size:1.5rem;cursor:pointer;padding:0 .3rem}
  nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;padding:.5rem}
  #mn:checked~nav{display:flex}}
 main{max-width:980px;margin:1.5rem auto;padding:0 1rem}main.wide{max-width:1240px}
