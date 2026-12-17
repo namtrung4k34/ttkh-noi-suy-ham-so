@@ -36,7 +36,7 @@ Khi đó q_{n+1}(x) = 0 nên không chia được để định nghĩa c. Nhưng
 q_{n+1} là đa thức bậc n+1 có hệ số cao nhất bằng 1: x^{n+1} + (bậc thấp hơn). Đạo hàm n+1 lần thì chỉ còn (n+1)!.
 
 **10. ★ Ý nghĩa của hai thừa số?**
-Thừa số f^{(n+1)}/(n+1)! do hàm quyết định, ta không chọn được. q_{n+1} do vị trí nút quyết định, ta chọn được. Mọi phương pháp đều là cách làm nhỏ một trong hai thừa số.
+Điểm η có thể phụ thuộc cả x và bộ nút. Sau khi lấy cận, với cùng hàm, đoạn và bậc, ta điều khiển được chuẩn cực đại của đa thức nút. Chebyshev tối ưu đại lượng này.
 
 ## C. Hiện tượng Runge
 
@@ -44,10 +44,10 @@ Thừa số f^{(n+1)}/(n+1)! do hàm quyết định, ta không chọn được.
 Với f = 1/(1+25x²) và nút cách đều, tăng số nút thì sai số lại tăng: 0,44 (5 nút), 3,66 (13 nút), 59,8 (21 nút). Sai số dồn ở hai đầu đoạn.
 
 **12. ★ Giải thích bằng định lý sai số.**
-(a) |q_{n+1}| sát biên lớn gấp khoảng 300 lần ở giữa (13 nút), vì ở đầu đoạn thì các nút ở đầu kia rất xa. (b) Đạo hàm của hàm Runge tăng như k!·5^k, nên ‖f^{(k)}‖/k! ≥ 5^k tăng theo cấp số nhân.
+Với 13 nút đều, đỉnh của |q| sát biên cao gấp khoảng 305 lần ở giữa. Với k chẵn, |f⁽ᵏ⁾(0)|/k! = 5ᵏ. Cận lớn chưa chứng minh phân kỳ. Phụ lục A.2 tính sai số tại trung điểm khoảng cuối và chứng minh nó tăng không bị chặn.
 
 **13. Hàm Runge trơn mọi cấp mà vẫn không hội tụ, vậy điều kiện thật là gì?**
-Trơn là chưa đủ. Cần đạo hàm cấp cao không lớn quá nhanh. Ví dụ cos(2πx) có ‖f^{(k)}‖ = (2π)^k, bị k! ở mẫu áp đảo nên vẫn hội tụ.
+Một điều kiện đủ là tích của chuẩn đạo hàm cấp N chia N! với chuẩn đa thức nút tiến về 0. Nếu cận này không về 0, riêng cận ấy chưa cho phép kết luận.
 
 **14. Vì sao 5^k? (câu khó)**
 Khai triển 1/(1+25x²) = Σ(−25)^m x^{2m} với |x| < 1/5. Hệ số của x^{2m} là f^{(2m)}(0)/(2m)!, có độ lớn 25^m = 5^{2m}.
@@ -85,7 +85,7 @@ Nói cho dễ hình dung: sai số bằng f^{(n+1)}(η)/(n+1)! nhân q_{n+1}(x),
 x_i = (a+b)/2 + (b−a)/2 · cos((2i−1)π/(2(n+1))). Chia nửa đường tròn thành các góc bằng nhau rồi chiếu xuống trục hoành: nút dày ở hai đầu, đúng chỗ Runge bị phình.
 
 **24. Chebyshev có luôn tốt hơn spline không?**
-Không. Với ít nút thì spline tốt hơn. Hàm Runge: Chebyshev vượt từ khoảng 60 nút. Hàm tanh(100x − 30) có đoạn dốc đứng: phải khoảng 350–400 nút. Và Chebyshev đòi được chọn vị trí nút, còn bảng số liệu có sẵn trên lưới đều thì không chọn được.
+Không. Trong T5, Chebyshev có sai số tích phân nhỏ hơn ở mọi cỡ đã đo từ 69 nút với Runge và 385 nút với tanh. Đó là mốc lấy mẫu. Với tanh, thứ tự còn đảo giữa 4 và 5 nút.
 
 **25. Đồ thị Chebyshev đi ngang ở khoảng 10⁻¹⁵, vì sao?**
 Đó là giới hạn làm tròn của số thực 64 bit (machine epsilon ≈ 2,2·10⁻¹⁶), không phải sai số của phương pháp.
@@ -102,7 +102,7 @@ w_i = 1/Π_{j≠i}(x_i − x_j), khi đó ℓ_i(x) = q(x)·w_i/(x − x_i). Vi�
 Bước 1 (tính w_i, làm một lần): O(n²). Với nút Chebyshev có công thức đóng w_i = (−1)^i sin((2i−1)π/(2(n+1))), nên chỉ O(n). Bước 2: O(n) mỗi điểm. Tổng O(n² + mn), hoặc O(mn) với Chebyshev.
 
 **29. Nhân mọi w_i với một hằng số có sao không?**
-Không sao, vì hằng số xuất hiện ở cả tử và mẫu nên triệt tiêu. Nhờ vậy mới được bỏ hằng số chung trong công thức Chebyshev, và được chia cho w lớn nhất để tránh tràn số.
+Dạng hai giữ nguyên khi nhân mọi trọng số với cùng một hằng số khác 0. Hệ số đó triệt tiêu giữa tử và mẫu.
 
 **30. Khi t trùng nút thì sao?**
 Chia cho 0. Phải kiểm tra trước: nếu t = x_k thì trả về y_k luôn.
@@ -114,21 +114,21 @@ Với n lớn, tích của n hiệu số có thể tràn số (quá lớn) hoặ
 Dựng: giải hệ ba đường chéo bằng thuật toán Thomas, O(n). Tính tại 1 điểm: tìm khúc chứa điểm bằng tìm kiếm nhị phân O(log n), rồi tính đa thức bậc 3 O(1).
 
 **33. Kết quả đo thời gian khớp lý thuyết thế nào?**
-Trên log–log, độ dốc của Lagrange trực tiếp là 2,0 (khớp O(n²)), của barycentric Chebyshev khoảng 1 (khớp O(n)). Ở n = 100: 31,6 ms so với 0,6 ms. Spline gần như phẳng vì với n ≤ 4000 thì chi phí cố định áp đảo.
+Với 100 nút và 1.000 điểm, Lagrange trực tiếp tốn 31,59 ms so với 0,5572 ms của barycentric Chebyshev trên máy ảo, gấp 56,7 lần. Trên Dragon tỷ số là 57,3. T8 tính cả dựng và đánh giá, gồm sắp xếp cho các phương pháp từng khúc.
 
-## G. Dữ liệu thật: khí quyển chuẩn
+## G. Mô hình khí quyển chuẩn
 
 **34. ★ Nguồn dữ liệu? Vì sao tin được?**
-U.S. Standard Atmosphere 1976 (NOAA-S/T 76-1562, NASA-TM-X-74335). Nhóm cài lại mô hình 7 tầng và đối chiếu với bảng gốc: lệch tối đa 3·10⁻⁶, tức đúng đến số chữ số được in.
+Nhóm dùng U.S. Standard Atmosphere 1976, NASA-TM-X-74335. Sai lệch tương đối của áp suất tính tại bảy đáy tầng so với các mốc tra trong mã dưới 3·10⁻⁶.
 
 **35. Vì sao dùng mô hình chứ không dùng số đo trực tiếp?**
-Có mô hình thì biết giá trị đúng ở mọi độ cao, nên đo được sai số thật của từng cách nội suy. Số đo có nhiễu thì không biết đâu là giá trị đúng.
+Mô hình cho giá trị tham chiếu giữa các nút. Nhờ đó ta đo riêng sai số nội suy. Kết quả chưa đánh giá độ phù hợp với khí quyển thực vào một thời điểm cụ thể.
 
-**36. ★ Vì sao spline trên cả dải 0–80 km không hơn tuyến tính?**
-Nhiệt độ tuyến tính trong từng tầng nên bị gãy tại mép tầng, kéo theo dρ/dH nhảy. ρ không thuộc C⁴, vi phạm giả thiết của định lý spline, nên spline bậc ba tụt về bậc 1 (giống thí nghiệm |x|): bước 1 km → 0,5 km, sai số ρ chỉ giảm từ 3,0·10⁻³ xuống 1,4·10⁻³. Nội suy tuyến tính từng khúc vẫn giữ bậc 2 (3,5·10⁻³ xuống 8,7·10⁻⁴, giảm 4 lần), vì nó không ép đạo hàm liên tục và mọi mép tầng (11, 20, 32, 47, 51, 71 km) đều là nút.
+**36. ★ Vì sao spline toàn miền có thể kém tuyến tính ở lưới mịn?**
+Tại mép tầng, đạo hàm mật độ có thể nhảy nhưng spline toàn miền ép nối trơn. Ở bước 0,5 km, spline trực tiếp trên mật độ sai 1,39·10⁻³, tuyến tính sai 8,73·10⁻⁴. Thứ tự có thể đổi ở bước khác.
 
 **37. ★ Cách sửa và hiệu quả?**
-Dựng spline riêng từng tầng, luôn có nút tại mép tầng. Với bảng bước 1 km, sai số giảm từ 2,6·10⁻³ xuống 5,2·10⁻⁷, tức khoảng 5000 lần, và lấy lại bậc 4.
+Giữ cùng 81 nút, nội suy ln ρ rồi lấy hàm mũ. Dựng spline riêng từng tầng giảm sai số tương đối lớn nhất từ 2,65·10⁻³ xuống 5,18·10⁻⁷, khoảng 5.114 lần. Từ 1 xuống 0,5 km, bậc quan sát là 3,91.
 
 **38. Vì sao nội suy ln ρ chứ không phải ρ?**
 ρ giảm gần như theo hàm mũ khi lên cao, nên ln ρ gần tuyến tính, dễ nội suy hơn.
@@ -139,10 +139,30 @@ T tuyến tính từng khúc, và mọi mép tầng (11, 20, 32, 47, 51, 71 km) 
 ## H. Câu tổng hợp
 
 **40. ★ Nếu phải chọn một phương pháp cho bài toán thật, nhóm chọn gì?**
-Được chọn nút và hàm trơn: Chebyshev + barycentric. Dữ liệu cho sẵn trên lưới: spline bậc ba (kẹp hoặc not-a-knot). Dữ liệu có chỗ gãy: đặt nút tại chỗ gãy, nội suy từng đoạn. Không bao giờ dùng đa thức bậc cao với nút cách đều.
+Xét điểm gãy trước rồi chọn cách nội suy từng miền. Nếu được chọn nút trên miền trơn, thử Chebyshev và barycentric. Nếu nút cố định, cân nhắc spline kẹp khi biết đạo hàm biên, nếu không thì thử tự nhiên hoặc not-a-knot. Kiểm tra lại dung sai và chi phí.
 
 **41. Bảng tra tuyến tính cho cos(2πx) cần bao nhiêu nút để sai số dưới 10⁻⁴?**
-Dùng chặn h²/8·‖f''‖ (Holmes, Định lý 5.4): h²/8·(2π)² ≤ 10⁻⁴ cho n ≥ 1 + π/(√2·10⁻²) ≈ 223,1, tức 224 nút. Thực nghiệm cũng đo được 224, vì chặn h²/8 đạt được (chặt).
+Cận h²‖f″‖/8 với h = 1/(N−1) cho N ≥ 1 + π/(√2·10⁻²), nên 224 nút đủ. T3 cũng đạt ở 224 nút trên lưới đo. Việc cận chặt cho một số hàm không bảo đảm hai con số luôn trùng.
 
 **42. Hướng phát triển?**
-Nội suy giữ tính đơn điệu, để hàm nội suy không vọt lố khi dữ liệu tăng hoặc giảm đều. Với dữ liệu có nhiễu thì chuyển sang hồi quy.
+Giữ tổng số nút cố định rồi thay một số nút đều bằng các mép tầng. Cách này tách ảnh hưởng của vị trí lấy mẫu khỏi việc tăng số mẫu. Có thể lặp lại với áp suất và lưới đo mịn hơn.
+
+## I. Câu hỏi về chứng minh và đối chứng
+
+**43. ★ Vì sao phải thêm trường hợp B?**
+A dùng lưới đều, B thêm các mép tầng và vẫn dùng một spline, C giữ nguyên nút của B rồi chia tầng. Với bước 4 km có 21 và 25 nút, với 2 km có 41 và 45 nút. Chỉ B và C luôn có đầu vào giống nhau.
+
+**44. ★ Tại sao ln ρ vẫn có điểm gãy?**
+Trong từng tầng, (ln ρ)′ = −g₀M₀/(R*T) − L/T. Tại mép, nhiệt độ liên tục nhưng gradient L đổi. Độ nhảy đạo hàm bằng −(L₊−L₋)/T. Xem mục 3.7.2.
+
+**45. Có thể dùng cận 5/384 cho T10b không?**
+Không áp dụng trực tiếp. Chứng minh ở Phụ lục B dùng spline kẹp đúng đạo hàm trên lưới đều. T10b dùng not-a-knot và một số lưới được bổ sung nút.
+
+**46. Vì sao đa thức cực tiểu là duy nhất?**
+Trong Phụ lục A.1, hiệu hai đa thức monic bậc k có hệ số bậc k bằng 0. Khai triển Lagrange ở k+1 điểm cực trị biểu diễn hệ số này bằng tổng các số không âm. Từng số phải bằng 0 nên hiệu triệt tiêu ở mọi điểm đó.
+
+**47. ★ Trọng số Chebyshev xuất phát từ đâu?**
+Lấy nghịch đảo đạo hàm của đa thức nút tại từng nghiệm. Từ T_N(cos θ) = cos(Nθ) suy ra T′_N(cos θ) = N sin(Nθ)/sin θ. Tại nghiệm, sin(Nθ) luân phiên ±1. Bỏ hệ số chung khác 0 trong dạng hai cho trọng số (−1)ⁱ sin θᵢ.
+
+**48. Vì sao sai số đo dưới dung sai chưa bảo đảm đúng trên cả đoạn?**
+Lưới kiểm tra hữu hạn có thể bỏ sót đỉnh hẹp. Muốn bảo đảm trên toàn miền cần một cận hợp lệ. T3 với cosin đạt trên lưới đo ở 9 nút Chebyshev, còn cận lý thuyết bảo đảm từ 10 nút.

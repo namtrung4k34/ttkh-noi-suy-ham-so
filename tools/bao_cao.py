@@ -8,6 +8,13 @@ def build():
     pre=t[:t.index('\\begin{document}')]
     body=re.sub(r'\\begin\{titlepage\}.*?\\end\{titlepage\}','',body,flags=re.S)
     body=body.replace('\\tableofcontents','').replace('\\newpage','')
+    body=re.sub(r'\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}',lambda m:r'''\begin{itemize}
+\item Có điểm gãy đã biết: chia miền và xét từng đoạn trơn.
+\item Nếu được chọn nút trên đoạn trơn, thử Chebyshev kết hợp barycentric.
+\item Với lưới cố định, dùng spline kẹp khi biết đạo hàm biên. Nếu chưa biết, xét spline tự nhiên hoặc not-a-knot.
+\end{itemize}''',body,flags=re.S)
+    body=re.sub(r', tr\.~\\pageref\{[^}]+\}', '', body)
+    body=body.replace(r'\clearpage','')
     # đánh số phương trình
     eqn={}
     def lab(m):
@@ -22,8 +29,7 @@ def build():
     # giữ macro + định lý của preamble
     keep='\n'.join(l for l in pre.splitlines() if l.startswith(('\\newcommand','\\newtheorem','\\theoremstyle')))
     doc='\\documentclass{article}\n'+keep+'\n\\begin{document}\n'+body+'\n\\end{document}\n'
-    open('/tmp/_bc.tex','w').write(doc)
-    h=subprocess.run(['pandoc','/tmp/_bc.tex','-f','latex','-t','html5','--katex','--section-divs','--number-sections'],capture_output=True,text=True,check=True).stdout
+    h=subprocess.run(['pandoc','-f','latex','-t','html5','--katex','--section-divs','--number-sections'],input=doc,capture_output=True,text=True,check=True).stdout
     # ----- hậu xử lý -----
     num={}
     names={'dn':'Định nghĩa','dl':'Định lý','hq':'Hệ quả','vd':'Ví dụ'}
@@ -43,25 +49,19 @@ def build():
             fig+=1; idm=re.search(r'id="([^"]+)"',p)
             if idm: num[idm.group(1)]=str(fig)
             res+=p+f'\x00FIG{fig}\x00'; continue
-        if p.startswith('<table'):
-            tab+=1; res+=p+f'\x00TAB{tab}\x00'; continue
         res+=p
     h=res
     h=re.sub(r'\x00THM([\d.]+)\x00(\s*<p>)<strong>(Định nghĩa|Định lý|Hệ quả|Ví dụ) \d+</strong>',r'\2<strong>\3 \1</strong>',h)
     h=re.sub(r'\x00FIG(\d+)\x00([\s\S]*?)<figcaption>',r'\2<figcaption><b>Hình \1.</b> ',h)
-    h=re.sub(r'\x00TAB(\d+)\x00([\s\S]*?)<caption>',r'\2<caption><b>Bảng \1.</b> ',h)
-    h=re.sub(r'\x00(THM|FIG|TAB)[\d.]+\x00','',h)
-    # nhãn bảng: pandoc gắn \label vào caption -> tìm theo thứ tự
-    for lab_,n in re.findall(r'<caption><b>Bảng (\d+)\.</b>[\s\S]*?</caption>',h) and []: pass
-    tabs=re.findall(r'\\caption\{.*?\}\\label\{(tab:[^}]+)\}',body,re.S)
-    for k,lab_ in enumerate(re.findall(r'\\label\{(tab:[^}]+)\}',body)):
-        # thứ tự bảng có nhãn trong tex
-        pass
-    order=[]
-    for m in re.finditer(r'\\begin\{table\}.*?\\end\{table\}',body,re.S):
-        l=re.search(r'\\label\{(tab:[^}]+)\}',m.group(0)); order.append(l.group(1) if l else None)
-    for k,l in enumerate(order):
-        if l: num[l]=str(k+1)
+    # Chỉ đánh số bảng có chú thích, theo thứ tự in trong PDF.
+    def caption(m):
+        nonlocal tab
+        tab += 1
+        if m[2]:
+            num[m[2]]=str(tab)
+        return m[1]+f'<b>Bảng {tab}.</b> '
+    h=re.sub(r'(<table\b(?:[^>]*?id="([^"]+)")?[^>]*>\s*<caption>)',caption,h)
+    h=re.sub(r'\x00(THM|FIG)[\d.]+\x00','',h)
     def fixref(m):
         ref=m.group(2); return m.group(1)+num.get(ref,m.group(3))+'</a>'
     h=re.sub(r'(<a\s+href="#([^"]+)"[^>]*data-reference-type="ref"[^>]*>)([^<]*)</a>',fixref,h)

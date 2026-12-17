@@ -77,14 +77,14 @@ Nguyễn Trần Nam Trung & 202516925\\
 \includegraphics[height=.6\textheight]{T1_cos_6_diem.png}
 \end{columns}
 \vspace{.15cm}
-{\footnotesize \textbf{Ngoài phần đã học} (Lagrange, spline): vì sao có sai số đó, nút Chebyshev, thuật toán barycentric, kiểm chứng trên dữ liệu thật.}
+{\footnotesize \textbf{Ngoài phần đã học} (Lagrange, spline): vì sao có sai số đó, nút Chebyshev, thuật toán barycentric, kiểm chứng trên mô hình khí quyển.}
 \end{frame}
 
 %================ II ================
 \begin{frame}{II.1 Gốc của mọi kết quả: định lý sai số (Holmes ĐL 5.2)}
 \begin{block}{Với $f\in C^{n+1}$, mỗi $x$ có $\eta$ sao cho}
 \[
-f(x)-p_n(x)=\underbrace{\frac{f^{(n+1)}(\eta)}{(n+1)!}}_{\text{do hàm, không chọn được}}\;\cdot\;\underbrace{(x-x_1)\cdots(x-x_{n+1})}_{q_{n+1}(x):\ \text{do vị trí nút, \hl{chọn được}}}
+f(x)-p_n(x)=\underbrace{\frac{f^{(n+1)}(\eta)}{(n+1)!}}_{\text{\ensuremath{\eta} phụ thuộc cả nút}}\;\cdot\;\underbrace{(x-x_1)\cdots(x-x_{n+1})}_{q_{n+1}(x):\ \text{do vị trí nút, \hl{chọn được}}}
 \]
 \end{block}
 \begin{itemize}
@@ -115,9 +115,9 @@ $\norm{f-p_n}$ & 0,44 & 3,66 & \hl{59,8}\\
 Giải thích bằng ĐL 5.2:
 \begin{itemize}
 \item $|q_{n+1}|$ sát biên lớn gấp \textbf{\textasciitilde300 lần} ở giữa (13 nút).
-\item $\norm{f^{(k)}}/k!\ge5^k$: tăng \textbf{cấp số nhân}.
+\item $\norm{f^{(k)}}/k!\ge5^k$ với $k$ chẵn: tăng \textbf{cấp số nhân}.
 \end{itemize}
-Hàm trơn chưa đủ, đạo hàm cấp cao phải không quá lớn.
+Cận tăng chưa chứng minh phân kỳ. Xem Phụ lục A.2.
 \end{columns}
 \end{frame}
 
@@ -169,7 +169,7 @@ Chiếu xuống: $\cos30^\circ=0{,}866;\ \ 0;\ \ -0{,}866$.
 \end{columns}
 \end{frame}
 
-\begin{frame}{II.3b Vì sao Chebyshev tốt nhất, và được gì?}
+\begin{frame}{II.3b Chebyshev tối ưu đại lượng nào?}
 \begin{columns}[T]
 \column{.5\textwidth}\small
 \textbf{Tốt nhất:} mọi cách đặt $n+1$ nút đều có $\max|q_{n+1}|\ge2^{-n}$.
@@ -188,10 +188,10 @@ Ví dụ 2 nút trên $[-1,1]$:\\[.05cm]
 \end{tikzpicture}\\[.05cm]
 \raggedright{\scriptsize Vì sao không thể dưới $\frac12$: \hyperlink{dp2b}{dự phòng 2b}; tổng quát: \hyperlink{dp2g}{2g}.}
 \column{.48\textwidth}\small
-\textbf{Được gì:} sai số giảm \hl{theo hàm mũ} khi tăng số nút (với $f$ giải tích trên $[a,b]$).\\[.2cm]
+\textbf{Với $\cos(2\pi x)$ trên $[0,1]$:} cận giảm như $2(\pi/2)^N/N!$, $N=n+1$.\\[.2cm]
 Hàm Runge $\frac1{1+25x^2}$, \textbf{13 nút}:\\[.1cm]
 \centering
-\begin{tabular}{@{}lcc@{}}
+\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lcc@{}}
 \toprule
  & $\max|q_{13}|$ & Sai số\\
 \midrule
@@ -200,7 +200,7 @@ Chebyshev & $2{,}4\cdot10^{-4}=2^{-12}$ & \hl{0,069}\\
 \bottomrule
 \end{tabular}\\[.2cm]
 \raggedright
-Cùng số nút, chỉ đổi chỗ đặt: sai số giảm khoảng \textbf{50 lần}.\\[.1cm]
+Cùng số nút, chỉ đổi chỗ đặt: sai số giảm khoảng \textbf{53 lần}.\\[.1cm]
 {\scriptsize Bảng đầy đủ: \hyperlink{dp2i}{dự phòng 2i}.}
 \end{columns}
 \end{frame}
@@ -240,43 +240,37 @@ Bary.\ + Chebyshev & $\Oh(mn)$\\
 \column{.5\textwidth}
 \includegraphics[width=\textwidth]{T2_hoi_tu_loglog.png}
 \column{.48\textwidth}\small
-$e\approx Ch^p\Rightarrow\log e$ là đường thẳng dốc $p$.\\[.15cm]
-\begin{tabular}{@{}lcc@{}}
+$\log e\approx\log C+p\log h$.\\[.15cm]
+\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lcc@{}}
 \toprule
 Phương pháp & Lý thuyết & Đo được\\
 \midrule
 Tuyến tính & 2 & 1,97\\
 Spline tự nhiên & 2 & 2,03\\
 Spline kẹp & 4 & 4,03\\
-Chebyshev & hàm mũ & $10^{-15}$ ở \textasciitilde21 nút\\
+Chebyshev & Xem II.3b & $10^{-15}$ ở 21 nút\\
 \bottomrule
 \end{tabular}\\[.2cm]
 Sai số $10^{-4}$ với $\cos 2\pi x$ cần: \textbf{224} nút (tuyến tính), \textbf{16} (spline kẹp), \textbf{9} (Chebyshev).\\[.1cm]
-{\footnotesize Spline tự nhiên chỉ bậc 2 vì $s''=0$ ở biên là sai: sát biên sai số gấp \textasciitilde190 lần giữa đoạn.}
+{\footnotesize Spline tự nhiên chỉ bậc 2 vì $s''=0$ ở biên là sai: sát biên sai số gấp \textasciitilde191 lần giữa đoạn.}
 \end{columns}
 \end{frame}
 
-\begin{frame}{III.2 Dữ liệu thật: khí quyển chuẩn 1976 (NOAA/NASA)}
+\begin{frame}{III.2 Khí quyển chuẩn 1976: đặt nút ở mép tầng đã đủ chưa?}
 \begin{columns}[T]
-\column{.5\textwidth}
-\includegraphics[width=\textwidth]{T10b_theo_do_cao.png}
-\column{.48\textwidth}\footnotesize
-Mô hình 7 tầng, nhóm cài lại, khớp bảng chuẩn đến $3\cdot10^{-6}$. Nhiệt độ \textbf{gãy} ở mép tầng.\\[.1cm]
-Sai số tương đối lớn nhất của $\rho$, 0–80 km:\\
-\begin{tabular}{@{}lcc@{}}
-\toprule
-Cách nội suy & $h=1$ km & $h=0{,}5$ km\\
-\midrule
-Tuyến tính $\rho$ & $3{,}5\cdot10^{-3}$ & $8{,}7\cdot10^{-4}$\\
-Spline $\rho$ & $3{,}0\cdot10^{-3}$ & $1{,}4\cdot10^{-3}$\\
-Spline $\ln\rho$ cả dải & $2{,}6\cdot10^{-3}$ & $1{,}3\cdot10^{-3}$\\
-\hl{Spline $\ln\rho$ từng tầng} & \hl{$5{,}2\cdot10^{-7}$} & \hl{$3{,}4\cdot10^{-8}$}\\
-\bottomrule
-\end{tabular}\\[.15cm]
-\begin{itemize}
-\item Qua chỗ gãy: vi phạm $f\in C^4$, spline bậc ba tụt về \textbf{bậc 1}, tuyến tính từng khúc vẫn bậc 2.
-\item Đặt nút tại mép tầng, nội suy từng tầng: \hl{giảm \textasciitilde5000 lần}, lại bậc 4.
-\end{itemize}
+\column{.52\textwidth}
+\includegraphics[width=\linewidth]{T10b_ABC.png}
+\footnotesize Đo sai số tương đối lớn nhất của mật độ trên 80\,001 điểm từ 0 đến 80 km.
+\column{.46\textwidth}\footnotesize
+Cả ba cách đều nội suy $\ln\rho$ rồi lấy hàm mũ.\\[.1cm]
+\textbf{A.} Lưới đều, một spline toàn miền.\\
+\textbf{B.} Thêm mép tầng, một spline toàn miền.\\
+\textbf{C.} Dùng đúng nút của B, tách spline theo tầng.
+\begin{block}{Bước 1 km, cùng 81 nút}
+A và B: $2{,}65\cdot10^{-3}$\\
+C: $5{,}18\cdot10^{-7}$ \quad \hl{giảm 5\,114 lần}.
+\end{block}
+Tại mép tầng, nhiệt độ đổi độ dốc. Tách spline cho phép hai đạo hàm một phía khác nhau.
 \end{columns}
 \end{frame}
 
@@ -285,7 +279,7 @@ Spline $\ln\rho$ cả dải & $2{,}6\cdot10^{-3}$ & $1{,}3\cdot10^{-3}$\\
 \column{.5\textwidth}
 \includegraphics[width=\textwidth]{T8_thoi_gian.png}
 \column{.48\textwidth}\footnotesize
-\begin{tabular}{@{}lcc@{}}
+\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lcc@{}}
 \toprule
 Phương pháp & Dựng & 1 điểm\\
 \midrule
@@ -296,27 +290,24 @@ Barycentric & $\Oh(n^2)$ & $\Oh(n)$\\
 Bary.\ + Chebyshev & $\Oh(n)$ & $\Oh(n)$\\
 \bottomrule
 \end{tabular}\\[.2cm]
-Đo với $m=1000$ điểm (CPU Xeon 2,1 GHz, 4 lõi ảo, RAM 15 GiB, Python 3.13/NumPy):
+Đo với $m=1\,000$ điểm. Trong bảng này $n$ là số nút $N$.
 \begin{itemize}
-\item Độ dốc đo: Lagrange \textbf{2,0}; bary.\ Chebyshev \textbf{\textasciitilde1}.
-\item $n=100$: Lagrange 31,6 ms, barycentric 0,6 ms (\textasciitilde50 lần).
-\item $n=4000$: bary.\ 219 ms, bary.\ Chebyshev 28 ms.
+\item 100 nút trên máy ảo: 31,59 ms so với 0,5572 ms cho barycentric Chebyshev.
+\item Tỷ số thời gian: \hl{56,7 lần} trên máy ảo và \hl{57,3 lần} trên Dragon.
+\item T8 gồm cả dựng và đánh giá hàm.
 \end{itemize}
 \end{columns}
 \end{frame}
 
-\begin{frame}{Kết luận}
+\begin{frame}{IV. Kết luận}
 \begin{itemize}
-\item Sai số = (phần do hàm) $\times$ (phần do nút). Từ đó suy ra Runge, nội suy từng khúc, nút Chebyshev.
-\item \textbf{Chọn phương pháp}
-\begin{itemize}
-\item Được chọn nút, hàm giải tích: \hl{Chebyshev + barycentric} (hội tụ hàm mũ, $\Oh(n)$/điểm).
-\item Dữ liệu trên lưới cho sẵn: \hl{spline bậc ba} (kẹp nếu biết đạo hàm ở biên).
-\item Không dùng đa thức bậc cao với nút cách đều.
+\item \textbf{Vị trí nút.} Chebyshev cực tiểu hóa chuẩn của đa thức nút. Với hàm Runge và 13 nút, sai số đo giảm khoảng 53 lần so với lưới đều.
+\item \textbf{Điều kiện biên.} Trên hàm cosin, bậc đo được là 1,97 cho tuyến tính, 2,03 cho spline tự nhiên và 4,03 cho spline kẹp.
+\item \textbf{Chi phí.} Barycentric giữ nguyên đa thức và chỉ cần $\Oh(N)$ phép tính mỗi điểm sau khi có trọng số.
 \end{itemize}
-\item \textbf{Dữ liệu thật}: biết chỗ gãy nằm đâu quan trọng hơn chọn phương pháp bậc cao.
-\item Lý thuyết khớp thực nghiệm: bậc 2 / 2 / 4 đo được 1,97 / 2,03 / 4,03.
-\end{itemize}
+\begin{block}{Khi dữ liệu chỉ trơn từng khúc}
+Bảng tra khí quyển đạt dung sai tương đối $10^{-6}$ trên lưới đo với \hl{81 nút} khi chia tầng. Một spline toàn miền với 161 nút vẫn chưa đạt.
+\end{block}
 \vspace{.3cm}
 \centering\small Mã nguồn, báo cáo: \url{https://github.com/vylkdajia/ttkh-noi-suy-ham-so}
 \end{frame}
@@ -376,7 +367,7 @@ Cho $x$ không trùng nút, đặt $c=\dfrac{f(x)-p_n(x)}{q_{n+1}(x)}$, $F(z)=f(
 %---------------- Dự phòng 2: Chebyshev chi tiết (2a–2k) ----------------
 \begin{frame}{Dự phòng 2a · Chebyshev: ta được chọn cái gì?}\label{dp2a}\veMucLuc
 \[
-f(x)-p_n(x)=\underbrace{\frac{f^{(n+1)}(\eta)}{(n+1)!}}_{\text{do hàm, không chọn được}}\cdot\underbrace{(x-x_0)(x-x_1)\cdots(x-x_n)}_{q_{n+1}(x)\text{: chỉ phụ thuộc nút}}
+f(x)-p_n(x)=\underbrace{\frac{f^{(n+1)}(\eta)}{(n+1)!}}_{\text{\ensuremath{\eta} phụ thuộc cả nút}}\cdot\underbrace{(x-x_0)(x-x_1)\cdots(x-x_n)}_{q_{n+1}(x)\text{: chỉ phụ thuộc nút}}
 \]
 \begin{itemize}
 \item Muốn sai số nhỏ ở \textbf{mọi} $x$ $\Rightarrow$ làm nhỏ \hl{đỉnh cao nhất} $\norm{q_{n+1}}=\max_{[-1,1]}|q_{n+1}(x)|$. Đây là bài toán \textbf{minimax}.
@@ -586,8 +577,8 @@ Chebyshev: $0{,}067;\ 0{,}5;\ 0{,}933$, \ $\norm{q_3}=\frac1{32}=0{,}031$.\\
 Cách đều $0;\,0{,}5;\,1$: $0{,}048$.
 \end{block}
 \column{.46\textwidth}
-\begin{block}{Vì sao giảm theo hàm mũ}
-Có $(n+1)!$ ở mẫu và $\frac14$ mũ $n+1$. Nếu $\norm{f^{(n+1)}}$ không lớn quá nhanh thì nhanh hơn mọi $h^p$.
+\begin{block}{Ví dụ $f(x)=\cos(2\pi x)$ trên $[0,1]$}
+Với $N=n+1$, cận là $2(\pi/2)^N/N!$. Từ 10 nút, cận dưới $10^{-4}$.
 \end{block}
 \end{columns}
 \end{frame}
@@ -627,7 +618,7 @@ Số nút & Cách đều & Chebyshev & Gấp & Cách đều & Chebyshev\\
 \begin{frame}{Dự phòng 2k · Thầy hỏi vặn (2/2)}\label{dp2k}\veMucLuc
 \small
 \hoi{Dữ liệu đo sẵn trên lưới cách đều thì sao?}{Không chọn được nút nên không dùng được Chebyshev; dùng nội suy từng khúc (spline). Chebyshev chỉ dùng khi \textbf{được chọn chỗ đo}.}
-\hoi{Ngoài sai số, nút Chebyshev còn lợi gì?}{Ổn định khi dữ liệu có sai số làm tròn. Hằng số Lebesgue (sai số dữ liệu bị khuếch đại tối đa bao nhiêu lần), 13 nút: cách đều \textbf{89}, Chebyshev \textbf{2,6}; 21 nút: $1{,}1\cdot10^{4}$ so với 2,9.}
+\hoi{Ngoài cận sai số, nút Chebyshev còn lợi gì?}{Có trọng số đóng $w_i=(-1)^i\sin\theta_i$ trong dạng barycentric thứ hai. Chi phí dựng trọng số giảm từ $\Oh(N^2)$ xuống $\Oh(N)$.}
 \hoi{Vì sao $T_k$ là đa thức, hệ số đầu $2^{k-1}$?}{Từ $\cos((k{+}1)\theta)+\cos((k{-}1)\theta)=2\cos\theta\cos k\theta$ ra truy hồi $T_{k+1}=2xT_k-T_{k-1}$; mỗi bước nhân $2x$, bắt đầu từ $T_1=x$.}
 \hoi{Sao Chebyshev đi ngang ở $10^{-15}$ (hình T2)?}{Đó là sai số làm tròn của số thực 64 bit ($\approx2{,}2\cdot10^{-16}$), không giảm thêm được.}
 \hoi{Tóm tắt một câu?}{Chỉ $q_{n+1}$ là ta chọn được; nghiệm của $T_{n+1}$ làm mọi đỉnh của $q_{n+1}$ bằng nhau và bằng $2^{-n}$, và không đa thức hệ số đầu 1 nào có đỉnh thấp hơn.}
@@ -637,19 +628,19 @@ Số nút & Cách đều & Chebyshev & Gấp & Cách đều & Chebyshev\\
 \begin{columns}[T]
 \column{.5\textwidth}
 \includegraphics[width=\textwidth]{T5_Runge.png}\\
-{\footnotesize Runge: Chebyshev vượt spline từ \textasciitilde60 nút; với $\tanh(100x-30)$ phải \textasciitilde350–400 nút.}
+{\footnotesize Trong T5, Chebyshev duy trì lợi thế từ 69 nút với Runge, 385 nút với tanh.}
 \column{.48\textwidth}
 \includegraphics[width=\textwidth]{T6_abs.png}\\
-{\footnotesize $|x|$ không khả vi tại 0: cả 3 cách chỉ còn bậc \textasciitilde1. Giống hệt khí quyển chuẩn qua mép tầng.}
+{\footnotesize $|x|$ không khả vi tại 0: cả 3 cách chỉ còn bậc \textasciitilde1. T6 dùng số nút chẵn để tránh đặt nút tại 0.}
 \end{columns}
 \end{frame}
 
 \begin{frame}{Dự phòng 4: dữ liệu và môi trường}\label{dp4}\veMucLuc
 \small
 \begin{itemize}
-\item \textbf{Nguồn}: \emph{U.S. Standard Atmosphere, 1976}, NOAA-S/T 76-1562, NASA-TM-X-74335. Mép tầng $H=0,11,20,32,47,51,71$ km; $L=-6{,}5;0;1;2{,}8;0;-2{,}8;-2$ K/km; $T_0=288{,}15$ K, $P_0=101\,325$ Pa.
+\item \textbf{Nguồn}: \emph{U.S. Standard Atmosphere, 1976}, NOAA-S/T 76-1562, NASA-TM-X-74335. Đáy tầng $H=0,11,20,32,47,51,71$ km; $L=-6{,}5;0;1;2{,}8;0;-2{,}8;-2$ K/km; $T_0=288{,}15$ K, $P_0=101\,325$ Pa.
 \item Trong tầng: $T=T_b+L(H-H_b)$; $P$ từ $dP/dH=-\rho g_0$; $\rho=PM_0/(R^*T)$.
-\item \textbf{Vì sao dùng mô hình}: biết giá trị đúng ở mọi độ cao nên đo được sai số thật; dữ liệu đo có nhiễu thì không.
+\item \textbf{Mô hình tham chiếu}: tính được mật độ tại từng điểm kiểm tra, tách sai số nội suy khỏi nhiễu đo.
 \item \textbf{Nội suy $\ln\rho$}: $\rho$ giảm gần hàm mũ nên $\ln\rho$ gần tuyến tính.
 \item \textbf{Môi trường}: máy ảo, Intel Xeon 2,10 GHz (4 lõi ảo), RAM 15 GiB, Ubuntu 24.04, Python 3.13, NumPy 2.5, SciPy 1.18. Kiểm tra: barycentric tự cài lệch SciPy $\le1{,}6\cdot10^{-15}$.
 \end{itemize}

@@ -4,19 +4,19 @@ Các trang dự phòng nằm sau trang "Cảm ơn" (từ trang 14 của slide), 
 
 Cách dùng: mỗi trang có một đoạn **Nói** khoảng 30 giây, đọc thành lời được, và vài cặp **Thầy hỏi / Đáp**. Nếu thầy chỉ hỏi một ý, mở đúng trang đó, nói đoạn **Nói** rồi dừng. Nếu thầy hỏi "vì sao Chebyshev tối ưu" từ đầu, đi lần lượt 2a → 2b → 2c → 2d → 2e → 2f → 2g (khoảng 4 phút). Nếu thầy chỉ cho 1 phút, nói 2a rồi 2b: ví dụ 2 nút đã chứa đủ ý chứng minh.
 
-Tóm tắt một câu cần thuộc: *Trong công thức sai số, chỉ có tích q(x) = (x − x₀)…(x − xₙ) là do mình chọn nút; đặt nút ở nghiệm của Tₙ₊₁ làm mọi đỉnh của q bằng nhau và bằng 2⁻ⁿ, và không đa thức hệ số đầu 1 nào có đỉnh thấp hơn.*
+Tóm tắt một câu cần thuộc: *Trong cận sai số khi giữ nguyên hàm và số nút, chỉ có tích q(x) = (x − x₀)…(x − xₙ) là do mình chọn nút; đặt nút ở nghiệm của Tₙ₊₁ làm mọi đỉnh của q bằng nhau và bằng 2⁻ⁿ, và không đa thức hệ số đầu 1 nào có đỉnh thấp hơn.*
 
 ---
 
 ## Trang 6 · II.3a Nút Chebyshev: đặt nút ở đâu? (phần chính, khoảng 40 giây)
 
-**Nói:** "Định lý sai số có thừa số q(x), là tích các (x − xᵢ). Đây là phần duy nhất mình chọn được, vì nó chỉ phụ thuộc vị trí nút. Cách đặt nút của Chebyshev là như hình: chia nửa đường tròn thành n + 1 cung bằng nhau, lấy điểm giữa mỗi cung, rồi chiếu thẳng xuống trục. Ví dụ 3 nút: ba cung 60 độ, điểm giữa ở 30, 90 và 150 độ, chiếu xuống được 0,866; 0 và −0,866. Nhìn hình thấy nút dày ở hai đầu, đúng chỗ mà đa thức trên nút cách đều bị lỗi trong hiện tượng Runge."
+**Nói:** "Cận sai số có thừa số q(x), là tích các (x − xᵢ). Đây là phần duy nhất mình chọn được, vì nó chỉ phụ thuộc vị trí nút. Cách đặt nút của Chebyshev là như hình: chia nửa đường tròn thành n + 1 cung bằng nhau, lấy điểm giữa mỗi cung, rồi chiếu thẳng xuống trục. Ví dụ 3 nút: ba cung 60 độ, điểm giữa ở 30, 90 và 150 độ, chiếu xuống được 0,866; 0 và −0,866. Nhìn hình thấy nút dày ở hai đầu, đúng chỗ mà đa thức trên nút cách đều bị lỗi trong hiện tượng Runge."
 
 Nếu thầy hỏi công thức nút: mở dự phòng 2e. Hỏi trên đoạn [a, b]: 2h. Hỏi Tₖ là gì: 2d.
 
 ## Trang 7 · II.3b Vì sao Chebyshev tốt nhất, và được gì? (phần chính, khoảng 40 giây)
 
-**Nói:** "Vì sao cách này tốt nhất? Chebyshev chứng minh mọi cách đặt n + 1 nút đều làm max |q| ít nhất là 2 mũ trừ n, và nút Chebyshev đạt đúng mức đó, mọi đỉnh của |q| bằng nhau. Ví dụ đơn giản nhất là 2 nút: đặt ở ±1 thì q = x² − 1, đỉnh bằng 1; kéo vào ±0,707 thì q = x² − ½, ba đỉnh đều bằng ½, và không cách nào thấp hơn được. Được gì: với hàm giải tích trên [a, b], sai số giảm theo hàm mũ. Với hàm Runge 13 nút, chỉ đổi chỗ đặt nút, sai số giảm từ 3,66 còn 0,069, khoảng 50 lần."
+**Nói:** "Vì sao cách này tốt nhất? Chebyshev chứng minh mọi cách đặt n + 1 nút đều làm max |q| ít nhất là 2 mũ trừ n, và nút Chebyshev đạt đúng mức đó, mọi đỉnh của |q| bằng nhau. Ví dụ đơn giản nhất là 2 nút: đặt ở ±1 thì q = x² − 1, đỉnh bằng 1; kéo vào ±0,707 thì q = x² − ½, ba đỉnh đều bằng ½, và không cách nào thấp hơn được. Với cos(2πx) trên [0, 1], cận 2(π/2)ᴺ/N! giảm nhanh theo số nút N. Với hàm Runge 13 nút, chỉ đổi chỗ đặt nút, sai số giảm từ 3,66 còn 0,069, khoảng 53 lần."
 
 Nếu thầy hỏi "chứng minh đi": dự phòng 2b (2 nút), rồi 2g (tổng quát). Hỏi số liệu: 2i.
 
@@ -37,7 +37,7 @@ Chọn trang theo câu hỏi:
 
 ## 2a · Ta được chọn cái gì?
 
-**Nói:** "Thưa thầy, công thức sai số có hai thừa số. Thừa số đầu là đạo hàm bậc n+1 của f chia (n+1) giai thừa, cái này do hàm quyết định, mình không đổi được. Thừa số thứ hai là tích (x − x₀)…(x − xₙ), em gọi là q, nó chỉ phụ thuộc chỗ mình đặt nút. Muốn sai số nhỏ ở mọi x thì phải làm đỉnh cao nhất của |q| trên đoạn nhỏ nhất. Đây là bài toán minimax. Ràng buộc duy nhất là q có bậc n+1 và hệ số đầu bằng 1, vì nhân các thừa số (x − xᵢ) ra thì luôn được xⁿ⁺¹ cộng các bậc thấp hơn."
+**Nói:** "Thưa thầy, cận sai số có hai thừa số. Thừa số đầu là chuẩn cực đại của đạo hàm bậc n+1 của f chia (n+1) giai thừa, cái này do hàm quyết định, mình không đổi được. Thừa số thứ hai là tích (x − x₀)…(x − xₙ), em gọi là q, nó chỉ phụ thuộc chỗ mình đặt nút. Muốn sai số nhỏ ở mọi x thì phải làm đỉnh cao nhất của |q| trên đoạn nhỏ nhất. Đây là bài toán minimax. Ràng buộc duy nhất là q có bậc n+1 và hệ số đầu bằng 1, vì nhân các thừa số (x − xᵢ) ra thì luôn được xⁿ⁺¹ cộng các bậc thấp hơn."
 
 **Thầy hỏi:** Sao lại lấy max |q| mà không lấy trung bình?
 **Đáp:** Vì yêu cầu nội suy là sai số nhỏ ở mọi điểm, tức sai số lớn nhất. Trung bình nhỏ vẫn có thể có một chỗ sai lớn, như hiện tượng Runge ở hai đầu đoạn.
@@ -133,7 +133,7 @@ Chọn trang theo câu hỏi:
 **Đáp:** Vì η trong công thức khác nhau ở hai cách đặt nút, và cận là cận trên chứ không phải đẳng thức. Cột max |q| chỉ là phần mình điều khiển được.
 
 **Thầy hỏi:** Sao Runge lại giảm chậm hơn cos?
-**Đáp:** Hàm Runge có cực ở ±i/5 trong mặt phẳng phức, gần đoạn [−1, 1]. Tốc độ hội tụ của Chebyshev phụ thuộc khoảng cách tới điểm kỳ dị đó; ở đây hệ số giảm mỗi nút khoảng 1,22, nên 8 nút giảm khoảng 1,22⁸ ≈ 5 lần. Hàm cos không có điểm kỳ dị nên giảm nhanh hơn nhiều.
+**Đáp:** Với cos(2πx), tỷ số hai cận liên tiếp là π/(2(N+1)) và tiến về 0. Với Runge, đạo hàm cấp cao tăng rất nhanh nên cùng lập luận không cho tốc độ đó. T5 cho thấy sự khác biệt trên các cỡ lưới đã đo.
 
 ## 2j · Thầy hỏi vặn (1/2)
 
@@ -155,7 +155,7 @@ Chọn trang theo câu hỏi:
 **Đáp:** Khi đó không chọn được nút nên không dùng được Chebyshev. Nên dùng nội suy từng khúc như spline, sai số O(h²) hoặc O(h⁴) không phụ thuộc vị trí nút. Chebyshev chỉ dùng khi mình được chọn chỗ đo hoặc chỗ tính hàm.
 
 **Thầy hỏi:** Ngoài sai số, nút Chebyshev còn lợi gì?
-**Đáp:** Ổn định khi dữ liệu có sai số. Hằng số Lebesgue cho biết sai số trong dữ liệu có thể bị khuếch đại tối đa bao nhiêu lần. Với 13 nút, cách đều là 89, Chebyshev là 2,6. Với 21 nút, cách đều khoảng 11 000, Chebyshev 2,9. Với nút Chebyshev nó chỉ tăng như logarit của n.
+**Đáp:** Trọng số barycentric có công thức đóng (−1)ⁱ sin θᵢ, nên chuẩn bị N trọng số chỉ tốn O(N). Xem mục 2.4.2 của báo cáo.
 
 **Thầy hỏi:** Vì sao Tₖ là đa thức và hệ số đầu là 2ᵏ⁻¹?
 **Đáp:** Từ cos((k+1)θ) + cos((k−1)θ) = 2cos θ cos(kθ) ra truy hồi Tₖ₊₁ = 2xTₖ − Tₖ₋₁. Mỗi bước nhân thêm 2x, bắt đầu từ T₁ = x có hệ số đầu 1, nên sau k − 1 bước hệ số đầu là 2ᵏ⁻¹.

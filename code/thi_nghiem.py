@@ -12,15 +12,17 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.interpolate import BarycentricInterpolator, CubicSpline
 
+import argparse
+import csv
 import time
 
 from khi_quyen import mat_do, nhiet_do, dao_ham_mat_do, H_B
 from loi import chebyshev_points, lagrange_eval, bary_weights, bary_weights_cheb, bary_eval
 
 HINH = Path(__file__).with_name("hinh")
-HINH.mkdir(exist_ok=True)
+
 BANG = Path(__file__).with_name("bang")      # bảng số dạng CSV để dán vào báo cáo
-BANG.mkdir(exist_ok=True)
+
 plt.rcParams.update({"font.size": 13, "axes.titlesize": 14, "legend.fontsize": 11,
                      "savefig.dpi": 300})
 
@@ -117,19 +119,27 @@ def t2():
     nc = np.arange(3, 40)
     errs = [max(sai_so(f_cos, poly_cheb(f_cos, df_cos, a, b, n), a, b)[0], 1e-17) for n in nc]
     ax.loglog(nc, errs, "s-", ms=3, label="Chebyshev")
-    ax.set_xlabel("số điểm n"); ax.set_ylabel("sai số max"); ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2, fontsize=10); ax.grid(True, which="both", alpha=.3)
+    ax.set_xlabel("số nút N"); ax.set_ylabel("sai số max"); ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2, fontsize=10); ax.grid(True, which="both", alpha=.3)
     ax.set_title("cos(2πx) trên [0,1]: tốc độ hội tụ")
     fig.tight_layout(); fig.savefig(HINH / "T2_hoi_tu_loglog.png")
 
 # ---------- T3: số điểm thực sự cần để sai số ≤ 1e-4 ----------
 def t3(tol=1e-4):
+    if not np.isfinite(tol) or tol <= 0:
+        raise ValueError("Dung sai phải dương và hữu hạn")
     a, b = 0.0, 1.0
     fo = open(BANG / "T3.csv", "w", encoding="utf-8")
     fo.write("phuong_phap,so_diem_thuc_te,so_diem_ly_thuyet\n")
-    for ten, pp, ly_thuyet in [("Tuyến tính từng khúc", pl, 224),   # sách in nhầm 1397 (thay π bằng π²)
-                               ("Spline kẹp", spline_clamped, 23),
-                               ("Chebyshev", poly_cheb, 10)]:   # sách: n ≥ 9 nghĩa là n+1 = 10 điểm
-        n = 3
+    n_cheb, bound = 2, np.pi**2 / 4
+    while bound > tol:
+        n_cheb += 1
+        bound *= np.pi / (2 * n_cheb)
+    for ten, pp, ly_thuyet in [
+        ("Tuyến tính từng khúc", pl, 1 + int(np.ceil(np.pi / np.sqrt(2 * tol)))),
+        ("Spline kẹp", spline_clamped, 1 + int(np.ceil((5 * np.pi**4 / (24 * tol))**0.25))),
+        ("Chebyshev", poly_cheb, n_cheb),
+    ]:
+        n = 2
         while sai_so(f_cos, pp(f_cos, df_cos, a, b, n), a, b)[0] > tol:
             n += 1
         print(f"T3  {ten:22s} cần {n:5d} điểm (chặn lý thuyết: {ly_thuyet})")
@@ -145,21 +155,31 @@ def t4(n=13):
     for ten, pp in [("Đa thức, điểm cách đều", poly_equal), ("Đa thức, điểm Chebyshev", poly_cheb)]:
         g = pp(f_runge, df_runge, a, b, n)
         ax.plot(xx, g(xx), "--", label=f"{ten} (max = {sai_so(f_runge, g, a, b)[0]:.3g})")
-    ax.set_ylim(-1, 2); ax.legend(); ax.set_title(f"Hiện tượng Runge, {n} điểm")
+    ax.legend(loc="lower center", fontsize=10); ax.set_title(f"Hiện tượng Runge, {n} điểm")
     fig.tight_layout(); fig.savefig(HINH / "T4_runge.png")
 
 # ---------- T5: Chebyshev vs spline (Hình 5.19, 5.21) ----------
 def t5():
     ns = np.unique(np.logspace(np.log10(4), np.log10(1000), 30).astype(int))
+    rows = []
     for ten_f, f, df, a, b in [("Runge", f_runge, df_runge, -1.0, 1.0),
                                ("tanh(100x-30)", f_tanh, df_tanh, 0.0, 1.0)]:
         fig, ax = plt.subplots(figsize=(7, 4.5))
+        curves = []
         for ten, pp in [("Spline tự nhiên", spline_natural), ("Chebyshev", poly_cheb)]:
             E = [sai_so(f, pp(f, df, a, b, n), a, b)[1] for n in ns]
+            curves.append(E)
             ax.loglog(ns, E, "o-", ms=3, label=ten)
-        ax.set_xlabel("số điểm n"); ax.set_ylabel("E = ∫|f − g| dx"); ax.legend()
+        rows.extend((ten_f, *row) for row in zip(ns, *curves))
+        ax.set_xlabel("số nút N"); ax.set_ylabel("E = ∫|f − g| dx"); ax.legend()
         ax.grid(True, which="both", alpha=.3); ax.set_title(f"{ten_f}: Chebyshev vs spline")
         fig.tight_layout(); fig.savefig(HINH / f"T5_{ten_f.split('(')[0]}.png")
+
+    with (BANG / "T5.csv").open("w", newline="", encoding="utf-8") as out:
+        writer = csv.writer(out, lineterminator="\n")
+        writer.writerow(["ham", "so_nut", "E_spline_tu_nhien", "E_chebyshev"])
+        writer.writerows(rows)
+
 
 # ---------- T6: hàm không trơn |x| làm mất bậc hội tụ ----------
 def t6():
@@ -173,7 +193,7 @@ def t6():
                     ("Chebyshev", poly_cheb)]:
         errs = [sai_so(f, pp(f, df, a, b, n), a, b)[0] for n in ns]
         ax.loglog(ns, errs, "o-", ms=3, label=f"{ten} (bậc ≈ {bac_hoi_tu(ns, errs):.2f})")
-    ax.set_xlabel("số điểm n"); ax.set_ylabel("sai số max"); ax.legend(); ax.grid(True, which="both", alpha=.3)
+    ax.set_xlabel("số nút N"); ax.set_ylabel("sai số max"); ax.legend(); ax.grid(True, which="both", alpha=.3)
     ax.set_title("f(x) = |x|: không thoả f ∈ C², bậc hội tụ tụt")
     fig.tight_layout(); fig.savefig(HINH / "T6_abs.png")
 
@@ -184,7 +204,9 @@ def t7(n=21):
     fig, ax = plt.subplots(figsize=(7, 4.5))
     for ten, pp in [("Spline tự nhiên", spline_natural), ("Spline kẹp", spline_clamped)]:
         g = pp(f_cos, df_cos, a, b, n)
-        ax.semilogy(xx, np.abs(f_cos(xx) - g(xx)) + 1e-17, label=ten)
+        error = np.abs(f_cos(xx) - g(xx))
+        print(f"T7 {ten}: toàn miền {error.max():.6e}, giữa {error[(xx >= .25) & (xx <= .75)].max():.6e}")
+        ax.semilogy(xx, error + 1e-17, label=ten)
     ax.set_xlabel("x"); ax.set_ylabel("|f(x) − s(x)|"); ax.set_ylim(1e-9, 1e-2)
     ax.legend(); ax.grid(True, which="both", alpha=.3)
     ax.set_title(f"cos(2πx), {n} điểm: sai số dồn ở hai đầu với spline tự nhiên")
@@ -229,7 +251,7 @@ def t8(m=1000):
         sl = np.polyfit(np.log(ns[ok][-5:]), np.log(v[ok][-5:]), 1)[0]
         ax.loglog(ns[ok], v[ok], "o-", ms=3, label=f"{k} (độ dốc ≈ {sl:.1f})")
         print(f"T8  {k:40s} độ dốc cuối ≈ {sl:.2f}")
-    ax.set_xlabel("số nút n"); ax.set_ylabel(f"thời gian dựng + tính {m} điểm (giây)")
+    ax.set_xlabel("số nút N"); ax.set_ylabel(f"thời gian dựng + tính {m} điểm (giây)")
     ax.grid(True, which="both", alpha=.3)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=1, fontsize=10)
     ax.set_title("Thời gian chạy theo số nút")
@@ -261,7 +283,7 @@ def t9(so_nut=13):
     ax2.semilogy(ns, m_deu, "o-", ms=3, label="Nút cách đều")
     ax2.semilogy(ns, m_cheb, "s-", ms=3, label="Nút Chebyshev")
     ax2.semilogy(ns, 2.0 ** (1 - ns), "k:", label=r"$2^{-n}$")
-    ax2.set_xlabel("số nút n + 1"); ax2.set_title(r"$\|q_{n+1}\|_\infty$ theo số nút"); ax2.legend()
+    ax2.set_xlabel("số nút N"); ax2.set_title(r"$\|q_{n+1}\|_\infty$ theo số nút"); ax2.legend()
     fig.tight_layout(); fig.savefig(HINH / "T9_q_n1.png")
     # tỉ số max|q| sát biên / ở khúc giữa (báo cáo mục Runge dẫn số này)
     giua = np.abs(xx) <= (b - a) / (so_nut - 1) / 2 + 1e-12
@@ -297,7 +319,7 @@ def t10a():
             bac = bac_hoi_tu(ns, v); ax.loglog(ns, v, "o-", ms=3, label=f"{k} (bậc ≈ {bac:.2f})")
             fo.write(f"{k},{bac:.2f}\n"); print(f"T10a {k:22s} bậc ≈ {bac:.2f}")
     fo.close()
-    ax.set_xlabel("số nút n"); ax.set_ylabel("sai số tương đối lớn nhất của ρ")
+    ax.set_xlabel("số nút N"); ax.set_ylabel("sai số tương đối lớn nhất của ρ")
     ax.grid(True, which="both", alpha=.3)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=2, fontsize=10)
     ax.set_title("Mật độ không khí, tầng đối lưu 0–11 km")
@@ -323,18 +345,50 @@ def t10b(b=80000.0):
     log_rho = lambda H: np.log(mat_do(H))
     fo = open(BANG / "T10b.csv", "w", encoding="utf-8")
     fo.write("buoc_km,so_nut,rho_tuyen_tinh,rho_spline,ln_rho_tuyen_tinh,ln_rho_spline,ln_rho_spline_tung_tang,T_tuyen_tinh_K,T_spline_K\n")
+    rows = []
     for hkm in (4, 2, 1, 0.5):
-        x = np.arange(a, b + 1, hkm * 1000); y = mat_do(x)
+        x = np.append(np.arange(a, b, hkm * 1000), b); y = mat_do(x)
         r = lambda g: np.max(np.abs(g - rho) / rho)
+        # B và C dùng đúng cùng tập nút, kể cả mép tầng ngoài lưới đều.
+        z = np.union1d(x, H_B[(H_B >= a) & (H_B <= b)])
+        ea = r(np.exp(CubicSpline(x, np.log(y))(xx)))
+        global_augmented = np.exp(CubicSpline(z, log_rho(z))(xx))
+        eb = r(global_augmented)
+        segmented = np.exp(_spline_tung_tang(z, xx, log_rho))
+        ec = r(segmented)
+        if hkm == 1 and b == 80000:
+            point = 10500
+            print("T10b 10,5 km (mô hình, tuyến tính, A=B, C):",
+                  rho[point], np.interp(point, x, y),
+                  global_augmented[point],
+                  segmented[point])
+        rows.append((hkm, len(x), len(z), ea, eb, ec, ea / eb, eb / ec, ea / ec))
         dong = [r(np.interp(xx, x, y)), r(CubicSpline(x, y)(xx)),
-                r(np.exp(np.interp(xx, x, np.log(y)))), r(np.exp(CubicSpline(x, np.log(y))(xx))),
-                r(np.exp(_spline_tung_tang(x, xx, log_rho))),
+                r(np.exp(np.interp(xx, x, np.log(y)))), ea, ec,
                 np.max(np.abs(np.interp(xx, x, nhiet_do(x)) - T)), np.max(np.abs(CubicSpline(x, nhiet_do(x))(xx) - T))]
         fo.write(f"{hkm},{len(x)}," + ",".join(f"{v:.2e}" for v in dong) + "\n")
         print(f"T10b h={hkm} km: " + "  ".join(f"{v:.1e}" for v in dong))
     fo.close()
+    # Giữ cấu trúc T10b.csv cho website. Tỷ số dùng giá trị chưa làm tròn.
+    with (BANG / "T10b_ABC.csv").open("w", newline="", encoding="utf-8") as out:
+        writer = csv.writer(out, lineterminator="\n")
+        writer.writerow(["buoc_km", "N_A", "N_BC", "A", "B", "C", "A_B", "B_C", "A_C"])
+        writer.writerows(rows)
+    fig, ax = plt.subplots(figsize=(8, 4.8))
+    labels = ["A · Lưới đều, toàn miền", "B · Thêm mép tầng, toàn miền",
+              "C · Cùng nút với B, từng tầng"]
+    for i, (name, style) in enumerate(zip(labels, ["o-", "s--", "^-"])):
+        ax.semilogy([str(row[0]) for row in rows], [row[3+i] for row in rows],
+                    style, label=name, ms=9-i, markerfacecolor="none" if i == 0 else None)
+    ax.set_xlabel("Bước lưới ban đầu (km)")
+    ax.set_ylabel("Sai số tương đối lớn nhất của ρ")
+    ax.grid(True, which="both", alpha=.25)
+    ax.legend(loc="lower left", fontsize=10)
+    ax.set_title("Nội suy ln ρ trên 0–80 km")
+    fig.tight_layout()
+    fig.savefig(HINH / "T10b_ABC.png")
     # hình: sai số theo độ cao, bảng bước 1 km
-    x = np.arange(a, b + 1, 1000.0)
+    x = np.append(np.arange(a, b, 1000.0), b)
     e1 = np.abs(np.exp(CubicSpline(x, np.log(mat_do(x)))(xx)) - rho) / rho
     e2 = np.abs(np.exp(_spline_tung_tang(x, xx, log_rho)) - rho) / rho
     fig, ax = plt.subplots(figsize=(8, 4.8))
@@ -348,5 +402,13 @@ def t10b(b=80000.0):
     fig.tight_layout(); fig.savefig(HINH / "T10b_theo_do_cao.png")
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, help="Thư mục riêng cho bang/ và hinh/")
+    args = parser.parse_args()
+    if args.output:
+        HINH, BANG = args.output / "hinh", args.output / "bang"
+    for directory in (HINH, BANG):
+        directory.mkdir(parents=True, exist_ok=True)
+    np.random.seed(0)  # Cố định thứ tự nhân khi SciPy dùng bộ sinh số ngẫu nhiên mặc định.
     t0_kiem_tra_loi(); t1(); t2(); t3(); t4(); t5(); t6(); t7(); t8(); t9(); t10a(); t10b()
     print("Đã lưu hình vào", HINH)

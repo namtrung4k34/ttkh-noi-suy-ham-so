@@ -24,7 +24,7 @@ Chủ đề: mục 5.5 *Function Interpolation* trong sách M. H. Holmes, *Intro
   - `thi_nghiem.py`: các thí nghiệm T0–T10 (gồm T9: đồ thị q_{n+1}(x)), sinh hình vào `code/hinh/` và bảng số liệu vào `code/bang/`
 - `docs/`: trang web GitHub Pages; `tools/`: công cụ sinh trang web; `docs/pdfjs/`: trình xem PDF.js của Mozilla (Apache-2.0, không sửa) dùng để trình chiếu `docs/slide.pdf`
 - [`tai-lieu/noi-suy-ham.pdf`](tai-lieu/noi-suy-ham.pdf): bài giảng nền tảng 14 trang (đọc trước báo cáo nếu chưa nắm Rolle, Runge, Chebyshev)
-- `van-dap/cau-hoi-van-dap.md`: bộ câu hỏi ôn vấn đáp của nhóm
+- `van-dap/cau-hoi-van-dap.md`: 48 câu hỏi ôn vấn đáp của nhóm
 - `van-dap/kich-ban-du-phong-chebyshev.md`: lời nói sẵn cho hai trang chính II.3a, II.3b và cách đáp cho 11 trang dự phòng về nút Chebyshev (slide từ trang 14)
 
 ## Chạy lại thí nghiệm
@@ -32,7 +32,7 @@ Chủ đề: mục 5.5 *Function Interpolation* trong sách M. H. Holmes, *Intro
 ```bash
 cd code
 pip install -r requirements.txt
-python thi_nghiem.py
+python thi_nghiem.py --output lan-do-01
 ```
 
 Môi trường đã dùng: Python 3.13, NumPy 2.5, SciPy 1.18, Matplotlib 3.11, máy ảo Intel Xeon 2,10 GHz (4 lõi ảo), RAM 15 GiB. Thời gian chạy (T8) phụ thuộc máy.
@@ -49,5 +49,5 @@ cd ../slide && xelatex slide.tex && xelatex slide.tex
 ## Kết quả chính
 
 - Bậc hội tụ đo được khớp lý thuyết: tuyến tính 1,97 (lý thuyết 2), spline tự nhiên 2,03 (2), spline kẹp 4,03 (4); nút Chebyshev hội tụ theo hàm mũ.
-- Barycentric giảm chi phí tính đa thức nội suy từ O(n²) xuống O(n) mỗi điểm (đo: nhanh hơn ~50 lần ở n = 100).
-- Dữ liệu khí quyển chuẩn có chỗ gãy tại mép các tầng: nội suy spline riêng từng tầng giảm sai số ~5000 lần so với spline trên cả dải.
+- Barycentric giảm chi phí tính đa thức nội suy từ O(n²) xuống O(n) mỗi điểm (đo: nhanh hơn 56,7 lần trên máy ảo và 57,3 lần trên Dragon với 100 nút và 1.000 điểm).
+- Dữ liệu khí quyển chuẩn có chỗ gãy tại mép các tầng: với cùng 81 nút, tách spline của ln ρ theo tầng giảm sai số tương đối lớn nhất của mật độ khoảng 5.114 lần so với spline toàn miền. Xem [bảng đối chứng](code/bang/T10b_ABC.csv).

@@ -15,26 +15,26 @@
 </section>
 <div class="card"><h2 style="margin-top:0">Câu hỏi của đề tài</h2>
 <p>Chỉ biết giá trị của hàm tại một số <b>nút</b>; dựng hàm dễ tính đi qua đúng các điểm đó rồi dùng nó ở giữa các nút. Sai số lớn cỡ nào? Tăng số nút thì sai số giảm nhanh cỡ nào? Nên chọn phương pháp nào và đặt nút ở đâu?</p>
-<p>Ngoài phần đã học (Lagrange, spline), nhóm trình bày: <a href="bao-cao.html#định-lý-sai-số-của-đa-thức-nội-suy">định lý sai số và chứng minh</a>, <a href="bao-cao.html#sec:runge">hiện tượng Runge</a>, <a href="bao-cao.html#sec:cheb">nút Chebyshev</a>, <a href="bao-cao.html#sec:bary">thuật toán barycentric</a>, và kiểm chứng trên <a href="thi-nghiem.html#T10b">dữ liệu khí quyển chuẩn 1976</a>.</p></div>
+<p>Ngoài phần đã học (Lagrange, spline), nhóm trình bày: <a href="bao-cao.html#sec:runge">định lý sai số và chứng minh</a>, <a href="bao-cao.html#sec:runge">hiện tượng Runge</a>, <a href="bao-cao.html#sec:cheb">nút Chebyshev</a>, <a href="bao-cao.html#sec:bary">thuật toán barycentric</a>, và kiểm chứng trên <a href="thi-nghiem.html#T10b">dữ liệu khí quyển chuẩn 1976</a>.</p></div>
 <div class="tiles">
 <a class="tile" href="bao-cao.html"><b>Báo cáo</b><span>Đầy đủ 4 phần, công thức, chứng minh, bảng, hình; có mục lục.</span></a>
-<a class="tile" href="slide.html"><b>Slide</b><span>28 trang (12 chính + 15 dự phòng), mỗi trang dẫn tới mục báo cáo.</span></a>
+<a class="tile" href="slide.html"><b>Slide</b><span>28 trang (12 chính, 1 cảm ơn, 1 mục lục và 14 dự phòng), mỗi trang dẫn tới mục báo cáo.</span></a>
 <a class="tile" href="trinh-chieu.html"><b>Trình chiếu</b><span>Mở slide PDF trong trình xem PDF.js, đủ mọi trang và liên kết, có chế độ toàn màn hình.</span></a>
 <a class="tile" href="thi-nghiem.html"><b>Thí nghiệm</b><span>11 thí nghiệm T1–T10: hình, bảng số liệu, phân tích.</span></a>
 <a class="tile" href="ma-nguon.html"><b>Mã nguồn</b><span>Python tô màu, có số dòng, nhảy theo tên hàm.</span></a>
 <a class="tile" href="https://github.com/vylkdajia/ttkh-noi-suy-ham-so/blob/main/tai-lieu/noi-suy-ham.pdf"><b>Bài giảng nền tảng</b><span>14 trang PDF: đi từ nghiệm đa thức, Rolle tới Runge, spline, Chebyshev.</span></a>
-<a class="tile" href="van-dap.html"><b>Vấn đáp</b><span>42 câu hỏi ôn tập kèm trả lời ngắn.</span></a>
+<a class="tile" href="van-dap.html"><b>Vấn đáp</b><span>48 câu hỏi ôn tập kèm trả lời ngắn.</span></a>
 </div>
 <div class="card"><h2 style="margin-top:0">Kết quả chính</h2><ul>
-<li>Sai số đa thức nội suy = <b>(phần do hàm)</b> × <b>(phần do vị trí nút)</b>. Từ đó giải thích Runge, nội suy từng khúc và nút Chebyshev. <a href="bao-cao.html#định-lý-sai-số-của-đa-thức-nội-suy">Chi tiết</a></li>
+<li>Cận sai số đa thức nội suy = <b>(phần do hàm)</b> × <b>(phần do vị trí nút)</b>. Từ đó giải thích Runge, nội suy từng khúc và nút Chebyshev. <a href="bao-cao.html#sec:runge">Chi tiết</a></li>
 <li>Bậc hội tụ đo được khớp lý thuyết: 1,97 / 2,03 / 4,03 (lý thuyết 2 / 2 / 4). <a href="thi-nghiem.html#T2">T2</a></li>
-<li>Barycentric: O(n) mỗi điểm thay cho O(n²), nhanh hơn khoảng 50 lần ở n = 100. <a href="thi-nghiem.html#T8">T8</a></li>
-<li>Khí quyển chuẩn: nội suy riêng từng tầng giảm sai số <span class="hl">khoảng 5000 lần</span>. <a href="thi-nghiem.html#T10b">T10b</a></li></ul></div>
+<li>Barycentric: O(n) mỗi điểm thay cho O(n²), nhanh hơn 56,7 lần trên máy ảo và 57,3 lần trên Dragon với 100 nút và 1.000 điểm. <a href="thi-nghiem.html#T8">T8</a></li>
+<li>Với cùng 81 nút, chia spline của ln ρ theo tầng giảm sai số tương đối lớn nhất khoảng <span class="hl">5.114 lần</span>. <a href="thi-nghiem.html#T10b">T10b</a></li></ul></div>
 <div class="card"><h2 style="margin-top:0">Thành viên</h2><div class="tw"><table style="margin:0">
 <thead><tr><th>Họ và tên</th><th>MSSV</th></tr></thead><tbody>
 <tr><td>Đỗ Quang Vinh</td><td>202516941</td></tr><tr><td>Nguyễn Thanh Tùng</td><td>202516937</td></tr>
 <tr><td>Trần Minh Phú</td><td>202526876</td></tr><tr><td>Nguyễn Trần Nam Trung</td><td>202516925</td></tr></tbody></table></div></div>
 </main>
 <footer>Nhóm 20 · Tính toán khoa học (IT4110) · Trường CNTT&amp;TT, Đại học Bách khoa Hà Nội · GVHD: TS. Tạ Duy Hoàng<br>
-<a href="https://github.com/vylkdajia/ttkh-noi-suy-ham-so">Mã nguồn trên GitHub</a> · Báo cáo gốc LaTeX: <a href="https://github.com/vylkdajia/ttkh-noi-suy-ham-so/blob/main/bao-cao/main.tex">main.tex</a> · <a href="https://github.com/vylkdajia/ttkh-noi-suy-ham-so/blob/main/bao-cao/main.pdf">PDF</a></footer>
+<a href="https://github.com/vylkdajia/ttkh-noi-suy-ham-so">Mã nguồn trên GitHub</a> · Báo cáo gốc LaTeX: <a href="https://github.com/vylkdajia/ttkh-noi-suy-ham-so/blob/main/bao-cao/main.tex">main.tex</a> · <a href="bao-cao.pdf">PDF</a></footer>
 </body></html>
