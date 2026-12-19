@@ -155,8 +155,8 @@ Khi nội suy từng khúc, hai đầu mút là $x_1=a$, $x_N=b$. Khi nội suy 
 
 Với $f,g$ liên tục, hai cách tổng hợp sai số trên cả đoạn là
 \begin{equation}\label{eq:norms}
- E_\infty=\norm{f-g}=\max_{x\in[a,b]}|e(x)|,\qquad
- E_1=\int_a^b|e(x)|\,dx.
+ \boxed{E_\infty=\norm{f-g}=\max_{x\in[a,b]}|e(x)|,\qquad
+ E_1=\int_a^b|e(x)|\,dx.}
 \end{equation}
 $E_\infty$ cho biết sai lệch lớn nhất, còn $E_1$ là diện tích giữa hai đồ thị (Holmes, công thức 5.38). Một đỉnh sai số cao nhưng hẹp có thể ảnh hưởng mạnh đến $E_\infty$ và ít ảnh hưởng đến $E_1$. Trên lưới đo hữu hạn, giá trị lớn nhất quan sát được chỉ là cận dưới của $E_\infty$.
 
@@ -165,8 +165,8 @@ Ta viết $E(h)=\Oh(h^p)$ nếu tồn tại $C,h_0>0$ độc lập với $h$ sao
 \subsubsection{Các công thức dùng trong báo cáo}
 Theo Chương 3 của giáo trình~\cite{soict}, với $y_i=f(x_i)$, công thức Lagrange là
 \begin{equation}\label{eq:lagrange}
- p_n(x)=\sum_{i=1}^{N}y_i\ell_i(x),\qquad
- \ell_i(x)=\prod_{j\ne i}\frac{x-x_j}{x_i-x_j}.
+ \boxed{p_n(x)=\sum_{i=1}^{N}y_i\ell_i(x),\qquad
+ \ell_i(x)=\prod_{j\ne i}\frac{x-x_j}{x_i-x_j}.}
 \end{equation}
 Do $\ell_i(x_j)$ bằng 1 khi $i=j$ và bằng 0 trong các trường hợp khác, $p_n$ đi qua mọi điểm đã cho. Hai đa thức thỏa điều kiện này có hiệu bậc không quá $n$ với $n+1$ nghiệm phân biệt, nên trùng nhau. Tính duy nhất cho phép thay đổi cách tính ở mục~\ref{sec:bary} mà vẫn giữ nguyên đa thức.
 
@@ -180,7 +180,7 @@ Theo ký hiệu của Holmes~\cite{holmes}, đặt $q_{n+1}(x)=\prod_{i=1}^{n+1}
 \begin{dl}[Holmes, Định lý 5.2, tr.~203]\label{dl:52}
 Nếu $f\in C^N[a,b]$ thì với mỗi $x\in[a,b]$ tồn tại $\eta\in(a,b)$ sao cho
 \begin{equation}\label{eq:saiso}
- f(x)-p_n(x)=\frac{f^{(n+1)}(\eta)}{(n+1)!}\,q_{n+1}(x).
+ \boxed{f(x)-p_n(x)=\frac{f^{(n+1)}(\eta)}{(n+1)!}\,q_{n+1}(x).}
 \end{equation}
 \end{dl}
 \begin{proof}
@@ -200,7 +200,7 @@ Thay $c=f^{(n+1)}(\eta)/(n+1)!$ vào định nghĩa của $c$ thu được~\eqre
 \begin{hq}[Holmes, Định lý 5.3, tr.~203]\label{dl:53}
 Với các giả thiết của Định lý~\ref{dl:52},
 \begin{equation}\label{eq:bound}
- \norm{f-p_n}\le\frac{\norm{f^{(n+1)}}}{(n+1)!}\,\norm{q_{n+1}}.
+ \boxed{\norm{f-p_n}\le\frac{\norm{f^{(n+1)}}}{(n+1)!}\,\norm{q_{n+1}}.}
 \end{equation}
 \end{hq}
 \begin{proof}
@@ -294,8 +294,8 @@ Các đỉnh của $|C_k|$ cao bằng nhau. Muốn hạ đồng thời tất c�
 \begin{dl}[Holmes, Định lý 5.7]\label{dl:cheb-ab}
 Đặt $c=(a+b)/2$, $r=(b-a)/2$. Bộ nút tối ưu, duy nhất nếu bỏ qua thứ tự, là
 \begin{equation}\label{eq:nutcheb}
- x_i=c+r\cos\theta_i,\qquad \theta_i=\frac{(2i-1)\pi}{2N},
- \qquad i=1,\ldots,N.
+ \boxed{x_i=c+r\cos\theta_i,\qquad \theta_i=\frac{(2i-1)\pi}{2N},
+ \qquad i=1,\ldots,N.}
 \end{equation}
 Giá trị nhỏ nhất của $\norm{q_{n+1}}$ là $2((b-a)/4)^N$.
 \end{dl}
@@ -317,7 +317,7 @@ Với $c=r=2$, các nút là $2+\sqrt3$, $2$, $2-\sqrt3$. Đặt $u=x-2$. Đa th
 \begin{hq}[Holmes, Định lý 5.8]\label{dl:cheb-bound}
 Nếu $f\in C^N[a,b]$ và dùng các nút~\eqref{eq:nutcheb}, thì
 \begin{equation}\label{eq:cheb-bound}
- \norm{f-p_n}\le \frac{2}{N!}\left(\frac{b-a}{4}\right)^N\norm{f^{(N)}}.
+ \boxed{\norm{f-p_n}\le \frac{2}{N!}\left(\frac{b-a}{4}\right)^N\norm{f^{(N)}}.}
 \end{equation}
 \end{hq}
 \begin{proof}
@@ -349,8 +349,8 @@ Khi lập bảng tra, ta dùng lại cùng các nút cho nhiều điểm cần t
 \]
 Chia~\eqref{eq:bary-one} cho đẳng thức nội suy hàm hằng, ta được dạng hai
 \begin{equation}\label{eq:bary}
- p_n(x)=\frac{\displaystyle\sum_{i=1}^N w_i y_i/(x-x_i)}
-                   {\displaystyle\sum_{i=1}^N w_i/(x-x_i)}.
+ \boxed{p_n(x)=\frac{\displaystyle\sum_{i=1}^N w_i y_i/(x-x_i)}
+                   {\displaystyle\sum_{i=1}^N w_i/(x-x_i)}.}
 \end{equation}
 Tại $x=x_k$, trả trực tiếp $y_k$. Nhân cả tử và mẫu với $x-x_k$ rồi lấy giới hạn cũng cho $w_k y_k/w_k=y_k$. Trong dạng hai, nhân tất cả trọng số với cùng một hằng số khác 0 không đổi kết quả. Tính chất này giúp loại bỏ hệ số chung trong công thức sau.
 
@@ -412,7 +412,9 @@ Nếu các điểm đo đã cố định, ta vẫn có thể giới hạn bậc 
 
 \begin{dl}[Holmes, Định lý 5.4]\label{dl:54}
 Nếu $f\in C^2[a,b]$ và $L$ là nội suy tuyến tính từng khúc thì
-$\norm{f-L}\le h^2\norm{f''}/8$.
+\[
+ \boxed{\norm{f-L}\le \frac{h^2}{8}\norm{f^{\prime\prime}}}.
+\]
 \end{dl}
 \begin{proof}
 Trên $[x_i,x_{i+1}]$, áp dụng~\eqref{eq:saiso} với hai nút. Đặt $t=x-x_i$. Khi đó
@@ -456,12 +458,15 @@ Số hạng cuối bằng 0. Khi cộng lại, các số hạng tại nút trong
 \begin{dl}[Spline kẹp, Holmes 5.5, tr.~207]\label{dl:clamped}
 Nếu $s_K$ là spline kẹp đúng hai đạo hàm biên thì
 \begin{equation}\label{eq:clamped}
- \norm{f-s_K}\le\frac{5}{384}h^4\norm{f^{(4)}}.
+ \boxed{\norm{f-s_K}\le\frac{5}{384}h^4\norm{f^{(4)}}.}
 \end{equation}
 \end{dl}
 \begin{dl}[Spline tự nhiên, Holmes 5.6, tr.~208--209]\label{dl:natural}
-Với spline tự nhiên $s_T$, $\norm{f-s_T}=\Oh(h^2)$. Tồn tại các đoạn $[a_h,b_h]$ với $a_h\to a$, $b_h\to b$ khi $h\to0$ sao cho
-$\max_{[a_h,b_h]}|f-s_T|=\Oh(h^4)$.
+Với spline tự nhiên $s_T$, tồn tại các đoạn $[a_h,b_h]$ với $a_h\to a$, $b_h\to b$ khi $h\to0$ sao cho
+\[
+ \boxed{\norm{f-s_T}=\Oh(h^2),\qquad
+ \max_{[a_h,b_h]}|f-s_T|=\Oh(h^4)}.
+\]
 \end{dl}
 \hyperref[sec:phuluc-b]{Phụ lục B} chứng minh cả hai kết quả trên lưới đều. Với spline kẹp, sai số độ dốc tại nút có bậc ba và được nhân thêm một thừa số $h$ khi dựng đa thức. Với spline tự nhiên, sai lệch đạo hàm cấp hai tại biên suy giảm theo cấp số nhân tính theo số khoảng tính từ biên.
 
@@ -664,8 +669,8 @@ Lấy đạo hàm logarit của phương trình thứ hai rồi thay $P'/P=-g_0M
 \end{equation}
 Tại mép $H_c$, $P$ và $T$ nối liên tục, nên $\rho$ cũng liên tục. Lấy hiệu hai đạo hàm một phía cho
 \[
- (\ln\rho)'_+(H_c)-(\ln\rho)'_-(H_c)
- =-\frac{L_+-L_-}{T(H_c)}.
+ \boxed{(\ln\rho)'_+(H_c)-(\ln\rho)'_-(H_c)
+ =-\frac{L_+-L_-}{T(H_c)}}.
 \]
 Ở 11~km, $L$ đổi từ $-0{,}0065$ sang $0$ K/m và $T=216{,}65$ K. Độ nhảy xấp xỉ $-3{,}00\cdot10^{-5}$ m$^{-1}$. Lấy logarit vẫn giữ điểm gãy. Một spline toàn miền chỉ có một đạo hàm tại đó, ngay cả khi mép tầng là nút.
 
@@ -686,8 +691,8 @@ Gọi $X$ là lưới đều ban đầu và $Z$ là hợp của $X$ với các m
 \end{description}
 Với mỗi spline $S$ nội suy $\ln\rho$, nhóm lấy hàm mũ để khôi phục mật độ và đo
 \[
- \widehat E_{\mathrm{rel}}=\max_{H\in G}
- \frac{|\exp S(H)-\rho(H)|}{\rho(H)},\qquad
+ \boxed{\widehat E_{\mathrm{rel}}=\max_{H\in G}
+ \frac{|\exp S(H)-\rho(H)|}{\rho(H)}},\qquad
  G=\{0,1,\ldots,80\,000\}\ \text{m}.
 \]
 \begin{table}[H]\centering\small
