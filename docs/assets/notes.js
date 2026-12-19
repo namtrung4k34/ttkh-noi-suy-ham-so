@@ -56,7 +56,7 @@ for(const b of blocks) {
 }
 function anchor(b,start=0,end=b.textContent.length,selected=false) {
   const s=section(b), text=b.textContent;
-  return {section:s.id,title:s.querySelector('h1,h2,h3,h4')?.innerText.trim().slice(0,160)||s.id,
+  return {blockId:b.id,section:s.id,title:s.querySelector('h1,h2,h3,h4')?.innerText.trim().slice(0,160)||s.id,
     index:group.get(s.id).indexOf(b),tag:b.tagName,start,
     quote:text.slice(start,Math.min(end,start+1500)),before:text.slice(Math.max(0,start-48),start),
     after:text.slice(end,end+48),selected};
@@ -66,6 +66,18 @@ function locate(a) {
   const match=(b,i)=>i>=0 && b.textContent.slice(i,i+a.quote.length)===a.quote;
   const orig=candidates[a.index];
   if(orig && orig.tagName===a.tag && match(orig,a.start)) return [orig,a.start];
+  // Whole-block notes can follow a revised caption or example. Text selections
+  // still require a matching quote. Older notes did not store the block ID.
+  if(!a.selected) {
+    let id=a.blockId;
+    if(!id && a.section==='vì-sao-thêm-nút-cách-đều-có-thể-làm-sai-số-tăng'){
+      const prefix=a.quote.trimStart();
+      if(prefix.startsWith('Ví dụ 2.3 (Sai số chính xác với số nút lẻ)')) id='vd:runge';
+      if(prefix.startsWith('Hình 1. T9. Đa thức nút')) id='fig:t9';
+    }
+    const block=id && candidates.find(b=>b.id===id && b.tagName===a.tag);
+    if(block) return [block,0];
+  }
   const hits=[];
   for(const b of candidates.filter(b=>b.tagName===a.tag)) {
     if(!a.quote) continue;
@@ -351,7 +363,7 @@ function render() {
     if(hit) {
       const count=counts.get(b)||{num:0,color:colors[n.kind]};
       count.num++; counts.set(b,count);
-      const r=rangeAt(b,hit[1],a.quote.length);
+      const r=rangeAt(b,hit[1],a.selected?a.quote.length:b.textContent.length);
       if(r && window.Highlight) (highlights[n.kind]??=new Highlight()).add(r);
       let s=section(b);
       while(s){

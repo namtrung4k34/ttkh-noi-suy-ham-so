@@ -175,64 +175,61 @@ Nội suy từng khúc dùng một đa thức riêng trên mỗi khoảng. Đư�
 \subsection{Sai số nội suy đa thức và hiện tượng Runge}\label{sec:runge}
 
 \subsubsection{Công thức phần dư}
-Đặt $\omega_N(x)=\prod_{i=1}^N(x-x_i)$. Đa thức nút này có hệ số cao nhất bằng 1 và triệt tiêu tại đúng các nút nội suy.
+Theo ký hiệu của Holmes~\cite{holmes}, đặt $q_{n+1}(x)=\prod_{i=1}^{n+1}(x-x_i)$. Đa thức nút này có hệ số cao nhất bằng 1 và triệt tiêu tại đúng các nút nội suy.
 
 \begin{dl}[Holmes, Định lý 5.2, tr.~203]\label{dl:52}
-Nếu $f\in C^N[a,b]$ thì với mỗi $x\in[a,b]$ tồn tại $\xi\in(a,b)$ sao cho
+Nếu $f\in C^N[a,b]$ thì với mỗi $x\in[a,b]$ tồn tại $\eta\in(a,b)$ sao cho
 \begin{equation}\label{eq:saiso}
- f(x)-p_n(x)=\frac{f^{(N)}(\xi)}{N!}\,\omega_N(x).
+ f(x)-p_n(x)=\frac{f^{(n+1)}(\eta)}{(n+1)!}\,q_{n+1}(x).
 \end{equation}
 \end{dl}
 \begin{proof}
-Nếu $x$ là nút, hai vế đều bằng 0 với mọi $\xi\in(a,b)$. Nếu $x$ khác các nút, giữ $x$ cố định và đặt
+Nếu $x$ là nút, hai vế đều bằng 0 với mọi $\eta\in(a,b)$. Nếu $x$ khác các nút, giữ $x$ cố định và đặt
 \[
- c=\frac{f(x)-p_n(x)}{\omega_N(x)},\qquad
- F(t)=f(t)-p_n(t)-c\,\omega_N(t).
+ c=\frac{f(x)-p_n(x)}{q_{n+1}(x)},\qquad
+ F(t)=f(t)-p_n(t)-c\,q_{n+1}(t).
 \]
-Hàm $F$ có $N$ nghiệm tại các nút và thêm một nghiệm tại $x$. Áp dụng định lý Rolle giữa từng cặp nghiệm liên tiếp, $F'$ có ít nhất $N$ nghiệm phân biệt. Lặp lại phép lập luận này $N$ lần cho ta $F^{(N)}(\xi)=0$ tại một điểm trong đoạn. Do $\deg p_n<N$ và $\omega_N$ có hệ số bậc $N$ bằng 1,
+Hàm $F$ có $N$ nghiệm tại các nút và thêm một nghiệm tại $x$. Áp dụng định lý Rolle giữa từng cặp nghiệm liên tiếp, $F'$ có ít nhất $N$ nghiệm phân biệt. Lặp lại phép lập luận này $N$ lần cho ta $F^{(n+1)}(\eta)=0$ tại một điểm trong đoạn. Do $\deg p_n<N$ và $q_{n+1}$ có hệ số bậc $N$ bằng 1,
 \[
- 0=F^{(N)}(\xi)=f^{(N)}(\xi)-cN!.
+ 0=F^{(n+1)}(\eta)=f^{(n+1)}(\eta)-c(n+1)!.
 \]
-Thay $c=f^{(N)}(\xi)/N!$ vào định nghĩa của $c$ thu được~\eqref{eq:saiso}.
+Thay $c=f^{(n+1)}(\eta)/(n+1)!$ vào định nghĩa của $c$ thu được~\eqref{eq:saiso}.
 \end{proof}
 
 \subsubsection{Cận sai số và vai trò của vị trí nút}
 \begin{hq}[Holmes, Định lý 5.3, tr.~203]\label{dl:53}
 Với các giả thiết của Định lý~\ref{dl:52},
 \begin{equation}\label{eq:bound}
- \norm{f-p_n}\le\frac{\norm{f^{(N)}}}{N!}\,\norm{\omega_N}.
+ \norm{f-p_n}\le\frac{\norm{f^{(n+1)}}}{(n+1)!}\,\norm{q_{n+1}}.
 \end{equation}
 \end{hq}
 \begin{proof}
-Lấy trị tuyệt đối trong~\eqref{eq:saiso}, dùng $|f^{(N)}(\xi)|\le\norm{f^{(N)}}$ rồi lấy cực đại theo $x$ trên $[a,b]$.
+Lấy trị tuyệt đối trong~\eqref{eq:saiso}, dùng $|f^{(n+1)}(\eta)|\le\norm{f^{(n+1)}}$ rồi lấy cực đại theo $x$ trên $[a,b]$.
 \end{proof}
-Điểm $\xi$ trong công thức phần dư có thể phụ thuộc vào cả $x$ lẫn bộ nút. Trong cận~\eqref{eq:bound}, khi giữ $f$, $N$ và đoạn khảo sát cố định, chỉ còn $\norm{\omega_N}$ phụ thuộc vị trí nút. Đây là đại lượng ta có thể tối ưu khi được quyền chọn điểm lấy mẫu.
+Điểm $\eta$ trong công thức phần dư có thể phụ thuộc vào cả $x$ lẫn bộ nút. Trong cận~\eqref{eq:bound}, khi giữ $f$, $N$ và đoạn khảo sát cố định, chỉ còn $\norm{q_{n+1}}$ phụ thuộc vị trí nút. Đây là đại lượng ta có thể tối ưu khi được quyền chọn điểm lấy mẫu.
 
 \subsubsection{Vì sao thêm nút cách đều có thể làm sai số tăng?}
 Xét hàm Runge $f(x)=1/(1+25x^2)$ trên $[-1,1]$. Với 5, 13 và 21 nút cách đều, sai số lớn nhất trên lưới đo lần lượt xấp xỉ $0{,}44$, $3{,}66$ và $59{,}8$ (Bảng~\ref{tab:pl-runge}). Hai đặc điểm giúp giải thích kết quả này.
 
-\textbf{Vị trí nút.} Gần biên, nhiều thừa số $|x-x_i|$ cùng lớn. Hình~\ref{fig:t9} cho thấy các đỉnh của $|\omega_N|$ trên lưới đều cao nhất ở hai khoảng sát biên. Ngay tại nút biên, tích vẫn bằng 0.
+\textbf{Vị trí nút.} Gần biên, nhiều thừa số $|x-x_i|$ cùng lớn. Hình~\ref{fig:t9} cho thấy các đỉnh của $|q_{n+1}|$ trên lưới đều cao nhất ở hai khoảng sát biên. Ngay tại nút biên, tích vẫn bằng 0.
 
 \textbf{Đạo hàm cấp cao.} Khai triển quanh 0 cho $|x|<1/5$ cho ta
 \[
  f(x)=\sum_{j=0}^{\infty}(-25)^jx^{2j},\qquad
  \frac{|f^{(2j)}(0)|}{(2j)!}=5^{2j}.
 \]
-Do đó thương $\norm{f^{(N)}}/N!$ có thể tăng rất nhanh. Cận trên lớn chưa chứng minh được phân kỳ. Với chính hàm Runge, ta còn có thể xác định sai số thực tại từng điểm bằng một đồng nhất thức đa thức.
+Với các cấp đạo hàm chẵn, thương $\norm{f^{(n+1)}}/(n+1)!$ có thể tăng rất nhanh. Vì vậy, ngay cả khi $\norm{q_{n+1}}$ giảm, cận trên của sai số vẫn có thể tăng. Chỉ dựa vào cận này, ta chưa thể kết luận rằng nội suy phân kỳ.
 
-\begin{vd}[Sai số chính xác với số nút lẻ]\label{vd:runge}
-Xét $N=2m+1$ nút đối xứng $0,\pm u_1,\ldots,\pm u_m$ với $0<u_1<\cdots<u_m$. Đặt $z=x^2$, $z_0=0$, $z_j=u_j^2$ và $W(z)=\prod_{j=0}^m(z-z_j)$. Do tính duy nhất, $p_n(-x)=p_n(x)$, nên $p_n(x)=P_m(z)$ với $\deg P_m\le m$. Đa thức $1-(1+25z)P_m(z)$ bậc không quá $m+1$ triệt tiêu tại mọi $z_j$, nên là một bội của $W$. Thế $z=-1/25$ để xác định hệ số, ta được
-\begin{equation}\label{eq:runge-exact}
- f(x)-p_n(x)=\frac{W(x^2)}{(1+25x^2)W(-1/25)}.
-\end{equation}
-Chẳng hạn, tại $x=0{,}95$ trên ba lưới đều có 5, 13 và 21 nút, thay $u_j=j/m$ vào công thức này cho các sai số tuyệt đối lần lượt là $0{,}202$, $3{,}657$ và $39{,}995$. Các giá trị này chứng minh sai số tăng trong ba trường hợp đang xét. Phụ lục~\hyperref[sec:phuluc]{A} dùng cùng công thức để chứng minh sự không hội tụ đều khi tiếp tục tăng bậc~\cite{runge}.
+\begin{vd}[So sánh sai số tại cùng một điểm]\label{vd:runge}
+Giữ cố định $x=0{,}95$ gần đầu phải của đoạn. Khi tăng số nút cách đều từ 5 lên 13 rồi 21, sai số tuyệt đối tại điểm này lần lượt là $0{,}202$, $3{,}657$ và $39{,}995$. Như vậy, ngay tại cùng một vị trí, thêm nút có thể làm kết quả kém chính xác hơn.
 \end{vd}
+Ba lần đo trên minh họa hiện tượng Runge. Phụ lục~\hyperref[sec:phuluc]{A.2} chứng minh dãy đa thức nội suy trên lưới đều không hội tụ đều đến hàm Runge~\cite{runge}.
 
 \begin{figure}[htbp]
 \centering\includegraphics[width=.94\textwidth]{T9_q_n1.png}
-\caption{T9. Đa thức nút, ký hiệu $q_{n+1}=\omega_N$ trên hình. Bên trái là hai cách đặt 13 nút. Bên phải là chuẩn cực đại theo số nút và cận cực tiểu của Định lý~\ref{dl:minimax}.}\label{fig:t9}
+\caption{T9. Bên trái, đa thức nút $q_{n+1}(x)$ với 13 nút cách đều và 13 nút Chebyshev. Bên phải, chuẩn cực đại $\norm{q_{n+1}}$ theo số nút và giá trị nhỏ nhất $2^{-n}$ (Định lý~\ref{dl:minimax}).}\label{fig:t9}
 \end{figure}
-Có hai cách xử lý. Nếu được chọn nút, ta tìm cách giảm $\norm{\omega_N}$ rồi tính đa thức một cách hiệu quả. Nếu các nút đã cố định, ta có thể giữ bậc đa thức thấp và giảm độ dài từng khoảng.
+Có hai cách xử lý. Nếu được chọn nút, ta tìm cách giảm $\norm{q_{n+1}}$ rồi tính đa thức một cách hiệu quả. Nếu các nút đã cố định, ta có thể giữ bậc đa thức thấp và giảm độ dài từng khoảng.
 
 \subsection{Chọn nút Chebyshev để giảm cận sai số}\label{sec:cheb}
 
@@ -300,13 +297,13 @@ Các đỉnh của $|C_k|$ cao bằng nhau. Muốn hạ đồng thời tất c�
  x_i=c+r\cos\theta_i,\qquad \theta_i=\frac{(2i-1)\pi}{2N},
  \qquad i=1,\ldots,N.
 \end{equation}
-Giá trị nhỏ nhất của $\norm{\omega_N}$ là $2((b-a)/4)^N$.
+Giá trị nhỏ nhất của $\norm{q_{n+1}}$ là $2((b-a)/4)^N$.
 \end{dl}
 \begin{proof}
 Với bộ nút tùy ý, đặt $z_i=(x_i-c)/r$ và $Q(t)=\prod_i(t-z_i)$. Vì $x=c+rt$ là song ánh từ $[-1,1]$ lên $[a,b]$,
 \[
- \omega_N(c+rt)=r^NQ(t),\qquad
- \max_{[a,b]}|\omega_N|=r^N\max_{[-1,1]}|Q|.
+ q_{n+1}(c+rt)=r^NQ(t),\qquad
+ \max_{[a,b]}|q_{n+1}|=r^N\max_{[-1,1]}|Q|.
 \]
 Theo Định lý~\ref{dl:minimax}, vế phải nhỏ nhất khi $Q=2^{1-N}T_N$. Tất cả các nghiệm đều phân biệt và nằm trong $(-1,1)$, nên đây là một bộ nút hợp lệ. Đổi biến ngược cho~\eqref{eq:nutcheb} và $r^N2^{1-N}=2((b-a)/4)^N$.
 \end{proof}
@@ -324,7 +321,7 @@ Nếu $f\in C^N[a,b]$ và dùng các nút~\eqref{eq:nutcheb}, thì
 \end{equation}
 \end{hq}
 \begin{proof}
-Thay giá trị cực tiểu của $\norm{\omega_N}$ từ Định lý~\ref{dl:cheb-ab} vào~\eqref{eq:bound}.
+Thay giá trị cực tiểu của $\norm{q_{n+1}}$ từ Định lý~\ref{dl:cheb-ab} vào~\eqref{eq:bound}.
 \end{proof}
 Với $f(x)=\cos(2\pi x)$ trên $[0,1]$, ta có $\norm{f^{(N)}}=(2\pi)^N$. Gọi $B_N$ là vế phải của~\eqref{eq:cheb-bound}. Khi đó
 \[
@@ -340,15 +337,15 @@ Tính tối ưu ở đây áp dụng cho cận~\eqref{eq:bound}. Sai số thực
 \subsubsection{Hai dạng công thức barycentric}
 Khi lập bảng tra, ta dùng lại cùng các nút cho nhiều điểm cần tính. Trong~\eqref{eq:lagrange}, mẫu số của từng đa thức cơ sở chỉ phụ thuộc các nút. Đặt
 \[
- w_i=\frac{1}{\prod_{j\ne i}(x_i-x_j)}=\frac1{\omega_N'(x_i)}.
+ w_i=\frac{1}{\prod_{j\ne i}(x_i-x_j)}=\frac1{q_{n+1}'(x_i)}.
 \]
-Đẳng thức sau có được bằng cách lấy đạo hàm của $(x-x_i)\prod_{j\ne i}(x-x_j)$ rồi thế $x=x_i$. Với $x$ khác mọi nút, tách thừa số $x-x_i$ khỏi $\omega_N(x)$ cho $\ell_i(x)=\omega_N(x)w_i/(x-x_i)$. Thay vào~\eqref{eq:lagrange} thu được dạng một~\cite{berrut}
+Đẳng thức sau có được bằng cách lấy đạo hàm của $(x-x_i)\prod_{j\ne i}(x-x_j)$ rồi thế $x=x_i$. Với $x$ khác mọi nút, tách thừa số $x-x_i$ khỏi $q_{n+1}(x)$ cho $\ell_i(x)=q_{n+1}(x)w_i/(x-x_i)$. Thay vào~\eqref{eq:lagrange} thu được dạng một~\cite{berrut}
 \begin{equation}\label{eq:bary-one}
- p_n(x)=\omega_N(x)\sum_{i=1}^N\frac{w_i y_i}{x-x_i}.
+ p_n(x)=q_{n+1}(x)\sum_{i=1}^N\frac{w_i y_i}{x-x_i}.
 \end{equation}
 Áp dụng cùng công thức cho dữ liệu $y_i=1$. Theo tính duy nhất, đa thức nội suy là hàm hằng 1, do đó
 \[
- \sum_{i=1}^N\frac{w_i}{x-x_i}=\frac1{\omega_N(x)}\ne0.
+ \sum_{i=1}^N\frac{w_i}{x-x_i}=\frac1{q_{n+1}(x)}\ne0.
 \]
 Chia~\eqref{eq:bary-one} cho đẳng thức nội suy hàm hằng, ta được dạng hai
 \begin{equation}\label{eq:bary}
@@ -364,8 +361,8 @@ Với thứ tự nút trong~\eqref{eq:nutcheb}, có thể dùng $\widetilde w_i=
 \begin{proof}
 Theo phép đổi biến ở mục~\ref{sec:cheb},
 \[
- \omega_N(x)=r^N2^{1-N}T_N((x-c)/r),\qquad
- \omega_N'(x_i)=r^{N-1}2^{1-N}T_N'(\cos\theta_i).
+ q_{n+1}(x)=r^N2^{1-N}T_N((x-c)/r),\qquad
+ q_{n+1}'(x_i)=r^{N-1}2^{1-N}T_N'(\cos\theta_i).
 \]
 Lấy đạo hàm hai vế của $T_N(\cos\theta)=\cos(N\theta)$ theo $\theta$ cho
 \[
@@ -589,9 +586,9 @@ Chênh lệch từ 23 xuống 16 nút minh họa tính bảo thủ của điều
 \caption{T4. Hai vùng dao động gần biên của đa thức trên lưới đều. Trục tung bao trọn hai cực tiểu.}\label{fig:t4}
 \end{figure}
 
-\textbf{T9. Đối chiếu đa thức nút.} Trên lưới 4\,001 điểm, với $N=13$, cực đại của $|\omega_N|$ lần lượt là $4{,}008\cdot10^{-3}$ và $2{,}441\cdot10^{-4}$. Giá trị sau khớp $2^{1-13}$ vì lưới đo chứa hai đầu mút, nơi đa thức Chebyshev đạt biên độ cực đại. Với $N=2,\ldots,40$ (Hình~\ref{fig:t9}), sai lệch tương đối lớn nhất giữa chuẩn đo được trên nút Chebyshev và $2^{1-N}$ dưới $8\cdot10^{-14}$ trước khi làm tròn số liệu vào CSV.
+\textbf{T9. Đối chiếu đa thức nút.} Trên lưới 4\,001 điểm, với $N=13$, cực đại của $|q_{n+1}|$ lần lượt là $4{,}008\cdot10^{-3}$ và $2{,}441\cdot10^{-4}$. Giá trị sau khớp $2^{1-13}$ vì lưới đo chứa hai đầu mút, nơi đa thức Chebyshev đạt biên độ cực đại. Với $N=2,\ldots,40$ (Hình~\ref{fig:t9}), sai lệch tương đối lớn nhất giữa chuẩn đo được trên nút Chebyshev và $2^{1-N}$ dưới $8\cdot10^{-14}$ trước khi làm tròn số liệu vào CSV.
 
-Tỷ số giữa hai chuẩn đa thức nút khoảng $16{,}4$, khác tỷ số sai số quan sát khoảng 53. Định lý~\ref{dl:minimax} tối ưu một thừa số trong cận. Công thức~\eqref{eq:runge-exact} cho thấy ngay cả với một hàm cố định, việc thay nút cũng thay đổi mẫu số $W(-1/25)$.
+Tỷ số giữa hai chuẩn đa thức nút khoảng $16{,}4$, khác tỷ số sai số quan sát khoảng 53. Định lý~\ref{dl:minimax} tối ưu một thừa số trong cận. Khi đổi nút, điểm $\eta$ trong công thức phần dư~\eqref{eq:saiso} cũng có thể thay đổi. Vì thế, tỷ số giữa hai cận không quyết định tỷ số giữa hai sai số thực tế.
 
 \subsection{Độ trơn và ảnh hưởng của điều kiện biên}
 \textbf{T6. Khi điểm gãy nằm giữa hai nút.} Với $f(x)=|x|$ trên $[-1,1]$, nhóm dùng $N$ chẵn. Nếu $N$ lẻ trên lưới đều, 0 là nút và từng nửa đoạn trùng khít với đường thẳng nội suy. Với $N$ chẵn, hai nút giữa là $\pm h/2$. Đường nối chúng có giá trị $h/2$ tại 0 và đúng ở ngoài khoảng giữa, nên $E_\infty=h/2$. Điều này giải thích bậc 1 đo được cho tuyến tính. Bậc đo của spline tự nhiên và Chebyshev lần lượt là $1{,}00$ và $0{,}98$ trên các lưới đã chọn.
@@ -735,7 +732,7 @@ Trở lại độ cao 10,5~km ở mục~\ref{sec:bai-toan}. Mô hình cho $0{,}3
 Ba câu hỏi ở mục~\ref{sec:bai-toan} dẫn đến ba quyết định khác nhau khi xây dựng bảng tra. Ta lấy mẫu ở đâu, chọn lớp hàm nội suy nào và tính giá trị của hàm đã chọn bằng cách nào?
 
 \subsubsection{Độ chính xác và vị trí nút}
-Với hàm Runge và 13 nút trên $[-1,1]$, thay lưới đều bằng nút Chebyshev làm sai số lớn nhất trên lưới đo giảm từ $3{,}6634$ xuống $0{,}06922$, tức khoảng 53 lần. Trong cùng phép so sánh, chuẩn cực đại của đa thức nút chỉ giảm khoảng $16{,}4$ lần. Sự khác biệt giữa hai tỷ số cho thấy phạm vi của Định lý~\ref{dl:cheb-ab}. Nút Chebyshev làm nhỏ nhất $\norm{\omega_N}$ trong cận~\eqref{eq:bound}. Sai số thực tế còn phụ thuộc vào hàm được nội suy.
+Với hàm Runge và 13 nút trên $[-1,1]$, thay lưới đều bằng nút Chebyshev làm sai số lớn nhất trên lưới đo giảm từ $3{,}6634$ xuống $0{,}06922$, tức khoảng 53 lần. Trong cùng phép so sánh, chuẩn cực đại của đa thức nút chỉ giảm khoảng $16{,}4$ lần. Sự khác biệt giữa hai tỷ số cho thấy phạm vi của Định lý~\ref{dl:cheb-ab}. Nút Chebyshev làm nhỏ nhất $\norm{q_{n+1}}$ trong cận~\eqref{eq:bound}. Sai số thực tế còn phụ thuộc vào hàm được nội suy.
 
 \subsubsection{Hội tụ và điều kiện biên}
 Tăng số nút đều có thể làm đa thức toàn miền phân kỳ, như chứng minh ở \hyperref[sec:phuluc]{Phụ lục A}. Với nội suy từng khúc, bậc đa thức trên mỗi khoảng được giữ cố định. Khi hàm đủ trơn, ta thu được các bậc hội tụ trong Bảng~\ref{tab:orders}.
@@ -832,7 +829,15 @@ Nội suy chính $D$ tại $k+1$ điểm $t_j$. So sánh hệ số của $t^k$ t
 Mẫu số của số hạng thứ $j$ có đúng $j$ thừa số âm. Do đó mọi số hạng đều không âm. Tổng bằng 0 buộc $D(t_j)=0$ với mọi $j$. Vì $D$ có nhiều nghiệm hơn bậc nên $D\equiv0$. Tính duy nhất vẫn đúng sau phép đổi biến tuyến tính sang $[a,b]$.
 
 \subsection*{A.2. Phân kỳ trên lưới đều với hàm Runge}
-Ta chứng minh sai số cực đại không tiến về 0 bằng cách chọn một điểm đánh giá phụ thuộc vào lưới. Với $N=2m+1$ nút $j/m$, $-m\le j\le m$, đặt $v_m=1-1/(2m)$, trung điểm khoảng cuối. Giữ ký hiệu $W$ trong Ví dụ~\ref{vd:runge} và đặt $d=1/5$. Khi đó
+\textbf{Bước 1. Tính sai số chính xác.} Xét $n+1=2m+1$ nút đối xứng $0,\pm u_1,\ldots,\pm u_m$ với $0<u_1<\cdots<u_m$. Vì $f$ chẵn, $p_n(-x)$ và $p_n(x)$ cùng nội suy một bộ dữ liệu. Tính duy nhất cho $p_n(-x)=p_n(x)$. Đa thức này chỉ chứa lũy thừa chẵn, nên viết được $p_n(x)=P_m(x^2)$ với $\deg P_m\le m$.
+
+Đặt $z=x^2$, $z_0=0$ và $z_j=u_j^2$ với $1\le j\le m$. Tại mỗi $z_j$, điều kiện nội suy cho $(1+25z_j)P_m(z_j)=1$. Vậy $R(z)=1-(1+25z)P_m(z)$ có $m+1$ nghiệm phân biệt và bậc không quá $m+1$. Do đó $R(z)=C W(z)$ với $W(z)=\prod_{j=0}^m(z-z_j)$. Chọn $z=-1/25$ để hệ số của $P_m$ triệt tiêu. Khi đó $1=CW(-1/25)$, và $W(-1/25)\ne0$ vì mọi $z_j\ge0$. Chia hai vế của $R(x^2)=CW(x^2)$ cho $1+25x^2$ cho ta
+\begin{equation}\label{eq:runge-exact}
+ f(x)-p_n(x)=\frac{W(x^2)}{(1+25x^2)W(-1/25)}.
+\end{equation}
+Thay $u_j=j/m$, $x=0{,}95$ và $m=2,6,10$ thu được các giá trị trong Ví dụ~\ref{vd:runge}.
+
+\textbf{Bước 2. Chứng minh không hội tụ đều.} Trên lưới đều $j/m$, $-m\le j\le m$, chọn $v_m=1-1/(2m)$ là trung điểm khoảng cuối và đặt $d=1/5$. Khi đó
 \[
  |W(v_m^2)|=v_m\prod_{j=-m}^m|v_m-j/m|
  =\frac{v_m}{2m}\frac{(4m)!}{4^{2m}(2m)!\,m^{2m}}.
@@ -858,10 +863,10 @@ vì $4/(1+d^2)>3$ và $2d\arctan(1/d)<\pi/5<1<\log3$. Vậy sai số tại $v_m$
 
 \begin{table}[H]
 \centering
-\caption{Hàm Runge $1/(1+25x^2)$ trên $[-1,1]$: thừa số $\norm{\omega_N}$ và sai số lớn nhất.}\label{tab:pl-runge}
+\caption{Hàm Runge $1/(1+25x^2)$ trên $[-1,1]$: thừa số $\norm{q_{n+1}}$ và sai số lớn nhất.}\label{tab:pl-runge}
 \begin{tabular}{rccrcc}
 \toprule
-& \multicolumn{3}{c}{$\norm{\omega_N}$} & \multicolumn{2}{c}{Sai số lớn nhất}\\
+& \multicolumn{3}{c}{$\norm{q_{n+1}}$} & \multicolumn{2}{c}{Sai số lớn nhất}\\
 \cmidrule(lr){2-4}\cmidrule(lr){5-6}
 Số nút & Cách đều & Chebyshev $2^{-n}$ & Gấp & Cách đều & Chebyshev\\
 \midrule

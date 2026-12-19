@@ -152,6 +152,7 @@ secs.forEach(s=>s&&ob.observe(s));
 </script>'''
 shutil.copy(REPO+'/bao-cao/main.pdf',D+'/bao-cao.pdf')
 h,toc,_=bao_cao.build()
+h=h.replace('href="#sec:phuluc">A.2</a>', 'href="#a.2.-phân-kỳ-trên-lưới-đều-với-hàm-runge">A.2</a>')
 toc_html='<div class="t">Mục lục</div>'+''.join(f'<a href="#{i}" class="l{l}">{html.escape(t)}</a>' for i,l,t in toc)
 body=f'''<div class="pdfbar"><a class="btn" href="bao-cao.pdf">Xem bản PDF gốc</a><a class="btn" href="{GH}/blob/main/bao-cao/main.tex">Mã nguồn LaTeX</a><a class="btn" href="thi-nghiem.html">Kết quả thí nghiệm →</a></div>
 <div class="doc"><aside class="toc" id="toc">{toc_html}</aside>
