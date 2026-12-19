@@ -1,5 +1,7 @@
 <button id="notebook" type="button" aria-controls="notes" aria-expanded="false">✎ Ghi chú <span id="total">0</span></button>
-<button id="annotate" hidden>＋ Ghi chú đoạn này</button>
+<div id="toolbar" role="toolbar" aria-label="Đánh dấu đoạn đang chọn" hidden><span id="swatches"></span><button id="annotate" type="button" title="Viết ghi chú (phím N)">✎ Ghi chú</button></div>
+<div id="peek" role="dialog" aria-label="Ghi chú tại đoạn này" hidden></div>
+<div id="toast" role="status" hidden></div>
 <aside id="notes" hidden aria-label="Sổ ghi chú">
   <header><strong>Sổ ghi chú</strong><button id="closeNotes" aria-label="Đóng sổ">×</button></header>
   <div class="note-scroll">
@@ -17,7 +19,7 @@
       <strong id="action"></strong>
       <blockquote id="quote"></blockquote>
       <select id="category" aria-label="Loại ghi chú"></select>
-      <textarea id="message" rows="4" maxlength="8000" aria-label="Nội dung" placeholder="Viết ghi chú… Công thức đặt giữa hai dấu $, ví dụ $x^2$."></textarea>
+      <textarea id="message" rows="4" maxlength="8000" aria-label="Nội dung" placeholder="Viết ghi chú… Công thức đặt giữa hai dấu $, ví dụ $x^2$. Ctrl+Enter để lưu."></textarea>
       <div id="preview"></div>
       <label id="shareLabel"><input id="share" type="checkbox"> Chia sẻ với nhóm</label>
       <small id="privacy"></small>
@@ -25,7 +27,8 @@
     </form>
     <button id="newNote" class="primary">＋ Ghi chú tại vị trí đọc</button>
     <input id="searchNotes" type="search" placeholder="Tìm đoạn trích, ghi chú, trả lời…" aria-label="Tìm ghi chú">
-    <div class="row"><select id="filter" aria-label="Lọc loại"><option value="">Mọi loại</option></select>
+    <div id="kinds" role="group" aria-label="Lọc loại"></div>
+    <div class="row"><select id="order" aria-label="Thứ tự"><option value="">Theo thứ tự bài</option><option value="new">Mới nhất trước</option></select>
     <select id="scope" aria-label="Phạm vi"><option value="">Tất cả</option><option value="mine">Riêng tư</option><option value="team">Cả nhóm</option><option value="open">Chưa xong</option><option value="done">Đã xong</option></select></div>
     <div id="entries"></div>
     <details><summary>Sao lưu ghi chú riêng</summary>

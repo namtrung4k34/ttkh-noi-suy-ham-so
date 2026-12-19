@@ -1,8 +1,10 @@
 # Sổ ghi chú cho Nhóm 20
 
-Trên trang **Báo cáo**, chọn chữ trong một đoạn rồi bấm **Ghi chú đoạn này**. Dùng dấu + ở lề để gắn với cả đoạn, tiêu đề, công thức, bảng hoặc hình. Chọn loại và lưu. Có thể để trống nội dung ghi chú riêng nếu chỉ cần đánh dấu. Công thức viết giữa hai dấu $.
+Trên trang **Báo cáo**, bôi đen chữ rồi bấm một màu để đánh dấu ngay, hoặc **Ghi chú** để viết nội dung. Có thể chọn qua nhiều đoạn, công thức luôn được lấy trọn. Bấm vào chỗ đã tô để đọc, đổi màu, sửa hoặc xóa tại chỗ. Dùng dấu + ở lề để gắn với cả đoạn, tiêu đề, công thức, bảng hoặc hình. Chọn loại và lưu. Có thể để trống nội dung ghi chú riêng nếu chỉ cần đánh dấu. Công thức viết giữa hai dấu $.
 
-Mở **Ghi chú** ở góc dưới để lọc, tìm, sửa, đánh dấu đã xong hoặc bấm tên mục để đọc lại. Khi không có liên kết tới mục cụ thể, nút **Đọc tiếp** xuất hiện sau khi đã cuộn trong bài. Mỗi vị trí lưu tối đa 1.500 ký tự trích dẫn. Nếu đoạn thay đổi, ứng dụng tìm lại trong cùng mục và báo khi không định vị được. Trình duyệt thiếu CSS Highlights vẫn có số ở lề.
+Phím tắt khi đang chọn chữ: `1` Quan trọng, `2` Chưa hiểu, `3` Vấn đáp, `4` Cá nhân, `N` viết ghi chú. Khi soạn, `Ctrl+Enter` để lưu. `Esc` đóng lần lượt khung đang mở. Ghi chú trên thiết bị xóa nhầm có thể bấm **Hoàn tác** trong 7 giây.
+
+Mở **Ghi chú** ở góc dưới để lọc theo màu, xếp theo thứ tự bài hoặc mới nhất, tìm, sửa, đánh dấu đã xong hoặc bấm tên mục để đọc lại. Khi không có liên kết tới mục cụ thể, nút **Đọc tiếp** xuất hiện sau khi đã cuộn trong bài. Mỗi vị trí lưu tối đa 1.500 ký tự trích dẫn. Nếu đoạn thay đổi, ứng dụng tìm lại trong cùng mục và báo khi không định vị được. Trình duyệt thiếu CSS Highlights vẫn có số ở lề.
 
 ## Khi chưa kết nối
 
@@ -36,5 +38,6 @@ Khung giao diện ở [tools/notes.html](../tools/notes.html), mã chạy và ki
 Chạy từ thư mục gốc repo với Node.js, playwright-core, Chromium và @electric-sql/pglite. Đặt biến CHROMIUM trỏ tới trình duyệt. Các lệnh dùng dữ liệu giả và không yêu cầu tài khoản thật.
 
 - `node notes/tests/test.cjs` kiểm tra ghi chú trên hai kích thước màn hình, bản nháp và sao lưu.
+- `node notes/tests/marks.cjs` kiểm tra đánh dấu nhanh, chọn qua nhiều đoạn, khung đọc tại chỗ, hoàn tác và thứ tự.
 - `node notes/tests/team.cjs` mô phỏng API để kiểm tra hai thành viên chia sẻ và trả lời.
 - `node notes/tests/permissions.cjs` chạy schema trên PostgreSQL cục bộ, kiểm tra hai thành viên và một người ngoài nhóm.

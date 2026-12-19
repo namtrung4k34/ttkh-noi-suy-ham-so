@@ -24,7 +24,7 @@ async function run(fn) {
   try { await fn(); } catch(e) { warn(e.message); }
 }
 for(const [key,label] of Object.entries(labels)) {
-  for(const id of ['category','filter']) $(id).add(new Option(label,key));
+  $('category').add(new Option(label,key));
 }
 const db = new Promise((resolve,reject)=>{
   const req=indexedDB.open('ttkh-report-notes',1);
@@ -102,7 +102,38 @@ function rangeAt(b,start,len) {
     pos=next;
   }
 }
-let notes=[], replies=[], members={}, session=null, editing=null, selection=null, active=null;
+// A note may continue over the following blocks: anchor.more holds their anchors.
+const parts=a=>[a,...(a.more||[])];
+const formula=node=>(node.nodeType===1?node:node.parentElement).closest('.katex');
+// Formulas are highlighted whole, half a fraction is never useful.
+function snap(r) {
+  const first=formula(r.startContainer), last=formula(r.endContainer);
+  if(first) r.setStartBefore(first);
+  if(last) r.setEndAfter(last);
+  return r;
+}
+function selectedAnchor(range) {
+  const found=[];
+  for(const b of blocks) {
+    if(!range.intersectsNode(b) || found.some(([outer])=>outer.contains(b))) continue;
+    const r=document.createRange();
+    r.selectNodeContents(b);
+    if(range.compareBoundaryPoints(Range.START_TO_START,r)>0) r.setStart(range.startContainer,range.startOffset);
+    if(range.compareBoundaryPoints(Range.END_TO_END,r)<0) r.setEnd(range.endContainer,range.endOffset);
+    snap(r);
+    const text=r.toString();
+    if(!text.trim()) continue;
+    const prefix=document.createRange();
+    prefix.selectNodeContents(b);
+    prefix.setEnd(r.startContainer,r.startOffset);
+    const start=prefix.toString().length+text.length-text.trimStart().length;
+    found.push([b,anchor(b,start,start+text.trim().length,true)]);
+  }
+  if(!found.length) return null;
+  const [first,...more]=found.map(([,a])=>a);
+  return more.length?{...first,more}:first;
+}
+let notes=[], replies=[], members={}, session=null, editing=null, selection=null, active=null, kindFilter='', marks=[];
 const pins=new Map();
 const owner=()=>session?.user.id||'local';
 const displayName=id=>members[id]||'Thành viên';
@@ -135,8 +166,7 @@ function current() {
 }
 for(const b of blocks){
   const pin=button('+',()=>{
-    const related=notes.filter(n=>locate(n.anchor)?.[0]===b);
-    if(!related.length) return compose({anchor:anchor(b)});
+    if(!notes.some(n=>locate(n.anchor)?.[0]===b)) return compose({anchor:anchor(b)});
     openPanel(); resetFilters(); active=b; render();
     $('entries').querySelector('.focused')?.scrollIntoView({block:'nearest'});
   },'note-pin');
@@ -159,26 +189,118 @@ function positionPins(){
 new ResizeObserver(positionPins).observe(article);
 document.fonts.ready.then(positionPins);
 function updateSelection(){
-  const sel=getSelection();
-  $('annotate').hidden=true;
+  const sel=getSelection(), bar=$('toolbar');
+  bar.hidden=true;
+  selection=null;
   if(!sel.rangeCount || sel.isCollapsed) return;
   const r=sel.getRangeAt(0);
-  const b=blocks.find(b=>b.contains(r.startContainer) && b.contains(r.endContainer));
-  if(!b || !r.toString().trim()) return;
-  const prefix=document.createRange();
-  prefix.selectNodeContents(b);
-  prefix.setEnd(r.startContainer,r.startOffset);
-  const start=prefix.toString().length;
-  selection=anchor(b,start,start+r.toString().length,true);
-  const box=r.getBoundingClientRect(), btn=$('annotate');
-  btn.hidden=false;
-  btn.style.left=Math.max(5,Math.min(innerWidth-btn.offsetWidth-5,box.left))+'px';
-  btn.hidden=box.bottom<60 || box.top>innerHeight;
-  btn.style.top=Math.min(innerHeight-52,Math.max(62,box.top-49))+'px';
+  if(!r.intersectsNode(article)) return;
+  const box=r.getBoundingClientRect();
+  if(box.bottom<60 || box.top>innerHeight) return;
+  selection=selectedAnchor(r);
+  if(!selection) return;
+  closePeek();
+  bar.hidden=false;
+  bar.style.left=Math.max(5,Math.min(innerWidth-bar.offsetWidth-5,box.left))+'px';
+  // Phones show their own copy menu above the selection, so stay below it there.
+  const y=matchMedia('(pointer:coarse)').matches?box.bottom+14:box.top-bar.offsetHeight-8;
+  bar.style.top=Math.min(innerHeight-bar.offsetHeight-8,Math.max(62,y))+'px';
 }
+function take() {
+  const a=selection;
+  if(JSON.stringify(a).length>15000) throw new Error('Đoạn chọn quá dài. Hãy chọn ngắn hơn.');
+  getSelection().removeAllRanges();
+  $('toolbar').hidden=true;
+  return a;
+}
+const samePlace=(a,b)=>a.section===b.section && a.index===b.index && a.start===b.start && a.quote===b.quote
+  && (a.more?.length||0)===(b.more?.length||0);
+async function highlight(kind) {
+  if(!selection) return;
+  const a=take();
+  const old=notes.find(n=>n.author===owner() && samePlace(n.anchor,a));
+  const note=await save(old?{kind}:{anchor:a,body:'',kind,shared:false},old);
+  await refresh();
+  const label='Đã đánh dấu: '+labels[kind];
+  if(old) return toast(label);
+  toast(label,['Viết thêm',()=>compose({anchor:a,old:notes.find(n=>n.id===note.id)})],
+    ['Hoàn tác',async()=>{await erase(notes.find(n=>n.id===note.id));await refresh();}]);
+}
+Object.entries(labels).forEach(([kind,label],i)=>{
+  const b=button('',()=>highlight(kind),'swatch');
+  b.style.backgroundColor=colors[kind];
+  b.title=label+' (phím '+(i+1)+')';
+  b.setAttribute('aria-label','Đánh dấu: '+label);
+  $('swatches').append(b);
+});
+function toast(text,...actions) {
+  const box=$('toast');
+  box.replaceChildren(make('span',text),...actions.map(([label,fn])=>button(label,async()=>{box.hidden=true;await fn();})));
+  box.hidden=false;
+  clearTimeout(toast.timer);
+  toast.timer=setTimeout(()=>{box.hidden=true;},7000);
+}
+
+// Click highlighted text to read its notes in place.
+function closePeek() { $('peek').hidden=true; }
+function marksAt(x,y) {
+  return marks.filter(({range})=>[...range.getClientRects()].some(c=>x>=c.left-1 && x<=c.right+1 && y>=c.top-2 && y<=c.bottom+2));
+}
+function peek(list,x,y) {
+  const box=$('peek');
+  box.replaceChildren(...list.map(n=>{
+    const item=make('div','','peek-note');
+    item.style.setProperty('--tone',colors[n.kind]);
+    item.append(make('small',caption(n)));
+    const text=make('div','','content');
+    if(n.body) math(text,n.body); else text.append(make('em','Chỉ đánh dấu, chưa có nội dung.'));
+    item.append(text);
+    const row=make('div','','row');
+    if(n.author===owner()) {
+      for(const [kind,label] of Object.entries(labels)) {
+        const b=button('',async()=>{closePeek();if(kind!==n.kind){await save({kind},n);await refresh();}},'swatch'+(kind===n.kind?' on':''));
+        b.style.backgroundColor=colors[kind];
+        b.title='Đổi thành '+label;
+        b.setAttribute('aria-label',b.title);
+        row.append(b);
+      }
+      row.append(button(n.body?'Sửa':'Viết thêm',()=>{closePeek();compose({anchor:n.anchor,old:n});}),
+        button('Xóa',()=>{closePeek();return remove(n);}));
+    }
+    const replyCount=replies.filter(c=>c.note_id===n.id).length;
+    row.append(button(replyCount?replyCount+' trả lời':'Mở trong sổ',()=>{closePeek();reveal(n);}));
+    item.append(row);
+    return item;
+  }));
+  box.hidden=false;
+  const room=document.documentElement.clientWidth-($('notes').hidden||innerWidth<1150?0:$('notes').offsetWidth);
+  box.style.left=Math.max(8,Math.min(room-box.offsetWidth-8,x-40))+'px';
+  const below=y+18, above=y-box.offsetHeight-18;
+  box.style.top=scrollY+(below+box.offsetHeight>innerHeight-8 && above>60?above:below)+'px';
+}
+function reveal(n) {
+  openPanel(); resetFilters(); active=locate(n.anchor)?.[0]; render();
+  $('entries').querySelector('[data-id="'+n.id+'"]')?.scrollIntoView({block:'center'});
+}
+article.addEventListener('click',e=>{
+  if(e.target.closest('a,button,img,input,summary') || !getSelection().isCollapsed) return;
+  const hits=[...new Set(marksAt(e.clientX,e.clientY).map(m=>m.note))];
+  if(hits.length) peek(hits,e.clientX,e.clientY); else closePeek();
+});
+document.addEventListener('pointerdown',e=>{
+  if(!e.target.closest('#peek,article')) closePeek();
+});
+let hover=0;
+article.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse' || !marks.length || hover) return;
+  hover=requestAnimationFrame(()=>{
+    hover=0;
+    article.classList.toggle('on-mark',!e.buttons && marksAt(e.clientX,e.clientY).length>0);
+  });
+});
 document.addEventListener('selectionchange',updateSelection);
-$('annotate').onpointerdown=e=>e.preventDefault();
-$('annotate').onclick=()=>{compose({anchor:selection});getSelection().removeAllRanges();};
+$('toolbar').onpointerdown=e=>e.preventDefault();
+$('annotate').onclick=()=>run(()=>{if(selection) compose({anchor:take()});});
 $('newNote').onclick=()=>compose({anchor:anchor(active||current())});
 window.addEventListener('scroll',()=>{
   updateSelection();
@@ -213,8 +335,8 @@ async function remoteRows(table,auth) {
     if(page.length<200) return data;
   }
 }
-function checkAnchor(a) {
-  return a && ['section','title','tag','quote','before','after'].every(k=>typeof a[k]==='string' && a[k].length<=1500)
+function checkAnchor(a,inner=false) {
+  return a && (a.more===undefined || !inner && Array.isArray(a.more) && a.more.every(m=>checkAnchor(m,true))) && ['section','title','tag','quote','before','after'].every(k=>typeof a[k]==='string' && a[k].length<=1500)
     && Number.isInteger(a.index) && Number.isInteger(a.start) && a.start>=0;
 }
 let refreshId=0;
@@ -266,13 +388,56 @@ setInterval(()=>{
 },20000);
 async function save(data,old) {
   if(session) {
-    if(!old) return api('rest/v1/study_notes','POST',data);
+    if(!old) return (await api('rest/v1/study_notes','POST',data))[0];
     const result=await api('rest/v1/study_notes?id=eq.'+old.id+'&version=eq.'+old.version,
       'PATCH',{...data,version:old.version+1});
     if(!result.length) throw new Error('Ghi chú đã thay đổi trên thiết bị khác. Sao chép nội dung và mở lại.');
-  } else {
-    await local('put',old?{...old,...data}:{...data,id:crypto.randomUUID(),author:'local',
-      created:new Date().toISOString(),done:false,shared:false});
+    return result[0];
+  }
+  const row=old?{...old,...data}:{...data,id:crypto.randomUUID(),author:'local',
+    created:new Date().toISOString(),done:false,shared:false};
+  await local('put',row);
+  return row;
+}
+async function erase(n) {
+  if(!n) return;
+  if(session) await api('rest/v1/study_notes?id=eq.'+n.id,'DELETE');
+  else await local('delete',n.id);
+  if(editing?.old?.id===n.id || editing?.parent?.id===n.id) cancel();
+}
+// A device note can be put back as it was. The server also drops replies, so ask first there.
+async function remove(n) {
+  if(session && !confirm('Xóa ghi chú'+(n.shared?' và mọi trả lời liên quan':'')+'?')) return;
+  await erase(n);
+  await refresh();
+  if(session) toast('Đã xóa ghi chú.');
+  else toast('Đã xóa ghi chú.',['Hoàn tác',async()=>{await local('put',n);await refresh();}]);
+}
+const caption=n=>[labels[n.kind],n.shared?displayName(n.author)+' · Nhóm':'Riêng tư',
+  new Date(n.created).toLocaleDateString('vi-VN'),n.done?'Đã xong':''].filter(Boolean).join(' · ');
+function ranges(a) {
+  const list=[];
+  for(const part of parts(a)) {
+    const hit=locate(part);
+    const r=hit && rangeAt(hit[0],hit[1],part.selected?part.quote.length:hit[0].textContent.length);
+    if(r) list.push([hit[0],r]);
+  }
+  return list;
+}
+// Copy the passage from the page so formulas stay readable; fall back to the stored text.
+function excerpt(container,a) {
+  container.replaceChildren();
+  const found=ranges(a);
+  if(found.length<parts(a).length) {
+    container.textContent=parts(a).map(p=>p.quote.trim()).join('\n').slice(0,400);
+    return;
+  }
+  for(const [,r] of found) {
+    const line=make('div','');
+    line.append(snap(r.cloneRange()).cloneContents());
+    for(const e of line.querySelectorAll('[id]')) e.removeAttribute('id');
+    for(const e of line.querySelectorAll('[data-mark]')) delete e.dataset.mark;
+    container.append(line);
   }
 }
 function math(container,text){
@@ -298,7 +463,7 @@ function compose(item) {
   $('newNote').hidden=true;
   $('compose').querySelector('textarea').required=!!item.parent;
   $('action').textContent=item.parent?'Trả lời nhóm':item.old?'Sửa ghi chú':'Ghi chú mới';
-  $('quote').textContent=item.anchor.title+' · '+item.anchor.quote.slice(0,160);
+  excerpt($('quote'),item.anchor);
   $('message').value=item.body??item.old?.body??'';
   $('category').value=item.kind||original?.kind||'important';
   $('category').hidden=!!item.parent;
@@ -351,20 +516,32 @@ $('compose').onsubmit=e=>{
   });
 };
 function resetFilters(){
-  $('scope').value='';$('filter').value='';$('searchNotes').value='';
+  $('scope').value='';kindFilter='';$('searchNotes').value='';
 }
 function render() {
   $('total').textContent=notes.length;
   const highlights={}, counts=new Map(), bySection=new Map();
   const query=$('searchNotes').value.trim().toLowerCase(), scope=$('scope').value;
   const list=$('entries'); list.replaceChildren();
-  for(const n of notes){
+  closePeek();
+  marks=[];
+  for(const e of article.querySelectorAll('[data-mark]')) delete e.dataset.mark;
+  let sorted=notes;
+  if($('order').value!=='new') {
+    const place=n=>{const hit=locate(n.anchor);return hit?[blocks.indexOf(hit[0]),hit[1]]:[Infinity,0];};
+    sorted=notes.map(n=>[n,place(n)]).sort(([,p],[,q])=>(p[0]===q[0]?0:p[0]-q[0])||p[1]-q[1]).map(([n])=>n);
+  }
+  for(const n of sorted){
     const a=n.anchor, hit=locate(a), b=hit?.[0];
+    for(const [el,r] of ranges(a)) {
+      if(window.Highlight) (highlights[n.kind]??=new Highlight()).add(r);
+      marks.push({note:n,range:r});
+      // Text highlights leave gaps between the symbols of a formula, so colour the formula itself.
+      for(const k of el.querySelectorAll('.katex')) if(r.intersectsNode(k)) k.dataset.mark=n.kind;
+    }
     if(hit) {
       const count=counts.get(b)||{num:0,color:colors[n.kind]};
       count.num++; counts.set(b,count);
-      const r=rangeAt(b,hit[1],a.selected?a.quote.length:b.textContent.length);
-      if(r && window.Highlight) (highlights[n.kind]??=new Highlight()).add(r);
       let s=section(b);
       while(s){
         bySection.set(s.id,(bySection.get(s.id)||0)+1);
@@ -372,17 +549,17 @@ function render() {
       }
     }
     const thread=replies.filter(c=>c.note_id===n.id);
-    if(($('filter').value && n.kind!==$('filter').value) ||
+    if((kindFilter && n.kind!==kindFilter) ||
         (scope==='mine' && n.shared) || (scope==='team' && !n.shared) ||
         (scope==='open' && n.done) || (scope==='done' && !n.done) ||
-        ![a.title,a.quote,n.body,...thread.map(c=>c.body)].join(' ').toLowerCase().includes(query)) continue;
-    const card=make('div','','entry'+(b && b===active?' focused':''));
+        ![a.title,...parts(a).map(p=>p.quote),n.body,...thread.map(c=>c.body)].join(' ').toLowerCase().includes(query)) continue;
+    const card=make('div','','entry'+(b && b===active?' focused':'')+(n.done?' done':''));
+    card.dataset.id=n.id;
     card.style.setProperty('--tone',colors[n.kind]);
     card.append(button(a.title,()=>jump(n),'jump'));
     if(!hit) card.append(make('div','Không tìm thấy đoạn gốc','lost'));
-    card.append(make('small',[labels[n.kind],n.shared?displayName(n.author)+' · Nhóm':'Riêng tư',
-      new Date(n.created).toLocaleDateString('vi-VN'),n.done?'Đã xong':''].filter(Boolean).join(' · ')));
-    card.append(make('blockquote',a.quote.slice(0,240)));
+    card.append(make('small',caption(n)));
+    const passage=make('blockquote','');excerpt(passage,a);card.append(passage);
     const content=make('div','','content');math(content,n.body);card.append(content);
     for(const c of thread){
       const reply=make('div','','reply'), text=make('div','','content');
@@ -398,18 +575,19 @@ function render() {
     if(n.author===owner()){
       actions.append(button(n.done?'Mở lại':'Đã xong',async()=>{await save({done:!n.done},n);await refresh();}),
         button('Sửa',()=>compose({anchor:a,old:n})),
-        button('Xóa',async()=>{
-          if(!confirm('Xóa ghi chú'+(n.shared?' và mọi trả lời liên quan':'')+'?')) return;
-          if(session) await api('rest/v1/study_notes?id=eq.'+n.id,'DELETE');
-          else await local('delete',n.id);
-          if(editing?.old?.id===n.id || editing?.parent?.id===n.id) cancel();
-          await refresh();
-        }));
+        button('Xóa',()=>remove(n)));
       if(session && !n.shared) actions.append(button('Chia sẻ bản sao',()=>compose({anchor:a,body:n.body,kind:n.kind,shared:true})));
     }
     card.append(actions);list.append(card);
   }
-  if(!list.childElementCount) list.append(make('p',notes.length?'Không có ghi chú phù hợp.':'Chọn văn bản hoặc bấm dấu + cạnh đoạn, công thức, bảng hay hình để bắt đầu.'));
+  if(!list.childElementCount) list.append(make('p',notes.length?'Không có ghi chú phù hợp.':'Bôi đen chữ rồi chọn màu để đánh dấu, hoặc bấm dấu + cạnh đoạn, công thức, bảng hay hình để viết ghi chú.'));
+  $('kinds').replaceChildren(...[['','Tất cả'],...Object.entries(labels)].map(([kind,label])=>{
+    const num=kind?notes.filter(n=>n.kind===kind).length:notes.length;
+    const chip=button(label+' '+num,()=>{kindFilter=kind;render();},'chip');
+    chip.setAttribute('aria-pressed',String(kindFilter===kind));
+    if(kind) chip.style.setProperty('--tone',colors[kind]);
+    return chip;
+  }));
   for(const [b,pin] of pins){
     const item=counts.get(b);
     pin.classList.toggle('marked',!!item);
@@ -425,11 +603,13 @@ function render() {
     if(highlights[key]) CSS.highlights.set(key,highlights[key]);
   }
 }
-for(const id of ['filter','scope','searchNotes']) $(id).oninput=render;
+for(const id of ['scope','searchNotes']) $(id).oninput=render;
+$('order').value=localStorage.getItem('ttkh-note-order')||'';
+$('order').oninput=()=>{localStorage.setItem('ttkh-note-order',$('order').value);render();};
 function download(format){
   const data=privateNotes();
   const text=format==='json'?JSON.stringify(data,null,2):
-    data.map(n=>['## '+n.anchor.title,labels[n.kind]+(n.done?' · Đã xong':''),'> '+n.anchor.quote.replaceAll('\n','\n> '),n.body].join('\n\n')).join('\n\n');
+    data.map(n=>['## '+n.anchor.title,labels[n.kind]+(n.done?' · Đã xong':''),'> '+parts(n.anchor).map(p=>p.quote.trim()).join('\n\n').replaceAll('\n','\n> '),n.body].join('\n\n')).join('\n\n');
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
   a.download='ghi-chu-noi-suy.'+format;a.click();
@@ -454,7 +634,19 @@ $('fileNotes').onchange=e=>run(async()=>{
   resetFilters();await refresh();
 });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape') {closePanel();$('annotate').hidden=true;}
+  if(e.key==='Escape') {
+    if(!$('peek').hidden) return closePeek();
+    if(!$('toolbar').hidden) {$('toolbar').hidden=true;return;}
+    return closePanel();
+  }
+  if(e.key==='Enter' && (e.ctrlKey||e.metaKey) && e.target===$('message')) {
+    e.preventDefault();
+    return $('compose').requestSubmit();
+  }
+  if(e.ctrlKey || e.metaKey || e.altKey || $('toolbar').hidden || e.target.closest?.('input,textarea,select')) return;
+  const kind=Object.keys(labels)[Number(e.key)-1];
+  if(kind) {e.preventDefault();run(()=>highlight(kind));}
+  else if(e.key.toLowerCase()==='n') {e.preventDefault();$('annotate').click();}
 });
 run(async()=>{await refresh();resumeDraft();});
 })();
