@@ -1,0 +1,50 @@
+#notes,#notebook,#annotate,.note-pin{font:normal 14px/1.5 system-ui,sans-serif}
+#notes [hidden],#notes[hidden],#annotate[hidden]{display:none!important}
+#notebook,#annotate{position:fixed;z-index:65;border:0;background:#00376f;color:white;padding:11px 16px;border-radius:24px;cursor:pointer;box-shadow:0 3px 18px #062e5138}
+#notebook{right:18px;bottom:20px;font-weight:600}
+#total{border-radius:16px;background:#ffffff25;padding:2px 7px}
+#annotate{z-index:90;background:#102f4f}
+#notes{position:fixed;right:0;top:0;bottom:0;width:354px;max-width:100%;z-index:75;background:#f5f7fa;border-left:1px solid #dce3ec;box-shadow:-5px 0 24px #102f4f14;display:flex;flex-direction:column}
+#notes header{display:flex;align-items:center;justify-content:space-between;padding:10px 15px;background:var(--navy);color:white;font-size:17px}
+.note-scroll{overflow:auto;overscroll-behavior:contain;padding:14px;flex:1}
+#notes button,#notes select,#notes input,#notes textarea{font:inherit;color:#173957;background:white;border:1px solid #c9d5e3;border-radius:7px;padding:7px 9px;min-width:0;max-width:100%}
+#notes input:not([type=checkbox]),#notes textarea,#category,#newNote{display:block;width:100%;margin:9px 0}
+#notes textarea{resize:vertical;min-height:88px}
+#notes button,#notes select,#notes summary{cursor:pointer}
+#notes button:hover,#notebook:hover,.note-pin:hover{filter:brightness(.93)}
+#notes button:disabled{opacity:.55;cursor:wait}
+#notes .primary{background:var(--navy);border-color:var(--navy);color:white;font-weight:600}
+#notes #closeNotes{background:none;border:0;color:white;font-size:24px;padding:0 6px}
+#notes summary{font-weight:600;color:var(--navy)}
+#notes details,#notes form,#notes .entry{background:white;border:1px solid #dae2ec;border-radius:10px;padding:12px;margin-bottom:12px;overflow-wrap:anywhere}
+#notes #login{padding:0;border:0}
+#notes .row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}
+#notes .row select{flex:1}
+#notes .entry{border-left:4px solid var(--tone);margin-top:12px}
+#notes .entry.focused{outline:2px solid #3170ac}
+#notes blockquote{border-left:3px solid #bfccda;background:#f3f6fa;margin:8px 0;padding:6px 8px;color:#45617b;max-height:7em;overflow:auto;font-size:13px}
+#notes small{color:#54667a;display:block;margin:6px 0}
+#notes .entry button{padding:4px 7px;font-size:13px}
+#notes .entry .jump{background:none;border:none;padding:0;color:var(--navy);font-weight:bold;text-align:left}
+#notes .reply{border-top:1px solid #e1e7ef;margin-top:10px;padding-top:6px}
+#notes .content,#preview{white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto}
+#preview:not(:empty){margin:10px 0;background:#f6f9fc;padding:8px}
+#warning,.lost{color:#a62d16}
+#warning:empty{display:none}
+article{position:relative}
+.note-pin{position:absolute;right:4px;background:#edf3fa;color:#17528e;border:1px solid #cdcfd4;border-radius:50%;width:25px;height:25px;padding:0;cursor:pointer;opacity:0;z-index:3}
+.note-pin.marked,.note-pin:focus-visible,.note-pin:hover,.note-pin.near{opacity:1}
+.note-pin.marked{color:#263345;font-weight:bold}
+.note-target{outline:2px solid #3280c8;outline-offset:4px}
+.toc a[data-count]::after{content:attr(data-count);border-radius:9px;padding:0 5px;background:#ffe29a;color:#513700;margin-left:6px}
+::highlight(important){background:#ffe398}
+::highlight(question){background:#ffc9bf}
+::highlight(oral){background:#c8e3ff}
+::highlight(memo){background:#b8eccf}
+@media(min-width:1150px){body.reading-notes{padding-right:354px}body.reading-notes .doc{grid-template-columns:212px minmax(0,1fr);gap:1rem}body.reading-notes .top nav{font-size:.8rem}body.reading-notes .top nav a{padding:.3rem;font-size:.85rem}}
+@media(max-width:1149px){#notes{width:390px}}
+@media(max-width:650px){#notes{top:auto;width:100%;max-height:83dvh;border-radius:16px 16px 0 0;overflow:hidden}#notes input,#notes textarea{font-size:16px}article{padding:1rem 2rem 1rem .85rem}.doc{min-width:0;grid-template-columns:minmax(0,1fr)}.note-pin{opacity:.7;width:23px;height:23px}#notebook{bottom:12px;right:12px}}
+@media print{#notes,#notebook,#annotate,.note-pin{display:none!important}body.reading-notes{padding:0}}
+article pre{max-width:100%;overflow:auto}
+article code,article a{overflow-wrap:anywhere}
+@media(max-width:650px){article .katex:not(.katex-display>.katex){max-width:100%;overflow-x:auto;overflow-y:hidden;display:inline-block;vertical-align:middle}}

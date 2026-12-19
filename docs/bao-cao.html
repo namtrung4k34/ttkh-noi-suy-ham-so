@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo cáo – Nội suy hàm số – Nhóm 20</title>
-<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/katex/katex.min.css"></head>
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/notes.css"></head>
 <body>
 <header class="top"><div class="bar"><a class="brand" href="index.html"><span>Nội suy hàm số</span><small>IT4110 · Nhóm 20</small></a>
 <input type="checkbox" id="mn"><label for="mn" class="burger">☰</label>
@@ -1995,7 +1995,47 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementB
 const links=[...document.querySelectorAll('.toc a')];const secs=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));
 const ob=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('act'));const k=secs.indexOf(e.target);if(k>=0)links[k].classList.add('act');}})},{rootMargin:'-70px 0px -75% 0px'});
 secs.forEach(s=>s&&ob.observe(s));
-</script>
+</script><button id="notebook" type="button" aria-controls="notes" aria-expanded="false">✎ Ghi chú <span id="total">0</span></button>
+<button id="annotate" hidden>＋ Ghi chú đoạn này</button>
+<aside id="notes" hidden aria-label="Sổ ghi chú">
+  <header><strong>Sổ ghi chú</strong><button id="closeNotes" aria-label="Đóng sổ">×</button></header>
+  <div class="note-scroll">
+    <details id="account"><summary id="status">Riêng trên thiết bị này</summary>
+      <form id="login" hidden>
+        <input type="email" required autocomplete="username" placeholder="Email thành viên" aria-label="Email">
+        <input type="password" required autocomplete="current-password" placeholder="Mật khẩu" aria-label="Mật khẩu">
+        <button class="primary">Đăng nhập nhóm</button>
+      </form>
+      <p id="access"></p>
+      <button id="logout" hidden>Đăng xuất</button>
+    </details>
+    <p role="alert" id="warning"></p>
+    <form id="compose" hidden>
+      <strong id="action"></strong>
+      <blockquote id="quote"></blockquote>
+      <select id="category" aria-label="Loại ghi chú"></select>
+      <textarea id="message" rows="4" maxlength="8000" aria-label="Nội dung" placeholder="Viết ghi chú… Công thức đặt giữa hai dấu $, ví dụ $x^2$."></textarea>
+      <div id="preview"></div>
+      <label id="shareLabel"><input id="share" type="checkbox"> Chia sẻ với nhóm</label>
+      <small id="privacy"></small>
+      <div class="row"><button type="submit" class="primary" id="saveNote">Lưu</button><button type="button" id="cancel">Hủy</button></div>
+    </form>
+    <button id="newNote" class="primary">＋ Ghi chú tại vị trí đọc</button>
+    <input id="searchNotes" type="search" placeholder="Tìm đoạn trích, ghi chú, trả lời…" aria-label="Tìm ghi chú">
+    <div class="row"><select id="filter" aria-label="Lọc loại"><option value="">Mọi loại</option></select>
+    <select id="scope" aria-label="Phạm vi"><option value="">Tất cả</option><option value="mine">Riêng tư</option><option value="team">Cả nhóm</option><option value="open">Chưa xong</option><option value="done">Đã xong</option></select></div>
+    <div id="entries"></div>
+    <details><summary>Sao lưu ghi chú riêng</summary>
+      <p>Tệp lưu trên máy, gồm ghi chú riêng đang hiển thị trong tài khoản hoặc trên thiết bị. Nhập tệp tạo bản sao riêng.</p>
+      <div class="row"><button id="jsonNotes">Xuất JSON</button><button id="mdNotes">Markdown</button><button id="readNotes">Nhập JSON</button></div>
+      <input id="fileNotes" type="file" accept=".json" hidden>
+    </details>
+  </div>
+</aside>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/notes-config.js"></script>
+<script src="assets/notes.js"></script>
+
 </main>
 <footer>Nhóm 20 · Tính toán khoa học (IT4110) · Trường CNTT&amp;TT, Đại học Bách khoa Hà Nội · GVHD: TS. Tạ Duy Hoàng<br>
 <a href="https://github.com/vylkdajia/ttkh-noi-suy-ham-so">Mã nguồn trên GitHub</a> · Báo cáo gốc LaTeX: <a href="https://github.com/vylkdajia/ttkh-noi-suy-ham-so/blob/main/bao-cao/main.tex">main.tex</a> · <a href="bao-cao.pdf">PDF</a></footer>

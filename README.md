@@ -18,6 +18,8 @@ Chủ đề: mục 5.5 *Function Interpolation* trong sách M. H. Holmes, *Intro
 
 Trong báo cáo và slide, N là số nút, n = N − 1 là bậc tối đa của đa thức. Trong các hàm Python, tham số n đếm số nút.
 
+[Sổ ghi chú](notes/README.md) hỗ trợ đánh dấu trên báo cáo HTML, lưu riêng và cấu hình thảo luận nhóm.
+
 ## Nội dung
 
 - [`bao-cao/main.pdf`](bao-cao/main.pdf): báo cáo (LaTeX: `bao-cao/main.tex`)

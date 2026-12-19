@@ -164,7 +164,11 @@ body=f'''<div class="pdfbar"><a class="btn" href="bao-cao.pdf">Xem bản PDF g�
 {LIGHTBOX}'''+TOCJS
 # bọc bảng cho cuộn ngang trên điện thoại
 body=re.sub(r'(<table[\s\S]*?</table>)',r'<div class="tw">\1</div>',body)
-page('bao-cao.html','Báo cáo',body,katex=True,wide=True)
+for src in ['dist/katex.min.js','LICENSE']:
+    shutil.copy(REPO+'/tools/node_modules/katex/'+src,D+'/assets/katex/')
+body += open(REPO+'/tools/notes.html', encoding='utf8').read()
+page('bao-cao.html','Báo cáo',body,katex=True,wide=True,
+     extra='<link rel="stylesheet" href="assets/notes.css">')
 
 # ================= SLIDE =================
 TIT=['Bìa: tên đề tài, GVHD, thành viên','I. Bài toán: bảng tra và nội suy','II.1 Định lý sai số','II.2 Hiện tượng Runge','II.2b Đồ thị q(x): cách đều và Chebyshev','II.3a Nút Chebyshev: đặt nút ở đâu','II.3b Chebyshev tối ưu đại lượng nào?','II.4 Thuật toán barycentric','III.1 Bậc hội tụ','III.2 Khí quyển chuẩn 1976','III.3 Độ phức tạp, thời gian chạy','Kết luận','Cảm ơn, nhận câu hỏi','Mục lục các trang dự phòng','Dự phòng 1: chứng minh ĐL 5.2','Dự phòng 2a: Chebyshev, ta được chọn gì','Dự phòng 2b: ví dụ 2 nút, vì sao không nhỏ hơn 1/2','Dự phòng 2c: ví dụ 3 nút','Dự phòng 2d: đa thức T_k','Dự phòng 2e: công thức nút và trung điểm các cung','Dự phòng 2f: nút = nghiệm T_{n+1}','Dự phòng 2g: chứng minh tối ưu','Dự phòng 2h: đoạn [a,b], cận sai số','Dự phòng 2i: bảng số hàm Runge','Dự phòng 2j: thầy hỏi vặn (1/2)','Dự phòng 2k: thầy hỏi vặn (2/2)','Dự phòng 3: Chebyshev vs spline, |x|','Dự phòng 4: dữ liệu, môi trường']

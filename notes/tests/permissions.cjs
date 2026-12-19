@@ -1,0 +1,22 @@
+const {PGlite}=require('@electric-sql/pglite'),fs=require('fs'),assert=require('assert/strict');
+(async()=>{
+ const db=new PGlite();
+ const users=[1,2,3].map(i=>'00000000-0000-0000-0000-00000000000'+i);
+ await db.exec("create role anon; create role authenticated; create schema auth;create table auth.users(id uuid primary key); create function auth.uid() returns uuid language sql as $$ select current_setting('test.member')::uuid $$; grant usage on schema auth to authenticated; insert into auth.users values "+users.map(u=>"('"+u+"')").join(','));
+ await db.exec(fs.readFileSync('notes/schema.sql','utf8'));
+ await db.exec("insert into study_members values ('"+users[0]+"','A'),('"+users[1]+"','B'); set role authenticated");
+ const login=i=>db.exec("set test.member='"+users[i]+"'");
+ const rows=async sql=>(await db.query(sql)).rows;
+ await login(0);
+ const [priv,pub]=await rows("insert into study_notes(anchor,body,kind,shared) values ('{}','secret','oral',false), ('{}','public','memo',true) returning *");
+ await login(1);assert.equal((await rows('select * from study_notes')).length,1);
+ assert.equal((await rows("update study_notes set body='other' returning *")).length,0);
+ const reply=id=>rows("insert into study_replies(note_id,body) values ('"+id+"','answer') returning *");
+ await assert.rejects(reply(priv.id));await reply(pub.id);
+ await assert.rejects(rows("update study_notes set shared=true"));
+ await login(2);for(const t of ['members','notes','replies'])assert.equal((await rows('select * from study_'+t)).length,0);
+ await assert.rejects(reply(pub.id));await login(0);
+ assert.equal((await rows("delete from study_replies returning *")).length,0);
+ await rows('delete from study_notes');assert.equal((await rows('select * from study_replies')).length,0);
+ console.log('RLS passed');await db.close();
+})();
