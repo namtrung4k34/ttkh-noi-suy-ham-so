@@ -834,59 +834,16 @@ Trở lại câu hỏi mở đầu về mật độ ở 10,5~km. Mô hình cho $
 \section{Kết luận}\label{sec:conclusion}
 
 \subsection{Kết quả chính}
-Ba câu hỏi ở mục~\ref{sec:bai-toan} dẫn đến ba quyết định khác nhau khi xây dựng bảng tra. Ta lấy mẫu ở đâu, chọn lớp hàm nội suy nào và tính giá trị của hàm đã chọn bằng cách nào?
-
-\subsubsection{Độ chính xác và vị trí nút}
-Với hàm Runge và 13 nút trên $[-1,1]$, thay lưới đều bằng nút Chebyshev làm sai số lớn nhất trên lưới đo giảm từ $3{,}6634$ xuống $0{,}06922$, tức khoảng 53 lần. Trong cùng phép so sánh, chuẩn cực đại của đa thức nút chỉ giảm khoảng $16{,}4$ lần. Sự khác biệt giữa hai tỷ số cho thấy phạm vi của Định lý~\ref{dl:cheb-ab}. Nút Chebyshev làm nhỏ nhất $\norm{q_{n+1}}$ trong cận~\eqref{eq:bound}. Sai số thực tế còn phụ thuộc vào hàm được nội suy.
-
-\subsubsection{Hội tụ và điều kiện biên}
-Tăng số nút đều có thể làm đa thức toàn miền phân kỳ, như chứng minh ở Phụ lục~\ref{sec:phuluc}. Với nội suy từng khúc, bậc đa thức trên mỗi khoảng được giữ cố định. Khi hàm đủ trơn, ta thu được các bậc hội tụ trong Bảng~\ref{tab:orders}.
-
-\begin{table}[!htb]\centering\small
-\caption{Bậc quan sát theo sai số cực đại tuyệt đối ở T2 và tương đối ở T10a. Hai bài thử dùng lưới đều. Spline kẹp dùng đạo hàm đúng ở hai đầu.}\label{tab:orders}
-\begin{tabular}{@{}lccc@{}}
-\toprule
-Phương pháp & Cận toàn miền & Cosin (T2) & Mật độ một tầng (T10a)\\
-\midrule
-Tuyến tính & $\Oh(h^2)$ & 1,97 & 1,99\\
-Spline tự nhiên & $\Oh(h^2)$ & 2,03 & 1,97\\
-Spline kẹp & $\Oh(h^4)$ & 4,03 & 3,97\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Ở T7, với 21 nút, sai số cực đại của spline tự nhiên trên toàn đoạn lớn gấp khoảng 191 lần trên nửa giữa đoạn. Nếu chỉ quan sát miền trong, ta dễ bỏ qua ảnh hưởng của điều kiện biên. Với hàm cosin ở T3, nội suy Chebyshev đạt dung sai $10^{-4}$ trên lưới đo với 9 nút, so với 16 nút của spline kẹp và 224 nút của đường gấp khúc.
-
-\subsubsection{Chi phí khi tra cứu nhiều lần}
-Với $m$ điểm đánh giá và $N$ nút, cách tính Lagrange trực tiếp cần $\Oh(mN^2)$ phép toán. Dạng barycentric tính trước các trọng số nên tổng chi phí còn $\Oh(N^2+mN)$ với nút bất kỳ và $\Oh(N+mN)$ với nút Chebyshev. Ở T8, với 100 nút và 1\,000 điểm, thời gian của cách trực tiếp gấp $56{,}7$ lần barycentric Chebyshev trên máy ảo và $57{,}3$ lần trên Dragon. Cả hai cách biểu diễn cùng một đa thức theo~\eqref{eq:bary}.
-
-\subsubsection{Bài học từ bảng tra mật độ khí quyển}
-Ở bước 1~km, lưới 81 nút đã chứa mọi mép tầng. Với cùng các giá trị $\ln\rho$, chuyển từ một spline toàn miền sang các spline riêng từng tầng làm sai số tương đối lớn nhất của mật độ trên lưới kiểm tra giảm từ $2{,}65\cdot10^{-3}$ xuống $5{,}18\cdot10^{-7}$, khoảng 5\,114 lần theo số liệu chưa làm tròn. Vì B và C có cùng đầu vào, mức cải thiện này đến từ cách ghép các khoảng. Đạo hàm một phía được phép thay đổi tại mép tầng, phù hợp với~\eqref{eq:rho}.
+Ba câu hỏi ở mục~\ref{sec:bai-toan} có câu trả lời như sau.
+\begin{itemize}[leftmargin=*]
+\item \textbf{Độ chính xác.} Sai số phụ thuộc cả hàm lẫn vị trí nút. Nút Chebyshev làm nhỏ nhất thừa số do vị trí nút trong cận~\eqref{eq:bound}. Với hàm Runge và 13 nút, chỉ đổi vị trí nút đã làm sai số đo được giảm khoảng 53 lần.
+\item \textbf{Hội tụ.} Tăng số nút cách đều có thể làm đa thức toàn miền phân kỳ, như chứng minh ở Phụ lục~\ref{sec:phuluc}. Nội suy từng khúc tránh được điều này vì bậc đa thức trên mỗi khoảng không tăng. Với hàm trơn, bậc đo được gần 2 với đường gấp khúc và spline tự nhiên, gần 4 với spline kẹp.
+\item \textbf{Chi phí.} Công thức barycentric~\eqref{eq:bary} giữ nguyên đa thức nội suy và giảm chi phí mỗi lần tra từ $\Oh(N^2)$ xuống $\Oh(N)$. Với 100 nút và 1\,000 điểm, thời gian đo được giảm khoảng 57 lần.
+\end{itemize}
+Bảng tra khí quyển cho thêm một bài học. Với cùng 81 giá trị, tách spline tại các mép tầng làm sai số giảm khoảng 5\,114 lần. Trước khi tăng số mẫu, cần xem hàm có điểm gãy hay không và cách ghép các khoảng có phù hợp với điểm gãy đó hay không.
 
 \subsection{Tiêu chí lựa chọn phương pháp}\label{sec:choice}
-Trước hết cần xác định miền nào có thể coi là trơn và dữ liệu nào có thể lấy thêm. Bảng~\ref{tab:choice} và Hình~\ref{fig:choice} tóm tắt các phương án cho những tình huống đã khảo sát. Nếu có nhiều phương án phù hợp, hãy so sánh với cùng ngân sách lấy mẫu và cùng tiêu chí sai số.
-
-\begin{table}[!htb]\centering\small
-\caption{Chọn cách nội suy và cách tính theo thông tin có sẵn.}\label{tab:choice}
-\renewcommand{\arraystretch}{1.18}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{6.3cm}@{}}
-\toprule
-Dữ liệu và mục tiêu & Phương án & Điều cần kiểm tra\\
-\midrule
-Biết vị trí điểm gãy & Chia miền tại điểm gãy & Có giá trị tại mép và đủ nút trong từng miền để dựng hàm hay chưa?\\
-\addlinespace
-Hàm trơn, được chọn vị trí lấy mẫu & Nút Chebyshev và barycentric & Kiểm tra dung sai ở số nút dự kiến, nhất là khi hàm biến thiên nhanh như T5.\\
-\addlinespace
-Nút cố định, có đạo hàm biên tin cậy & Spline kẹp & Cận~\eqref{eq:clamped} dùng đạo hàm đúng và lưới đều trong chứng minh của nhóm.\\
-\addlinespace
-Nút cố định, chưa biết đạo hàm biên & Spline tự nhiên hoặc not-a-knot & Kiểm tra sai số sát biên. Điều kiện tự nhiên phù hợp khi đạo hàm cấp hai ở hai đầu bằng 0.\\
-\addlinespace
-Cần cách tính đơn giản & Tuyến tính từng khúc & Đối chiếu bước lưới với cận ở Định lý~\ref{dl:54}. Độ dốc có thể đổi tại nút.\\
-\addlinespace
-Tra nhiều lần cùng một đa thức & Barycentric với trọng số lưu sẵn & Chỉ tái sử dụng trọng số khi giữ nguyên bộ nút và thứ tự tương ứng.\\
-\bottomrule
-\end{tabular}
-\end{table}
+Hình~\ref{fig:choice} tóm tắt cách chọn phương pháp từ thông tin có sẵn. Câu hỏi đầu tiên là hàm có điểm gãy đã biết hay không.
 
 \begin{figure}[!htb]
 \centering
@@ -910,16 +867,23 @@ Tra nhiều lần cùng một đa thức & Barycentric với trọng số lưu s
 \caption{Chọn phương án ban đầu khi cần đường cong trơn trên từng miền. Nếu đường gấp khúc đã đạt dung sai, có thể dùng trực tiếp phương án đơn giản này.}\label{fig:choice}
 \end{figure}
 
+Khi áp dụng, cần kiểm tra thêm:
+\begin{itemize}[leftmargin=*,nosep]
+\item sau khi chia miền, mỗi miền có đủ nút và có giá trị tại mép hay chưa,
+\item với nút Chebyshev, sai số có đạt dung sai ở số nút dự kiến hay chưa, nhất là khi hàm biến thiên nhanh như ở T5,
+\item với spline tự nhiên, sai số sát biên có chấp nhận được không, khi đạo hàm cấp hai của hàm ở hai đầu khác 0.
+\end{itemize}
+
 \subsection{Giới hạn của nghiên cứu và hướng phát triển}
-\textbf{Giới hạn.} Cực đại trên lưới hữu hạn có thể bỏ sót đỉnh hẹp giữa hai điểm đo. T3 và T10b chỉ xác nhận dung sai trên lưới kiểm tra. Khi sai số còn cỡ $10^{-15}$ như ở T2, làm tròn có thể chi phối độ dốc ước lượng.
+\textbf{Giới hạn.}
+\begin{itemize}[leftmargin=*,nosep]
+\item Sai số chỉ được đo trên lưới hữu hạn, nên có thể bỏ sót đỉnh hẹp giữa hai điểm đo. T3 và T10b chỉ xác nhận dung sai trên lưới kiểm tra.
+\item Thứ tự các phương pháp ở T5 phụ thuộc hàm thử, cách đo sai số và số nút. Bậc quan sát ở T10b chỉ tính từ hai mức lưới.
+\item Thời gian ở T8 phụ thuộc phần cứng.
+\item T10b đo khả năng tái tạo mô hình chuẩn. Đánh giá khí quyển thực cần dữ liệu quan trắc riêng.
+\end{itemize}
 
-Thứ tự các phương pháp trong T5 phụ thuộc hàm thử, chuẩn sai số và cỡ lưới. Hai mức lưới cuối của T10b chỉ cho bậc quan sát. Thời gian T8 phụ thuộc phần cứng và gồm cả bước sắp xếp nút của các phương pháp từng khúc. T10 đo khả năng tái tạo mô hình chuẩn, còn đánh giá khí quyển thực cần dữ liệu quan trắc riêng.
-
-\textbf{Hướng phát triển.} Với hai lưới thưa ở T10b, có thể thay một số nút đều bằng các mép tầng và giữ nguyên tổng số mẫu. Phép thử này giúp tách tác động của vị trí nút khỏi việc bổ sung dữ liệu. Có thể kiểm tra thêm trên áp suất, khảo sát các hàm có độ trơn khác nhau và làm mịn lưới đo quanh các đỉnh sai số.
-
-\begin{ytuong}
-Ở bài toán bảng tra, 81 giá trị và cách chia tầng phù hợp đã đủ để đạt dung sai tương đối $10^{-6}$ trên lưới đo. Spline toàn miền dùng 161 giá trị vẫn chưa đạt. Trước khi tăng số mẫu, cần xem điều kiện nối có phù hợp với đại lượng đang nội suy hay không.
-\end{ytuong}
+\textbf{Hướng phát triển.} Với hai lưới thưa ở T10b, có thể thay một số nút đều bằng các mép tầng và giữ nguyên tổng số nút. Phép thử này tách được tác dụng của vị trí nút khỏi tác dụng của số nút. Cũng có thể lặp lại thí nghiệm với áp suất và làm mịn lưới đo quanh các đỉnh sai số.
 
 %==================== PHỤ LỤC ====================
 \begin{appendices}
