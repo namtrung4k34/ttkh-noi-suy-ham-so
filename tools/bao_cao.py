@@ -15,6 +15,8 @@ def build():
 \end{itemize}''',body,flags=re.S)
     body=re.sub(r', tr\.~\\pageref\{[^}]+\}', '', body)
     body=body.replace(r'\clearpage','')
+    # KaTeX thiếu metric cho chữ Việt trong nhãn cột công thức; dùng ký hiệu tổng tương đương.
+    body=body.replace(r'\text{Tổng}',r'\sum')
     # đánh số phương trình
     eqn={}
     def lab(m):

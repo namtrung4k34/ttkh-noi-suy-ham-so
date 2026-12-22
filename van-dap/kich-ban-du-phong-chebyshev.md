@@ -155,7 +155,7 @@ Chọn trang theo câu hỏi:
 **Đáp:** Khi đó không chọn được nút nên không dùng được Chebyshev. Nên dùng nội suy từng khúc như spline, sai số O(h²) hoặc O(h⁴) không phụ thuộc vị trí nút. Chebyshev chỉ dùng khi mình được chọn chỗ đo hoặc chỗ tính hàm.
 
 **Thầy hỏi:** Ngoài sai số, nút Chebyshev còn lợi gì?
-**Đáp:** Trọng số barycentric có công thức đóng (−1)ⁱ sin θᵢ, nên chuẩn bị N trọng số chỉ tốn O(N). Xem mục 2.4.2 của báo cáo.
+**Đáp:** Trọng số barycentric có công thức đóng (−1)ⁱ sin θᵢ, nên chuẩn bị N trọng số chỉ tốn O(N). Xem Phụ lục A.3 của báo cáo.
 
 **Thầy hỏi:** Vì sao Tₖ là đa thức và hệ số đầu là 2ᵏ⁻¹?
 **Đáp:** Từ cos((k+1)θ) + cos((k−1)θ) = 2cos θ cos(kθ) ra truy hồi Tₖ₊₁ = 2xTₖ − Tₖ₋₁. Mỗi bước nhân thêm 2x, bắt đầu từ T₁ = x có hệ số đầu 1, nên sau k − 1 bước hệ số đầu là 2ᵏ⁻¹.
