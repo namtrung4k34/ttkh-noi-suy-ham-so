@@ -891,46 +891,76 @@ Khi áp dụng, cần kiểm tra thêm:
 \section{Hai chứng minh về vị trí nút}\label{sec:phuluc}
 
 \subsection{Tính duy nhất trong định lý cực tiểu}
-Đặt $t_j=\cos(j\pi/k)$, $j=0,\ldots,k$, sao cho $t_0>\cdots>t_k$. Giả sử $P$ monic bậc $k$ và $\norm{P}=2^{1-k}$ trên $[-1,1]$. Với $D=2^{1-k}T_k-P$ ta có $\deg D\le k-1$ và $(-1)^jD(t_j)\ge0$. Trường hợp một số giá trị bằng 0 khiến lập luận đếm đổi dấu ở mục~\ref{sec:cheb} chưa đủ.
+Chứng minh Định lý~\ref{dl:minimax} còn một trường hợp chưa xét, khi đa thức monic $P$ bậc $k$ có $\norm{P}$ đúng bằng $2^{1-k}$ trên $[-1,1]$. Ta chứng minh khi đó $P=C_k$, với $C_k=2^{1-k}T_k$.
 
-Nội suy chính $D$ tại $k+1$ điểm $t_j$. So sánh hệ số của $t^k$ trong hai vế công thức Lagrange cho
+\begin{loinoi}
+Khi hai đa thức cao bằng nhau, hiệu $D$ của chúng có thể bằng 0 tại một vài đỉnh, nên không đếm được số lần đổi dấu. Thay vào đó, ta viết hệ số bậc $k$ của $D$ thành một tổng các số không âm. Hệ số này bằng 0, nên từng số hạng phải bằng 0. Vậy $D$ bằng 0 tại cả $k+1$ đỉnh, nhiều hơn bậc của nó, nên $D$ là đa thức 0.
+\end{loinoi}
+
+\textbf{Bước 1. Dấu của $D$ tại các đỉnh.} Đặt $D=C_k-P$ và $t_j=\cos(j\pi/k)$, sao cho $t_0>t_1>\cdots>t_k$. Hai số hạng bậc $k$ triệt tiêu nên $D$ có bậc không quá $k-1$. Vì $|P(t_j)|\le2^{1-k}=|C_k(t_j)|$, mỗi giá trị $D(t_j)$ hoặc bằng 0, hoặc mang dấu $(-1)^j$.
+
+\textbf{Bước 2. Viết hệ số bậc $k$ của $D$.} Nội suy $D$ tại $k+1$ điểm $t_j$ thì được lại chính $D$, do tính duy nhất. So sánh hệ số của $t^k$ ở hai vế công thức Lagrange. Hệ số này ở vế trái bằng 0, nên
 \[
  0=\sum_{j=0}^k\frac{D(t_j)}{\prod_{\ell\ne j}(t_j-t_\ell)}.
 \]
-Mẫu số của số hạng thứ $j$ có đúng $j$ thừa số âm. Do đó mọi số hạng đều không âm. Tổng bằng 0 buộc $D(t_j)=0$ với mọi $j$. Vì $D$ có nhiều nghiệm hơn bậc nên $D\equiv0$. Tính duy nhất vẫn đúng sau phép đổi biến tuyến tính sang $[a,b]$.
+
+\textbf{Bước 3. Mọi số hạng đều không âm.} Ở mẫu số thứ $j$, hiệu $t_j-t_\ell$ âm khi $\ell<j$ và dương khi $\ell>j$. Có đúng $j$ thừa số âm nên mẫu số mang dấu $(-1)^j$. Theo Bước 1, tử số bằng 0 hoặc cùng dấu với mẫu số.
+
+\textbf{Bước 4. Kết luận.} Tổng các số không âm bằng 0 thì từng số bằng 0, nên $D(t_j)=0$ với mọi $j$. Đa thức $D$ có $k+1$ nghiệm mà bậc không quá $k-1$, nên $D\equiv0$ và $P=C_k$. Phép đổi biến tuyến tính sang $[a,b]$ giữ nguyên tính duy nhất này.
 
 \subsection{Phân kỳ trên lưới đều với hàm Runge}\label{sec:runge-phan-ky}
-\textbf{Bước 1. Tính sai số chính xác.} Xét $n+1=2m+1$ nút đối xứng $0,\pm u_1,\ldots,\pm u_m$ với $0<u_1<\cdots<u_m$. Vì $f$ chẵn, $p_n(-x)$ và $p_n(x)$ cùng nội suy một bộ dữ liệu. Tính duy nhất cho $p_n(-x)=p_n(x)$. Đa thức này chỉ chứa lũy thừa chẵn, nên viết được $p_n(x)=P_m(x^2)$ với $\deg P_m\le m$.
+\begin{loinoi}
+Nhân sai số với $1+25x^2$, ta được một đa thức đã biết mọi nghiệm, nên viết được công thức chính xác của sai số dưới dạng một phân số. Xét sai số tại trung điểm của khoảng cuối cùng. Mỗi lần thêm hai nút, tử số còn khoảng $0{,}54$ lần, nhưng mẫu số chỉ còn khoảng $0{,}24$ lần. Vì vậy sai số tại đó tăng khoảng $2{,}2$ lần và lớn lên không giới hạn.
+\end{loinoi}
 
-Đặt $z=x^2$, $z_0=0$ và $z_j=u_j^2$ với $1\le j\le m$. Tại mỗi $z_j$, điều kiện nội suy cho $(1+25z_j)P_m(z_j)=1$. Vậy $R(z)=1-(1+25z)P_m(z)$ có $m+1$ nghiệm phân biệt và bậc không quá $m+1$. Do đó $R(z)=C W(z)$ với $W(z)=\prod_{j=0}^m(z-z_j)$. Chọn $z=-1/25$ để hệ số của $P_m$ triệt tiêu. Khi đó $1=CW(-1/25)$, và $W(-1/25)\ne0$ vì mọi $z_j\ge0$. Chia hai vế của $R(x^2)=CW(x^2)$ cho $1+25x^2$ cho ta
+\textbf{Bước 1. Đưa về đa thức theo $x^2$.} Xét $n+1=2m+1$ nút đối xứng $0,\pm u_1,\ldots,\pm u_m$ với $0<u_1<\cdots<u_m$. Vì $f$ chẵn, $p_n(-x)$ và $p_n(x)$ cùng nội suy một bộ dữ liệu. Theo tính duy nhất, $p_n(-x)=p_n(x)$. Do đó $p_n$ chỉ chứa lũy thừa chẵn và viết được $p_n(x)=P_m(x^2)$, với $P_m$ có bậc không quá $m$.
+
+\textbf{Bước 2. Tìm công thức chính xác của sai số.} Đặt $z=x^2$, $z_0=0$ và $z_j=u_j^2$ với $1\le j\le m$. Xét đa thức
+\[
+ R(z)=1-(1+25z)P_m(z).
+\]
+Tại mỗi nút, $P_m(z_j)=1/(1+25z_j)$ nên $R(z_j)=0$. Như vậy $R$ có $m+1$ nghiệm đã biết và bậc không quá $m+1$, nên
+\[
+ R(z)=C\,W(z),\qquad W(z)=\prod_{j=0}^m(z-z_j).
+\]
+Để tìm hằng số $C$, thế $z=-1/25$. Khi đó $1+25z=0$, nên $R(-1/25)=1$ và $C=1/W(-1/25)$. Số $W(-1/25)$ khác 0 vì mọi $z_j\ge0$. Sai số $f(x)-p_n(x)$ bằng $R(x^2)$ chia cho $1+25x^2$, do đó
 \begin{equation}\label{eq:runge-exact}
- f(x)-p_n(x)=\frac{W(x^2)}{(1+25x^2)W(-1/25)}.
+ f(x)-p_n(x)=\frac{W(x^2)}{(1+25x^2)\,W(-1/25)}.
 \end{equation}
-Thay $u_j=j/m$, $x=0{,}95$ và $m=2,6,10$ thu được các giá trị trong Ví dụ~\ref{vd:runge}.
+Thay $u_j=j/m$, $x=0{,}95$ và $m=2,6,10$, ta được đúng các giá trị trong Ví dụ~\ref{vd:runge}.
 
-\textbf{Bước 2. Chứng minh không hội tụ đều.} Trên lưới đều $j/m$, $-m\le j\le m$, chọn $v_m=1-1/(2m)$ là trung điểm khoảng cuối và đặt $d=1/5$. Khi đó
-\[
- |W(v_m^2)|=v_m\prod_{j=-m}^m|v_m-j/m|
- =\frac{v_m}{2m}\frac{(4m)!}{4^{2m}(2m)!\,m^{2m}}.
-\]
-Thật vậy, nút $j=m$ cho khoảng cách $1/(2m)$, còn các khoảng cách khác lần lượt là $(k+1/2)/m$ với $k=0,\ldots,2m-1$. Tách tích số lẻ khỏi $(4m)!$ cho biểu thức trên.
+\textbf{Bước 3. Chọn điểm đo.} Trên lưới đều $j/m$ với $-m\le j\le m$, lấy $v_m=1-1/(2m)$ là trung điểm của khoảng cuối cùng. Trong~\eqref{eq:runge-exact}, thừa số $1+25v_m^2$ luôn nằm giữa 1 và 26, nên không quyết định tốc độ tăng. Chỉ còn phải so sánh $|W(v_m^2)|$ ở tử số với $|W(-1/25)|$ ở mẫu số.
 
-Dùng $\log(k!)=k\log k-k+\Oh(\log k)$, suy ra
+\textbf{Bước 4. Tốc độ giảm của tử số.} Tách $v_m^2-(j/m)^2=(v_m-j/m)(v_m+j/m)$, ta thấy $|W(v_m^2)|$ bằng $v_m$ nhân với tích các khoảng cách từ $v_m$ đến mọi nút. Khoảng cách đến nút cuối là $1/(2m)$, các khoảng cách còn lại là $(k+1/2)/m$ với $k=0,\ldots,2m-1$. Do đó
 \[
- \lim_{m\to\infty}\frac1m\log|W(v_m^2)|=2\log2-2.
+ |W(v_m^2)|=v_m\prod_{j=-m}^m\left|v_m-\frac jm\right|
+ =\frac{v_m}{2m}\,\frac{(4m)!}{4^{2m}(2m)!\,m^{2m}}.
 \]
-Ước lượng giai thừa này suy ra từ việc chặn $\sum_{j=1}^k\log j$ giữa $\int_1^k\log t\,dt$ và $\int_1^k\log t\,dt+\log k$. Mặt khác, vì $d>0$, tổng Riemann của hàm liên tục $\log(d^2+t^2)$ cho
-\begin{align*}
- \lim_{m\to\infty}\frac1m\log|W(-d^2)|
- &=\int_0^1\log(d^2+t^2)\,dt\\
- &=\log(1+d^2)-2+2d\arctan(1/d).
-\end{align*}
-Đẳng thức cuối thu được bằng tích phân từng phần. Trong~\eqref{eq:runge-exact}, $1\le1+25v_m^2\le26$. Lấy hiệu hai giới hạn trên cho
+So sánh $\sum_{j\le k}\log j$ với $\int_1^k\log t\,dt$ cho $\log(k!)=k\log k-k+\Oh(\log k)$. Thay vào, ta được
+\[
+ \lim_{m\to\infty}\frac1m\log|W(v_m^2)|=2\log2-2\approx-0{,}61.
+\]
+Vậy khi $m$ tăng thêm 1, tử số còn khoảng $e^{-0{,}61}\approx0{,}54$ lần.
+
+\textbf{Bước 5. Tốc độ giảm của mẫu số.} Đặt $d=1/5$. Khi đó $|W(-1/25)|=d^2\prod_{j=1}^m\big(d^2+(j/m)^2\big)$. Lấy logarit rồi chia cho $m$, ta được một tổng Riemann của hàm liên tục $\log(d^2+t^2)$ trên $[0,1]$. Vì vậy
+\[
+ \lim_{m\to\infty}\frac1m\log|W(-1/25)|
+ =\int_0^1\log(d^2+t^2)\,dt
+ =\log(1+d^2)-2+2d\arctan(1/d)\approx-1{,}41,
+\]
+trong đó đẳng thức thứ hai thu được bằng tích phân từng phần. Vậy khi $m$ tăng thêm 1, mẫu số còn khoảng $e^{-1{,}41}\approx0{,}24$ lần.
+
+\textbf{Bước 6. So sánh.} Lấy hiệu hai giới hạn, ta được
 \[
  \lim_{m\to\infty}\frac1m\log|f(v_m)-p_{2m}(v_m)|
- =\log\frac{4}{1+d^2}-2d\arctan(1/d)>0,
+ =\log\frac{4}{1+d^2}-2d\arctan(1/d)\approx1{,}35-0{,}55=0{,}80>0.
 \]
-vì $4/(1+d^2)>3$ và $2d\arctan(1/d)<\pi/5<1<\log3$. Vậy sai số tại $v_m$ tăng không bị chặn, kéo theo sai số cực đại tăng không bị chặn dọc dãy lưới này. Kết luận chỉ cần một dãy điểm di động, không khẳng định phân kỳ tại mọi điểm cố định.
+Sai số tại $v_m$ vì thế tăng gần như theo cấp số nhân, khoảng $e^{0{,}80}\approx2{,}2$ lần sau mỗi lần thêm hai nút (Hình~\ref{fig:runge-phan-ky}). Sai số lớn nhất trên đoạn không nhỏ hơn sai số tại $v_m$, nên cũng tăng không bị chặn. Kết luận này dùng một điểm đo di động, không khẳng định đa thức phân kỳ tại mọi điểm cố định.
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=.90\textwidth]{M9_runge_phan_ky.png}
+\caption{Kiểm tra bằng số. Trái: $|W(v_m^2)|$ và $|W(-1/25)|$. Phải: $|f(v_m)-p_{2m}(v_m)|$.}\label{fig:runge-phan-ky}
+\end{figure}
 
 \begin{table}[!htb]
 \centering
