@@ -641,258 +641,193 @@ Chebyshev, barycentric & Công thức~\eqref{eq:cheb-bound} & $\Oh(N)$ & $\Oh(N)
 %==================== III ====================
 \section{Thực nghiệm và phân tích}\label{sec:thucnghiem}
 
-\subsection{Thiết kế thực nghiệm và kiểm tra cài đặt}\label{sec:setup}
+Phần này dùng số liệu để trả lời năm câu hỏi, mỗi mục một câu. Cấu hình máy, bước kiểm tra cài đặt và kết quả của các phép thử phụ nằm ở Phụ lục~\ref{sec:repro}.
 
-Nhóm dùng các hàm có giá trị tham chiếu tính được tại mọi điểm để tách hai câu hỏi. Chương trình có tính đúng đa thức đã chọn không? Đa thức hoặc spline đó xấp xỉ hàm gốc tốt đến đâu?
-
-\subsubsection{Môi trường và cách triển khai}
-Lần chạy gốc dùng máy ảo Intel Xeon 2,10~GHz, 4 lõi ảo, RAM 15~GiB, Ubuntu 24.04.5, Python 3.13.18, NumPy 2.5.3, SciPy 1.18.1 và Matplotlib 3.11.2. Lần đối chiếu trên Dragon dùng NixOS, Python 3.14.10, NumPy 2.5.5, SciPy 1.18.1 và Matplotlib 3.11.2, với một luồng OpenBLAS. Mục~\ref{sec:t8} tách riêng thời gian đo trên hai máy.
-
-Nhóm cài đặt cách tạo nút Chebyshev, Lagrange trực tiếp và hai cách tính trọng số barycentric trong \texttt{loi.py}. T0 và T8 kiểm tra các hàm này. T2--T6 dùng bộ đánh giá đa thức \texttt{BarycentricInterpolator} của SciPy~\cite{scipy} với các bộ nút cần khảo sát. Spline dùng \texttt{CubicSpline}, đường gấp khúc dùng \texttt{numpy.interp}. T10a dùng trọng số Chebyshev và hàm đánh giá của nhóm.
-
-\subsubsection{Hàm thử và tiêu chí đo}
-Bảng~\ref{tab:ham-thu} liệt kê các hàm thử và câu hỏi dành cho từng hàm.
+\subsection{Cách đo}\label{sec:setup}
+Mọi hàm thử trong Bảng~\ref{tab:ham-thu} đều có công thức, nên biết giá trị đúng tại mọi điểm và đo được sai số giữa các nút.
 
 \begin{table}[!htb]\centering\small
 \caption{Các hàm thử.}\label{tab:ham-thu}
-\begin{tabular}{@{}llp{8.1cm}@{}}
+\begin{tabular}{@{}llp{8.4cm}@{}}
 \toprule
-Hàm & Miền & Câu hỏi thực nghiệm\\
+Hàm & Miền & Lý do chọn\\
 \midrule
-$\cos(2\pi x)$ & $[0,1]$ & Cận sai số dự đoán số nút và bậc hội tụ ra sao?\\
-$1/(1+25x^2)$ & $[-1,1]$ & Giữ nguyên số nút, đổi vị trí nút có tác dụng gì?\\
-$\tanh(100x-30)$ & $[0,1]$ & Điều gì xảy ra khi hàm biến thiên nhanh gần $0{,}3$?\\
-$|x|$ & $[-1,1]$ & Các bậc hội tụ còn giữ được tại một điểm gãy không?\\
+$\cos(2\pi x)$ & $[0,1]$ & Hàm trơn, tính được mọi cận sai số ở phần~\ref{sec:ly-thuyet}\\
+$1/(1+25x^2)$ & $[-1,1]$ & Hàm trơn nhưng gây hiện tượng Runge\\
+$\tanh(100x-30)$ & $[0,1]$ & Gần như hằng, trừ một vùng chuyển tiếp hẹp quanh $0{,}3$\\
+Mật độ không khí & 0--80 km & Có điểm gãy tại mép các tầng khí quyển\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Với T1--T6, hàm \texttt{sai\_so} dùng 10\,001 điểm cách đều kể cả hai đầu đoạn. Gọi $\widehat E_\infty$ là cực đại của $|f-g|$ trên lưới này và $\widehat E_1$ là xấp xỉ tích phân~\eqref{eq:norms} bằng quy tắc hình thang. Lưới dùng để vẽ đường cong có thể thưa hơn lưới đánh giá.
+\textbf{Sai số.} Với ba hàm đầu, nhóm đo tại 10\,001 điểm cách đều, kể cả hai đầu đoạn. $\widehat E_\infty$ là giá trị lớn nhất của $|f-g|$ trên các điểm này. $\widehat E_1$ là xấp xỉ của $E_1$ trong~\eqref{eq:norms} bằng quy tắc hình thang.
 
-\subsubsection{Ước lượng bậc hội tụ}
-Nếu $E(h)\approx Ch^p$, ta có $\log E\approx\log C+p\log h$. Với $u_i=\log h_i$ và $v_i=\log\widehat E_i$ ứng với các lần làm mịn lưới, hệ số góc bình phương tối thiểu là
-\[
- \widehat p=\frac{\sum_i(u_i-\bar u)(v_i-\bar v)}{\sum_i(u_i-\bar u)^2}.
-\]
-Ở đây $h_i$ là bước của lưới thứ $i$. Trên đoạn cố định, thay $h_i$ bằng $1/(N_i-1)$ với lưới đều chỉ dịch hoành độ một lượng không đổi. Đồ thị theo $N$ đi xuống khi sai số giảm, còn $\widehat p$ được tính theo bước lưới. Với nút Chebyshev, khi dùng $1/(N-1)$ ở T6, ta đo tốc độ theo số nút. Các điểm chạm mức làm tròn không còn phản ánh riêng sai số xấp xỉ.
+\textbf{Bậc hội tụ.} Nếu $E(h)\approx Ch^p$ thì $\log E\approx\log C+p\log h$. Trên đồ thị log--log theo $h$, các điểm đo nằm gần một đường thẳng có độ dốc $p$. Nhóm kẻ đường thẳng bình phương tối thiểu qua các điểm đo và lấy độ dốc của nó làm bậc đo được.
 
-\subsubsection{Đối chiếu cài đặt (T0)}
-Trên 30 nút Chebyshev của hàm Runge, nhóm so sánh tại 201 điểm cách đều. Trên Dragon, độ lệch lớn nhất so với SciPy là $9{,}99\cdot10^{-16}$ cho Lagrange trực tiếp và $6{,}66\cdot10^{-16}$ cho barycentric dùng trọng số tổng quát. Sai lệch này đo mức nhất quán giữa các cách tính cùng đa thức. Khi đánh giá ngay tại 3, 13 và 30 nút Chebyshev, cả Lagrange trực tiếp và hai cách tính trọng số barycentric đều trả đúng dữ liệu nút trong phép kiểm tra bổ sung. T4 sẽ đo khoảng cách từ đa thức đến hàm gốc.
-
-\subsection{Sai số, dung sai và tốc độ hội tụ}\label{sec:tol}
-\subsubsection{Cùng sáu nút, khác điều kiện biên (T1)}
-Xét $f(x)=\cos(2\pi x)$ trên $[0,1]$ với $N=6$, $h=1/5$. Hai đạo hàm biên dùng cho spline kẹp đều bằng 0. Do $\norm{f''}=4\pi^2$ và $\norm{f^{(4)}}=16\pi^4$, các cận ở mục~\ref{sec:spline-error} lần lượt bằng $\pi^2/50$ và $\pi^4/3000$ (Bảng~\ref{tab:t1}).
-
-\begin{table}[!htb]\centering\small
-\caption{T1. Sai số và cận với sáu nút.}\label{tab:t1}
-\begin{tabular}{@{}lccc@{}}
-\toprule
-Phương pháp & $\widehat E_\infty$ & $\widehat E_1$ & Cận của $E_\infty$\\
-\midrule
-Tuyến tính & 0,191 & 0,08185 & 0,1974\\
-Spline tự nhiên & 0,09517 & 0,03127 & ---\\
-Spline kẹp & 0,009407 & 0,00356 & 0,03247\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Cận tuyến tính chỉ cao hơn số đo khoảng $3\%$, còn cận spline kẹp cao gấp khoảng $3{,}45$ lần. Với spline tự nhiên, Định lý~\ref{dl:natural} cho bậc tiệm cận nhưng chưa cho một hằng số cụ thể để điền vào bảng. Hình~\ref{fig:t1} vẽ ba đường nội suy.
+\subsection{Đổi vị trí nút giảm sai số được bao nhiêu? (T4)}\label{sec:positions}
+\textbf{Câu hỏi.} Giữ nguyên hàm Runge và 13 nút, chỉ thay nút cách đều bằng nút Chebyshev thì sai số thay đổi ra sao?
 
 \begin{figure}[!htb]
-\centering\includegraphics[width=.57\textwidth]{T1_cos_6_diem.png}
-\caption{T1. Các đường cùng đi qua sáu nút. Khác biệt giữa hai spline thể hiện rõ gần hai đầu đoạn.}\label{fig:t1}
+\centering\includegraphics[width=.58\textwidth]{T4_runge.png}
+\caption{T4. Hai đa thức nội suy hàm Runge, cùng 13 nút.}\label{fig:t4}
 \end{figure}
 
-\subsubsection{Tăng số nút (T2)}
-Với lưới đều, nhóm lấy 25 giá trị phân bố theo thang logarit từ 5 đến 1\,000, lấy phần nguyên và loại trùng. Bậc đo được là $1{,}97$ cho tuyến tính, $2{,}03$ cho spline tự nhiên và $4{,}03$ cho spline kẹp. Kết quả phù hợp với các bậc $2,2,4$ trong Bảng~\ref{tab:tongket} (Hình~\ref{fig:t2}).
+\textbf{Kết quả.} $\widehat E_\infty$ giảm từ $3{,}6634$ xuống $0{,}06922$, tức khoảng 53 lần (Hình~\ref{fig:t4}). Đa thức trên nút Chebyshev không còn dao động mạnh ở hai đầu đoạn.
+
+\textbf{Giải thích.} Với 13 nút, $\norm{q_{n+1}}$ giảm từ $4{,}008\cdot10^{-3}$ xuống $2{,}441\cdot10^{-4}=2^{-12}$, đúng giá trị nhỏ nhất theo Định lý~\ref{dl:minimax}. Mức giảm này là $16{,}4$ lần, khác với 53 lần của sai số thật. Lý do là định lý chỉ tối ưu một thừa số trong cận. Khi đổi nút, điểm $\eta$ trong~\eqref{eq:saiso} cũng đổi, nên thừa số còn lại cũng thay đổi.
+
+\textbf{Kết luận.} Cùng hàm, cùng số nút, chỉ đổi vị trí nút đã làm sai số giảm khoảng 53 lần.
+
+\subsection{Sai số giảm nhanh đến đâu khi thêm nút? (T2, T3, T10a)}\label{sec:tol}
+\textbf{Câu hỏi.} Bậc hội tụ đo được có khớp với lý thuyết không? Cần bao nhiêu nút để sai số không quá $10^{-4}$?
+
+Nhóm dùng $\cos(2\pi x)$ với các lưới từ 5 đến 1\,000 nút (Hình~\ref{fig:t2}). Phép đo bậc được lặp lại với mật độ không khí ở 0--11~km, nơi hàm này trơn.
 
 \begin{figure}[!htb]
-\centering\includegraphics[width=.70\textwidth]{T2_hoi_tu_loglog.png}
-\caption{T2. Sai số lớn nhất trên lưới đo theo số nút. Đường Chebyshev dùng $N=3,\ldots,39$.}\label{fig:t2}
-\end{figure}
-
-Với nút Chebyshev, sai số giảm nhanh đến cỡ $10^{-15}$ rồi dao động. Khi đó sai số làm tròn của phép tính dấu phẩy động 64 bit ảnh hưởng đáng kể. Một độ dốc cố định trên toàn bộ đường này sẽ che mất hai giai đoạn.
-
-\subsubsection{Cần bao nhiêu nút để đạt dung sai? (T3)}
-Với $\varepsilon=10^{-4}$, thay $h=1/(N-1)$ vào cận tuyến tính và spline kẹp cho hai điều kiện đủ
-\[
- N\ge1+\frac{\pi}{\sqrt{2\varepsilon}},\qquad
- N\ge1+\left(\frac{5\pi^4}{24\varepsilon}\right)^{1/4}.
-\]
-Làm tròn lên cho 224 và 23 nút. Với Chebyshev, tìm số nguyên nhỏ nhất thỏa $2(\pi/2)^N/N!\le\varepsilon$ cho 10 nút theo mục~\ref{sec:cheb}.
-
-\begin{table}[!htb]\centering\small
-\caption{T3. Thử tuần tự từ $N=2$ đến khi $\widehat E_\infty\le10^{-4}$.}\label{tab:t3}
-\begin{tabular}{@{}lcc@{}}
-\toprule
-Phương pháp & Số nút đủ theo cận & Số nút đầu tiên đạt trên lưới đo\\
-\midrule
-Tuyến tính & 224 & 224\\
-Spline kẹp & 23 & 16\\
-Chebyshev & 10 & 9\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Chênh lệch từ 23 xuống 16 nút minh họa tính bảo thủ của điều kiện đủ. Cột cuối chỉ xác nhận dung sai tại các điểm kiểm tra.
-
-\subsection{Ảnh hưởng của vị trí nút}\label{sec:positions}
-\textbf{T4. So sánh hai cách đặt 13 nút.} Trên hàm Runge, chuyển từ nút đều sang nút Chebyshev làm $\widehat E_\infty$ giảm từ $3{,}6634$ xuống $0{,}06922$, tức khoảng 53 lần. Hai đầu đoạn là nút của lưới đều, nên sai số lớn xuất hiện ngay bên trong đoạn.
-
-\begin{figure}[!htb]
-\centering\includegraphics[width=.76\textwidth]{T4_runge.png}
-\caption{T4. Hai vùng dao động gần biên của đa thức trên lưới đều. Trục tung bao trọn hai cực tiểu.}\label{fig:t4}
-\end{figure}
-
-\textbf{T9. Đối chiếu đa thức nút.} Trên lưới 4\,001 điểm, với $N=13$, cực đại của $|q_{n+1}|$ lần lượt là $4{,}008\cdot10^{-3}$ và $2{,}441\cdot10^{-4}$. Giá trị sau khớp $2^{1-13}$ vì lưới đo chứa hai đầu mút, nơi đa thức Chebyshev đạt biên độ cực đại. Với $N=2,\ldots,40$ (Hình~\ref{fig:t9}), sai lệch tương đối lớn nhất giữa chuẩn đo được trên nút Chebyshev và $2^{1-N}$ dưới $8\cdot10^{-14}$ trước khi làm tròn số liệu vào CSV.
-
-Tỷ số giữa hai chuẩn đa thức nút khoảng $16{,}4$, khác tỷ số sai số quan sát khoảng 53. Định lý~\ref{dl:minimax} tối ưu một thừa số trong cận. Khi đổi nút, điểm $\eta$ trong công thức phần dư~\eqref{eq:saiso} cũng có thể thay đổi. Vì thế, tỷ số giữa hai cận không quyết định tỷ số giữa hai sai số thực tế.
-
-\subsection{Độ trơn và ảnh hưởng của điều kiện biên}
-\textbf{T6. Khi điểm gãy nằm giữa hai nút.} Với $f(x)=|x|$ trên $[-1,1]$, nhóm dùng $N$ chẵn. Nếu $N$ lẻ trên lưới đều, 0 là nút và từng nửa đoạn trùng khít với đường thẳng nội suy. Với $N$ chẵn, hai nút giữa là $\pm h/2$. Đường nối chúng có giá trị $h/2$ tại 0 và đúng ở ngoài khoảng giữa, nên $E_\infty=h/2$. Điều này giải thích bậc 1 đo được cho tuyến tính. Bậc đo của spline tự nhiên và Chebyshev lần lượt là $1{,}00$ và $0{,}98$ trên các lưới đã chọn (Hình~\ref{fig:t6t7}, trái).
-
-\begin{figure}[!htb]
-\centering\includegraphics[width=.49\textwidth]{T6_abs.png}\hfill
-\includegraphics[width=.49\textwidth]{T7_spline_vi_tri.png}
-\caption{T6 (trái) khảo sát một điểm gãy trong miền. T7 (phải) giữ hàm trơn và thay điều kiện biên.}\label{fig:t6t7}
-\end{figure}
-
-\textbf{T7. Khi hàm trơn nhưng điều kiện biên lệch.} Với 21 nút đều cho hàm cosin, nhóm đo trên 4\,001 điểm. Trên $[0{,}25;0{,}75]$, sai số lớn nhất của cả hai spline xấp xỉ $2{,}57\cdot10^{-5}$. Trên toàn đoạn, sai số của spline tự nhiên đạt $4{,}91\cdot10^{-3}$, gấp khoảng 191 lần mức trong miền. Spline kẹp vẫn ở $2{,}57\cdot10^{-5}$ (Hình~\ref{fig:t6t7}, phải). Sự khác biệt tập trung sát biên phù hợp với hệ số suy giảm $2-\sqrt3$ trong Phụ lục~\ref{sec:phuluc-b}.
-
-\subsection{Chi phí tính toán}\label{sec:t8}
-Trong T8, nhóm chuẩn bị sẵn $N$ nút Chebyshev và giá trị hàm Runge, sau đó đo thời gian dựng hàm và tính tại $m=1\,000$ điểm trên $[-1,1]$. Mỗi cấu hình chạy ba lần và lấy thời gian nhỏ nhất. Lagrange trực tiếp chỉ chạy với $N\le600$. Hai phương pháp từng khúc có thêm chi phí sắp xếp trong thời gian đo. Vì các nút Chebyshev nằm bên trong đoạn, tại hai đầu NumPy dùng giá trị nút gần nhất còn SciPy ngoại suy spline. T8 chỉ so sánh thời gian (Hình~\ref{fig:t8}).
-
-\begin{figure}[!htb]
-\centering\includegraphics[width=.66\textwidth]{T8_thoi_gian.png}
-\caption{T8. Lần đo gốc trên máy ảo. Ký hiệu $n$ trên đồ thị gốc là số nút $N$ trong báo cáo.}\label{fig:t8}
+\centering\includegraphics[width=.54\textwidth]{T2_hoi_tu_loglog.png}
+\caption{T2. Sai số lớn nhất theo số nút với $f(x)=\cos(2\pi x)$.}\label{fig:t2}
 \end{figure}
 
 \begin{table}[!htb]\centering\small
-\caption{T8. Thời gian tính bằng mili giây. Các cột cùng $N$ cho thấy mức thay đổi giữa hai môi trường.}\label{tab:t8}
-\begin{tabular}{@{}lrrr@{}}
+\caption{Bậc hội tụ (T2, T10a) và số nút cần cho $\cos(2\pi x)$ (T3). Dấu gạch là trường hợp nhóm không ước lượng.}\label{tab:t3}
+\begin{tabular}{@{}lccccc@{}}
 \toprule
-& \multicolumn{2}{c}{$N=100$} & $N=4\,000$\\
-Phương pháp & Máy ảo & Dragon & Máy ảo\\
+& Bậc & \multicolumn{2}{c}{Bậc đo được} & \multicolumn{2}{c}{Số nút để sai số $\le10^{-4}$}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Phương pháp & lý thuyết & $\cos(2\pi x)$ & Mật độ & Đo được & Đủ theo cận\\
 \midrule
-Lagrange trực tiếp & 31,59 & 19,67 & ---\\
-Barycentric tổng quát & 0,6148 & 0,4075 & 219,4\\
-Barycentric Chebyshev & 0,5572 & 0,3432 & 28,12\\
-Spline bậc ba & 0,1993 & 0,1350 & 0,4108\\
-Tuyến tính & 0,01257 & 0,008498 & 0,08528\\
+Tuyến tính & 2 & 1,97 & 1,99 & 224 & 224\\
+Spline tự nhiên & 2 & 2,03 & 1,97 & --- & ---\\
+Spline kẹp & 4 & 4,03 & 3,97 & 16 & 23\\
+Chebyshev & --- & --- & --- & 9 & 10\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Tại 100 nút, Lagrange trực tiếp tốn thời gian gấp khoảng $56{,}7$ lần barycentric Chebyshev trên máy ảo và $57{,}3$ lần trên Dragon (Bảng~\ref{tab:t8}). Hồi quy năm điểm cuối trên máy ảo cho độ dốc $2{,}01$, $2{,}04$ và $1{,}24$ tương ứng ba hàng đầu. Trên Dragon, các độ dốc là $2{,}04$, $2{,}86$ và $1{,}85$. Chi phí cấp phát ma trận và truy cập bộ nhớ đều nằm trong thời gian đo. Các độ dốc hữu hạn này không xác định được độ phức tạp tiệm cận.
+\textbf{Kết quả.} Các bậc đo được khớp với lý thuyết (Bảng~\ref{tab:t3}). Với nút Chebyshev, sai số giảm ngày càng nhanh nên không có một bậc cố định. Khi xuống đến cỡ $10^{-15}$, đường này đi ngang, vì sai số làm tròn của số thực 64 bit lúc đó lớn hơn sai số nội suy.
 
-\subsection{Chebyshev hay spline trên các hàm thử?}\label{sec:sosanh}
-T5 so sánh spline tự nhiên trên lưới đều với đa thức tại nút Chebyshev. Nhóm dùng $\widehat E_1$ để đo sai số tích lũy thay vì chỉ xét đỉnh cao nhất. Mỗi hàm được khảo sát ở 30 cỡ lưới từ 4 đến 1\,000 nút.
+\textbf{Cách tính cột cuối.} Thay $h=1/(N-1)$ vào cận sai số rồi yêu cầu cận không quá $10^{-4}$. Chẳng hạn với nội suy tuyến tính, $h^2\norm{f''}/8=\pi^2h^2/2\le10^{-4}$ khi $N\ge1+\pi/\sqrt{2\cdot10^{-4}}$, tức từ 224 nút. Cận là điều kiện đủ, nên số nút thật sự cần có thể ít hơn, như 16 so với 23 ở spline kẹp.
+
+\textbf{Kết luận.} Với hàm trơn, phương pháp có bậc cao hơn cần ít nút hơn hẳn. Cùng dung sai $10^{-4}$, đường gấp khúc cần 224 nút, spline kẹp cần 16 nút, còn Chebyshev chỉ cần 9 nút.
+
+\subsection{Chebyshev có luôn tốt hơn spline không? (T5)}\label{sec:sosanh}
+\textbf{Câu hỏi.} Với hai hàm khó hơn hàm cosin, đa thức trên nút Chebyshev có luôn chính xác hơn spline tự nhiên trên lưới đều không? Nhóm so sánh bằng $\widehat E_1$ ở 29 cỡ lưới từ 4 đến 1\,000 nút.
 
 \begin{figure}[!htb]
 \centering\includegraphics[width=.49\textwidth]{T5_Runge.png}\hfill
 \includegraphics[width=.49\textwidth]{T5_tanh.png}
-\caption{T5. Sai số tích phân với hàm Runge (trái) và hàm có vùng chuyển tiếp hẹp gần $x=0{,}3$ (phải).}\label{fig:t5}
+\caption{T5. Sai số tích phân với hàm Runge (trái) và hàm $\tanh(100x-30)$ (phải).}\label{fig:t5}
 \end{figure}
 
+\textbf{Kết quả.} Không (Hình~\ref{fig:t5}). Khi ít nút, spline thường sai ít hơn. Chebyshev sai ít hơn ở mọi cỡ lưới đã đo từ 69 nút trở lên với hàm Runge, và từ 385 nút trở lên với hàm tanh.
+
+\textbf{Giải thích.} Hàm $\tanh(100x-30)$ đổi giá trị rất nhanh quanh $x=0{,}3$, nơi đạo hàm bằng 100. Một đa thức toàn miền phải tái hiện cả vùng hẹp này lẫn hai vùng gần như hằng ở hai bên. Vì vậy nó cần nhiều nút hơn trước khi sai số giảm nhanh.
+
+\textbf{Kết luận.} Trong hai phép thử này, Chebyshev có lợi khi đã đủ nhiều nút, còn spline có lợi khi ít nút. Các số 69 và 385 là cỡ lưới đã đo, không phải ngưỡng chính xác.
+
+\subsection{Barycentric nhanh hơn bao nhiêu? (T8)}\label{sec:t8}
+\textbf{Câu hỏi.} Vẫn tính cùng một đa thức, đổi từ công thức Lagrange trực tiếp sang barycentric thì giảm được bao nhiêu thời gian?
+
+Nhóm đo tổng thời gian dựng hàm và tính tại $m=1\,000$ điểm, với $N=100$ nút Chebyshev, trên một máy ảo và trên máy Dragon. Mỗi cấu hình chạy ba lần và lấy thời gian nhỏ nhất (Bảng~\ref{tab:t8}).
+
 \begin{table}[!htb]\centering\small
-\caption{Các cặp cỡ lưới liên tiếp trong T5 mà thứ tự sai số đổi và Chebyshev tiếp tục có lợi thế ở các cỡ lớn hơn đã đo.}\label{tab:sosanh}
-\begin{tabular}{@{}lrcc@{}}
+\caption{T8. Thời gian với 100 nút và 1\,000 điểm.}\label{tab:t8}
+\begin{tabular}{@{}lccc@{}}
 \toprule
-Hàm & $N$ & Spline tự nhiên & Chebyshev\\
+Cách tính & Chi phí lý thuyết & Máy ảo (ms) & Dragon (ms)\\
 \midrule
-Runge & 57 & $7{,}75\cdot10^{-6}$ & $1{,}00\cdot10^{-5}$\\
-& 69 & $3{,}50\cdot10^{-6}$ & $9{,}23\cdot10^{-7}$\\
-$\tanh(100x-30)$ & 319 & $1{,}14\cdot10^{-6}$ & $2{,}42\cdot10^{-6}$\\
-& 385 & $5{,}08\cdot10^{-7}$ & $3{,}09\cdot10^{-7}$\\
+Lagrange trực tiếp & $\Oh(mN^2)$ & 31,59 & 19,67\\
+Barycentric, trọng số tổng quát & $\Oh(N^2+mN)$ & 0,6148 & 0,4075\\
+Barycentric, trọng số Chebyshev & $\Oh(N+mN)$ & 0,5572 & 0,3432\\
+\midrule
+Hàng đầu chia hàng thứ ba & & 56,7 lần & 57,3 lần\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Hàm $\tanh(100x-30)$ có đạo hàm đạt 100 tại $x=0{,}3$. Đa thức toàn miền cần tái hiện cả vùng chuyển tiếp hẹp và hai vùng gần hằng. Trong các mẫu T5 của hàm tanh, lợi thế của Chebyshev duy trì từ 385 nút, muộn hơn mốc 69 nút của Runge (Bảng~\ref{tab:sosanh}). Đây là các mốc lấy mẫu, không phải các ngưỡng chính xác. Chẳng hạn ngay tại $N=4$, Chebyshev đã có sai số nhỏ hơn trên hàm tanh, nhưng ở $N=5$ thứ tự lại đảo chiều.
+\textbf{Giải thích.} Cách trực tiếp cần $100\cdot99\cdot1\,000\approx9{,}9$ triệu thừa số. Barycentric chỉ cộng $100\cdot1\,000$, tức 100 nghìn số hạng. Tỷ số thời gian nhỏ hơn tỷ số này, vì thời gian đo còn gồm chi phí cấp phát và truy cập bộ nhớ.
 
-Nếu có thể chọn vị trí lấy mẫu, T3 cho thấy lợi ích của Chebyshev trên hàm cosin. Nếu bảng đã cố định hoặc có ranh giới vật lý rõ ràng, ta cần xét thêm cách ghép các khoảng. Mục tiếp theo kiểm tra trực tiếp trường hợp đó.
+\textbf{Kết luận.} Barycentric nhanh hơn khoảng 57 lần trên cả hai máy. Kết quả nội suy không đổi, vì hai công thức biểu diễn cùng một đa thức.
 
-\subsection{Ứng dụng vào bảng tra mật độ khí quyển}\label{sec:atm}
+\subsection{Ứng dụng vào bảng tra mật độ khí quyển (T10b)}\label{sec:atm}
+\textbf{Câu hỏi.} Trở lại bảng tra mật độ không khí ở mục~\ref{sec:bai-toan}, trên dải 0--80~km. Đặt nút đúng tại mọi mép tầng khí quyển đã đủ chính xác chưa?
 
-\subsubsection{Dữ liệu tham chiếu}
-Nhóm dùng mô hình khí quyển chuẩn Hoa Kỳ 1976~\cite{ussa} trên dải độ cao địa thế vị $H$ từ 0 đến 80~km. Cùng một mô hình sinh giá trị tại các nút và giá trị tham chiếu giữa các nút. Phép đo nhờ đó tách được sai số nội suy khỏi biến thiên thời tiết và nhiễu quan trắc. Kết quả chỉ đánh giá độ chính xác khi tái tạo mô hình chuẩn.
+Nhóm dùng mô hình khí quyển chuẩn Hoa Kỳ 1976~\cite{ussa} theo độ cao địa thế vị $H$. Cùng một mô hình cho giá trị tại nút và giá trị đúng giữa các nút, nên sai số đo được chỉ do nội suy. Mật độ $\rho$ giảm gần như theo hàm mũ, nên $\ln\rho$ gần tuyến tính và dễ nội suy hơn. Vì vậy nhóm nội suy $\ln\rho$ rồi lấy hàm mũ.
 
-\subsubsection{Vì sao mật độ liên tục nhưng độ dốc thay đổi tại mép tầng?}
-Gọi $P,T,\rho$ lần lượt là áp suất, nhiệt độ và mật độ. Trong từng tầng, $T$ biến thiên tuyến tính với gradient $L=dT/dH$. Phương trình thủy tĩnh và phương trình khí lý tưởng cho
+\subsubsection{Vì sao có điểm gãy tại mép tầng?}\label{sec:mep-tang}
+Gọi $P,T,\rho$ lần lượt là áp suất, nhiệt độ và mật độ. Trong mỗi tầng, $T$ thay đổi tuyến tính theo độ cao với gradient $L=dT/dH$. Hai tầng kề nhau có gradient khác nhau (Hình~\ref{fig:mep-tang}, trên).
+
+\textbf{Bước 1. Hai phương trình vật lý.} Phương trình thủy tĩnh và phương trình khí lý tưởng là
 \[
  \frac{dP}{dH}=-\rho g_0,\qquad
  \rho=\frac{PM_0}{R^*T}.
 \]
-Lấy đạo hàm logarit của phương trình thứ hai rồi thay $P'/P=-g_0M_0/(R^*T)$, ta được
+
+\textbf{Bước 2. Đạo hàm của $\ln\rho$.} Từ hai phương trình trên, $P'/P=-g_0M_0/(R^*T)$. Lấy logarit phương trình thứ hai rồi lấy đạo hàm, ta được
 \begin{equation}\label{eq:rho}
- \frac{\rho'}{\rho}=\frac{d\ln\rho}{dH}
+ (\ln\rho)'=\frac{P'}{P}-\frac{T'}{T}
  =-\frac{g_0M_0}{R^*T}-\frac{L}{T}.
 \end{equation}
-Tại mép $H_c$, $P$ và $T$ nối liên tục, nên $\rho$ cũng liên tục. Lấy hiệu hai đạo hàm một phía cho
+
+\textbf{Bước 3. So sánh hai phía của mép tầng.} Tại mép $H_c$, nhiệt độ liên tục nên số hạng đầu của~\eqref{eq:rho} giống nhau ở hai phía. Chỉ $L$ thay đổi, nên đạo hàm có bước nhảy
 \[
  \boxed{(\ln\rho)'_+(H_c)-(\ln\rho)'_-(H_c)
  =-\frac{L_+-L_-}{T(H_c)}.}
 \]
-Ở 11~km, $L$ đổi từ $-0{,}0065$ sang $0$ K/m và $T=216{,}65$ K. Độ nhảy xấp xỉ $-3{,}00\cdot10^{-5}$ m$^{-1}$. Lấy logarit vẫn giữ điểm gãy. Một spline toàn miền chỉ có một đạo hàm tại đó, ngay cả khi mép tầng là nút.
-
-\subsubsection{Nội suy trong một tầng (T10a)}
-Trên đoạn 0--11~km, dùng công thức của tầng đối lưu đến tận đầu phải. Đạo hàm biên cho spline kẹp được tính từ~\eqref{eq:rho} với gradient của chính tầng này, kể cả tại 11~km. Nhóm đo sai số tương đối lớn nhất trên 20\,001 điểm cho 16 cỡ lưới (Hình~\ref{fig:t10a}).
+Ở 11~km, $L$ đổi từ $-0{,}0065$ sang $0$ K/m và $T=216{,}65$ K, nên bước nhảy xấp xỉ $-3{,}00\cdot10^{-5}$ m$^{-1}$. Đồ thị của $\ln\rho$ nhìn như trơn, nhưng thật ra gãy tại mọi mép tầng, giống $|x|$ tại 0 ở mục~\ref{sec:spline-error}.
 
 \begin{figure}[!htb]
-\centering\includegraphics[width=.72\textwidth]{T10a_tang_doi_luu.png}
-\caption{T10a. Sai số tương đối của mật độ khi toàn bộ miền thuộc một tầng.}\label{fig:t10a}
+\centering\includegraphics[width=.95\textwidth]{M11_mep_tang.png}
+\caption{Trên: nhiệt độ, $\ln\rho$ và đạo hàm của $\ln\rho$ theo độ cao. Dưới: ba phương án với bước 4~km. Chấm trắng là mép tầng được thêm làm nút. Ở phương án C, mỗi đoạn màu là một spline.}\label{fig:mep-tang}
 \end{figure}
 
-Các bậc đo được là $1{,}99$ cho tuyến tính, $1{,}97$ cho spline tự nhiên và $3{,}97$ cho spline kẹp. Vì mật độ liên tục và dương trên đoạn đóng, chia sai số tuyệt đối cho mật độ chỉ thay đổi các cận bởi các hệ số hữu hạn độc lập với số nút. Kết quả có thể so sánh với bậc hội tụ của T2.
-
-\subsubsection{Đối chứng trên toàn dải 0--80 km (T10b)}
-Gọi $X$ là lưới đều ban đầu và $Z$ là hợp của $X$ với các mép tầng 11, 20, 32, 47, 51 và 71~km. Mỗi độ cao chỉ tính một lần. Ba phương án dùng cùng quy tắc biên not-a-knot mặc định của SciPy.
-\begin{description}[leftmargin=2em,style=nextline]
-\item[A.] Dựng một spline trên $X$ cho cả dải.
-\item[B.] Dựng một spline trên $Z$ cho cả dải.
-\item[C.] Dùng chính $Z$ và dựng spline riêng trong từng tầng. Hai tầng kề nhau dùng chung giá trị tại mép nhưng được phép có độ dốc khác nhau.
-\end{description}
-Với mỗi spline $S$ nội suy $\ln\rho$, nhóm lấy hàm mũ để khôi phục mật độ và đo
+\subsubsection{Ba cách dựng bảng tra}\label{sec:ba-phuong-an}
+Gọi $X$ là lưới đều và $Z$ là lưới $X$ thêm các mép tầng 11, 20, 32, 47, 51 và 71~km. Cả ba phương án đều dùng spline not-a-knot của $\ln\rho$ (Hình~\ref{fig:mep-tang}, dưới).
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{A.} Một spline cho cả dải, nút trên $X$.
+\item \textbf{B.} Một spline cho cả dải, nút trên $Z$.
+\item \textbf{C.} Cùng nút với B, nhưng dựng spline riêng trong từng tầng.
+\end{itemize}
+B và C có cùng dữ liệu đầu vào, nên so sánh hai phương án này cho biết riêng tác dụng của việc tách spline. Với mỗi spline $S$, nhóm đo sai số tương đối lớn nhất tại 80\,001 điểm cách nhau 1~m:
 \[
- \boxed{\widehat E_{\mathrm{rel}}=\max_{H\in G}
- \frac{|\exp S(H)-\rho(H)|}{\rho(H)}},\qquad
- G=\{0,1,\ldots,80\,000\}\ \text{m}.
+ \widehat E_{\mathrm{rel}}=\max_{H}\frac{|\exp S(H)-\rho(H)|}{\rho(H)}.
 \]
 
+\subsubsection{Kết quả}\label{sec:t10b-ket-qua}
+
 \begin{table}[!htb]\centering\small
-\caption{T10b. Sai số tương đối lớn nhất trên 80\,001 điểm. Tỷ số tính trước khi làm tròn. Bước ghi ở cột đầu là bước của $X$.}\label{tab:t10b}
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}rrrcccc@{}}
+\caption{T10b. Sai số của ba phương án. Với bước 1 và 0,5~km, $X$ đã chứa mọi mép tầng nên A và B trùng nhau.}\label{tab:t10b}
+\begin{tabular}{@{}rccccc@{}}
 \toprule
-Bước (km) & $N_A$ & $N_{B,C}$ & $E_A$ & $E_B$ & $E_C$ & $E_B/E_C$\\
+& \multicolumn{2}{c}{Số nút} & \multicolumn{3}{c}{Sai số tương đối lớn nhất}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-6}
+Bước của $X$ & A & B, C & A & B & C\\
 \midrule
-4 & 21 & 25 & $1{,}53\cdot10^{-2}$ & $1{,}12\cdot10^{-2}$ & $1{,}04\cdot10^{-4}$ & 108\\
-2 & 41 & 45 & $1{,}02\cdot10^{-2}$ & $2{,}77\cdot10^{-3}$ & $3{,}59\cdot10^{-6}$ & 771\\
-1 & 81 & 81 & $2{,}65\cdot10^{-3}$ & $2{,}65\cdot10^{-3}$ & $5{,}18\cdot10^{-7}$ & 5\,114\\
-0,5 & 161 & 161 & $1{,}30\cdot10^{-3}$ & $1{,}30\cdot10^{-3}$ & $3{,}44\cdot10^{-8}$ & 37\,819\\
+4 km & 21 & 25 & $1{,}53\cdot10^{-2}$ & $1{,}12\cdot10^{-2}$ & $1{,}04\cdot10^{-4}$\\
+2 km & 41 & 45 & $1{,}02\cdot10^{-2}$ & $2{,}77\cdot10^{-3}$ & $3{,}59\cdot10^{-6}$\\
+1 km & 81 & 81 & $2{,}65\cdot10^{-3}$ & $2{,}65\cdot10^{-3}$ & $5{,}18\cdot10^{-7}$\\
+0,5 km & 161 & 161 & $1{,}30\cdot10^{-3}$ & $1{,}30\cdot10^{-3}$ & $3{,}44\cdot10^{-8}$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{figure}[!htb]
-\centering\includegraphics[width=.77\textwidth]{T10b_ABC.png}
-\caption{T10b. Hai đường A và B trùng nhau ở bước 1 và 0,5 km vì lưới ban đầu đã chứa mọi mép tầng.}\label{fig:abc}
-\end{figure}
+\textbf{Từ A sang B.} Thêm nút tại mép tầng chỉ giúp được ít. Ở bước 4 và 2~km, sai số giảm $1{,}36$ và $3{,}68$ lần (Bảng~\ref{tab:t10b}). B lại có nhiều hơn A bốn nút, nên một phần mức giảm này có thể do số nút tăng.
 
-\subsubsection{Tách ảnh hưởng của số nút và cách ghép spline}
-\textbf{Từ A sang B.} Ở bước 4 và 2~km, bốn độ cao 11, 47, 51, 71~km được thêm vào. Sai số giảm tương ứng $1{,}36$ và $3{,}68$ lần (Hình~\ref{fig:abc}). Vì số lượng và phân bố nút cùng thay đổi, phép so sánh này chưa tách riêng lợi ích của vị trí nút với lợi ích của việc tăng số mẫu.
-
-\textbf{Từ B sang C.} Tập dữ liệu đầu vào giữ nguyên. Với 81 nút, sai số giảm từ $2{,}65\cdot10^{-3}$ xuống $5{,}18\cdot10^{-7}$. Việc tách miền cho phép đạo hàm một phía thay đổi theo cấu trúc vật lý của từng tầng. Trên lưới thưa, một số tầng chỉ có hai hoặc ba nút và SciPy dùng các trường hợp đặc biệt đã nêu ở mục~\ref{sec:spline-error}.
+\textbf{Từ B sang C.} Giữ nguyên dữ liệu, chỉ tách spline theo tầng. Với 81 nút, sai số giảm từ $2{,}65\cdot10^{-3}$ xuống $5{,}18\cdot10^{-7}$, khoảng 5\,114 lần. Hình~\ref{fig:t10b} cho thấy sai số của spline toàn miền dồn quanh các mép tầng, đúng chỗ đạo hàm có bước nhảy.
 
 \begin{figure}[!htb]
-\centering\includegraphics[width=.84\textwidth]{T10b_theo_do_cao.png}
-\caption{T10b. Bước 1 km. Các đỉnh sai số của spline toàn miền tập trung gần mép tầng (nét đứt). Tại chính các nút, phép nội suy khớp dữ liệu đến sai số làm tròn.}\label{fig:t10b}
+\centering\includegraphics[width=.62\textwidth]{T10b_theo_do_cao.png}
+\caption{T10b. Sai số theo độ cao với bước 1~km. Nét đứt là mép tầng.}\label{fig:t10b}
 \end{figure}
 
-\textbf{Bậc quan sát.} Từ 1 xuống 0,5~km, $\log_2(E(1)/E(0{,}5))$ bằng $1{,}03$ cho B và $3{,}91$ cho C. Hai mức lưới gợi ý sự khác biệt về tốc độ giảm sai số. Chúng chưa chứng minh bậc tiệm cận cho spline not-a-knot.
+\textbf{Bậc quan sát.} Khi bước giảm từ 1 xuống 0,5~km, sai số của B chỉ giảm khoảng một nửa (bậc $1{,}03$), còn sai số của C giảm khoảng 15 lần (bậc $3{,}91$). Bậc gần 1 của B giống với spline toàn miền của $|x|$ ở mục~\ref{sec:spline-error}.
+
+\begin{loinoi}
+Đặt nút tại mép tầng là chưa đủ, phải tách spline tại đó. Qua mép tầng, nhiệt độ liên tục nhưng gradient của nó nhảy, nên đạo hàm của $\ln\rho$ cũng nhảy. Một spline chạy xuyên qua mép tầng buộc đạo hàm phải liên tục, nên vẫn sai quanh đó. Dựng spline riêng trong từng tầng cho phép mỗi bên giữ đúng độ dốc của mình. Cùng 81 nút, sai số giảm khoảng 5\,000 lần.
+\end{loinoi}
 
 \begin{ytuong}
-Trở lại độ cao 10,5~km ở mục~\ref{sec:bai-toan}. Mô hình cho $0{,}387725215$ kg/m$^3$. Nội suy tuyến tính trực tiếp mật độ cho $0{,}388312014$, spline toàn miền của $\ln\rho$ cho $0{,}388614138$, còn spline từng tầng cho $0{,}387725032$ kg/m$^3$. Trên cả lưới kiểm tra, phương án C đạt dung sai tương đối $10^{-6}$ với 81 giá trị. Phương án B vẫn chưa đạt với 161 giá trị.
+Trở lại câu hỏi mở đầu về mật độ ở 10,5~km. Mô hình cho $0{,}387725$ kg/m$^3$. Nối thẳng hai giá trị tại 10 và 11~km cho $0{,}388312$. Một spline toàn miền của $\ln\rho$ cho $0{,}388614$, còn kém hơn cách nối thẳng. Spline từng tầng cho $0{,}387725$, khớp cả sáu chữ số. Trên toàn lưới kiểm tra, phương án C đạt dung sai tương đối $10^{-6}$ với 81 giá trị, còn phương án B vẫn chưa đạt với 161 giá trị.
 \end{ytuong}
 
 %==================== IV ====================
@@ -1213,34 +1148,34 @@ Bước & Tuyến tính $\rho$ & Spline $\rho$ & Tuyến tính $\ln\rho$ & Tuy�
 Khi mọi mép tầng là nút, nội suy tuyến tính tái tạo đúng hàm nhiệt độ tuyến tính từng khúc trong số học chính xác. Hai lưới thưa bỏ sót một số mép nên mất tính chất này.
 
 \section{Tái lập thí nghiệm}\label{sec:repro}
-Mã nguồn nằm trong thư mục \texttt{code/} của \href{https://github.com/vylkdajia/ttkh-noi-suy-ham-so}{kho dự án nhóm 20}. Để tái lập bản thảo này, dùng phiên bản mã đi kèm có tùy chọn \texttt{--output}. Với các thư viện của lần đối chiếu ở mục~\ref{sec:setup}, chạy từ thư mục gốc của dự án trong môi trường Python đã chuẩn bị. Chọn một thư mục kết quả mới cho mỗi lần chạy.
+
+\subsection{Môi trường và cài đặt}
+\textbf{Máy.} Lần chạy gốc dùng máy ảo Intel Xeon 2,10~GHz, 4 lõi ảo, RAM 15~GiB, Ubuntu 24.04.5, Python 3.13.18, NumPy 2.5.3, SciPy 1.18.1 và Matplotlib 3.11.2. Lần đối chiếu trên Dragon dùng NixOS, Python 3.14.10, NumPy 2.5.5, SciPy 1.18.1 và Matplotlib 3.11.2, với một luồng OpenBLAS.
+
+\textbf{Mã của nhóm.} Tệp \texttt{loi.py} chứa cách tạo nút Chebyshev, công thức Lagrange trực tiếp và hai cách tính trọng số barycentric. Trong các hàm này, tham số \texttt{n} là số nút, tức $N$ trong báo cáo. T0, T8 và T10a dùng mã của nhóm. T2--T6 dùng \texttt{BarycentricInterpolator} của SciPy~\cite{scipy}. Spline dùng \texttt{CubicSpline}, đường gấp khúc dùng \texttt{numpy.interp}.
+
+\subsection{Kết quả bổ sung}
+Danh sách sau ghi các số liệu không đưa vào phần~\ref{sec:thucnghiem}.
+\begin{description}
+\item[T0] Kiểm tra cài đặt với 30 nút Chebyshev của hàm Runge, tại 201 điểm. Trên Dragon, độ lệch lớn nhất so với SciPy là $9{,}99\cdot10^{-16}$ (Lagrange trực tiếp) và $6{,}66\cdot10^{-16}$ (barycentric).
+\item[T1] Sáu nút của $\cos(2\pi x)$. Với đường gấp khúc, spline tự nhiên và spline kẹp, $\widehat E_\infty$ lần lượt là 0,191, 0,09517 và 0,009407, còn $\widehat E_1$ là 0,08185, 0,03127 và 0,00356. Cận của $E_\infty$ là 0,1974 (gấp khúc) và 0,03247 (kẹp).
+\item[T5] Thứ tự hai phương pháp đổi lần cuối giữa 57 và 69 nút (Runge), giữa 319 và 385 nút (tanh). Với tanh, Chebyshev cũng tốt hơn ở 4 nút nhưng kém hơn ở 5 nút.
+\item[T6] Hàm $|x|$ với số nút chẵn, khi đó 0 nằm giữa hai nút. Bậc đo được là 1,00 (gấp khúc), 1,00 (spline tự nhiên) và 0,98 (Chebyshev). Với đường gấp khúc, sai số đúng bằng $h/2$.
+\item[T8] Với 4\,000 nút trên máy ảo, hai cách barycentric mất 219,4 và 28,12 ms, spline bậc ba 0,4108 ms, đường gấp khúc 0,08528 ms. Lagrange trực tiếp chỉ chạy đến 600 nút. Hồi quy năm điểm cuối cho độ dốc 2,01 (trực tiếp), 2,04 (barycentric tổng quát) và 1,24 (barycentric Chebyshev). Trên Dragon là 2,04, 2,86 và 1,85. Các độ dốc hữu hạn này không xác định được độ phức tạp tiệm cận.
+\item[T9] Với 2 đến 40 nút, $\norm{q_{n+1}}$ trên nút Chebyshev khớp $2^{1-N}$, lệch tương đối dưới $8\cdot10^{-14}$.
+\item[T10a] Mật độ trong tầng 0--11~km, sai số tương đối tại 20\,001 điểm, 16 cỡ lưới. Đạo hàm biên của spline kẹp tính từ~\eqref{eq:rho}.
+\end{description}
+
+\subsection{Chạy lại}
+Mã nguồn nằm trong thư mục \texttt{code/} của \href{https://github.com/vylkdajia/ttkh-noi-suy-ham-so}{kho dự án nhóm 20}. Chạy từ thư mục gốc của dự án, chọn một thư mục kết quả mới cho mỗi lần chạy.
 \begin{verbatim}
 python3 code/khi_quyen.py
 OPENBLAS_NUM_THREADS=1 python3 code/thi_nghiem.py --output lan-do-01
+python3 code/minh_hoa.py --output lan-do-01
 \end{verbatim}
-Lệnh đầu in kiểm tra áp suất. Lệnh sau ghi các bảng trong \texttt{lan-do-01/bang/} và hình trong \texttt{lan-do-01/hinh/}. Bỏ tùy chọn đầu ra sẽ ghi vào các thư mục mặc định trong \texttt{code/}. Cột thời gian của CSV dùng giây, bảng trong báo cáo dùng mili giây. Bảng~\ref{tab:doi-chieu} ghi nơi kiểm tra từng thí nghiệm.
+Lệnh đầu in kiểm tra áp suất. Lệnh thứ hai ghi bảng vào \texttt{lan-do-01/bang/} và hình vào \texttt{lan-do-01/hinh/}. Lệnh cuối vẽ các hình minh họa. Nếu bỏ tùy chọn đầu ra, kết quả ghi vào các thư mục mặc định trong \texttt{code/}.
 
-\begin{table}[!htb]\centering\small
-\caption{Kết quả cần đối chiếu khi chạy lại.}\label{tab:doi-chieu}
-\begin{tabular}{@{}lp{5.4cm}p{7.2cm}@{}}
-\toprule
-Mã & Nơi kiểm tra & Kết quả cần đối chiếu\\
-\midrule
-T0 & Màn hình & Sai lệch với SciPy dưới $10^{-12}$ cho bài thử.\\
-T1 & \texttt{T1.csv} & Cực đại, tích phân và cận trên với sáu nút.\\
-T2, T6 & Chú giải đồ thị & Độ dốc hồi quy trên hàm cosin và trị tuyệt đối.\\
-T3 & \texttt{T3.csv} & Số nút đo được 224, 16, 9 và số nút đủ 224, 23, 10.\\
-T4, T9 & Hình Runge, \texttt{T9.csv} & Phân biệt sai số hàm và chuẩn đa thức nút.\\
-T5 & \texttt{T5.csv} & Hai cột sai số tích phân cho từng hàm, từng cỡ lưới.\\
-T7 & Màn hình và hình T7 & Cực đại toàn miền và trên $[0{,}25;0{,}75]$.\\
-T8 & \texttt{T8.csv} & Đối chiếu xu thế. Thời gian phụ thuộc máy và tải.\\
-T10a & \texttt{T10a.csv} & Ba bậc đo trong tầng đối lưu.\\
-T10b & \texttt{T10b.csv}, \texttt{T10b\_ABC.csv} & Bảng gốc dùng số nút lưới đều. Bảng đối chứng ghi thêm số nút thực của B, C và tỷ số chưa làm tròn.\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Bản lưu \texttt{code/bang/T8.csv} chứa số đo máy ảo, \texttt{T8\_dragon.csv} chứa lần đối chiếu trên Dragon. Mỗi lần chạy chỉ sinh một tệp \texttt{T8.csv} trong thư mục đầu ra đã chọn. Với T10b, kiểm tra $N_B=N_C$, $E_A=E_B$ ở hai lưới mịn và đối chiếu hai cột A, C với bảng gốc ở cùng độ chính xác. Với các sai số gần mức làm tròn, nên so sánh độ lớn thay vì yêu cầu trùng từng chữ số.
+Mỗi tệp CSV trong \texttt{code/bang/} mang tên thí nghiệm tương ứng. T0 và T7 in ra màn hình. Bậc đo được ở T2 và T6 ghi trong chú giải của hình. Riêng T8 có hai tệp, \texttt{T8.csv} đo trên máy ảo và \texttt{T8\_dragon.csv} đo trên Dragon, tính bằng giây. Thời gian ở T8 gồm cả bước sắp xếp nút của các phương pháp từng khúc. Với các sai số gần mức làm tròn, nên so sánh độ lớn thay vì yêu cầu trùng từng chữ số.
 \end{appendices}
 
 %==================== TLTK ====================

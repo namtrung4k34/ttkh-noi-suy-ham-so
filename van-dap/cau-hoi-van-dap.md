@@ -153,7 +153,7 @@ Giữ tổng số nút cố định rồi thay một số nút đều bằng cá
 A dùng lưới đều, B thêm các mép tầng và vẫn dùng một spline, C giữ nguyên nút của B rồi chia tầng. Với bước 4 km có 21 và 25 nút, với 2 km có 41 và 45 nút. Chỉ B và C luôn có đầu vào giống nhau.
 
 **44. ★ Tại sao ln ρ vẫn có điểm gãy?**
-Trong từng tầng, (ln ρ)′ = −g₀M₀/(R*T) − L/T. Tại mép, nhiệt độ liên tục nhưng gradient L đổi. Độ nhảy đạo hàm bằng −(L₊−L₋)/T. Xem mục 3.7.2.
+Trong từng tầng, (ln ρ)′ = −g₀M₀/(R*T) − L/T. Tại mép, nhiệt độ liên tục nhưng gradient L đổi. Độ nhảy đạo hàm bằng −(L₊−L₋)/T. Xem mục 3.6.1.
 
 **45. Có thể dùng cận 5/384 cho T10b không?**
 Không áp dụng trực tiếp. Chứng minh ở Phụ lục B dùng spline kẹp đúng đạo hàm trên lưới đều. T10b dùng not-a-knot và một số lưới được bổ sung nút.
