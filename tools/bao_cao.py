@@ -15,6 +15,8 @@ def build():
 \end{itemize}''',body,flags=re.S)
     body=re.sub(r', tr\.~\\pageref\{[^}]+\}', '', body)
     body=body.replace(r'\clearpage','')
+    # pandoc in nguyên tham số của \cmidrule, nên thay bằng \midrule: hàng trên vẫn là đầu bảng
+    body=re.sub(r'(?:\\cmidrule(?:\([a-z]+\))?\{[^}]+\})+',r'\\midrule',body)
     # đánh số phương trình
     eqn={}
     def lab(m):
@@ -70,7 +72,7 @@ def build():
     def cite(m):
         ks=m.group(1).split()
         return '<span class="cite">['+', '.join(f'<a href="#ref-{k}">{keys.index(k)+1}</a>' for k in ks)+']</span>'
-    h=re.sub(r'<span class="citation" data-cites="([^"]+)"></span>',cite,h)
+    h=re.sub(r'<span\s+class="citation"\s+data-cites="([^"]+)"\s*></span>',cite,h)   # pandoc có thể xuống dòng giữa thẻ
     # danh sách TLTK: thêm id
     a=h.rfind('<ol'); b=h.find('</ol>',a)
     seg=h[a:b]; c=iter(keys)
@@ -82,7 +84,7 @@ def build():
     toc=[]
     for m in re.finditer(r'<(h[12]) data-number="([\d.]+)"><span class="header-section-number">[\d.]+</span> (.*?)</\1>',h):
         pass
-    for m in re.finditer(r'<section id="([^"]+)" class="level([12])[^"]*"[^>]*>\s*<h[12][^>]*>(.*?)</h[12]>',h,re.S):
+    for m in re.finditer(r'<section\s+id="([^"]+)"\s+class="level([12])[^"]*"[^>]*>\s*<h[12][^>]*>(.*?)</h[12]>',h,re.S):   # thẻ dài bị xuống dòng
         txt=re.sub(r'<[^>]+>',' ',m.group(3)); txt=re.sub(r'\s+',' ',txt).strip()
         toc.append((m.group(1),int(m.group(2)),txt))
     return h,toc,len(eqn)
