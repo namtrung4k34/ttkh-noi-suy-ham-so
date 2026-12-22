@@ -301,12 +301,12 @@ Có hai cách xử lý. Nếu được chọn nút, ta tìm cách giảm $\norm{
 \subsection{Chọn nút Chebyshev để giảm cận sai số}\label{sec:cheb}
 
 \subsubsection{Bài toán cực tiểu}
-Với $N$ cố định, mục tiêu rút ra từ~\eqref{eq:bound} là tìm
+Với số nút $N$ cố định, ta muốn đỉnh cao nhất của $|q_{n+1}|$ thấp nhất có thể, tức là tìm
 \[
  \min_{\substack{x_i\in[a,b]\\x_i\ne x_j\ (i\ne j)}}
  \max_{x\in[a,b]}\left|\prod_{i=1}^{N}(x-x_i)\right|.
 \]
-Trước hết xét $[-1,1]$. Ta mở rộng tập ứng viên thành tất cả đa thức thực bậc $N$ có hệ số cao nhất bằng 1 (đa thức \emph{monic}). Nếu đa thức tối ưu của bài toán mở rộng có $N$ nghiệm phân biệt trong đoạn thì chính các nghiệm đó giải bài toán chọn nút.
+Trước hết xét đoạn $[-1,1]$. Dù đặt nút ở đâu, khai triển tích trên luôn cho một đa thức bậc $N$ có hệ số cao nhất bằng 1. Đa thức như vậy gọi là đa thức \emph{monic}. Vì thế ta trả lời một câu hỏi rộng hơn: trong mọi đa thức monic bậc $N$, đa thức nào có đỉnh thấp nhất? Nếu đa thức đó có $N$ nghiệm phân biệt nằm trong đoạn, các nghiệm này chính là bộ nút tốt nhất.
 
 \subsubsection{Đa thức Chebyshev và các điểm đặc biệt}
 \begin{dn}
@@ -316,7 +316,7 @@ Trước hết xét $[-1,1]$. Ta mở rộng tập ứng viên thành tất cả
  T_{k+1}(t)=2tT_k(t)-T_{k-1}(t)\quad(k\ge1).
 \]
 \end{dn}
-Chẳng hạn $T_2(t)=2t^2-1$ và $T_3(t)=4t^3-3t$. Hai ví dụ gợi ý cách chuẩn hóa hệ số cao nhất.
+Chẳng hạn $T_2(t)=2t^2-1$ và $T_3(t)=4t^3-3t$.
 
 \begin{dl}[Tính chất của $T_k$, Holmes 5.10]\label{dl:cos}
 Với $k\ge1$, $T_k$ có bậc $k$, hệ số cao nhất $2^{k-1}$ và
@@ -329,12 +329,26 @@ Trên $[-1,1]$, $\norm{T_k}=1$. Đa thức có $k$ nghiệm $z_i$ và đạt gi�
  t_j=\cos\frac{j\pi}{k}\quad(0\le j\le k).
 \]
 \end{dl}
-\begin{proof}
-Khẳng định về bậc và hệ số đúng với $T_1$. Trong truy hồi, nhân $T_k$ với $2t$ tăng bậc thêm một và nhân đôi hệ số cao nhất. Trừ $T_{k-1}$ không đổi số hạng đó. Quy nạp cho kết quả.
 
-Đặt $t=\cos\theta$ với $0\le\theta\le\pi$. Từ công thức cộng,
-$\cos((k+1)\theta)=2\cos\theta\cos(k\theta)-\cos((k-1)\theta)$.
-Hai dãy $T_k(t)$ và $\cos(k\theta)$ có cùng hai giá trị đầu và cùng truy hồi nên trùng nhau. Khi $k\theta$ chạy từ 0 đến $k\pi$, cosin triệt tiêu tại các bội lẻ của $\pi/2$ và đạt $\pm1$ tại các bội của $\pi$. Do $\cos\theta$ giảm nghiêm ngặt trên $[0,\pi]$, các nghiệm phân biệt và các điểm đạt biên độ 1 có dấu luân phiên.
+\begin{loinoi}
+Khi viết $t=\cos\theta$, đa thức $T_k$ trở thành $\cos(k\theta)$. Cho góc $\theta$ chạy từ 0 đến $\pi$, hàm cosin này lần lượt đạt $+1$ và $-1$, giữa hai đỉnh liên tiếp thì bằng 0 một lần. Vì vậy $T_k$ có $k+1$ đỉnh cao bằng nhau, đổi dấu luân phiên, và có $k$ nghiệm nằm xen giữa các đỉnh (Hình~\ref{fig:nua-duong-tron}).
+\end{loinoi}
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=.80\textwidth]{M3_nua_duong_tron.png}
+\caption{Trường hợp $k=5$. Chiếu điểm giữa mỗi cung xuống trục hoành được một nghiệm của $T_5$, chiếu đầu mỗi cung được một đỉnh. Các cung dài bằng nhau, nhưng gần hai đầu đoạn hình chiếu của chúng ngắn hơn, nên các nghiệm dày hơn ở đó.}\label{fig:nua-duong-tron}
+\end{figure}
+
+\begin{proof}
+\textbf{Bước 1. Bậc và hệ số cao nhất.} $T_1(t)=t$ có bậc 1 và hệ số cao nhất $1=2^0$. Trong công thức truy hồi, nhân $T_k$ với $2t$ làm bậc tăng thêm một và hệ số cao nhất tăng gấp đôi. Trừ $T_{k-1}$ không ảnh hưởng, vì đa thức này có bậc thấp hơn. Theo quy nạp, $T_k$ có bậc $k$ và hệ số cao nhất $2^{k-1}$.
+
+\textbf{Bước 2. Công thức cosin.} Đặt $t=\cos\theta$ với $0\le\theta\le\pi$. Cộng hai công thức khai triển $\cos(k\theta+\theta)$ và $\cos(k\theta-\theta)$, ta được
+\[
+ \cos((k+1)\theta)=2\cos\theta\cos(k\theta)-\cos((k-1)\theta).
+\]
+Đây chính là công thức truy hồi của $T_k(\cos\theta)$. Hai dãy $T_k(\cos\theta)$ và $\cos(k\theta)$ có cùng hai giá trị đầu là $1$ và $\cos\theta$, lại cùng công thức truy hồi, nên trùng nhau.
+
+\textbf{Bước 3. Nghiệm và đỉnh.} Khi $\theta$ chạy từ 0 đến $\pi$, góc $k\theta$ chạy từ 0 đến $k\pi$. Hàm $\cos(k\theta)$ bằng 0 khi $k\theta=(2i-1)\pi/2$ và bằng $(-1)^j$ khi $k\theta=j\pi$. Chia cho $k$ rồi lấy cosin, ta được $z_i$ và $t_j$. Vì $\cos\theta$ giảm nghiêm ngặt trên $[0,\pi]$, các góc khác nhau cho các điểm khác nhau. Cuối cùng, $|\cos(k\theta)|\le1$ nên $\norm{T_k}=1$.
 \end{proof}
 
 \subsubsection{Định lý cực tiểu}
@@ -345,17 +359,27 @@ Trên $[-1,1]$, mọi đa thức monic $P$ bậc $k\ge1$ đều thỏa
 \]
 Đa thức duy nhất đạt cận là $C_k=2^{1-k}T_k$.
 \end{dl}
-\begin{proof}
-Theo Định lý~\ref{dl:cos}, $C_k$ monic và có chuẩn $2^{1-k}$. Giả sử $\norm{P}<2^{1-k}$. Hiệu $D=C_k-P$ có bậc không quá $k-1$ vì hai hệ số bậc $k$ triệt tiêu. Tại $t_j$ ta có
-\[
- (-1)^jD(t_j)=2^{1-k}-(-1)^jP(t_j)>0.
-\]
-Do đó $D$ có ít nhất một nghiệm trong mỗi khoảng $(t_{j+1},t_j)$, tổng cộng ít nhất $k$ nghiệm phân biệt. Điều này mâu thuẫn với bậc của $D$ vì $D(t_0)>0$. Trường hợp $\norm{P}=2^{1-k}$ chỉ cho bất đẳng thức không nghiêm. Lập luận bằng hệ số Lagrange ở Phụ lục~\ref{sec:phuluc} chứng minh khi đó $D\equiv0$.
-\end{proof}
 
-\begin{ytuong}
-Các đỉnh của $|C_k|$ cao bằng nhau. Muốn hạ đồng thời tất cả các đỉnh mà vẫn giữ hệ số cao nhất, phần hiệu phải đổi dấu nhiều lần hơn bậc của nó cho phép.
-\end{ytuong}
+\begin{loinoi}
+Các đỉnh của $C_k$ cao bằng nhau và đổi dấu luân phiên. Nếu có một đa thức monic $P$ thấp hơn hẳn các đỉnh này, hiệu $C_k-P$ sẽ đổi dấu $k$ lần, tức có ít nhất $k$ nghiệm. Nhưng khi trừ hai đa thức monic, số hạng bậc $k$ mất đi, nên hiệu chỉ có bậc không quá $k-1$ và không thể có $k$ nghiệm. Vậy không có đa thức monic nào thấp hơn $C_k$.
+\end{loinoi}
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=.88\textwidth]{M4_minimax.png}
+\caption{Minh họa chứng minh với $k=4$. Mỗi mũi tên đi từ mép dải xám đến một đỉnh của $C_k$ và cho biết dấu của $D$ tại đỉnh đó.}\label{fig:minimax}
+\end{figure}
+
+\begin{proof}
+Theo Định lý~\ref{dl:cos}, $C_k$ là đa thức monic và có $k+1$ đỉnh $C_k(t_j)=(-1)^j2^{1-k}$.
+
+\textbf{Bước 1. Giả sử ngược lại.} Giả sử có đa thức monic $P$ bậc $k$ với $\norm{P}<2^{1-k}$. Đặt $D=C_k-P$. Hai số hạng $t^k$ triệt tiêu, nên $D$ có bậc không quá $k-1$.
+
+\textbf{Bước 2. Xét dấu của $D$ tại các đỉnh.} Tại $t_j$, trị tuyệt đối của $C_k$ bằng $2^{1-k}$, còn $|P(t_j)|$ nhỏ hơn $2^{1-k}$. Vì vậy $D(t_j)$ cùng dấu với $C_k(t_j)$, tức là mang dấu $(-1)^j$ (Hình~\ref{fig:minimax}).
+
+\textbf{Bước 3. Đếm nghiệm.} Từ $t_0$ đến $t_k$, $D$ đổi dấu $k$ lần. Giữa hai đỉnh liên tiếp có ít nhất một nghiệm, nên $D$ có ít nhất $k$ nghiệm phân biệt. Mặt khác, $D(t_0)>0$ nên $D$ khác đa thức 0, và một đa thức khác 0 bậc không quá $k-1$ có nhiều nhất $k-1$ nghiệm. Hai điều này mâu thuẫn. Vậy $\norm{P}\ge2^{1-k}$.
+
+\textbf{Tính duy nhất.} Khi $\norm{P}=2^{1-k}$, một số giá trị $D(t_j)$ có thể bằng 0, nên không đếm được số lần đổi dấu như trên. Phụ lục~\ref{sec:phuluc} xử lý trường hợp này và cho thấy $P=C_k$.
+\end{proof}
 
 \subsubsection{Chuyển từ đoạn chuẩn sang đoạn bất kỳ}
 \begin{dl}[Holmes, Định lý 5.7]\label{dl:cheb-ab}
@@ -367,17 +391,16 @@ Các đỉnh của $|C_k|$ cao bằng nhau. Muốn hạ đồng thời tất c�
 Giá trị nhỏ nhất của $\norm{q_{n+1}}$ là $2((b-a)/4)^N$.
 \end{dl}
 \begin{proof}
-Với bộ nút tùy ý, đặt $z_i=(x_i-c)/r$ và $Q(t)=\prod_i(t-z_i)$. Vì $x=c+rt$ là song ánh từ $[-1,1]$ lên $[a,b]$,
-\[
- q_{n+1}(c+rt)=r^NQ(t),\qquad
- \max_{[a,b]}|q_{n+1}|=r^N\max_{[-1,1]}|Q|.
-\]
-Theo Định lý~\ref{dl:minimax}, vế phải nhỏ nhất khi $Q=2^{1-N}T_N$. Tất cả các nghiệm đều phân biệt và nằm trong $(-1,1)$, nên đây là một bộ nút hợp lệ. Đổi biến ngược cho~\eqref{eq:nutcheb} và $r^N2^{1-N}=2((b-a)/4)^N$.
+\textbf{Bước 1. Đổi biến.} Đặt $x=c+rt$ với $t\in[-1,1]$. Mỗi nút $x_i$ ứng với $z_i=(x_i-c)/r$, nên $x-x_i=r(t-z_i)$.
+
+\textbf{Bước 2. Đa thức nút sau khi đổi biến.} Nhân $N$ thừa số với nhau, ta được $q_{n+1}(x)=r^NQ(t)$, trong đó $Q(t)=\prod_i(t-z_i)$ là đa thức monic bậc $N$ trên $[-1,1]$. Do đó $\norm{q_{n+1}}$ bằng $r^N$ nhân với giá trị lớn nhất của $|Q|$ trên $[-1,1]$.
+
+\textbf{Bước 3. Dùng định lý cực tiểu.} Theo Định lý~\ref{dl:minimax}, giá trị lớn nhất của $|Q|$ nhỏ nhất khi $Q=2^{1-N}T_N$, và khi đó bằng $2^{1-N}$. Các nghiệm $\cos\theta_i$ của $T_N$ phân biệt và nằm trong $(-1,1)$, nên đây là một bộ nút hợp lệ. Đổi biến ngược lại cho~\eqref{eq:nutcheb}. Giá trị nhỏ nhất là $r^N2^{1-N}=2(r/2)^N=2((b-a)/4)^N$.
 \end{proof}
-Công thức~\eqref{eq:nutcheb} liệt kê nút theo chiều giảm, đúng thứ tự trong \texttt{chebyshev\_points}. Các góc cách đều được chiếu xuống trục hoành, tạo ra mật độ nút cao hơn gần hai đầu đoạn.
+Công thức~\eqref{eq:nutcheb} liệt kê nút theo chiều giảm dần của $x$. Hàm \texttt{chebyshev\_points} trong mã nguồn cũng dùng thứ tự này.
 
 \begin{vd}[{Ba nút trên $[0,4]$}]
-Với $c=r=2$, các nút là $2+\sqrt3$, $2$, $2-\sqrt3$. Đặt $u=x-2$. Đa thức nút $u^3-3u$ có chuẩn bằng 2. Nếu chọn $0,2,4$, đa thức nút là $u^3-4u$. Đạo hàm $3u^2-4$ triệt tiêu tại $\pm2/\sqrt3$ và hai đầu đoạn là nghiệm, nên chuẩn bằng $16/(3\sqrt3)\approx3{,}08$. Với cùng số nút, cách đặt nút đã thay đổi cận sai số.
+Ở đây $c=r=2$, nên các nút là $2+\sqrt3$, $2$, $2-\sqrt3$. Đặt $u=x-2$. Đa thức nút là $u(u^2-3)=u^3-3u$ và có chuẩn bằng $2(4/4)^3=2$. Nếu chọn ba nút cách đều $0,2,4$, đa thức nút là $u(u^2-4)=u^3-4u$. Đạo hàm $3u^2-4$ bằng 0 tại $u=\pm2/\sqrt3$, và chuẩn bằng $16/(3\sqrt3)\approx3{,}08$. Cùng ba nút, chỉ đổi vị trí đã làm cận sai số giảm khoảng 35\%.
 \end{vd}
 
 \subsubsection{Chặn sai số và tốc độ hội tụ}
@@ -388,16 +411,16 @@ Nếu $f\in C^N[a,b]$ và dùng các nút~\eqref{eq:nutcheb}, thì
 \end{equation}
 \end{hq}
 \begin{proof}
-Thay giá trị cực tiểu của $\norm{q_{n+1}}$ từ Định lý~\ref{dl:cheb-ab} vào~\eqref{eq:bound}.
+Thay giá trị nhỏ nhất của $\norm{q_{n+1}}$ từ Định lý~\ref{dl:cheb-ab} vào~\eqref{eq:bound}, với $n+1=N$.
 \end{proof}
 Với $f(x)=\cos(2\pi x)$ trên $[0,1]$, ta có $\norm{f^{(N)}}=(2\pi)^N$. Gọi $B_N$ là vế phải của~\eqref{eq:cheb-bound}. Khi đó
 \[
  B_N=\frac{2(\pi/2)^N}{N!},\qquad
  \frac{B_{N+1}}{B_N}=\frac{\pi}{2(N+1)}\longrightarrow0.
 \]
-Từ một chỉ số đủ lớn, tỷ số nhỏ hơn $1/2$ nên $B_N\to0$. Cụ thể $B_9\approx3{,}21\cdot10^{-4}$ và $B_{10}\approx5{,}04\cdot10^{-5}$. Vì vậy 10 nút đủ để bảo đảm dung sai $10^{-4}$, còn thực nghiệm T3 đạt dung sai ngay với 9 nút.
+Từ $N=3$, mỗi nút thêm vào làm cận giảm hơn một nửa, và càng về sau càng giảm nhanh. Cụ thể $B_9\approx3{,}21\cdot10^{-4}$ và $B_{10}\approx5{,}04\cdot10^{-5}$, nên 10 nút đủ để bảo đảm dung sai $10^{-4}$. Thực nghiệm T3 đạt dung sai này ngay với 9 nút.
 
-Tính tối ưu ở đây áp dụng cho cận~\eqref{eq:bound}. Sai số thực của từng hàm còn phụ thuộc vào điểm trung gian trong~\eqref{eq:saiso}. Với Runge và $\tanh(100x-30)$, nhóm so sánh trực tiếp sai số tích phân ở mục~\ref{sec:sosanh}.
+\textbf{Phạm vi của tính tối ưu.} Nút Chebyshev làm nhỏ nhất cận~\eqref{eq:bound}, không phải sai số thật của từng hàm. Sai số thật còn phụ thuộc điểm $\eta$ trong~\eqref{eq:saiso}. Mục~\ref{sec:sosanh} so sánh trực tiếp sai số trên hai hàm cụ thể.
 
 \subsection{Tính đa thức nội suy bằng thuật toán barycentric}\label{sec:bary}
 
