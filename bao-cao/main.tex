@@ -528,7 +528,7 @@ Barycentric, nút Chebyshev & $\Oh(N)$ & $\Oh(N+mN)$\\
 \subsection{Chia miền và ảnh hưởng của điều kiện biên}\label{sec:spline-error}
 
 \subsubsection{Nội suy tuyến tính từng khúc}
-Nếu các điểm đo đã cố định, ta vẫn có thể giới hạn bậc đa thức trên mỗi khoảng. Khi tăng số khoảng, cấp đạo hàm xuất hiện trong cận sau vẫn là hai.
+Nếu các điểm đo đã cố định, ta không chọn được nút. Khi đó có thể chia miền tại các nút và dùng một đa thức bậc thấp trên mỗi khoảng. Thêm nút chỉ làm các khoảng ngắn lại, không làm bậc đa thức tăng, nên cấp đạo hàm trong cận sai số giữ nguyên.
 
 \begin{dl}[Holmes, Định lý 5.4]\label{dl:54}
 Nếu $f\in C^2[a,b]$ và $L$ là nội suy tuyến tính từng khúc thì
@@ -536,44 +536,48 @@ Nếu $f\in C^2[a,b]$ và $L$ là nội suy tuyến tính từng khúc thì
  \boxed{\norm{f-L}\le \frac{h^2}{8}\norm{f^{\prime\prime}}.}
 \]
 \end{dl}
+
+\begin{loinoi}
+Trên mỗi khoảng, đường gấp khúc là đa thức nội suy qua hai nút. Theo công thức phần dư, sai số không vượt quá một nửa giá trị lớn nhất của $|f''|$ nhân với tích hai khoảng cách từ $x$ đến hai đầu khoảng. Tích này lớn nhất ở chính giữa, bằng $h^2/4$ (Hình~\ref{fig:tuyen-tinh}). Nhân với một nửa, ta được $h^2/8$.
+\end{loinoi}
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=.90\textwidth]{M7_tuyen_tinh.png}
+\caption{Sai số trên một khoảng (trái) và tích $t(h_i-t)$ của hai khoảng cách đến hai đầu (phải).}\label{fig:tuyen-tinh}
+\end{figure}
+
 \begin{proof}
-Trên $[x_i,x_{i+1}]$, áp dụng~\eqref{eq:saiso} với hai nút. Đặt $t=x-x_i$. Khi đó
+\textbf{Bước 1. Dùng công thức phần dư với hai nút.} Trên $[x_i,x_{i+1}]$, áp dụng~\eqref{eq:saiso} với $n=1$. Đặt $t=x-x_i$. Tích hai khoảng cách đến hai nút là $t(h_i-t)$, nên
 \[
- |f(x)-L(x)|\le\frac{\norm{f''}}{2}t(h_i-t)
- \le\frac{\norm{f''}}{2}\frac{h_i^2}{4}.
+ |f(x)-L(x)|\le\frac{\norm{f''}}{2}\,t(h_i-t).
 \]
-Bất đẳng thức cuối do $t(h_i-t)=h_i^2/4-(t-h_i/2)^2$. Lấy cực đại trên các khoảng cho kết quả. Với $f(x)=x^2$, dấu bằng đạt tại trung điểm của một khoảng dài nhất.
+
+\textbf{Bước 2. Tìm giá trị lớn nhất của $t(h_i-t)$.} Ta có $t(h_i-t)=h_i^2/4-(t-h_i/2)^2\le h_i^2/4$, dấu bằng xảy ra tại trung điểm. Vì $h_i\le h$, sai số trên mỗi khoảng không vượt quá $\norm{f''}h^2/8$.
 \end{proof}
+Hằng số $1/8$ không thể nhỏ hơn. Với $f(x)=x^2$, sai số tại trung điểm của khoảng dài nhất đúng bằng cận này.
 
 \subsubsection{Spline bậc ba và điều kiện biên}
-Trên $n$ khoảng có $4n$ hệ số. Nội suy ở hai đầu mỗi khoảng cho $2n$ điều kiện. Nối đạo hàm cấp một và cấp hai tại $n-1$ nút trong cho thêm $2(n-1)$ điều kiện. Hai điều kiện còn lại xác định cách xử lý biên~\cite{soict}.
-\begin{itemize}[leftmargin=*]
-\item \textbf{Tự nhiên.} Đặt $s''(a)=s''(b)=0$.
-\item \textbf{Kẹp.} Cho trước hai độ dốc. Trong ước lượng bên dưới, dùng đúng $s'(a)=f'(a)$, $s'(b)=f'(b)$.
-\item \textbf{Not-a-knot.} Khi có ít nhất bốn nút, yêu cầu đạo hàm cấp ba liên tục tại nút thứ hai và nút áp chót. Hai khúc đầu cùng thuộc một đa thức, hai khúc cuối cũng vậy. Đây là lựa chọn mặc định của \texttt{CubicSpline} dùng trong T10b. Với hai hoặc ba nút, thư viện xử lý riêng bằng đường thẳng hoặc parabol khi dùng mặc định ở cả hai đầu.
+Spline bậc ba dùng một đa thức bậc ba trên mỗi khoảng, nên với $n$ khoảng cần xác định $4n$ hệ số. Các điều kiện có sẵn gồm:
+\begin{itemize}[leftmargin=*,nosep]
+\item đi qua giá trị cho trước ở hai đầu mỗi khoảng, $2n$ điều kiện,
+\item đạo hàm cấp một liên tục tại các nút trong, $n-1$ điều kiện,
+\item đạo hàm cấp hai liên tục tại các nút trong, $n-1$ điều kiện.
 \end{itemize}
+Tổng cộng có $4n-2$ điều kiện, còn thiếu hai. Hai điều kiện này được đặt ở biên~\cite{soict}, và mỗi cách đặt cho một loại spline.
+\begin{itemize}[leftmargin=*]
+\item \textbf{Tự nhiên.} Đặt $s''(a)=s''(b)=0$. Trong mọi hàm thuộc $C^2$ đi qua cùng dữ liệu, spline này có $\int_a^b(s'')^2\,dx$ nhỏ nhất (Phụ lục~\ref{sec:cuc-tieu}).
+\item \textbf{Kẹp.} Cho trước độ dốc ở hai đầu, $s'(a)=f'(a)$ và $s'(b)=f'(b)$.
+\item \textbf{Not-a-knot.} Yêu cầu đạo hàm cấp ba liên tục tại nút thứ hai và nút áp chót. Khi đó hai khúc đầu dùng chung một đa thức, hai khúc cuối cũng vậy. Cách này không cần thông tin ở biên và là mặc định của \texttt{CubicSpline} dùng trong T10b. Nếu chỉ có hai hoặc ba nút, thư viện dùng đường thẳng hoặc parabol.
+\end{itemize}
+Hình~\ref{fig:ba-cach-noi} cho thấy ba cách nối qua cùng sáu nút. Spline tự nhiên sai nhiều nhất ở hai khoảng sát biên. Spline kẹp sai ít hơn spline tự nhiên khoảng 10 lần và ít hơn đường gấp khúc khoảng 20 lần.
 
-\subsubsection{Tính cực tiểu của spline tự nhiên}
-\begin{dl}[Holmes, Định lý 5.1, tr.~202]\label{dl:51}
-Trong các hàm $g\in C^2[a,b]$ nội suy cùng dữ liệu, spline tự nhiên $s$ là hàm duy nhất cực tiểu hóa $J(g)=\int_a^b(g''(x))^2\,dx$.
-\end{dl}
-\begin{proof}
-Đặt $v=g-s$, khi đó $v(x_i)=0$ tại mọi nút. Khai triển bình phương cho
-\[
- J(g)=J(s)+2\int_a^b s''v''\,dx+J(v).
-\]
-Trên mỗi khoảng, $s^{(3)}$ là hằng số. Tích phân từng phần cho
-\[
- \int_{x_i}^{x_{i+1}}s''v''\,dx
- =[s''v']_{x_i}^{x_{i+1}}-s^{(3)}|_{(x_i,x_{i+1})}
- \big(v(x_{i+1})-v(x_i)\big).
-\]
-Số hạng cuối bằng 0. Khi cộng lại, các số hạng tại nút trong triệt tiêu do $s''$ và $v'$ liên tục. Hai số hạng ngoài cùng bằng 0 theo điều kiện tự nhiên. Vậy $J(g)-J(s)=J(v)\ge0$. Nếu bằng 0 thì $v''$ liên tục và đồng nhất bằng 0. Hàm $v$ có bậc không quá một và triệt tiêu tại hai nút phân biệt nên $v\equiv0$.
-\end{proof}
-Đại lượng $J$ đo mức biến thiên của độ dốc theo nghĩa bình phương tích phân. Hàm làm nhỏ nhất $J$ vẫn có thể có sai số lớn gần hai đầu nếu đạo hàm cấp hai của hàm gốc khác 0 ở đó.
+\begin{figure}[!htb]
+\centering\includegraphics[width=.90\textwidth]{M6_ba_cach_noi.png}
+\caption{T1. Nội suy $\cos(2\pi x)$ qua cùng sáu nút. Hàng dưới là $|f-g|$ trên cùng một thang đo.}\label{fig:ba-cach-noi}
+\end{figure}
 
 \subsubsection{Sai số của spline kẹp và spline tự nhiên}
-Để so sánh trực tiếp với T2 và T7, xét lưới đều $x_i=a+(i-1)h$ với $h=(b-a)/n$ và $f\in C^4[a,b]$.
+Xét lưới đều $x_i=a+(i-1)h$ với $h=(b-a)/n$ và $f\in C^4[a,b]$.
 
 \begin{dl}[Spline kẹp, Holmes 5.5, tr.~207]\label{dl:clamped}
 Nếu $s_K$ là spline kẹp đúng hai đạo hàm biên thì
@@ -588,22 +592,39 @@ Với spline tự nhiên $s_T$, tồn tại các đoạn $[a_h,b_h]$ với $a_h\
  \max_{[a_h,b_h]}|f-s_T|=\Oh(h^4).}
 \]
 \end{dl}
-Phụ lục~\ref{sec:phuluc-b} chứng minh cả hai kết quả trên lưới đều. Với spline kẹp, sai số độ dốc tại nút có bậc ba và được nhân thêm một thừa số $h$ khi dựng đa thức. Với spline tự nhiên, sai lệch đạo hàm cấp hai tại biên suy giảm theo cấp số nhân tính theo số khoảng tính từ biên.
 
-Ví dụ, với $f(x)=\cos(2\pi x)$ trên $[0,1]$, ta có $f''(0)=f''(1)=-4\pi^2$. Ép hai giá trị này về 0 tạo ra sai lệch biên không giảm khi lưới mịn hơn. Nếu $f''(a)=f''(b)=0$, phần sai số do hai điều kiện biên này biến mất và ước lượng bậc bốn đúng trên toàn đoạn.
+\begin{loinoi}
+Spline kẹp biết đúng độ dốc ở hai đầu nên đạt bậc 4 trên cả đoạn. Spline tự nhiên đặt đạo hàm cấp hai ở biên bằng 0, trong khi đạo hàm cấp hai của hàm gốc ở đó thường khác 0. Sai lệch này không giảm khi lưới mịn hơn, nên gây sai số cỡ $h^2$ ở sát biên. Mỗi khoảng đi vào trong, ảnh hưởng của nó chỉ còn khoảng 27\%. Vì vậy ở giữa đoạn, spline tự nhiên vẫn chính xác gần bằng spline kẹp.
+\end{loinoi}
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=.60\textwidth]{T7_spline_vi_tri.png}
+\caption{T7. Sai số của hai spline theo vị trí, với 21 nút của $\cos(2\pi x)$.}\label{fig:t7}
+\end{figure}
+
+Hàm $\cos(2\pi x)$ có $f''(0)=f''(1)=-4\pi^2\ne0$, nên thể hiện rõ ảnh hưởng này (Hình~\ref{fig:t7}). Trên nửa giữa $[0{,}25;0{,}75]$, sai số lớn nhất của cả hai spline xấp xỉ $2{,}57\cdot10^{-5}$. Trên cả đoạn, spline kẹp vẫn giữ mức đó, còn spline tự nhiên sai tới $4{,}91\cdot10^{-3}$, gấp khoảng 191 lần. Nếu $f''(a)=f''(b)=0$, spline tự nhiên cũng đạt bậc 4 trên cả đoạn.
+
+Phụ lục~\ref{sec:phuluc-b} chứng minh hai định lý trên. Hệ số $5/384$ gồm hai phần. Phần $1/384$ do thay hàm bằng đa thức bậc ba trên mỗi khoảng, phần $4/384$ do độ dốc của spline tại nút chưa trùng với độ dốc thật.
 
 \subsubsection{Hàm trơn từng khúc}
-Giả sử $f$ liên tục và trơn cấp bốn trên từng đoạn đóng của một phân hoạch hữu hạn, với các đạo hàm tại mép hiểu theo một phía. Tại một mép $c$, có thể xảy ra $f'_-(c)\ne f'_+(c)$. Dù $c$ là nút, một spline toàn miền vẫn buộc hai đạo hàm một phía của nó bằng nhau.
+Một hàm liên tục có thể có điểm gãy, tức là nơi đạo hàm bên trái và bên phải khác nhau. Đặt một nút đúng tại điểm gãy đã đủ chưa? Xét $f(x)=|x|$ trên $[-1,1]$ với 9 nút cách đều, trong đó 0 là một nút.
 
-Nếu dựng spline kẹp riêng trên từng đoạn với các đạo hàm một phía chính xác và lưới đều trong từng đoạn, áp dụng~\eqref{eq:clamped} trên mỗi đoạn rồi lấy cực đại cho
-\[
- \norm{f-s}\le\frac{5}{384}h^4\max_j\max_{x\in I_j}|f^{(4)}_j(x)|,
-\]
-với $I_j$ là đoạn thứ $j$, $f_j=f|_{I_j}$ và $h$ là bước lớn nhất. Các spline cùng đi qua giá trị tại mép nhưng được phép có độ dốc khác nhau. Trong T10b, nhóm dùng not-a-knot và một số lưới có thêm nút ở mép tầng. Bậc quan sát ở đó được đánh giá bằng số liệu, không áp dụng trực tiếp hằng số trong~\eqref{eq:clamped}.
+\begin{figure}[!htb]
+\centering\includegraphics[width=.86\textwidth]{M10_diem_gay.png}
+\caption{Spline not-a-knot của $|x|$ với 9 nút. Dù 0 là nút, một spline toàn miền vẫn uốn trơn qua điểm gãy.}\label{fig:diem-gay}
+\end{figure}
+
+Tại 0, $|x|$ có hai độ dốc là $-1$ và $1$, còn một spline toàn miền chỉ có một. Spline phải uốn trơn qua điểm gãy nên sai tới $0{,}0425$ (Hình~\ref{fig:diem-gay}). Khi tăng số nút lên 17, 33 rồi 65, sai số này luôn xấp xỉ $0{,}17h$, tức là chỉ giảm theo bậc 1. Nếu dựng hai spline riêng ở hai phía của 0, sai số bằng 0 vì mỗi bên chỉ là một đoạn thẳng.
+
+\begin{loinoi}
+Đặt nút đúng điểm gãy chỉ bảo đảm spline đi qua điểm đó. Đạo hàm của một spline toàn miền vẫn liên tục, nên spline không thể đổi độ dốc đột ngột như hàm gốc. Tách spline tại điểm gãy cho phép mỗi bên có độ dốc riêng.
+\end{loinoi}
+
+Tổng quát, giả sử $f$ liên tục và trơn cấp bốn trên từng đoạn của một phân hoạch hữu hạn. Dựng spline kẹp riêng trên từng đoạn, với lưới đều và đạo hàm một phía chính xác. Khi đó cận~\eqref{eq:clamped} đúng trên mỗi đoạn, nên bậc 4 được giữ trên cả miền. Trong T10b, nhóm dùng not-a-knot và một số lưới không đều, nên không áp dụng trực tiếp hằng số $5/384$ mà đánh giá bậc bằng số liệu. Bảng~\ref{tab:tongket} tổng hợp các phương pháp đã xét.
 
 \begin{table}[!htb]
 \centering\small
-\caption{Tổng hợp dưới các giả thiết của từng định lý. Dữ liệu đã sắp thứ tự, nội suy tuyến tính dùng trực tiếp hai giá trị kề nhau. Chi phí tra từng khúc gồm tìm kiếm nhị phân. Với lưới đều, có thể tính chỉ số khoảng trong thời gian hằng.}\label{tab:tongket}
+\caption{Tổng hợp các phương pháp, dưới giả thiết của từng định lý. Với phương pháp từng khúc, chi phí tra một điểm chủ yếu là tìm khoảng chứa điểm đó bằng tìm kiếm nhị phân.}\label{tab:tongket}
 \renewcommand{\arraystretch}{1.25}
 \begin{tabular}{@{}lccc@{}}
 \toprule
@@ -1120,6 +1141,26 @@ Số nút & $h$ & Cả đoạn & Giữa đoạn & Kẹp & Not-a-knot & $\frac5{3
 \end{table}
 
 Bảng~\ref{tab:plb-sai} minh họa sự khác biệt giữa cực đại trên toàn đoạn và trên một đoạn con cố định. Với 21 nút, tỷ số tính trước khi làm tròn xấp xỉ 191, phù hợp với T7.
+
+\subsection{Tính cực tiểu của spline tự nhiên}\label{sec:cuc-tieu}
+\textbf{Tính chất (Holmes, Định lý 5.1, tr.~202).} Trong mọi hàm $g\in C^2[a,b]$ đi qua cùng dữ liệu, spline tự nhiên $s$ là hàm duy nhất làm nhỏ nhất $J(g)=\int_a^b(g''(x))^2\,dx$.
+
+\textbf{Bước 1. Tách $g$ thành hai phần.} Đặt $v=g-s$. Vì $g$ và $s$ cùng đi qua dữ liệu, $v(x_i)=0$ tại mọi nút. Khai triển bình phương cho
+\[
+ J(g)=J(s)+2\int_a^b s''v''\,dx+J(v).
+\]
+
+\textbf{Bước 2. Tích phân ở giữa bằng 0.} Trên mỗi khoảng, $s^{(3)}$ là hằng số. Tích phân từng phần cho
+\[
+ \int_{x_i}^{x_{i+1}}s''v''\,dx
+ =[s''v']_{x_i}^{x_{i+1}}-s^{(3)}|_{(x_i,x_{i+1})}
+ \big(v(x_{i+1})-v(x_i)\big).
+\]
+Số hạng cuối bằng 0 vì $v$ bằng 0 tại hai nút. Khi cộng các khoảng, các số hạng $s''v'$ tại nút trong triệt tiêu từng cặp do $s''$ và $v'$ liên tục. Hai số hạng ở biên bằng 0 vì $s''(a)=s''(b)=0$.
+
+\textbf{Bước 3. Kết luận.} Vậy $J(g)=J(s)+J(v)\ge J(s)$. Dấu bằng chỉ xảy ra khi $v''\equiv0$. Khi đó $v$ có bậc không quá một và bằng 0 tại ít nhất hai nút, nên $v\equiv0$ và $g=s$.
+
+$J$ nhỏ nhất không có nghĩa là sai số nhỏ nhất. Với sáu nút của $\cos(2\pi x)$, $J$ của spline tự nhiên khoảng 542, nhỏ hơn mức 775 của spline kẹp, nhưng sai số lớn nhất là $0{,}0952$ so với $0{,}00941$.
 
 \section{Tính giá trị tham chiếu khí quyển}\label{sec:atm-app}
 Trong \texttt{khi\_quyen.py}, $H$ tính bằng m, $T$ bằng K và $P$ bằng Pa. Nhóm dùng $g_0=9{,}80665$ m/s$^2$, $M_0=0{,}0289644$ kg/mol, $R^*=8{,}31432$ J/(mol\,K), $T(0)=288{,}15$ K và $P(0)=101\,325$ Pa theo mô hình chuẩn~\cite{ussa}.
