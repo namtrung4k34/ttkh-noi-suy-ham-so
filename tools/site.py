@@ -94,6 +94,8 @@ article h2{font-size:1.22rem;margin-top:1.8rem}article>section:first-child h1{ma
 .proof{padding:0 1rem;border-left:2px dotted #b0b8c4;margin:.6rem 0 1rem}
 .ytuong{border:1.5px solid var(--navy);border-radius:10px;padding:.2rem 1.1rem .4rem;background:#eef3fa;margin:1rem 0}
 .ytuong::before{content:"Ý chính";display:block;font-weight:700;color:var(--navy);margin:.4rem 0 -.2rem}
+.loinoi{border-left:4px solid #b85c00;background:#fff5ea;padding:.1rem 1.1rem;margin:1rem 0;border-radius:0 8px 8px 0}
+.loinoi>p:first-child::before{content:"Diễn giải bằng lời. ";font-weight:700}
 .thuattoan{border:1.5px solid #555;border-radius:10px;padding:.2rem 1.1rem .4rem;background:#f7f7f7;margin:1rem 0}
 .thuattoan::before{content:"Thuật toán 1: Nội suy barycentric";display:block;font-weight:700;margin:.4rem 0 -.2rem}
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:.2rem 0}

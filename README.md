@@ -28,6 +28,7 @@ Trong báo cáo và slide, N là số nút, n = N − 1 là bậc tối đa củ
   - `loi.py`: nút Chebyshev, Lagrange trực tiếp, **thuật toán barycentric** (nhóm tự cài)
   - `khi_quyen.py`: mô hình khí quyển chuẩn Hoa Kỳ 1976 (U.S. Standard Atmosphere, NOAA-S/T 76-1562), đối chiếu với bảng gốc
   - `thi_nghiem.py`: các thí nghiệm T0–T10 (gồm T9: đồ thị q_{n+1}(x)), sinh hình vào `code/hinh/` và bảng số liệu vào `code/bang/`
+  - `minh_hoa.py`: hình minh họa M1–M11 cho các bước chứng minh trong báo cáo, vẽ từ công thức thật vào `code/hinh/`
 - `docs/`: trang web GitHub Pages; `tools/`: công cụ sinh trang web; `docs/pdfjs/`: trình xem PDF.js của Mozilla (Apache-2.0, không sửa) dùng để trình chiếu `docs/slide.pdf`
 - [`tai-lieu/noi-suy-ham.pdf`](tai-lieu/noi-suy-ham.pdf): bài giảng nền tảng 14 trang (đọc trước báo cáo nếu chưa nắm Rolle, Runge, Chebyshev)
 - `van-dap/cau-hoi-van-dap.md`: 48 câu hỏi ôn vấn đáp của nhóm
@@ -40,6 +41,7 @@ cd code
 pip install -r requirements.txt
 python -m unittest discover -s .
 python thi_nghiem.py --output lan-do-01
+python minh_hoa.py --output lan-do-01
 ```
 
 Môi trường đã dùng: Python 3.13, NumPy 2.5, SciPy 1.18, Matplotlib 3.11, máy ảo Intel Xeon 2,10 GHz (4 lõi ảo), RAM 15 GiB. Thời gian chạy (T8) phụ thuộc máy.

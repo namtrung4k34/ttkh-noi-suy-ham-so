@@ -1,5 +1,6 @@
 % Báo cáo bài tập lớn IT4110 – Nhóm 20 – Nội suy hàm số (Holmes, mục 5.5)
 % Biên dịch:  xelatex main.tex  (chạy 2 lần để có mục lục)
+% Hình: thí nghiệm T0–T10 do code/thi_nghiem.py vẽ, hình minh họa M1–M11 do code/minh_hoa.py vẽ
 \documentclass[12pt,a4paper]{article}
 \usepackage[top=2.5cm,bottom=2.5cm,left=3cm,right=2cm]{geometry}
 \usepackage{fontspec}
@@ -31,6 +32,10 @@
 \newtheorem{vd}[dn]{Ví dụ}
 
 \newtcolorbox{ytuong}{colback=blue!4,colframe=blue!50!black,title=Ý chính,fonttitle=\bfseries,breakable}
+% đoạn đọc thành lời được, đặt ngay sau phát biểu và trước phần chứng minh từng bước
+\newtcolorbox{loinoi}{enhanced,frame hidden,sharp corners,boxrule=0pt,colback=orange!6,
+  borderline west={2.5pt}{0pt}{orange!70!black},left=9pt,right=7pt,top=5pt,bottom=5pt,
+  before upper={\textbf{Diễn giải bằng lời.}\ }}
 \newtcolorbox[auto counter]{thuattoan}[1]{colback=gray!5,colframe=black!60,fonttitle=\bfseries,
   title=Thuật toán~\thetcbcounter: #1,breakable}
 \newcommand{\norm}[1]{\lVert #1\rVert_\infty}
