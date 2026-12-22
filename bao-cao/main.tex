@@ -154,93 +154,149 @@ Bảng~\ref{tab:t10b}, tr.~\pageref{tab:t10b}\newline Hình~\ref{fig:t10b}, tr.~
 \subsection{Ký hiệu và kiến thức đã học}\label{sec:nhaclai}
 
 \subsubsection{Nút, bậc đa thức và bước lưới}
-Cho $a<b$ và $N=n+1\ge2$ nút phân biệt trong $[a,b]$. Ký hiệu $p_n$ là đa thức nội suy bậc không quá $n$, $s$ là spline và $g$ là một hàm nội suy bất kỳ. Với các nút xếp tăng dần, đặt
-\[
- h_i=x_{i+1}-x_i,\qquad h=\max_{1\le i<N}h_i.
-\]
-Khi nội suy từng khúc, hai đầu mút là $x_1=a$, $x_N=b$. Khi nội suy bằng một đa thức trên toàn miền, các nút có thể nằm hoàn toàn bên trong đoạn. Chẳng hạn, các nút Chebyshev ở mục~\ref{sec:cheb} không chứa hai đầu mút. Trong mã nguồn, tham số \texttt{n} của hàm tạo nút là số điểm $N$.
+Cho $a<b$ và $N=n+1\ge2$ nút phân biệt trong $[a,b]$, xếp theo thứ tự tăng dần. Bảng~\ref{tab:ky-hieu} liệt kê các ký hiệu dùng trong cả báo cáo.
+
+\begin{table}[!htb]\centering\small
+\caption{Ký hiệu.}\label{tab:ky-hieu}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lp{10.4cm}@{}}
+\toprule
+Ký hiệu & Ý nghĩa\\
+\midrule
+$N=n+1$ & số nút. Số $n$ là bậc tối đa của đa thức đi qua $N$ điểm\\
+$x_i$, $y_i=f(x_i)$ & nút thứ $i$ và giá trị của hàm tại nút đó\\
+$h_i=x_{i+1}-x_i$ & độ dài khoảng thứ $i$\\
+$h=\max h_i$ & bước lưới, tức độ dài của khoảng lớn nhất. Trên lưới đều, mọi $h_i$ đều bằng $h$\\
+$p_n$, $s$, $g$ & đa thức nội suy, spline và một hàm nội suy bất kỳ\\
+$\norm{u}$ & chuẩn cực đại, tức giá trị lớn nhất của $|u(x)|$ trên $[a,b]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Khi nội suy từng khúc, hai đầu mút là $x_1=a$, $x_N=b$. Khi nội suy bằng một đa thức trên toàn miền, các nút có thể nằm hoàn toàn bên trong đoạn. Các nút Chebyshev ở mục~\ref{sec:cheb} là một ví dụ.
 
 \subsubsection{Đo sai số và mô tả tốc độ hội tụ}
-Đặt $e(x)=f(x)-g(x)$. Sai số tuyệt đối tại $x$ là $|e(x)|$. Khi $f(x)\ne0$, sai số tương đối là $|e(x)|/|f(x)|$. Đại lượng này hữu ích khi mật độ không khí ở các độ cao khác nhau chênh lệch nhiều bậc độ lớn.
+Đặt $e(x)=f(x)-g(x)$. Sai số tuyệt đối tại $x$ là $|e(x)|$. Khi $f(x)\ne0$, sai số tương đối là $|e(x)|/|f(x)|$. Báo cáo dùng sai số tương đối cho mật độ không khí, vì mật độ ở 80~km nhỏ hơn ở mặt đất khoảng 78\,000 lần.
 
 Với $f,g$ liên tục, hai cách tổng hợp sai số trên cả đoạn là
 \begin{equation}\label{eq:norms}
  \boxed{E_\infty=\norm{f-g}=\max_{x\in[a,b]}|e(x)|,\qquad
  E_1=\int_a^b|e(x)|\,dx.}
 \end{equation}
-$E_\infty$ cho biết sai lệch lớn nhất, còn $E_1$ là diện tích giữa hai đồ thị (Holmes, công thức 5.38). Một đỉnh sai số cao nhưng hẹp có thể ảnh hưởng mạnh đến $E_\infty$ và ít ảnh hưởng đến $E_1$. Trên lưới đo hữu hạn, giá trị lớn nhất quan sát được chỉ là cận dưới của $E_\infty$.
+$E_\infty$ là sai lệch lớn nhất, còn $E_1$ là diện tích giữa hai đồ thị (Holmes, công thức 5.38). Một đỉnh sai số cao nhưng hẹp làm $E_\infty$ lớn trong khi $E_1$ vẫn nhỏ. Khi đo trên một lưới hữu hạn, ta có thể bỏ sót đỉnh thật, nên giá trị lớn nhất quan sát được chỉ là cận dưới của $E_\infty$.
 
-Ta viết $E(h)=\Oh(h^p)$ nếu tồn tại $C,h_0>0$ độc lập với $h$ sao cho $E(h)\le Ch^p$ khi $0<h\le h_0$. Với $p>0$, điều này bảo đảm hội tụ khi $h\to0$. Muốn dự đoán tỷ số $E(h)/E(h/2)\to2^p$, cần thêm giả thiết $E(h)/h^p\to C_0>0$. Sự khác biệt này quan trọng khi đối chiếu một cận lý thuyết với số liệu thực nghiệm.
+Phương pháp có \textbf{bậc hội tụ} $p$ nếu tồn tại $C,h_0>0$ không phụ thuộc $h$ sao cho $E(h)\le Ch^p$ khi $0<h\le h_0$. Ta viết $E(h)=\Oh(h^p)$. Nếu sai số thật sự tỷ lệ với $h^p$, chia đôi $h$ làm sai số giảm $2^p$ lần, tức 4 lần với bậc 2 và 16 lần với bậc 4.
+
+Hai câu trên không tương đương. Cận $E(h)\le Ch^p$ chỉ nói sai số không vượt quá $Ch^p$. Muốn tỷ số $E(h)/E(h/2)$ tiến tới $2^p$, cần thêm giả thiết $E(h)/h^p\to C_0>0$.
 
 \subsubsection{Các công thức dùng trong báo cáo}
-Theo Chương 3 của giáo trình~\cite{soict}, với $y_i=f(x_i)$, công thức Lagrange là
+Theo Chương 3 của giáo trình~\cite{soict}, công thức Lagrange là
 \begin{equation}\label{eq:lagrange}
  \boxed{p_n(x)=\sum_{i=1}^{N}y_i\ell_i(x),\qquad
  \ell_i(x)=\prod_{j\ne i}\frac{x-x_j}{x_i-x_j}.}
 \end{equation}
-Do $\ell_i(x_j)$ bằng 1 khi $i=j$ và bằng 0 trong các trường hợp khác, $p_n$ đi qua mọi điểm đã cho. Hai đa thức thỏa điều kiện này có hiệu bậc không quá $n$ với $n+1$ nghiệm phân biệt, nên trùng nhau. Tính duy nhất cho phép thay đổi cách tính ở mục~\ref{sec:bary} mà vẫn giữ nguyên đa thức.
+Hàm $\ell_i$ bằng 1 tại nút $x_i$ và bằng 0 tại các nút còn lại, nên $p_n$ đi qua mọi điểm đã cho.
 
-Nội suy từng khúc dùng một đa thức riêng trên mỗi khoảng. Đường gấp khúc nối hai nút kề nhau bằng đoạn thẳng. Spline bậc ba ghép các đa thức bậc không quá ba sao cho giá trị, đạo hàm cấp một và cấp hai liên tục tại nút trong. Mục~\ref{sec:spline-error} xét hệ quả của các điều kiện nối này đối với sai số.
+Phần lớn chứng minh trong báo cáo chỉ dùng hai công cụ sau.
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{Đếm nghiệm đa thức.} Một đa thức khác 0 có bậc không quá $k$ thì có nhiều nhất $k$ nghiệm. Vì vậy, một đa thức bậc không quá $k$ mà có $k+1$ nghiệm phân biệt thì phải đồng nhất bằng 0.
+\item \textbf{Định lý Rolle.} Giữa hai nghiệm của một hàm khả vi có ít nhất một nghiệm của đạo hàm.
+\end{itemize}
+
+\textbf{Tính duy nhất.} Nếu hai đa thức bậc không quá $n$ cùng đi qua $n+1$ điểm đã cho, hiệu của chúng có bậc không quá $n$ và có $n+1$ nghiệm. Theo công cụ thứ nhất, hiệu bằng 0. Vậy đa thức nội suy là duy nhất. Nhờ đó, ở mục~\ref{sec:bary} ta được thay đổi cách tính mà vẫn giữ nguyên đa thức.
+
+\textbf{Nội suy từng khúc} dùng một đa thức riêng trên mỗi khoảng. Đường gấp khúc nối hai nút kề nhau bằng đoạn thẳng. Spline bậc ba ghép các đa thức bậc không quá ba sao cho giá trị, đạo hàm cấp một và cấp hai liên tục tại nút trong. Mục~\ref{sec:spline-error} xét sai số của các cách ghép này.
 
 \subsection{Sai số nội suy đa thức và hiện tượng Runge}\label{sec:runge}
 
 \subsubsection{Công thức phần dư}
-Theo ký hiệu của Holmes~\cite{holmes}, đặt $q_{n+1}(x)=\prod_{i=1}^{n+1}(x-x_i)$. Đa thức nút này có hệ số cao nhất bằng 1 và triệt tiêu tại đúng các nút nội suy.
+Tại nút, đa thức nội suy khớp đúng giá trị của hàm. Vậy tại một điểm $x$ nằm giữa các nút, $p_n(x)$ lệch $f(x)$ bao nhiêu? Theo ký hiệu của Holmes~\cite{holmes}, đặt $q_{n+1}(x)=\prod_{i=1}^{n+1}(x-x_i)$. \textbf{Đa thức nút} này có hệ số cao nhất bằng 1 và bằng 0 tại đúng các nút nội suy.
 
 \begin{dl}[Holmes, Định lý 5.2, tr.~203]\label{dl:52}
-Nếu $f\in C^N[a,b]$ thì với mỗi $x\in[a,b]$ tồn tại $\eta\in(a,b)$ sao cho
+Nếu $f\in C^{n+1}[a,b]$ thì với mỗi $x\in[a,b]$ tồn tại $\eta\in(a,b)$ sao cho
 \begin{equation}\label{eq:saiso}
  \boxed{f(x)-p_n(x)=\frac{f^{(n+1)}(\eta)}{(n+1)!}\,q_{n+1}(x).}
 \end{equation}
 \end{dl}
+
+\begin{loinoi}
+Giữ cố định điểm $x$ cần xét. Lấy $f-p_n$ trừ đi một bội số của đa thức nút, chọn bội số sao cho hàm thu được bằng 0 thêm tại $x$. Hàm này có $n+2$ nghiệm. Theo định lý Rolle, mỗi lần lấy đạo hàm số nghiệm giảm nhiều nhất một, nên sau $n+1$ lần vẫn còn một nghiệm $\eta$. Đạo hàm tại $\eta$ cho biết bội số đã chọn, tức là cho biết sai số tại $x$.
+\end{loinoi}
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=.88\textwidth]{M1_rolle.png}
+\caption{Đếm nghiệm trong trường hợp ba nút ($n=2$). Mỗi đỉnh hoặc đáy của một hàm nằm ngay trên một nghiệm của đạo hàm ở hàng dưới. Các đồ thị được co giãn để có cùng chiều cao.}\label{fig:rolle}
+\end{figure}
+
 \begin{proof}
-Nếu $x$ là nút, hai vế đều bằng 0 với mọi $\eta\in(a,b)$. Nếu $x$ khác các nút, giữ $x$ cố định và đặt
+\textbf{Bước 1. Trường hợp $x$ là nút.} Khi đó $f(x)=p_n(x)$ và $q_{n+1}(x)=0$. Hai vế đều bằng 0, nên đẳng thức đúng với mọi $\eta$.
+
+\textbf{Bước 2. Đặt hàm phụ.} Giữ cố định một điểm $x$ khác các nút. Vì $q_{n+1}(x)\ne0$, ta đặt được
 \[
  c=\frac{f(x)-p_n(x)}{q_{n+1}(x)},\qquad
  F(t)=f(t)-p_n(t)-c\,q_{n+1}(t).
 \]
-Hàm $F$ có $N$ nghiệm tại các nút và thêm một nghiệm tại $x$. Áp dụng định lý Rolle giữa từng cặp nghiệm liên tiếp, $F'$ có ít nhất $N$ nghiệm phân biệt. Lặp lại phép lập luận này $N$ lần cho ta $F^{(n+1)}(\eta)=0$ tại một điểm trong đoạn. Do $\deg p_n<N$ và $q_{n+1}$ có hệ số bậc $N$ bằng 1,
+Số $c$ được chọn như vậy để $F(x)=0$.
+
+\textbf{Bước 3. Đếm nghiệm của $F$.} Tại mỗi nút, $f(x_i)-p_n(x_i)=0$ và $q_{n+1}(x_i)=0$, nên $F(x_i)=0$. Cùng với nghiệm $t=x$, hàm $F$ có ít nhất $n+2$ nghiệm phân biệt.
+
+\textbf{Bước 4. Dùng định lý Rolle $n+1$ lần.} Giữa hai nghiệm liên tiếp của $F$ có một nghiệm của $F'$, nên $F'$ có ít nhất $n+1$ nghiệm. Tương tự, $F''$ có ít nhất $n$ nghiệm (Hình~\ref{fig:rolle}). Tiếp tục như vậy, $F^{(n+1)}$ có ít nhất một nghiệm. Gọi nghiệm đó là $\eta$.
+
+\textbf{Bước 5. Tính $F^{(n+1)}(\eta)$.} Đa thức $p_n$ có bậc không quá $n$ nên đạo hàm cấp $n+1$ của nó bằng 0. Đa thức $q_{n+1}(t)$ bằng $t^{n+1}$ cộng các số hạng bậc thấp hơn, nên đạo hàm cấp $n+1$ của nó bằng $(n+1)!$. Do đó
 \[
- 0=F^{(n+1)}(\eta)=f^{(n+1)}(\eta)-c(n+1)!.
+ 0=F^{(n+1)}(\eta)=f^{(n+1)}(\eta)-c\,(n+1)!,\qquad\text{nên}\qquad c=\frac{f^{(n+1)}(\eta)}{(n+1)!}.
 \]
-Thay $c=f^{(n+1)}(\eta)/(n+1)!$ vào định nghĩa của $c$ thu được~\eqref{eq:saiso}.
+Theo cách đặt ở Bước 2, $f(x)-p_n(x)=c\,q_{n+1}(x)$. Thay $c$ vào, ta được~\eqref{eq:saiso}.
 \end{proof}
 
 \subsubsection{Cận sai số và vai trò của vị trí nút}
+Công thức~\eqref{eq:saiso} chứa điểm $\eta$ mà ta không biết. Thay mỗi thừa số bằng giá trị lớn nhất của nó, ta được một cận không còn $\eta$.
 \begin{hq}[Holmes, Định lý 5.3, tr.~203]\label{dl:53}
 Với các giả thiết của Định lý~\ref{dl:52},
 \begin{equation}\label{eq:bound}
- \boxed{\norm{f-p_n}\le\frac{\norm{f^{(n+1)}}}{(n+1)!}\,\norm{q_{n+1}}.}
+ \boxed{\norm{f-p_n}\le
+ \underbrace{\frac{\norm{f^{(n+1)}}}{(n+1)!}}_{\text{do hàm } f}\;
+ \underbrace{\norm{q_{n+1}}}_{\text{do vị trí nút}}.}
 \end{equation}
 \end{hq}
 \begin{proof}
-Lấy trị tuyệt đối trong~\eqref{eq:saiso}, dùng $|f^{(n+1)}(\eta)|\le\norm{f^{(n+1)}}$ rồi lấy cực đại theo $x$ trên $[a,b]$.
+Lấy trị tuyệt đối hai vế của~\eqref{eq:saiso}. Dù $\eta$ nằm ở đâu, ta luôn có $|f^{(n+1)}(\eta)|\le\norm{f^{(n+1)}}$. Dù $x$ nằm ở đâu, ta luôn có $|q_{n+1}(x)|\le\norm{q_{n+1}}$.
 \end{proof}
-Điểm $\eta$ trong công thức phần dư có thể phụ thuộc vào cả $x$ lẫn bộ nút. Trong cận~\eqref{eq:bound}, khi giữ $f$, $N$ và đoạn khảo sát cố định, chỉ còn $\norm{q_{n+1}}$ phụ thuộc vị trí nút. Đây là đại lượng ta có thể tối ưu khi được quyền chọn điểm lấy mẫu.
+Khi giữ $f$, số nút và đoạn khảo sát cố định, chỉ còn $\norm{q_{n+1}}$ thay đổi theo vị trí nút. Đây là đại lượng ta có thể làm nhỏ khi được quyền chọn điểm lấy mẫu.
 
 \subsubsection{Vì sao thêm nút cách đều có thể làm sai số tăng?}
-Xét hàm Runge $f(x)=1/(1+25x^2)$ trên $[-1,1]$. Với 5, 13 và 21 nút cách đều, sai số lớn nhất trên lưới đo lần lượt xấp xỉ $0{,}44$, $3{,}66$ và $59{,}8$ (Bảng~\ref{tab:pl-runge}). Hai đặc điểm giúp giải thích kết quả này.
+Xét hàm Runge $f(x)=1/(1+25x^2)$ trên $[-1,1]$. Với 5, 13 và 21 nút cách đều, sai số lớn nhất trên lưới đo lần lượt xấp xỉ $0{,}44$, $3{,}66$ và $59{,}8$ (Bảng~\ref{tab:pl-runge}). Hình~\ref{fig:runge-them-nut} cho thấy đa thức bám sát hàm hơn ở giữa đoạn, còn sai số lớn dồn về hai đầu.
 
-\textbf{Vị trí nút.} Gần biên, nhiều thừa số $|x-x_i|$ cùng lớn. Hình~\ref{fig:t9} cho thấy các đỉnh của $|q_{n+1}|$ trên lưới đều cao nhất ở hai khoảng sát biên. Ngay tại nút biên, tích vẫn bằng 0.
+\begin{figure}[!htb]
+\centering\includegraphics[width=.97\textwidth]{M2_runge_them_nut.png}
+\caption{Cùng hàm Runge, tăng dần số nút cách đều. Thang trục tung của ba đồ thị khác nhau.}\label{fig:runge-them-nut}
+\end{figure}
 
-\textbf{Đạo hàm cấp cao.} Khai triển quanh 0 cho $|x|<1/5$ cho ta
+\begin{loinoi}
+Cận sai số là tích của hai thừa số. Khi thêm nút cách đều, thừa số do đạo hàm của hàm Runge tăng rất nhanh, còn thừa số do vị trí nút giảm quá chậm để bù lại. Đa thức nút lại lớn nhất ở sát biên, nên dao động mạnh xuất hiện ở hai đầu đoạn.
+\end{loinoi}
+
+\textbf{Thừa số do vị trí nút.} $|q_{n+1}(x)|$ là tích các khoảng cách từ $x$ đến mọi nút. Khi $x$ ở gần một đầu đoạn, các nút ở phía bên kia đều cách xa, nên tích lớn hơn nhiều so với khi $x$ ở giữa. Với 13 nút cách đều, đỉnh của $|q_{n+1}|$ ở khoảng sát biên cao gấp khoảng 305 lần đỉnh ở giữa (Hình~\ref{fig:t9}, trái). Thêm hai nút chỉ làm $\norm{q_{n+1}}$ giảm khoảng 2 đến 3 lần.
+
+\textbf{Thừa số do hàm.} Khai triển quanh 0 với $|x|<1/5$ cho ta
 \[
  f(x)=\sum_{j=0}^{\infty}(-25)^jx^{2j},\qquad
  \frac{|f^{(2j)}(0)|}{(2j)!}=5^{2j}.
 \]
-Với các cấp đạo hàm chẵn, thương $\norm{f^{(n+1)}}/(n+1)!$ có thể tăng rất nhanh. Vì vậy, ngay cả khi $\norm{q_{n+1}}$ giảm, cận trên của sai số vẫn có thể tăng. Chỉ dựa vào cận này, ta chưa thể kết luận rằng nội suy phân kỳ.
+Vì vậy, khi $n+1$ chẵn, $\norm{f^{(n+1)}}/(n+1)!\ge5^{n+1}$. Thêm hai nút làm cận dưới này tăng 25 lần, nhanh hơn nhiều so với mức giảm của $\norm{q_{n+1}}$. Tích của hai thừa số vì thế tăng theo số nút.
+
+Cận trên tăng chưa chứng minh sai số tăng. Phụ lục~\ref{sec:runge-phan-ky} chứng minh riêng rằng dãy đa thức nội suy trên lưới đều không hội tụ đều đến hàm Runge~\cite{runge}.
 
 \begin{vd}[So sánh sai số tại cùng một điểm]\label{vd:runge}
-Giữ cố định $x=0{,}95$ gần đầu phải của đoạn. Khi tăng số nút cách đều từ 5 lên 13 rồi 21, sai số tuyệt đối tại điểm này lần lượt là $0{,}202$, $3{,}657$ và $39{,}995$. Như vậy, ngay tại cùng một vị trí, thêm nút có thể làm kết quả kém chính xác hơn.
+Giữ cố định $x=0{,}95$. Khi tăng số nút cách đều từ 5 lên 13 rồi 21, sai số tuyệt đối tại điểm này lần lượt là $0{,}202$, $3{,}657$ và $39{,}995$. Ngay tại cùng một vị trí, thêm nút đã làm kết quả kém chính xác hơn.
 \end{vd}
-Ba lần đo trên minh họa hiện tượng Runge. Phụ lục~\ref{sec:runge-phan-ky} chứng minh dãy đa thức nội suy trên lưới đều không hội tụ đều đến hàm Runge~\cite{runge}.
 
 \begin{figure}[!htb]
 \centering\includegraphics[width=.94\textwidth]{T9_q_n1.png}
 \caption{T9. Bên trái, đa thức nút $q_{n+1}(x)$ với 13 nút cách đều và 13 nút Chebyshev. Bên phải, chuẩn cực đại $\norm{q_{n+1}}$ theo số nút và giá trị nhỏ nhất $2^{-n}$ (Định lý~\ref{dl:minimax}).}\label{fig:t9}
 \end{figure}
 
-Có hai cách xử lý. Nếu được chọn nút, ta tìm cách giảm $\norm{q_{n+1}}$ rồi tính đa thức một cách hiệu quả. Nếu các nút đã cố định, ta có thể giữ bậc đa thức thấp và giảm độ dài từng khoảng.
+Có hai cách xử lý. Nếu được chọn nút, ta tìm cách giảm $\norm{q_{n+1}}$ rồi tính đa thức một cách hiệu quả. Nếu các nút đã cố định, ta giữ bậc đa thức thấp và giảm độ dài từng khoảng.
 
 \subsection{Chọn nút Chebyshev để giảm cận sai số}\label{sec:cheb}
 
