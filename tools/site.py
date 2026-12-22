@@ -90,6 +90,8 @@ article{background:var(--card);border-radius:12px;padding:1.6rem 2.1rem;box-shad
 article h1{font-size:1.5rem;border-bottom:2px solid var(--navy);padding-bottom:.3rem;margin-top:2.2rem}
 article h2{font-size:1.22rem;margin-top:1.8rem}article>section:first-child h1{margin-top:0}
 .header-section-number{color:var(--red);margin-right:.35rem}
+article caption{caption-side:top;padding:0 0 .4rem}
+article dl{display:grid;grid-template-columns:auto 1fr;gap:.45rem .9rem}article dt{font-weight:700}article dd,article dd p{margin:0}
 .dn,.dl,.hq,.vd{border-left:4px solid var(--navy);background:#00376f08;padding:.5rem 1rem;margin:1rem 0;border-radius:0 8px 8px 0}
 .proof{padding:0 1rem;border-left:2px dotted #b0b8c4;margin:.6rem 0 1rem}
 .ytuong{border:1.5px solid var(--navy);border-radius:10px;padding:.2rem 1.1rem .4rem;background:#eef3fa;margin:1rem 0}
@@ -97,7 +99,6 @@ article h2{font-size:1.22rem;margin-top:1.8rem}article>section:first-child h1{ma
 .loinoi{border-left:4px solid #b85c00;background:#fff5ea;padding:.1rem 1.1rem;margin:1rem 0;border-radius:0 8px 8px 0}
 .loinoi>p:first-child::before{content:"Diễn giải bằng lời. ";font-weight:700}
 .thuattoan{border:1.5px solid #555;border-radius:10px;padding:.2rem 1.1rem .4rem;background:#f7f7f7;margin:1rem 0}
-.thuattoan::before{content:"Thuật toán 1: Nội suy barycentric";display:block;font-weight:700;margin:.4rem 0 -.2rem}
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:.2rem 0}
 .cite a{text-decoration:none}ol.refs li{margin:.35rem 0;font-size:.93rem}ol.refs li:target{background:#fff3c4}
 .pdfbar{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
@@ -154,7 +155,6 @@ secs.forEach(s=>s&&ob.observe(s));
 </script>'''
 shutil.copy(REPO+'/bao-cao/main.pdf',D+'/bao-cao.pdf')
 h,toc,_=bao_cao.build()
-h=h.replace('href="#sec:phuluc">A.2</a>', 'href="#a.2.-phân-kỳ-trên-lưới-đều-với-hàm-runge">A.2</a>')
 toc_html='<div class="t">Mục lục</div>'+''.join(f'<a href="#{i}" class="l{l}">{html.escape(t)}</a>' for i,l,t in toc)
 body=f'''<div class="pdfbar"><a class="btn" href="bao-cao.pdf">Xem bản PDF gốc</a><a class="btn" href="{GH}/blob/main/bao-cao/main.tex">Mã nguồn LaTeX</a><a class="btn" href="thi-nghiem.html">Kết quả thí nghiệm →</a></div>
 <div class="doc"><aside class="toc" id="toc">{toc_html}</aside>
@@ -292,7 +292,7 @@ def inl(s):
 # Mục gần nhất giải thích từng câu hỏi trong báo cáo.
 refs = {
     **dict.fromkeys(range(1,5), 'sec:nhaclai'), 5:'ước-lượng-bậc-hội-tụ',
-    **dict.fromkeys(range(6,12), 'sec:runge'), 12:'a.2.-phân-kỳ-trên-lưới-đều-với-hàm-runge',
+    **dict.fromkeys(range(6,12), 'sec:runge'), 12:'sec:runge-phan-ky',
     13:'chặn-sai-số-và-tốc-độ-hội-tụ', 14:'sec:runge',
     **dict.fromkeys(range(15,20), 'sec:spline-error'), 18:'sec:phuluc-b',
     **dict.fromkeys(range(20,24), 'sec:cheb'), 24:'sec:sosanh', 25:'tăng-số-nút-t2',
