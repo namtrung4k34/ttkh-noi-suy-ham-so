@@ -981,76 +981,123 @@ Số nút & Cách đều & Chebyshev $2^{-n}$ & Gấp & Cách đều & Chebyshev
 \end{table}
 
 \section{Chứng minh sai số spline trên lưới đều}\label{sec:phuluc-b}
-Xét $f\in C^4[a,b]$, $x_i=a+(i-1)h$, $i=1,\ldots,N$, $h=(b-a)/(N-1)$. Đặt $M=\norm{f^{(4)}}$. Các chứng minh sau áp dụng cho lưới đều của T2 và T7.
+Xét $f\in C^4[a,b]$ trên lưới đều $x_i=a+(i-1)h$ với $i=1,\ldots,N$ và $h=(b-a)/(N-1)$. Đặt $M=\norm{f^{(4)}}$ và $f_i=f(x_i)$. Các chứng minh sau áp dụng cho lưới đều của T2 và T7.
 
 \subsection{Sai số độ dốc của spline kẹp}\label{sec:do-doc}
-Đặt $d_i=s_K'(x_i)$, $f_i=f(x_i)$. Trên một khoảng, đặt $t=(x-x_i)/h$. Đa thức bậc ba nhận giá trị $f_i,f_{i+1}$ và độ dốc $d_i,d_{i+1}$ ở hai đầu là
+\begin{loinoi}
+Spline bậc ba được xác định hoàn toàn bởi giá trị và độ dốc tại các nút. Giá trị tại nút đã đúng, nên chỉ cần xem độ dốc sai bao nhiêu. Các độ dốc của spline thỏa một hệ phương trình. Độ dốc thật của $f$ gần như thỏa cùng hệ đó, chỉ lệch một lượng cỡ $h^3$. Xét phương trình tại nút có độ dốc sai nhiều nhất, ta thấy sai số độ dốc cũng chỉ cỡ $h^3$.
+\end{loinoi}
+
+\textbf{Bước 1. Viết spline theo độ dốc tại nút.} Đặt $d_i=s_K'(x_i)$ và, trên một khoảng, $t=(x-x_i)/h$. Đa thức bậc ba có giá trị $f_i,f_{i+1}$ và độ dốc $d_i,d_{i+1}$ ở hai đầu là
 \begin{align}
  s_K(x)={}&(1-3t^2+2t^3)f_i+(3t^2-2t^3)f_{i+1}\notag\\
  &+h\big[t(1-t)^2d_i-t^2(1-t)d_{i+1}\big].\label{eq:hermite}
 \end{align}
-Thay $t=0,1$ và lấy đạo hàm kiểm tra được bốn điều kiện. Chúng xác định duy nhất đa thức vì hiệu của hai nghiệm có hai nghiệm kép. Đạo hàm cấp hai tại đầu trái và đầu phải lần lượt là
+Có thể kiểm tra bốn điều kiện bằng cách lấy đạo hàm rồi thay $t=0$ và $t=1$. Đa thức này là duy nhất, vì hiệu của hai đa thức như vậy có nghiệm kép ở cả hai đầu, tức bốn nghiệm, trong khi bậc không quá ba.
+
+\textbf{Bước 2. Dùng điều kiện đạo hàm cấp hai liên tục.} Từ~\eqref{eq:hermite}, đạo hàm cấp hai tại đầu trái và đầu phải của khoảng lần lượt là
 \[
  \frac{6(f_{i+1}-f_i)}{h^2}-\frac{4d_i+2d_{i+1}}h,\qquad
  -\frac{6(f_{i+1}-f_i)}{h^2}+\frac{2d_i+4d_{i+1}}h.
 \]
-Cho hai đạo hàm cấp hai gặp nhau tại mỗi nút trong, ta được
+Tại mỗi nút trong, giá trị tính từ khoảng bên trái bằng giá trị tính từ khoảng bên phải. Do đó
 \begin{equation}\label{eq:slopes}
  d_{i-1}+4d_i+d_{i+1}=\frac3h(f_{i+1}-f_{i-1}),\qquad 2\le i<N.
 \end{equation}
-Đặt $e_i=d_i-f'(x_i)$, nên $e_1=e_N=0$. Thay đạo hàm thật vào vế trái rồi trừ vế phải của~\eqref{eq:slopes}, gọi phần dư là $R_i$. Để tính nó, viết $F(u)=f(x_i+hu)$ và dùng Taylor với phần dư tích phân
+
+\textbf{Bước 3. Thay độ dốc thật vào hệ.} Gọi $R_i$ là phần lệch khi thay $d_i$ bằng $f'(x_i)$ trong~\eqref{eq:slopes}:
+\[
+ R_i=f'(x_{i-1})+4f'(x_i)+f'(x_{i+1})-\frac3h(f_{i+1}-f_{i-1}).
+\]
+Đại lượng $hR_i/3$ chính là sai số của công thức Simpson khi tính $\int f'(x)\,dx=f_{i+1}-f_{i-1}$ trên $[x_{i-1},x_{i+1}]$. Để chặn $R_i$, viết $F(u)=f(x_i+hu)$ và dùng khai triển Taylor với phần dư tích phân
 \[
  F(u)=\sum_{k=0}^3\frac{F^{(k)}(0)}{k!}u^k+
  \int_0^u\frac{(u-v)^3}{6}F^{(4)}(v)\,dv.
 \]
-Trong $hR_i=F'(-1)+4F'(0)+F'(1)-3(F(1)-F(-1))$, các số hạng đa thức đến bậc ba triệt tiêu. Với $u=1$, hiệu hai nhân tích phân là $((1-v)^2-(1-v)^3)/2$. Với $u=-1$, đổi biến $v\mapsto-v$ cho dấu ngược lại. Do đó
+Thay vào $hR_i=F'(-1)+4F'(0)+F'(1)-3(F(1)-F(-1))$, các số hạng đến bậc ba triệt tiêu. Phần dư tại $u=1$ góp $\frac12\int_0^1\big[(1-v)^2-(1-v)^3\big]F^{(4)}(v)\,dv$. Phần dư tại $u=-1$ góp biểu thức tương tự với $F^{(4)}(-v)$ và dấu ngược lại. Do đó
 \[
  R_i=\frac{h^3}{2}\int_0^1 v(1-v)^2
  \big[f^{(4)}(x_i+hv)-f^{(4)}(x_i-hv)\big]\,dv.
 \]
-Vì $\int_0^1 v(1-v)^2\,dv=1/12$, suy ra $|R_i|\le Mh^3/12$. Trừ hai hệ cho $e_{i-1}+4e_i+e_{i+1}=-R_i$. Nếu $D=\max_i|e_i|>0$, cực đại đạt tại nút trong, nên $4D\le2D+Mh^3/12$. Kể cả khi $D=0$, ta có
+Hiệu trong ngoặc có trị tuyệt đối không quá $2M$, và $\int_0^1 v(1-v)^2\,dv=1/12$. Vậy $|R_i|\le Mh^3/12$.
+
+\textbf{Bước 4. Xét nút có độ dốc sai nhiều nhất.} Đặt $e_i=d_i-f'(x_i)$. Vì spline kẹp dùng đúng độ dốc ở hai đầu, $e_1=e_N=0$. Trừ hai hệ ở Bước 2 và Bước 3 cho nhau, ta được
+\[
+ e_{i-1}+4e_i+e_{i+1}=-R_i.
+\]
+Gọi $D=\max_i|e_i|$. Nếu $D>0$, giá trị này đạt tại một nút trong. Phương trình tại nút đó cho $4D\le|e_{i-1}|+|e_{i+1}|+|R_i|\le2D+Mh^3/12$. Suy ra, kể cả khi $D=0$,
 \begin{equation}\label{eq:slope-bound}
  D\le Mh^3/24.
 \end{equation}
 
 \subsection{Nguồn gốc của hệ số \texorpdfstring{$5/384$}{5/384}}
-Gọi $H_i$ là đa thức~\eqref{eq:hermite} dùng hai đạo hàm thật. Với $x$ trong khoảng mở, đặt $w(u)=(u-x_i)^2(u-x_{i+1})^2$ và $c=(f(x)-H_i(x))/w(x)$. Hàm $f-H_i-cw$ có hai nghiệm kép ở hai đầu và một nghiệm tại $x$. Đạo hàm thứ nhất có hai nghiệm ở hai đầu cùng ít nhất hai nghiệm bên trong theo Rolle. Thêm ba lần áp dụng Rolle cho $f^{(4)}(\xi)=24c$. Vì $t(1-t)\le1/4$,
+\begin{loinoi}
+Đặt giữa hàm $f$ và spline một đa thức bậc ba trung gian, có cùng giá trị và cùng độ dốc với $f$ ở hai đầu khoảng. Khoảng cách từ $f$ đến đa thức này góp $1/384$. Khoảng cách từ đa thức này đến spline chỉ do độ dốc tại nút bị sai, và góp $4/384$. Cộng lại được $5/384$.
+\end{loinoi}
+
+\textbf{Bước 1. Từ $f$ đến đa thức trung gian.} Gọi $H_i$ là đa thức~\eqref{eq:hermite} dùng độ dốc thật $f'(x_i)$ và $f'(x_{i+1})$. Ta lặp lại cách chứng minh công thức phần dư ở mục~\ref{sec:runge}. Với $x$ nằm trong khoảng, đặt
+\[
+ w(u)=(u-x_i)^2(u-x_{i+1})^2,\qquad c=\frac{f(x)-H_i(x)}{w(x)},\qquad G(u)=f(u)-H_i(u)-c\,w(u).
+\]
+Hàm $G$ có nghiệm kép ở hai đầu khoảng và một nghiệm tại $x$. Vì vậy $G'$ bằng 0 tại hai đầu khoảng và tại ít nhất hai điểm bên trong, theo định lý Rolle, tổng cộng bốn nghiệm. Dùng định lý Rolle thêm ba lần, $G^{(4)}$ có một nghiệm $\xi$, nên $f^{(4)}(\xi)=24c$. Vì $w(x)=h^4t^2(1-t)^2$ và $t(1-t)\le1/4$,
 \[
  |f(x)-H_i(x)|\le\frac{Mh^4}{24}t^2(1-t)^2\le\frac{Mh^4}{384}.
 \]
-Tại hai đầu khoảng, sai số bằng 0. Mặt khác, từ~\eqref{eq:hermite} và~\eqref{eq:slope-bound},
+
+\textbf{Bước 2. Từ đa thức trung gian đến spline.} $H_i$ và $s_K$ cùng có dạng~\eqref{eq:hermite} và cùng giá trị ở hai đầu, chỉ khác độ dốc một lượng không quá $D$. Theo~\eqref{eq:slope-bound},
 \[
- |H_i(x)-s_K(x)|\le hD\big[t(1-t)^2+t^2(1-t)\big]
+ |H_i(x)-s_K(x)|\le hD\big[t(1-t)^2+t^2(1-t)\big]=hD\,t(1-t)\le\frac{hD}4
  \le\frac{Mh^4}{96}.
 \]
-Cộng hai cận rồi lấy cực đại trên mọi khoảng cho $(1/384+1/96)Mh^4=5Mh^4/384$, chứng minh~\eqref{eq:clamped}.
+
+\textbf{Bước 3. Cộng hai phần.} Trên mọi khoảng, $|f-s_K|\le\big(\frac1{384}+\frac4{384}\big)Mh^4=\frac5{384}Mh^4$. Đây là cận~\eqref{eq:clamped}.
 
 \subsection{Sự suy giảm ảnh hưởng biên của spline tự nhiên}
-Xét $v=s_T-s_K$. Vì $v$ bằng 0 tại các nút, đặt $A_i=v''(x_i)$ rồi nội suy tuyến tính $v''$ và tích phân hai lần với hai giá trị biên bằng 0, ta được
+\begin{loinoi}
+Spline kẹp đã đạt bậc 4, nên chỉ cần xem spline tự nhiên khác spline kẹp bao nhiêu. Hai spline chỉ khác nhau ở điều kiện biên. Sai lệch đạo hàm cấp hai tại biên không giảm khi lưới mịn hơn. Nhưng cứ đi vào trong một nút, sai lệch này đổi dấu và chỉ còn khoảng $27\%$. Vì vậy sai số cỡ $h^2$ chỉ xuất hiện ở sát biên.
+\end{loinoi}
+
+\textbf{Bước 1. Xét hiệu hai spline.} Đặt $v=s_T-s_K$ và $A_i=v''(x_i)$. Hai spline cùng đi qua dữ liệu nên $v$ bằng 0 tại mọi nút. Trên mỗi khoảng, $v''$ là hàm tuyến tính. Tích phân hai lần với hai giá trị ở đầu khoảng bằng 0, ta được
 \begin{equation}\label{eq:spline-diff}
  v(x)=\frac{h^2}{6}\big[((1-t)^3-(1-t))A_i+(t^3-t)A_{i+1}\big].
 \end{equation}
-Hai hệ số trong ngoặc đều không dương, tổng trị tuyệt đối bằng $3t(1-t)$. Vì vậy $|v(x)|\le h^2\max(|A_i|,|A_{i+1}|)/8$. Lấy đạo hàm tại hai đầu cho $-h(2A_i+A_{i+1})/6$ và $h(A_i+2A_{i+1})/6$. Ghép đạo hàm tại nút trong suy ra
+Hai hệ số trong ngoặc đều không dương, tổng trị tuyệt đối bằng $3t(1-t)\le3/4$. Vì vậy
 \[
- A_{i-1}+4A_i+A_{i+1}=0,\qquad A_1=-s_K''(a),\quad A_N=-s_K''(b).
+ |v(x)|\le\frac{h^2}8\max(|A_i|,|A_{i+1}|).
 \]
+Chỉ còn phải xem $A_i$ lớn bao nhiêu.
 
-Các giá trị biên này bị chặn độc lập với $h$. Thật vậy, tại $a$ thay
+\textbf{Bước 2. Lập hệ phương trình cho $A_i$.} Từ~\eqref{eq:spline-diff}, $v'$ bằng $-h(2A_i+A_{i+1})/6$ ở đầu trái và bằng $h(A_i+2A_{i+1})/6$ ở đầu phải của khoảng. Vì $v'$ liên tục tại mỗi nút trong,
+\[
+ A_{i-1}+4A_i+A_{i+1}=0\quad(2\le i<N).
+\]
+Ở hai đầu, $s_T''=0$ nên $A_1=-s_K''(a)$ và $A_N=-s_K''(b)$. Vế phải của hệ bằng 0, nên mọi $A_i$ chỉ do hai giá trị biên này quyết định.
+
+\textbf{Bước 3. Giá trị ở biên không giảm theo $h$.} Thay
 \begin{align*}
  f_2-f_1&=hf'(a)+\tfrac12 h^2f''(a)+\tfrac16h^3f^{(3)}(a)+\Oh(h^4),\\
  d_2&=f'(a)+hf''(a)+\tfrac12h^2f^{(3)}(a)+\Oh(h^3)
 \end{align*}
-vào công thức đạo hàm cấp hai đầu trái ở mục~\ref{sec:do-doc}, với $d_1=f'(a)$. Các số hạng chứa $f'$ và $f^{(3)}$ triệt tiêu, nên $s_K''(a)=f''(a)+\Oh(h^2)$. Đổi chiều trục cho kết quả tương tự ở $b$.
+vào công thức đạo hàm cấp hai ở đầu trái trong mục~\ref{sec:do-doc}, với $d_1=f'(a)$. Các số hạng chứa $f'$ và $f^{(3)}$ triệt tiêu, nên $s_K''(a)=f''(a)+\Oh(h^2)$. Làm tương tự ở $b$. Như vậy $A_1$ và $A_N$ bị chặn, nhưng không tiến về 0 nếu $f''$ khác 0 ở hai đầu.
 
-Đặt $q=2-\sqrt3\in(0,1)$. Phương trình đặc trưng có hai nghiệm $-q$ và $-1/q$, nên
+\textbf{Bước 4. Giải hệ.} Tìm nghiệm dạng $A_i=r^i$, ta được $r^2+4r+1=0$, tức $r=-q$ hoặc $r=-1/q$ với $q=2-\sqrt3\approx0{,}268$. Nghiệm tổng quát viết được dưới dạng
 \[
  A_i=\alpha(-q)^{i-1}+\beta(-q)^{N-i}.
 \]
-Tại hai đầu ta có hệ với đường chéo bằng 1 và hai phần tử ngoài đường chéo bằng $(-q)^{N-1}$. Định thức $1-q^{2(N-1)}\ge1-q^2>0$, nên $|\alpha|+|\beta|$ bị chặn độc lập với $h$. Suy ra $|A_i|\le Cq^{\min(i-1,N-i)}$.
+Số hạng đầu tắt dần từ $a$ vào trong, số hạng sau tắt dần từ $b$ vào trong. Hai giá trị biên cho hệ hai ẩn $\alpha,\beta$ có định thức $1-q^{2(N-1)}\ge1-q^2>0$, nên $|\alpha|+|\beta|$ bị chặn độc lập với $h$. Suy ra tồn tại $C$ không phụ thuộc $h$ sao cho
+\[
+ |A_i|\le Cq^{\min(i-1,\,N-i)}.
+\]
+Hình~\ref{fig:tat-dan} kiểm tra điều này bằng số.
 
-Trên toàn đoạn, từ~\eqref{eq:spline-diff} có $\norm{v}=\Oh(h^2)$. Cộng với sai số spline kẹp cho $\norm{f-s_T}=\Oh(h^2)$. Để có cận bên trong, đặt $k=\lceil 2\log n/|\log q|\rceil$. Khi $n$ đủ lớn, $2k<n$ và trên $[a+kh,b-kh]$ cả hai nút của mỗi khoảng đều cách biên ít nhất $k$ bước. Khi đó $q^k\le n^{-2}$, nên $|v|=\Oh(h^4)$ tại đây. Vì $kh\to0$, hai đầu miền trong tiến tới $a,b$, đúng như Định lý~\ref{dl:natural}.
+\begin{figure}[!htb]
+\centering\includegraphics[width=.90\textwidth]{M8_tat_dan_bien.png}
+\caption{Sai lệch $A_i=s_T''(x_i)-s_K''(x_i)$ với 21 nút của $\cos(2\pi x)$. Trục tung dùng thang logarit.}\label{fig:tat-dan}
+\end{figure}
 
-Nếu $f''(a)=f''(b)=0$, hai giá trị biên $A_1,A_N$ đều là $\Oh(h^2)$. Giải cùng hệ cho $\alpha,\beta=\Oh(h^2)$, nên cận bậc bốn đúng trên toàn miền.
+\textbf{Bước 5. Kết luận.} Trên cả đoạn, các $A_i$ bị chặn nên $\norm{v}=\Oh(h^2)$. Cộng với sai số của spline kẹp, ta được $\norm{f-s_T}=\Oh(h^2)$. Để có cận bên trong, đặt $k=\lceil 2\log n/|\log q|\rceil$. Khi $n$ đủ lớn, $2k<n$ và trên $[a+kh,b-kh]$, cả hai nút của mỗi khoảng đều cách biên ít nhất $k$ bước. Khi đó $|A_i|\le Cq^k\le Cn^{-2}$, nên $|v|=\Oh(h^2n^{-2})=\Oh(h^4)$. Vì $kh\to0$, hai đầu của miền trong tiến tới $a$ và $b$, đúng như Định lý~\ref{dl:natural}.
+
+\textbf{Trường hợp riêng.} Nếu $f''(a)=f''(b)=0$, theo Bước 3, $A_1$ và $A_N$ đều là $\Oh(h^2)$. Khi đó $\alpha,\beta=\Oh(h^2)$, nên cận bậc bốn đúng trên toàn đoạn.
 
 \begin{table}[!htb]
 \centering\small
