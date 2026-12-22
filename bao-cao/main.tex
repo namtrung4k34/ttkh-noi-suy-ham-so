@@ -425,67 +425,96 @@ Từ $N=3$, mỗi nút thêm vào làm cận giảm hơn một nửa, và càng 
 \subsection{Tính đa thức nội suy bằng thuật toán barycentric}\label{sec:bary}
 
 \subsubsection{Hai dạng công thức barycentric}
-Khi lập bảng tra, ta dùng lại cùng các nút cho nhiều điểm cần tính. Trong~\eqref{eq:lagrange}, mẫu số của từng đa thức cơ sở chỉ phụ thuộc các nút. Đặt
+Khi lập bảng tra, ta tính cùng một đa thức $p_n$ tại rất nhiều điểm $x$. Với công thức Lagrange~\eqref{eq:lagrange}, mỗi điểm mới lại phải nhân tất cả các thừa số $x-x_j$ từ đầu. Công thức barycentric~\cite{berrut} tách riêng phần không phụ thuộc $x$ để chỉ tính phần đó một lần.
+
+\begin{loinoi}
+Mẫu số của mỗi $\ell_i$ chỉ chứa các nút, nên tính trước được và gọi là trọng số $w_i$. Tử số của mỗi $\ell_i$ là đa thức nút chia cho $x-x_i$. Đa thức nút có mặt trong mọi số hạng nên đưa được ra ngoài tổng. Viết cùng công thức đó cho hàm hằng 1 rồi chia hai đẳng thức cho nhau, đa thức nút triệt tiêu và chỉ còn hai tổng.
+\end{loinoi}
+
+\textbf{Bước 1. Tách phần không phụ thuộc $x$.} Mẫu số của $\ell_i$ chỉ phụ thuộc nút, nên đặt
 \[
- w_i=\frac{1}{\prod_{j\ne i}(x_i-x_j)}=\frac1{q_{n+1}'(x_i)}.
+ w_i=\frac{1}{\prod_{j\ne i}(x_i-x_j)}.
 \]
-Đẳng thức sau có được bằng cách lấy đạo hàm của $(x-x_i)\prod_{j\ne i}(x-x_j)$ rồi thế $x=x_i$. Với $x$ khác mọi nút, tách thừa số $x-x_i$ khỏi $q_{n+1}(x)$ cho $\ell_i(x)=q_{n+1}(x)w_i/(x-x_i)$. Thay vào~\eqref{eq:lagrange} thu được dạng một~\cite{berrut}
+Tử số $\prod_{j\ne i}(x-x_j)$ chỉ thiếu thừa số $x-x_i$ so với $q_{n+1}(x)$. Vì vậy, khi $x$ khác mọi nút,
+\[
+ \ell_i(x)=q_{n+1}(x)\,\frac{w_i}{x-x_i}.
+\]
+
+\textbf{Bước 2. Thay vào công thức Lagrange.} Thừa số $q_{n+1}(x)$ không phụ thuộc $i$ nên đưa được ra ngoài tổng. Ta được \emph{dạng một}
 \begin{equation}\label{eq:bary-one}
  p_n(x)=q_{n+1}(x)\sum_{i=1}^N\frac{w_i y_i}{x-x_i}.
 \end{equation}
-Áp dụng cùng công thức cho dữ liệu $y_i=1$. Theo tính duy nhất, đa thức nội suy là hàm hằng 1, do đó
+
+\textbf{Bước 3. Áp dụng dạng một cho dữ liệu $y_i=1$.} Công thức~\eqref{eq:bary-one} đúng với mọi bộ giá trị $y_i$, còn $q_{n+1}$ và $w_i$ chỉ phụ thuộc nút. Vì vậy ta được chọn $y_i=1$ với mọi $i$ mà không phải tính lại $q_{n+1}$ và $w_i$. Hàm hằng 1 đi qua mọi điểm $(x_i,1)$ và có bậc 0, nên theo tính duy nhất, đa thức nội suy của dữ liệu này là hàm hằng 1. Vế trái của~\eqref{eq:bary-one} trở thành 1:
 \[
- \sum_{i=1}^N\frac{w_i}{x-x_i}=\frac1{q_{n+1}(x)}\ne0.
+ 1=q_{n+1}(x)\sum_{i=1}^N\frac{w_i}{x-x_i}.
 \]
-Chia~\eqref{eq:bary-one} cho đẳng thức nội suy hàm hằng, ta được dạng hai
+Vế trái khác 0 nên tổng ở vế phải cũng khác 0.
+
+\textbf{Bước 4. Chia hai đẳng thức.} Lấy~\eqref{eq:bary-one} chia cho đẳng thức ở Bước 3. Thừa số $q_{n+1}(x)$ khác 0 nên triệt tiêu, và ta được \emph{dạng hai}
 \begin{equation}\label{eq:bary}
  \boxed{p_n(x)=\frac{\displaystyle\sum_{i=1}^N w_i y_i/(x-x_i)}
                    {\displaystyle\sum_{i=1}^N w_i/(x-x_i)}.}
 \end{equation}
-Tại $x=x_k$, trả trực tiếp $y_k$. Nhân cả tử và mẫu với $x-x_k$ rồi lấy giới hạn cũng cho $w_k y_k/w_k=y_k$. Trong dạng hai, nhân tất cả trọng số với cùng một hằng số khác 0 không đổi kết quả. Tính chất này giúp loại bỏ hệ số chung trong công thức sau.
+Dạng hai có hai điểm cần nhớ.
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{Tại nút.} Khi $x=x_k$, công thức có phép chia cho 0, nên chương trình trả trực tiếp $y_k$.
+\item \textbf{Hằng số chung.} Nhân mọi trọng số với cùng một số khác 0 không đổi kết quả, vì số đó xuất hiện ở cả tử và mẫu.
+\end{itemize}
 
 \subsubsection{Chứng minh công thức trọng số Chebyshev}
+Với nút bất kỳ, tính $N$ trọng số cần nhân $N$ tích. Với nút Chebyshev, trọng số có sẵn công thức.
 \begin{dl}\label{dl:weights}
 Với thứ tự nút trong~\eqref{eq:nutcheb}, có thể dùng $\widetilde w_i=(-1)^i\sin\theta_i$ trong~\eqref{eq:bary}.
 \end{dl}
 \begin{proof}
-Theo phép đổi biến ở mục~\ref{sec:cheb},
+\textbf{Bước 1. Viết trọng số theo đạo hàm.} Lấy đạo hàm của $q_{n+1}(x)=(x-x_i)\prod_{j\ne i}(x-x_j)$ rồi thế $x=x_i$. Số hạng còn chứa $x-x_i$ bằng 0, nên $q_{n+1}'(x_i)=\prod_{j\ne i}(x_i-x_j)$. Vì vậy $w_i=1/q_{n+1}'(x_i)$.
+
+\textbf{Bước 2. Đưa về đạo hàm của $T_N$.} Theo mục~\ref{sec:cheb}, $q_{n+1}(x)=r^N2^{1-N}T_N((x-c)/r)$. Lấy đạo hàm theo $x$, ta được
 \[
- q_{n+1}(x)=r^N2^{1-N}T_N((x-c)/r),\qquad
  q_{n+1}'(x_i)=r^{N-1}2^{1-N}T_N'(\cos\theta_i).
 \]
-Lấy đạo hàm hai vế của $T_N(\cos\theta)=\cos(N\theta)$ theo $\theta$ cho
+
+\textbf{Bước 3. Tính $T_N'$.} Lấy đạo hàm hai vế của $T_N(\cos\theta)=\cos(N\theta)$ theo $\theta$:
 \[
- T_N'(\cos\theta)=N\frac{\sin(N\theta)}{\sin\theta},\qquad 0<\theta<\pi.
+ -\sin\theta\,T_N'(\cos\theta)=-N\sin(N\theta),\qquad\text{nên}\qquad
+ T_N'(\cos\theta)=N\frac{\sin(N\theta)}{\sin\theta}\quad(0<\theta<\pi).
 \]
-Vì $\sin(N\theta_i)=(-1)^{i-1}$, nghịch đảo đạo hàm tại nút bằng
+
+\textbf{Bước 4. Thế góc của nút.} Tại nút, $N\theta_i=(2i-1)\pi/2$ nên $\sin(N\theta_i)=(-1)^{i-1}$. Do đó
 \[
  w_i=\frac{2^{N-1}}{Nr^{N-1}}(-1)^{i-1}\sin\theta_i.
 \]
-Nhân mọi $w_i$ với $-Nr^{N-1}/2^{N-1}$ cho đúng công thức cần chứng minh.
+
+\textbf{Bước 5. Bỏ hằng số chung.} Phân số đứng trước giống nhau với mọi $i$. Nhân mọi $w_i$ với $-Nr^{N-1}/2^{N-1}$ không đổi kết quả và cho $\widetilde w_i=(-1)^i\sin\theta_i$.
 \end{proof}
-Trong ví dụ ba nút trên $[0,4]$, bộ trọng số rút gọn là $(-1/2,1,-1/2)$. Nếu sắp xếp lại nút, phải áp dụng cùng hoán vị cho giá trị hàm và trọng số.
+Trên nửa đường tròn ở mục~\ref{sec:cheb}, điểm giữa cung thứ $i$ có tọa độ $(\cos\theta_i,\sin\theta_i)$. Hoành độ của điểm này cho nút, còn tung độ cho độ lớn của trọng số. Trong ví dụ ba nút trên $[0,4]$, bộ trọng số rút gọn là $(-1/2,1,-1/2)$.
 
 \subsubsection{Thuật toán và chi phí}
-Thuật toán~\ref{alg:barycentric} dùng dạng hai của công thức barycentric.
+Thuật toán~\ref{alg:barycentric} gồm hai việc: tính trọng số một lần, rồi cộng hai tổng ở mỗi điểm.
 
 \begin{thuattoan}[label=alg:barycentric]{Đánh giá đa thức tại nhiều điểm}
 \textbf{Đầu vào.} Các nút phân biệt $x_i$, dữ liệu $y_i$ và $m$ điểm $t_j$.
 \begin{enumerate}[leftmargin=*,nosep]
-\item Tính một lần các trọng số tổng quát hoặc dùng Định lý~\ref{dl:weights} cho nút Chebyshev.
+\item Tính một lần các trọng số $w_i$, hoặc dùng Định lý~\ref{dl:weights} cho nút Chebyshev.
 \item Với từng $t_j$, nếu $t_j=x_k$ thì gán $v_j=y_k$ và chuyển sang điểm tiếp theo.
 \item Nếu không trùng nút, đặt $A=B=0$. Với mỗi $i$ từ 1 đến $N$, tính $d=w_i/(t_j-x_i)$ rồi cập nhật $A\gets A+dy_i$, $B\gets B+d$. Gán $v_j=A/B$.
 \end{enumerate}
 \textbf{Đầu ra.} Các giá trị $v_j=p_n(t_j)$.
 \end{thuattoan}
 
-Cách tính Lagrange trực tiếp lập $N$ tích, mỗi tích có $N-1$ thừa số tại mỗi điểm. Dạng hai chỉ cần một lượt cộng sau khi có trọng số. Với nút bất kỳ, lập $N$ trọng số bằng tích tốn $\Oh(N^2)$ phép tính. Với nút Chebyshev, mỗi trọng số chỉ cần một số phép tính cố định. Bảng~\ref{tab:chi-phi} ghi tổng chi phí.
+Hình~\ref{fig:chi-phi} so sánh hai cách tính. Cách trực tiếp lập $N$ tích, mỗi tích có $N-1$ thừa số, và làm lại toàn bộ ở mỗi điểm. Cách barycentric cũng cần chừng đó thừa số để tính trọng số, nhưng chỉ làm một lần. Sau đó mỗi điểm chỉ cần cộng $N$ số hạng. Bảng~\ref{tab:chi-phi} ghi tổng chi phí.
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=.92\textwidth]{M5_chi_phi.png}
+\caption{Số phép tính khi tra ba điểm với $N=8$ nút bất kỳ.}\label{fig:chi-phi}
+\end{figure}
 
 \begin{table}[!htb]\centering\small
 \caption{Chi phí tính $p_n$ tại $m$ điểm với $N$ nút.}\label{tab:chi-phi}
 \begin{tabular}{@{}lcc@{}}
 \toprule
-Cách tính & Tiền xử lý & Tổng cho $m$ điểm\\
+Cách tính & Tính trước & Tổng cho $m$ điểm\\
 \midrule
 Lagrange trực tiếp & Không & $\Oh(mN^2)$\\
 Barycentric, nút bất kỳ & $\Oh(N^2)$ & $\Oh(N^2+mN)$\\
@@ -494,10 +523,7 @@ Barycentric, nút Chebyshev & $\Oh(N)$ & $\Oh(N+mN)$\\
 \end{tabular}
 \end{table}
 
-\subsubsection{Các lưu ý khi cài đặt}
-Trong \texttt{loi.py}, nhóm tách dấu và độ lớn của tích. Đặt $L_i=-\sum_{j\ne i}\log|x_i-x_j|$. Thay $|w_i|$ bằng $\exp(L_i-\max_j L_j)$ giữ nguyên tỷ lệ trong số học chính xác và tránh lấy mũ của số dương rất lớn. Trọng số quá nhỏ vẫn có thể bị làm tròn về 0.
-
-Với mỗi điểm trùng nút, chương trình trả trực tiếp giá trị tại nút. Chỉ các hàng còn lại mới tham gia phép chia trong công thức barycentric. Cách tính theo mảng cần bộ nhớ cho ma trận $m\times N$, trong khi vòng lặp trên có thể xử lý từng điểm. T0 so sánh các cách tính cùng đa thức, còn T8 đo thời gian. Hai cách tính có thể khớp nhau đến sai số làm tròn ngay cả khi đa thức xấp xỉ hàm gốc kém.
+\textbf{Lưu ý khi cài đặt.} Khi $N$ lớn, tích của $N-1$ hiệu có thể vượt phạm vi của số thực 64 bit. Trong \texttt{loi.py}, nhóm tính logarit của từng $|w_i|$ bằng một tổng, trừ đi giá trị lớn nhất trong các logarit đó rồi mới lấy mũ. Phép trừ này tương đương với chia mọi trọng số cho cùng một hằng số, nên không đổi kết quả của dạng hai.
 
 \subsection{Chia miền và ảnh hưởng của điều kiện biên}\label{sec:spline-error}
 
