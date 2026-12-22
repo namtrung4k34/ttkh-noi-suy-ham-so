@@ -18,7 +18,7 @@ Chủ đề: mục 5.5 *Function Interpolation* trong sách M. H. Holmes, *Intro
 
 Trong báo cáo và slide, N là số nút, n = N − 1 là bậc tối đa của đa thức. Trong các hàm Python, tham số n đếm số nút.
 
-[Sổ ghi chú](notes/README.md) hỗ trợ đánh dấu trên báo cáo HTML, lưu riêng và cấu hình thảo luận nhóm.
+[Sổ ghi chú](notes/README.md) hỗ trợ đánh dấu trên báo cáo HTML, lưu riêng và cấu hình thảo luận nhóm. Bản báo cáo rút gọn ngày 23/12 bố trí chi tiết thực nghiệm trong phụ lục; [bản đọc 19/12](https://vylkdajia.github.io/ttkh-noi-suy-ham-so/bao-cao-2026-12-19.html) giữ các đoạn cũ để xem lại ghi chú trước khi sửa.
 
 ## Nội dung
 
@@ -27,6 +27,7 @@ Trong báo cáo và slide, N là số nút, n = N − 1 là bậc tối đa củ
 - `code/`: mã nguồn thí nghiệm
   - `loi.py`: nút Chebyshev, Lagrange trực tiếp, **thuật toán barycentric** (nhóm tự cài)
   - `khi_quyen.py`: mô hình khí quyển chuẩn Hoa Kỳ 1976 (U.S. Standard Atmosphere, NOAA-S/T 76-1562), đối chiếu với bảng gốc
+  - `minh_hoa_bao_cao.py`: sinh ba hình minh họa chứng minh và chia miền (không chạy lại benchmark)
   - `thi_nghiem.py`: các thí nghiệm T0–T10 (gồm T9: đồ thị q_{n+1}(x)), sinh hình vào `code/hinh/` và bảng số liệu vào `code/bang/`
 - `docs/`: trang web GitHub Pages; `tools/`: công cụ sinh trang web; `docs/pdfjs/`: trình xem PDF.js của Mozilla (Apache-2.0, không sửa) dùng để trình chiếu `docs/slide.pdf`
 - [`tai-lieu/noi-suy-ham.pdf`](tai-lieu/noi-suy-ham.pdf): bài giảng nền tảng 14 trang (đọc trước báo cáo nếu chưa nắm Rolle, Runge, Chebyshev)
