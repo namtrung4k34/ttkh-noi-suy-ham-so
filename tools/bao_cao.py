@@ -2,29 +2,12 @@
 import re, subprocess, html, os
 SRC=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/bao-cao/main.tex'
 
-def danh_so_phu_luc(body):
-    """pandoc không biết môi trường appendices, nên đổi về mục không số và tự ghi A, A.1, ..."""
-    m=re.search(r'\\begin\{appendices\}(.*?)\\end\{appendices\}',body,re.S)
-    if not m: return body
-    so={}; ra=[]; t=re.sub(r'\\addtocontents\{toc\}\{.*\}\n','',m[1]); chuong=muc=cuoi=0
-    for d in re.finditer(r'\\(section|subsection)\{',t):
-        i=d.end(); sau=1
-        while sau: sau+={'{':1,'}':-1}.get(t[i],0); i+=1       # ngoặc đóng khớp với tên mục
-        if d[1]=='section': chuong+=1; muc=0; n=chr(64+chuong); ten='Phụ lục '+n
-        else: muc+=1; n=ten=f'{chr(64+chuong)}.{muc}'
-        nhan=re.match(r'\\label\{([^}]+)\}',t[i:])
-        if nhan: so[nhan[1]]=n
-        ra.append(t[cuoi:d.start()]+f'\\{d[1]}*{{{ten}. {t[d.end():i-1]}}}'); cuoi=i
-    body=body[:m.start()]+''.join(ra)+t[cuoi:]+body[m.end():]
-    return re.sub(r'\\ref\{([^}]+)\}',lambda r:f'\\hyperref[{r[1]}]{{{so[r[1]]}}}' if r[1] in so else r[0],body)
-
 def build():
     t=open(SRC,encoding='utf8').read()
     body=t[t.index('\\begin{document}')+len('\\begin{document}'):t.index('\\end{document}')]
     pre=t[:t.index('\\begin{document}')]
     body=re.sub(r'\\begin\{titlepage\}.*?\\end\{titlepage\}','',body,flags=re.S)
     body=body.replace('\\tableofcontents','').replace('\\newpage','')
-    body=danh_so_phu_luc(body)
     # khung thuật toán: in tên và số, kèm neo để nhắc tới
     alg={}
     def thuat_toan(m):
