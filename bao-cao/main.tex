@@ -820,8 +820,9 @@ Mã nguồn nằm trong thư mục \texttt{code/} của \href{https://github.com
 \begin{verbatim}
 python3 code/khi_quyen.py
 OPENBLAS_NUM_THREADS=1 python3 code/thi_nghiem.py --output lan-do-01
+python3 code/minh_hoa_bo_sung.py --output lan-do-01
 \end{verbatim}
-Lệnh đầu in kiểm tra áp suất. Lệnh sau ghi các bảng trong \texttt{lan-do-01/bang/} và hình trong \texttt{lan-do-01/hinh/}. Bỏ tùy chọn đầu ra sẽ ghi vào các thư mục mặc định trong \texttt{code/}. Cột thời gian của CSV dùng giây, bảng trong báo cáo dùng mili giây. Bảng~\ref{tab:doi-chieu} ghi nơi kiểm tra từng thí nghiệm.
+Lệnh đầu in kiểm tra áp suất. Lệnh thứ hai ghi các bảng trong \texttt{lan-do-01/bang/} và hình trong \texttt{lan-do-01/hinh/}. Lệnh cuối vẽ các hình minh họa. Bỏ tùy chọn đầu ra sẽ ghi vào các thư mục mặc định trong \texttt{code/}. Cột thời gian của CSV dùng giây, bảng trong báo cáo dùng mili giây. Bảng~\ref{tab:doi-chieu} ghi nơi kiểm tra từng thí nghiệm.
 
 \begin{table}[!htb]\centering\small
 \caption{Kết quả cần đối chiếu khi chạy lại.}\label{tab:doi-chieu}
