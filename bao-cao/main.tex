@@ -102,6 +102,25 @@ Nội suy từ lâu được dùng trong các bảng số~\cite{meijering}, xử
 
 Với bảng khí quyển, nhóm sử dụng mô hình khí quyển chuẩn Hoa Kỳ 1976~\cite{ussa} làm nguồn tham chiếu tại mọi độ cao. Nhờ đó ta đo riêng sai số nội suy, không lẫn biến động thời tiết hoặc nhiễu đo. Mục tiêu là tái tạo \emph{mô hình chuẩn}, không dự báo khí quyển thực.
 
+\subsection{Tóm tắt kết quả}\label{sec:tom-tat}
+Bảng~\ref{tab:tom-tat} trả lời ngắn các câu hỏi chính và chỉ chỗ trình bày.
+
+\begin{table}[!htb]\centering\small
+\caption{Câu hỏi, câu trả lời ngắn và nơi trình bày.}\label{tab:tom-tat}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}>{\raggedright\arraybackslash}p{.49\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}@{}}
+\toprule
+Câu hỏi & Trả lời ngắn & Xem ở\\
+\midrule
+Vì sao thêm nút có thể làm sai số tăng? & Với hàm Runge, tăng từ 5 lên 13 nút cách đều làm sai số lớn nhất tăng từ $0{,}44$ lên $3{,}66$. & Mục~\ref{sec:runge}, Phụ lục~\ref{sec:runge-phan-ky}\\
+Nút Chebyshev tối ưu theo nghĩa nào? & Làm nhỏ nhất chuẩn của đa thức nút, tức một thừa số trong cận sai số. & Mục~\ref{sec:cheb}, \ref{sec:positions}\\
+Làm sao tính nhanh cùng một đa thức? & Barycentric giảm chi phí mỗi điểm từ $\Oh(N^2)$ xuống $\Oh(N)$. & Mục~\ref{sec:bary}, \ref{sec:t8}\\
+Điều kiện biên ảnh hưởng thế nào đến spline? & Kẹp đúng độ dốc thì bậc đo được gần 4. Spline tự nhiên chỉ gần 2, do sai số sát biên. & Mục~\ref{sec:spline-error}, \ref{sec:tol}\\
+Đặt nút tại mép tầng khí quyển đã đủ chưa? & Chưa. Cùng 81 nút, tách spline theo tầng làm sai số giảm khoảng 5\,100 lần. & Mục~\ref{sec:atm}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \begin{ytuong}
 Mạch báo cáo: giải thích sai số bằng toán học, từ đó chọn nút hoặc chia miền; sau đó dùng thí nghiệm để kiểm chứng và ứng dụng vào bảng khí quyển.
 \end{ytuong}
