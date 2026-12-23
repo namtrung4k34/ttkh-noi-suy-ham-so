@@ -286,7 +286,12 @@ Khi đạo hàm tích rồi thế $x=x_i$, chỉ số hạng lấy đạo hàm c
 p_n(x)=q_{n+1}(x)\sum_i\frac{w_i y_i}{x-x_i}.
 \end{equation}
 
-\textbf{Bước 2. Loại thừa số chung.} Nội suy dữ liệu $y_i=1$ luôn cho đa thức 1. Vì thế $1=q_{n+1}(x)\sum_i w_i/(x-x_i)$. Chia~\eqref{eq:bary-one} cho đẳng thức này để triệt tiêu tích chung~\cite{berrut}:
+\textbf{Bước 2. Viết công thức cho dữ liệu $y_i=1$.} Công thức~\eqref{eq:bary-one} đúng với mọi bộ giá trị $y_i$, còn $q_{n+1}$ và $w_i$ chỉ phụ thuộc nút. Vì vậy ta được chọn $y_i=1$ với mọi $i$ mà không phải tính lại hai đại lượng này. Hàm hằng 1 có bậc 0 và đi qua mọi điểm $(x_i,1)$, nên theo tính duy nhất, nó chính là đa thức nội suy của dữ liệu này. Vế trái trở thành 1:
+\[
+1=q_{n+1}(x)\sum_i\frac{w_i}{x-x_i}.
+\]
+
+\textbf{Bước 3. Loại thừa số chung.} Chia~\eqref{eq:bary-one} cho đẳng thức vừa có, tích chung $q_{n+1}(x)$ triệt tiêu~\cite{berrut}:
 \begin{equation}\label{eq:bary}
 \boxed{p_n(x)=\frac{\displaystyle\sum_i w_iy_i/(x-x_i)}
 {\displaystyle\sum_i w_i/(x-x_i)}.}
@@ -316,7 +321,12 @@ Với thứ tự nút Chebyshev trong~\eqref{eq:nutcheb} có công thức đóng
 \end{enumerate}
 \end{thuattoan}
 
-Bảng~\ref{tab:chi-phi} so chi phí của Thuật toán~\ref{alg:barycentric} với Lagrange trực tiếp.
+Bảng~\ref{tab:chi-phi} so chi phí của Thuật toán~\ref{alg:barycentric} với Lagrange trực tiếp. Hình~\ref{fig:chi-phi} đếm phép tính khi tra ba điểm. Cách trực tiếp làm lại mọi tích ở từng điểm. Barycentric chỉ nhân một lần, sau đó mỗi điểm cộng $N$ số hạng.
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=.90\linewidth]{minh_hoa_chi_phi.png}
+\caption{Số phép tính khi tra ba điểm với $N=8$ nút bất kỳ.}\label{fig:chi-phi}
+\end{figure}
 
 \begin{table}[!htb]\centering\small
 \caption{Chi phí tính $p_n$ tại $m$ điểm với $N$ nút.}\label{tab:chi-phi}
