@@ -35,7 +35,7 @@ th,td{padding:.38rem .65rem;border-bottom:1px solid var(--line);text-align:left;
 thead th,tr.header th{border-bottom:2px solid var(--navy);color:var(--navy)}
 caption{caption-side:bottom;font-size:.88rem;color:var(--mut);padding-top:.4rem;text-align:left}
 figure{margin:1.2rem 0;text-align:center}figure img,figure p img{max-width:100%;max-height:560px;border-radius:6px;background:#fff}
-figure p{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin:0}figure p img{max-width:49%;min-width:260px;flex:1}
+figure p{display:flex;gap:.6rem;justify-content:center;align-items:flex-end;flex-wrap:wrap;margin:0}figure p img{max-width:49%;min-width:260px;flex:1}
 figcaption{font-size:.9rem;color:var(--mut);margin-top:.4rem;text-align:left}
 img.zoomable{cursor:zoom-in}
 .lb{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:99;cursor:zoom-out}

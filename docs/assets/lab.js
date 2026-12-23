@@ -82,13 +82,13 @@ function render(){
                 y:rate?Object.values(data.rows).map(r=>r[key].error):q?entry.q:entry.y,
                 nodes:rate?null:entry.nodes, value:q?entry.peak:entry.error});
         }
-        chart(series,rate?3:data.a,rate?25:1,rate,rate?n:null,rate?"Số nút N":"x");
-        title=rate?"Sai số lớn nhất theo N · thang log":q?"Đa thức nút · giá trị tuyệt đối lớn nhất trên lưới":"Đường nội suy và sai số lớn nhất";
+        chart(series,rate?3:data.a,rate?25:1,rate,rate?n:null,rate?"Số nút":"x");
+        title=rate?"Sai số lớn nhất theo số nút · thang log":q?"Đa thức nút · giá trị tuyệt đối lớn nhất trên lưới":"Đường nội suy và sai số lớn nhất";
         tip=rate?"Vạch đứng đánh dấu số nút đang chọn. Sai số bằng 0 được bỏ khỏi thang log. Các giá trị gần 10⁻¹⁵ có thể bị chi phối bởi làm tròn.":
             q?"Các chấm đánh dấu nghiệm. Chebyshev tối thiểu hóa cực đại của tích các khoảng cách tới nút trên cả đoạn. Đổi hàm thử chỉ ảnh hưởng đồ thị này nếu miền thay đổi.":
             mode==="spline"?"Spline kẹp dùng đạo hàm thật ở hai đầu. Spline tự nhiên đặt đạo hàm cấp hai bằng 0 ở hai đầu. Các phương pháp ở đây dùng cùng lưới đều.":
             "Nét đứt là hàm gốc. Các chấm cho biết nơi lấy mẫu. Thử hàm Runge với 5, 13 rồi 21 nút và theo dõi hai đầu đoạn.";
-        if(fn==="abs" && !q) tip+=" Với |x| và N lẻ, 0 là nút đều nên nội suy tuyến tính khớp đúng hàm trong số học chính xác.";
+        if(fn==="abs" && !q) tip+=" Với |x| và số nút lẻ, 0 là nút đều nên nội suy tuyến tính khớp đúng hàm trong số học chính xác.";
         ref=q?"T9":fn==="abs"?"T6":rate?"T2":mode==="spline"?"T7":fn==="runge"?"T4":"T3";
     }
     el("title").textContent=title;
