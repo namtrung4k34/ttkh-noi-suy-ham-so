@@ -389,16 +389,16 @@ Từ dạng cos đọc ra ngay ba tính chất:
 
 \subsection{Tính chất cực tiểu (minimax)}
 \begin{dl}[Holmes 5.9]
-Mọi đa thức monic $Q$ bậc $n+1$ thoả $\max_{[-1,1]}|Q|\ge2^{-n}$. Đa thức $\widetilde T_{n+1}=2^{-n}T_{n+1}$ đạt đúng giá trị này.
+Mọi đa thức monic $Q$ bậc $n+1$ thoả $\max_{[-1,1]}|Q|\ge2^{-n}$. Đa thức $2^{-n}T_{n+1}$ đạt đúng giá trị này.
 \end{dl}
 \begin{proof}
-Vế sau: $\widetilde T_{n+1}$ là monic (vì hệ số cao nhất của $T_{n+1}$ là $2^n$) và có max bằng $2^{-n}$ theo tính chất 1.
+Vế sau: $2^{-n}T_{n+1}$ là monic (vì hệ số cao nhất của $T_{n+1}$ là $2^n$) và có max bằng $2^{-n}$ theo tính chất 1.
 
-Vế trước, chứng minh bằng phản chứng. Giả sử có $Q$ monic bậc $n+1$ với $\max|Q|<2^{-n}$. Xét $D=\widetilde T_{n+1}-Q$. Hai đa thức đều monic bậc $n+1$ nên hạng tử $z^{n+1}$ triệt tiêu: $\deg D\le n$. Tại $n+2$ đỉnh $\bar z_j=\cos(j\pi/(n+1))$:
+Vế trước, chứng minh bằng phản chứng. Giả sử có $Q$ monic bậc $n+1$ với $\max|Q|<2^{-n}$. Xét $D=2^{-n}T_{n+1}-Q$. Hai đa thức đều monic bậc $n+1$ nên hạng tử $z^{n+1}$ triệt tiêu: $\deg D\le n$. Tại $n+2$ đỉnh $\bar z_j=\cos(j\pi/(n+1))$:
 \[
 D(\bar z_j)=2^{-n}(-1)^j-Q(\bar z_j),
 \]
-và vì $|Q(\bar z_j)|<2^{-n}$ nên $D(\bar z_j)$ cùng dấu với $(-1)^j$. Vậy $D$ đổi dấu $n+1$ lần, nên theo định lý giá trị trung gian $D$ có ít nhất $n+1$ nghiệm. Đa thức bậc $\le n$ có $n+1$ nghiệm thì $D\equiv0$ (Định lý~\ref{dl:nghiem}), tức $Q=\widetilde T_{n+1}$, có max đúng bằng $2^{-n}$: mâu thuẫn.
+và vì $|Q(\bar z_j)|<2^{-n}$ nên $D(\bar z_j)$ cùng dấu với $(-1)^j$. Vậy $D$ đổi dấu $n+1$ lần, nên theo định lý giá trị trung gian $D$ có ít nhất $n+1$ nghiệm. Đa thức bậc $\le n$ có $n+1$ nghiệm thì $D\equiv0$ (Định lý~\ref{dl:nghiem}), tức $Q=2^{-n}T_{n+1}$, có max đúng bằng $2^{-n}$: mâu thuẫn.
 \end{proof}
 
 \subsection{Chọn nút}
