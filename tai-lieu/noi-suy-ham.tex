@@ -77,10 +77,10 @@ Code tính hai đại lượng này trên 10\,001 điểm rải đều trong $[a
 \end{enumerate}
 
 \begin{dn}[Bậc hội tụ]
-Phương pháp có \textbf{bậc hội tụ $p$} nếu sai số $\le C\,h^p$ với $C$ không phụ thuộc $h$. Khi đó, nếu gấp đôi số nút ($h$ giảm một nửa) thì sai số giảm khoảng $2^p$ lần: bậc 2 giảm 4 lần, bậc 4 giảm 16 lần.
+Phương pháp có \textbf{bậc hội tụ $\alpha$} nếu sai số $\le C\,h^\alpha$ với $C$ không phụ thuộc $h$. Khi đó, nếu gấp đôi số nút ($h$ giảm một nửa) thì sai số giảm khoảng $2^\alpha$ lần: bậc 2 giảm 4 lần, bậc 4 giảm 16 lần.
 \end{dn}
 
-\textbf{Cách đọc bậc hội tụ trên đồ thị.} Nếu $\text{sai số}\approx C h^p$ thì $\log(\text{sai số})\approx \log C + p\log h$. Vẽ trên trục log–log sẽ được một \emph{đường thẳng} với độ dốc bằng $p$. Đây là lý do mọi hình trong project đều vẽ trên trục log–log.
+\textbf{Cách đọc bậc hội tụ trên đồ thị.} Nếu $\text{sai số}\approx C h^\alpha$ thì $\ln(\text{sai số})\approx \ln C + \alpha\ln h$. Vẽ trên trục log–log sẽ được một \emph{đường thẳng} với độ dốc bằng $\alpha$. Đây là lý do mọi hình trong project đều vẽ trên trục log–log.
 
 %=====================================================
 \section{Nền tảng}
@@ -156,25 +156,25 @@ Nếu $f\in C^{n+1}[a,b]$ thì với mỗi $x\in[a,b]$ có một $\eta\in(a,b)$ 
 \begin{proof}
 Nếu $x$ là một nút thì hai vế đều bằng 0. Xét $x$ không phải nút, khi đó $q_{n+1}(x)\ne0$. Đặt hằng số
 \[
-c=\frac{f(x)-p_n(x)}{q_{n+1}(x)}
+\lambda=\frac{f(x)-p_n(x)}{q_{n+1}(x)}
 \]
-và hàm phụ theo biến $z$:
+và hàm phụ theo biến $u$:
 \[
-F(z)=f(z)-p_n(z)-c\,q_{n+1}(z).
+F(u)=f(u)-p_n(u)-\lambda\,q_{n+1}(u).
 \]
-\textbf{Đếm nghiệm của $F$.} Tại mỗi nút $x_i$: $f(x_i)=p_n(x_i)$ và $q_{n+1}(x_i)=0$, nên $F(x_i)=0$, được $n+1$ nghiệm. Tại $z=x$: $F(x)=f(x)-p_n(x)-c\,q_{n+1}(x)=0$ do cách chọn $c$, thêm 1 nghiệm. Vậy $F$ có $n+2$ nghiệm phân biệt.
+\textbf{Đếm nghiệm của $F$.} Tại mỗi nút $x_i$: $f(x_i)=p_n(x_i)$ và $q_{n+1}(x_i)=0$, nên $F(x_i)=0$, được $n+1$ nghiệm. Tại $u=x$: $F(x)=f(x)-p_n(x)-\lambda\,q_{n+1}(x)=0$ do cách chọn $\lambda$, thêm 1 nghiệm. Vậy $F$ có $n+2$ nghiệm phân biệt.
 
 \textbf{Áp dụng Rolle mở rộng} với $k=n+1$: có $\eta$ sao cho $F^{(n+1)}(\eta)=0$.
 
-\textbf{Tính $F^{(n+1)}$.} $p_n$ có bậc $\le n$ nên $p_n^{(n+1)}\equiv0$. $q_{n+1}$ là đa thức monic bậc $n+1$, nên đạo hàm cấp $n+1$ của nó là hằng số $(n+1)!$ (chỉ còn lại từ $x^{n+1}$). Do đó
+\textbf{Tính $F^{(n+1)}$.} $p_n$ có bậc $\le n$ nên $p_n^{(n+1)}\equiv0$. $q_{n+1}$ là đa thức monic bậc $n+1$, nên đạo hàm cấp $n+1$ của nó là hằng số $(n+1)!$ (chỉ còn lại từ $u^{n+1}$). Do đó
 \[
-0=F^{(n+1)}(\eta)=f^{(n+1)}(\eta)-c\,(n+1)!\;\Longrightarrow\; c=\frac{f^{(n+1)}(\eta)}{(n+1)!}.
+0=F^{(n+1)}(\eta)=f^{(n+1)}(\eta)-\lambda\,(n+1)!\;\Longrightarrow\; \lambda=\frac{f^{(n+1)}(\eta)}{(n+1)!}.
 \]
-Thay lại định nghĩa của $c$ là được (5.25).
+Thay lại định nghĩa của $\lambda$ là được (5.25).
 \end{proof}
 
 \begin{ytuong}
-Mẹo của chứng minh: chọn hằng số $c$ sao cho $F$ có \emph{thêm} đúng một nghiệm tại điểm $x$ đang xét. Có $n+2$ nghiệm thì Rolle ép đạo hàm cấp $n+1$ phải bằng 0 ở đâu đó, và đạo hàm cấp $n+1$ ``nhìn thấy'' $f$ nhưng không ``nhìn thấy'' $p_n$.
+Mẹo của chứng minh: chọn hằng số $\lambda$ sao cho $F$ có \emph{thêm} đúng một nghiệm tại điểm $x$ đang xét. Có $n+2$ nghiệm thì Rolle ép đạo hàm cấp $n+1$ phải bằng 0 ở đâu đó, và đạo hàm cấp $n+1$ ``nhìn thấy'' $f$ nhưng không ``nhìn thấy'' $p_n$.
 \end{ytuong}
 
 Công thức (5.25) tách sai số thành \textbf{hai thừa số độc lập}:
@@ -213,12 +213,12 @@ $f(x)=\cos(2\pi x)$, đa thức bậc 2 qua 3 nút cách đều. Cần $h$ bao n
 %=====================================================
 \section{Hiện tượng Runge: thêm điểm có thể làm tệ hơn}
 
-Hàm Runge $f(x)=\dfrac{1}{1+25x^2}$ trên $[-1,1]$ là một hàm rất trơn, hình cái chuông. Dựng đa thức qua $N$ nút \emph{cách đều}:
+Hàm Runge $f(x)=\dfrac{1}{1+25x^2}$ trên $[-1,1]$ là một hàm rất trơn, hình cái chuông. Dựng đa thức qua các nút \emph{cách đều}:
 
 \begin{center}
 \begin{tabular}{rrr}
 \toprule
-Số nút $N$ & Sai số max, nút cách đều & Sai số max, nút Chebyshev (mục 7)\\
+Số nút & Sai số max, nút cách đều & Sai số max, nút Chebyshev (mục 7)\\
 \midrule
 5 & 0,438 & 0,402\\
 9 & 1,05 & 0,171\\
@@ -303,9 +303,9 @@ Mọi đoạn đều thoả, nên thoả trên cả $[a,b]$.
 \textbf{Điểm mấu chốt}: tăng số nút \emph{không} làm tăng bậc đa thức (luôn là bậc 1), nên đạo hàm dùng trong chặn luôn là $f''$, không phình lên như ở mục 4. Với $f\in C^2$, sai số là $O(h^2)$.
 
 \begin{vd}[Sách tr.206, và một chỗ sách tính nhầm]
-$f=\cos(2\pi x)$ trên $[0,1]$, cần sai số $\le10^{-4}$. Ta có $\norm{f''}=4\pi^2$, nên chỉ cần $\frac{h^2}{8}4\pi^2=\frac{\pi^2h^2}{2}\le10^{-4}$, tức $h\le\frac{\sqrt2\cdot10^{-2}}{\pi}\approx0{,}004502$. Với $N$ nút thì $h=1/(N-1)$, suy ra
+$f=\cos(2\pi x)$ trên $[0,1]$, cần sai số $\le10^{-4}$. Ta có $\norm{f''}=4\pi^2$, nên chỉ cần $\frac{h^2}{8}4\pi^2=\frac{\pi^2h^2}{2}\le10^{-4}$, tức $h\le\frac{\sqrt2\cdot10^{-2}}{\pi}\approx0{,}004502$. Với $n+1$ nút thì $h=1/n$, suy ra
 \[
-N\ge1+\frac{\pi}{\sqrt2\cdot10^{-2}}\approx223{,}1\;\Rightarrow\;N\ge224.
+n\ge\frac{\pi}{\sqrt2\cdot10^{-2}}\approx222{,}1\;\Rightarrow\;n\ge223,\ \text{tức 224 nút}.
 \]
 Trong T3, nhóm thử lần lượt từ 2 nút. Với 224 nút, sai số lần đầu đạt dung sai trên lưới đo. Cận trên cũng bảo đảm dung sai trên toàn đoạn với số nút này.
 \end{vd}
@@ -318,14 +318,14 @@ Hàm nào cho sai số 0 với mọi $h$? Cần $f''\equiv0$, tức $f$ là hàm
 Đường gấp khúc hội tụ nhưng có ``góc'' tại các nút (đạo hàm nhảy) và chỉ đạt bậc 2. Spline bậc ba dùng đa thức bậc 3 trên từng khúc và \emph{nối trơn} các khúc với nhau.
 
 \begin{dn}
-Với $N$ nút, \textbf{spline bậc ba} $s(x)$ là một hàm mà: trên mỗi đoạn $[x_i,x_{i+1}]$ nó là một đa thức bậc 3; $s(x_i)=y_i$; và $s,s',s''$ liên tục trên $[a,b]$.
+Với $n+1$ nút, \textbf{spline bậc ba} $s(x)$ là một hàm mà: trên mỗi đoạn $[x_i,x_{i+1}]$ nó là một đa thức bậc 3; $s(x_i)=y_i$; và $s,s',s''$ liên tục trên $[a,b]$.
 \end{dn}
 
 \textbf{Đếm ẩn và điều kiện} (đây là lý do phải có ``điều kiện biên''):
 \begin{itemize}[leftmargin=*]
-\item $N-1$ khúc, mỗi khúc 4 hệ số: tổng cộng $4(N-1)$ ẩn.
-\item Mỗi khúc đi qua 2 đầu mút của nó: $2(N-1)$ phương trình.
-\item Tại $N-2$ nút bên trong, $s'$ và $s''$ liên tục: $2(N-2)$ phương trình.
+\item $n$ khúc, mỗi khúc 4 hệ số: tổng cộng $4n$ ẩn.
+\item Mỗi khúc đi qua 2 đầu mút của nó: $2n$ phương trình.
+\item Tại $n-1$ nút bên trong, $s'$ và $s''$ liên tục: $2(n-1)$ phương trình.
 \item Tổng cộng $4N-6$ phương trình, \textbf{còn thiếu 2}, tức cần thêm 2 điều kiện ở hai đầu:
 \end{itemize}
 \begin{center}
@@ -335,7 +335,7 @@ Loại & Điều kiện thêm & Ghi chú\\
 \midrule
 Tự nhiên (natural) & $s''(a)=s''(b)=0$ & Không cần biết thêm gì về $f$\\
 Kẹp (clamped) & $s'(a)=f'(a)$, $s'(b)=f'(b)$ & Phải biết đạo hàm của $f$ ở hai đầu\\
-Not-a-knot & $s'''$ liên tục tại $x_2$ và $x_{N-1}$ & Mặc định của MATLAB và scipy\\
+Not-a-knot & $s'''$ liên tục tại $x_2$ và $x_n$ & Mặc định của MATLAB và scipy\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -350,7 +350,7 @@ Nếu $f\in C^4[a,b]$ thì
 \norm{f''-s''}\le\frac38h^2\norm{f^{(4)}}.
 \]
 \end{dl}
-Phụ lục B của báo cáo chứng minh cận này trên lưới đều. Kết quả chính là sai số \textbf{bậc 4}, và spline kẹp xấp xỉ được \emph{cả đạo hàm} của $f$.
+Báo cáo dùng cận này theo Holmes và kiểm chứng bằng số. Kết quả chính là sai số \textbf{bậc 4}, và spline kẹp xấp xỉ được \emph{cả đạo hàm} của $f$.
 
 \begin{dl}[Holmes 5.6, spline tự nhiên]
 Nếu $f\in C^4[a,b]$ thì sai số của spline tự nhiên là $O(h^2)$ trên toàn đoạn, nhưng là $O(h^4)$ ở phần bên trong; vùng ``xấu'' ở sát hai đầu co lại khi tăng số nút.
@@ -358,7 +358,7 @@ Nếu $f\in C^4[a,b]$ thì sai số của spline tự nhiên là $O(h^2)$ trên 
 Lý do: điều kiện $s''=0$ ở hai đầu nói chung \emph{sai} (với $\cos(2\pi x)$ thì $f''(0)=-4\pi^2\ne0$), và sai lệch đó chỉ ảnh hưởng tới vài khúc gần biên.
 
 \begin{vd}[Sách tr.208]
-$\cos(2\pi x)$, spline kẹp, sai số $\le10^{-4}$: $\frac{5}{384}h^4(2\pi)^4\le10^{-4}$ cho $h\le0{,}0471$, tức $N\ge23$ nút. Trong T3, 16 nút là số đầu tiên đạt trên lưới đo.
+$\cos(2\pi x)$, spline kẹp, sai số $\le10^{-4}$: $\frac{5}{384}h^4(2\pi)^4\le10^{-4}$ cho $h\le0{,}0471$, tức cần ít nhất 23 nút. Trong T3, 16 nút là số đầu tiên đạt trên lưới đo.
 \end{vd}
 
 %=====================================================
@@ -368,37 +368,37 @@ Quay lại hướng thứ hai: vẫn dùng một đa thức bậc $n$, nhưng \t
 
 \subsection{Đa thức Chebyshev}
 \begin{dn}
-$T_0(x)=1$, $T_1(x)=x$, $T_{n+1}(x)=2x\,T_n(x)-T_{n-1}(x)$ \quad (5.37).
+$T_0(z)=1$, $T_1(z)=z$, $T_{k+1}(z)=2z\,T_k(z)-T_{k-1}(z)$ \quad (5.37).
 \end{dn}
-Vài đa thức đầu: $T_2=2x^2-1$, $T_3=4x^3-3x$, $T_4=8x^4-8x^2+1$. Từ công thức truy hồi suy ra $T_n$ có bậc $n$ và hệ số cao nhất là $2^{n-1}$ (mỗi bước nhân thêm $2x$).
+Vài đa thức đầu: $T_2=2z^2-1$, $T_3=4z^3-3z$, $T_4=8z^4-8z^2+1$. Từ công thức truy hồi suy ra $T_k$ có bậc $k$ và hệ số cao nhất là $2^{k-1}$ (mỗi bước nhân thêm $2z$).
 
 \begin{dl}[Holmes 5.10]
-Với $x\in[-1,1]$: $T_n(x)=\cos(n\arccos x)$.
+Với $z\in[-1,1]$: $T_k(z)=\cos(k\arccos z)$.
 \end{dl}
 \begin{proof}
-Đặt $x=\cos\theta$ và $C_n=\cos(n\theta)$. Công thức cộng cho
-$\cos((n+1)\theta)+\cos((n-1)\theta)=2\cos\theta\cos(n\theta)$, tức $C_{n+1}=2x\,C_n-C_{n-1}$: \emph{cùng công thức truy hồi} với $T_n$. Hai điều kiện đầu cũng trùng: $C_0=1$, $C_1=\cos\theta=x$. Vậy $C_n=T_n$ với mọi $n$.
+Đặt $z=\cos\theta$ và $C_k=\cos(k\theta)$. Công thức cộng cho
+$\cos((k+1)\theta)+\cos((k-1)\theta)=2\cos\theta\cos(k\theta)$, tức $C_{k+1}=2z\,C_k-C_{k-1}$: \emph{cùng công thức truy hồi} với $T_k$. Hai điều kiện đầu cũng trùng: $C_0=1$, $C_1=\cos\theta=z$. Vậy $C_k=T_k$ với mọi $k$.
 \end{proof}
 
 Từ dạng cos đọc ra ngay ba tính chất:
 \begin{enumerate}[leftmargin=*]
-\item $|T_n(x)|\le1$ trên $[-1,1]$.
-\item $T_n$ đạt $\pm1$ \textbf{luân phiên dấu} tại $n+1$ điểm $y_k=\cos(k\pi/n)$, $k=0,\dots,n$: $T_n(y_k)=\cos(k\pi)=(-1)^k$.
-\item Nghiệm của $T_n$: $\cos(n\theta)=0$ khi $\theta=\frac{(2i-1)\pi}{2n}$, nên các nghiệm là $z_i=\cos\frac{(2i-1)\pi}{2n}$, $i=1,\dots,n$.
+\item $|T_k(z)|\le1$ trên $[-1,1]$.
+\item $T_k$ đạt $\pm1$ \textbf{luân phiên dấu} tại $k+1$ đỉnh $\bar z_j=\cos(j\pi/k)$, $j=0,\dots,k$: $T_k(\bar z_j)=\cos(j\pi)=(-1)^j$.
+\item Nghiệm của $T_k$: $\cos(k\theta)=0$ khi $\theta=\frac{(2i-1)\pi}{2k}$, nên các nghiệm là $z_i=\cos\frac{(2i-1)\pi}{2k}$, $i=1,\dots,k$.
 \end{enumerate}
 
 \subsection{Tính chất cực tiểu (minimax)}
 \begin{dl}[Holmes 5.9]
-Mọi đa thức monic $P$ bậc $n\ge1$ thoả $\max_{[-1,1]}|P|\ge2^{1-n}$. Đa thức $2^{1-n}T_n$ đạt đúng giá trị này.
+Mọi đa thức monic $Q$ bậc $n+1$ thoả $\max_{[-1,1]}|Q|\ge2^{-n}$. Đa thức $\widetilde T_{n+1}=2^{-n}T_{n+1}$ đạt đúng giá trị này.
 \end{dl}
 \begin{proof}
-Vế sau: $2^{1-n}T_n$ là monic (vì hệ số cao nhất của $T_n$ là $2^{n-1}$) và có max bằng $2^{1-n}$ theo tính chất 1.
+Vế sau: $\widetilde T_{n+1}$ là monic (vì hệ số cao nhất của $T_{n+1}$ là $2^n$) và có max bằng $2^{-n}$ theo tính chất 1.
 
-Vế trước, chứng minh bằng phản chứng. Giả sử có $P$ monic bậc $n$ với $\max|P|<2^{1-n}$. Xét $D=2^{1-n}T_n-P$. Hai đa thức đều monic bậc $n$ nên hạng tử $x^n$ triệt tiêu: $\deg D\le n-1$. Tại $n+1$ điểm $y_k$:
+Vế trước, chứng minh bằng phản chứng. Giả sử có $Q$ monic bậc $n+1$ với $\max|Q|<2^{-n}$. Xét $D=\widetilde T_{n+1}-Q$. Hai đa thức đều monic bậc $n+1$ nên hạng tử $z^{n+1}$ triệt tiêu: $\deg D\le n$. Tại $n+2$ đỉnh $\bar z_j=\cos(j\pi/(n+1))$:
 \[
-D(y_k)=2^{1-n}(-1)^k-P(y_k),
+D(\bar z_j)=2^{-n}(-1)^j-Q(\bar z_j),
 \]
-và vì $|P(y_k)|<2^{1-n}$ nên $D(y_k)$ cùng dấu với $(-1)^k$. Vậy $D$ đổi dấu $n$ lần, nên theo định lý giá trị trung gian $D$ có ít nhất $n$ nghiệm. Đa thức bậc $\le n-1$ có $n$ nghiệm thì $D\equiv0$ (Định lý~\ref{dl:nghiem}), tức $P=2^{1-n}T_n$, có max đúng bằng $2^{1-n}$: mâu thuẫn.
+và vì $|Q(\bar z_j)|<2^{-n}$ nên $D(\bar z_j)$ cùng dấu với $(-1)^j$. Vậy $D$ đổi dấu $n+1$ lần, nên theo định lý giá trị trung gian $D$ có ít nhất $n+1$ nghiệm. Đa thức bậc $\le n$ có $n+1$ nghiệm thì $D\equiv0$ (Định lý~\ref{dl:nghiem}), tức $Q=\widetilde T_{n+1}$, có max đúng bằng $2^{-n}$: mâu thuẫn.
 \end{proof}
 
 \subsection{Chọn nút}
@@ -407,12 +407,12 @@ $q_{n+1}$ là đa thức monic bậc $n+1$. Theo Định lý 5.9, mọi cách ch
 \begin{dl}[Holmes 5.7]
 Trên $[a,b]$, các nút làm $\norm{q_{n+1}}$ nhỏ nhất là
 \[
-x_i=\tfrac12\bigl[a+b+(b-a)z_i\bigr],\qquad z_i=\cos\frac{(2i-1)\pi}{2(n+1)},\quad i=1,\dots,n+1.
+x_i=c+r z_i,\quad c=\tfrac{a+b}2,\ r=\tfrac{b-a}2,\qquad z_i=\cos\frac{(2i-1)\pi}{2(n+1)},\quad i=1,\dots,n+1.
 \]
 \end{dl}
 Đây là phép đổi biến tuyến tính từ $[-1,1]$ sang $[a,b]$: $z=-1\mapsto a$, $z=1\mapsto b$.
 
-\textbf{Hình học} (Hình 5.16 trong sách): vẽ nửa đường tròn trên đoạn, đặt $n+1$ điểm cách đều \emph{theo góc}, rồi chiếu xuống trục $x$. Điểm chiếu dày ở hai đầu, thưa ở giữa: dồn nút về đúng chỗ mà ở mục 4 ta thấy $|q|$ bị phình to.
+\textbf{Hình học} (Hình 5.16 trong sách): vẽ nửa đường tròn trên đoạn, đặt $n+1$ điểm cách đều \emph{theo góc}, rồi chiếu xuống trục hoành. Điểm chiếu dày ở hai đầu, thưa ở giữa: dồn nút về đúng chỗ mà ở mục 4 ta thấy $|q|$ bị phình to.
 
 \begin{dl}[Holmes 5.8]
 Với nút Chebyshev:
@@ -421,8 +421,8 @@ Với nút Chebyshev:
 \]
 \end{dl}
 \begin{proof}
-Với $x=\frac{a+b}2+\frac{b-a}2z$ thì $x-x_i=\frac{b-a}{2}(z-z_i)$, nên
-$q_{n+1}(x)=\left(\frac{b-a}{2}\right)^{n+1}\prod(z-z_i)=\left(\frac{b-a}{2}\right)^{n+1}2^{-n}T_{n+1}(z)$. Lấy max và thay vào Hệ quả 5.3.
+Với $x=c+rz$ thì $x-x_i=r(z-z_i)$, nên
+$q_{n+1}(x)=r^{n+1}\prod(z-z_i)=r^{n+1}2^{-n}T_{n+1}(z)$. Lấy max và thay vào Hệ quả 5.3.
 \end{proof}
 
 \begin{vd}[Sách tr.212]
@@ -535,13 +535,13 @@ T6 & Với $f=|x|$ và số nút chẵn, cả ba phương pháp có bậc đo g�
 \appendix
 \section{Đáp án ngắn}
 \begin{enumerate}[leftmargin=*]
-\item Rolle mở rộng với $k=n+1$ cần $k+1=n+2$ nghiệm thì mới chắc chắn $F^{(n+1)}$ có nghiệm. Nghiệm thứ $n+2$ là điểm $x$, có được nhờ cách chọn $c$.
+\item Rolle mở rộng với $k=n+1$ cần $k+1=n+2$ nghiệm thì mới chắc chắn $F^{(n+1)}$ có nghiệm. Nghiệm thứ $n+2$ là điểm $x$, có được nhờ cách chọn $\lambda$.
 \item $q_{n+1}=x^{n+1}+(\text{bậc thấp hơn})$; đạo hàm cấp $n+1$ của $x^{n+1}$ là $(n+1)!$, các hạng tử bậc thấp hơn biến mất.
 \item Xem ví dụ ở mục 3 và chứng minh ở mục 5.
 \item 4 lần ($2^2$) và 16 lần ($2^4$).
 \item 4 khúc nên có 16 ẩn; 8 phương trình đi qua nút; 3 nút trong, mỗi nút 2 điều kiện, được 6; tổng 14; thiếu 2 nên cần điều kiện biên.
 \item Để $\norm{q_{n+1}}$ nhỏ nhất; $|q|$ của nút cách đều lớn nhất ở gần hai đầu, nên cần nhiều nút ở đó để ``ghìm'' lại.
-\item $T_3=2xT_2-T_1=4x^3-3x$; $4\cos^3\theta-3\cos\theta=\cos3\theta$ (công thức nhân ba).
+\item $T_3=2zT_2-T_1=4z^3-3z$; $4\cos^3\theta-3\cos\theta=\cos3\theta$ (công thức nhân ba).
 \item $|f^{(k)}|$ tăng như $k!\,5^k$, nhanh hơn tốc độ giảm của $\norm{q}$ với nút cách đều.
 \item Sai số làm tròn của số thực 64 bit (machine epsilon khoảng $2{,}2\cdot10^{-16}$).
 \item Spline kẹp đạt $O(h^4)$ cả ở sát biên; cần biết $f'(a)$, $f'(b)$, nên không dùng được với dữ liệu đo không có đạo hàm.
