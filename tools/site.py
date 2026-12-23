@@ -292,7 +292,7 @@ def inl(s):
 # Mục gần nhất giải thích từng câu hỏi trong báo cáo.
 refs = {
     **dict.fromkeys(range(1,5), 'sec:nhaclai'), 5:'sec:nhaclai',
-    **dict.fromkeys(range(6,12), 'sec:runge'), 12:'sec:runge-phan-ky',
+    **dict.fromkeys(range(6,12), 'sec:runge'), 12:'vd:runge',
     13:'sec:runge', 14:'sec:runge',
     15:'dl:54', 16:'dl:54', **dict.fromkeys(range(17,20), 'sec:sai-so-spline'),
     **dict.fromkeys(range(20,24), 'sec:cheb'), 24:'sec:sosanh', 25:'sec:tol',
@@ -301,7 +301,7 @@ refs = {
     42:'giới-hạn-của-nghiên-cứu-và-hướng-phát-triển',
     43:'sec:atm',
     44:'sec:atm',
-    45:'sec:tron-tung-khuc', 46:'sec:duy-nhat',
+    45:'sec:tron-tung-khuc', 46:'dl:minimax',
     47:'sec:trong-so', 48:'sec:tol'
 }
 out=''; nq=0; ns=0
@@ -338,7 +338,7 @@ body=f'''<section class="hero">
 <p>Chỉ biết giá trị của hàm tại một số <b>nút</b>; dựng hàm dễ tính đi qua đúng các điểm đó rồi dùng nó ở giữa các nút. Sai số lớn cỡ nào? Tăng số nút thì sai số giảm nhanh cỡ nào? Nên chọn phương pháp nào và đặt nút ở đâu?</p>
 <p>Ngoài phần đã học (Lagrange, spline), nhóm trình bày: <a href="bao-cao.html#sec:runge">định lý sai số và chứng minh</a>, <a href="bao-cao.html#sec:runge">hiện tượng Runge</a>, <a href="bao-cao.html#sec:cheb">nút Chebyshev</a>, <a href="bao-cao.html#sec:bary">thuật toán barycentric</a>, và kiểm chứng trên <a href="thi-nghiem.html#T10b">dữ liệu khí quyển chuẩn 1976</a>.</p></div>
 <div class="tiles">
-<a class="tile" href="bao-cao.html"><b>Báo cáo</b><span>Bốn phần và một phụ lục, chứng minh theo từng bước, có hình, bảng và mục lục.</span></a>
+<a class="tile" href="bao-cao.html"><b>Báo cáo</b><span>Bốn phần, chứng minh theo từng bước, có hình, bảng và mục lục.</span></a>
 <a class="tile" href="slide.html"><b>Slide</b><span>28 trang (12 chính, 1 cảm ơn, 1 mục lục và 14 dự phòng), mỗi trang dẫn tới mục báo cáo.</span></a>
 <a class="tile" href="trinh-chieu.html"><b>Trình chiếu</b><span>Mở slide PDF trong trình xem PDF.js, đủ mọi trang và liên kết, có chế độ toàn màn hình.</span></a>
 <a class="tile" href="thi-nghiem.html"><b>Thí nghiệm</b><span>11 thí nghiệm T1–T10: hình, bảng số liệu, phân tích.</span></a>

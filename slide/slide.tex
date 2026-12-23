@@ -88,7 +88,7 @@ f(x)-p_n(x)=\underbrace{\frac{f^{(n+1)}(\eta)}{(n+1)!}}_{\text{\ensuremath{\eta}
 \]
 \end{block}
 \begin{itemize}
-\item Chứng minh: $F(u)=f(u)-p_n(u)-\lambda\,q_{n+1}(u)$ có $n+2$ nghiệm $\Rightarrow$ Rolle $n+1$ lần $\Rightarrow F^{(n+1)}(\eta)=0$.
+\item Chứng minh: $F(u)=f(u)-p_n(u)-c\,q_{n+1}(u)$ có $n+2$ nghiệm $\Rightarrow$ Rolle $n+1$ lần $\Rightarrow F^{(n+1)}(\eta)=0$.
 \item Hai cách làm nhỏ sai số:
 \begin{itemize}
 \item \textbf{Hạ bậc}: chia nhỏ đoạn, dùng đa thức bậc thấp trên từng khúc (tuyến tính $\frac{h^2}{8}\norm{f''}$, spline kẹp $\frac{5}{384}h^4\norm{f^{(4)}}$).
@@ -117,7 +117,7 @@ Giải thích bằng ĐL 5.2:
 \item $|q_{n+1}|$ sát biên lớn gấp \textbf{\textasciitilde300 lần} ở giữa (13 nút).
 \item $\norm{f^{(k)}}/k!\ge5^k$ với $k$ chẵn: tăng \textbf{cấp số nhân}.
 \end{itemize}
-Cận tăng chưa chứng minh phân kỳ. Xem Phụ lục A.2.
+Cận tăng chưa đủ để kết luận. Bảng trên cho thấy sai số thật cũng tăng.
 \end{columns}
 \end{frame}
 
@@ -354,12 +354,12 @@ Bảng tra khí quyển đạt dung sai tương đối $10^{-6}$ trên lưới �
 
 \begin{frame}{Dự phòng 1: chứng minh ĐL 5.2 đầy đủ}\label{dp1}\veMucLuc
 \small
-Cho $x$ không trùng nút, đặt $\lambda=\dfrac{f(x)-p_n(x)}{q_{n+1}(x)}$, $F(u)=f(u)-p_n(u)-\lambda\,q_{n+1}(u)$.
+Cho $x$ không trùng nút, đặt $c=\dfrac{f(x)-p_n(x)}{q_{n+1}(x)}$, $F(u)=f(u)-p_n(u)-c\,q_{n+1}(u)$.
 \begin{enumerate}
-\item $F(x_i)=0$ tại $n+1$ nút, và $F(x)=0$ do cách chọn $\lambda$: \textbf{$n+2$ nghiệm}.
+\item $F(x_i)=0$ tại $n+1$ nút, và $F(x)=0$ do cách chọn $c$: \textbf{$n+2$ nghiệm}.
 \item Rolle: giữa 2 nghiệm của $F$ có 1 nghiệm của $F'$ $\Rightarrow$ $F'$ có $n+1$ nghiệm, \dots, $F^{(n+1)}$ có $\ge1$ nghiệm $\eta$.
 \item $p_n^{(n+1)}\equiv0$ (bậc $\le n$), $q_{n+1}^{(n+1)}\equiv(n+1)!$ (bậc $n+1$, hệ số đầu 1).
-\item $0=f^{(n+1)}(\eta)-\lambda\,(n+1)!\Rightarrow \lambda=\dfrac{f^{(n+1)}(\eta)}{(n+1)!}$.
+\item $0=f^{(n+1)}(\eta)-c\,(n+1)!\Rightarrow c=\dfrac{f^{(n+1)}(\eta)}{(n+1)!}$.
 \end{enumerate}
 \textbf{Hệ quả, tuyến tính từng khúc} ($n=1$ trên mỗi khúc): $|q_2|=(x-x_i)(x_{i+1}-x)\le h^2/4$ tại trung điểm $\Rightarrow\norm{f-L}\le\frac{h^2}{8}\norm{f''}$. Bậc đa thức không tăng theo số nút nên không có Runge.
 \end{frame}
@@ -562,9 +562,9 @@ $\Rightarrow$ $D$ đổi dấu 3 lần $\Rightarrow$ 3 nghiệm, nhưng bậc $\
 
 \begin{frame}{Dự phòng 2h · Đoạn $[a,b]$ bất kỳ và cận sai số}\label{dp2h}\veMucLuc
 \small
-\textbf{Đổi biến} $x=c+rz$, $z\in[-1,1]$, với $c=\frac{a+b}2$, $r=\frac{b-a}2$: mỗi thừa số $x-x_i=r(z-z_i)$
+\textbf{Đổi biến} $x=\frac{a+b}2+rz$, $z\in[-1,1]$, với $r=\frac{b-a}2$: mỗi thừa số $x-x_i=r(z-z_i)$
 \[
-\Rightarrow\ x_i=c+r\cos\tfrac{(2i-1)\pi}{2(n+1)},\qquad \norm{q_{n+1}}=r^{n+1}2^{-n}=2\Big(\tfrac{b-a}4\Big)^{n+1}.
+\Rightarrow\ x_i=\tfrac{a+b}2+r\cos\tfrac{(2i-1)\pi}{2(n+1)},\qquad \norm{q_{n+1}}=r^{n+1}2^{-n}=2\Big(\tfrac{b-a}4\Big)^{n+1}.
 \]
 \textbf{Cận sai số} (Holmes ĐL 5.7–5.8):
 \[

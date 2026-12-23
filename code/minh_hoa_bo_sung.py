@@ -1,11 +1,10 @@
-"""Mười hình minh họa bổ sung cho báo cáo: hàm cơ sở Lagrange, hiện tượng Runge, định lý cực tiểu, trọng số
-Chebyshev, chi phí, độ uốn, ba cách nối, ảnh hưởng biên, mép tầng và Phụ lục A.2.
+"""Tám hình minh họa bổ sung cho báo cáo: hiện tượng Runge, định lý cực tiểu, trọng số
+Chebyshev, chi phí, độ uốn, ba cách nối, ảnh hưởng biên và mép tầng.
 
 Mọi đường cong đều tính từ công thức thật, không vẽ phỏng và không chạy lại benchmark.
 Chạy:  python3 minh_hoa_bo_sung.py --output lan-do-01   (bỏ --output thì ghi vào code/hinh/)
 """
 import argparse
-from math import atan, exp, log
 from pathlib import Path
 
 import matplotlib
@@ -39,26 +38,6 @@ def luu(fig, ten):
 def so(v, k=3):
     """Số thập phân viết theo kiểu Việt Nam (dấu phẩy)."""
     return f"{v:.{k}g}".replace(".", ",")
-
-
-# ---------- hàm cơ sở Lagrange với ba nút ----------
-def lagrange():
-    x = np.array([0., 1., 2.]); y = np.array([1., 3., 2.]); u = np.linspace(-.12, 2.12, 600)
-    co_so = [np.prod([(u - x[j]) / (x[i] - x[j]) for j in range(3) if j != i], axis=0) for i in range(3)]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(6.3, 2.3)); fig.subplots_adjust(left=.05, right=.965, top=.87, bottom=.12, wspace=.22)
-    mau = (XANH, CAM, LUC)
-    for i in range(3):
-        a.plot(u, co_so[i], color=mau[i]); a.plot([x[i]], [1], color=mau[i], **NUT)
-        b.plot(u, y[i] * co_so[i], color=mau[i], lw=1.1, ls=(0, (5, 2)))
-    for t, xy in zip((r"$\ell_1$", r"$\ell_2$", r"$\ell_3$"), ((.13, .93), (1.0, 1.13), (1.87, .93))): a.text(*xy, t, ha="center", fontsize=10)
-    a.plot(x, 0 * x, ls="none", marker="o", ms=4, color=DEN, zorder=6)
-    b.plot(u, sum(y[i] * co_so[i] for i in range(3)), color=DEN, lw=2.1); b.plot(x, y, color=DEN, **NUT)
-    b.text(1.28, 3.28, "$p_2$", fontsize=10); b.text(.62, 1.62, r"$y_2\ell_2$"); b.text(.48, .52, r"$y_1\ell_1$"); b.text(1.52, 1.0, r"$y_3\ell_3$", ha="right")
-    a.set_title("Ba hàm cơ sở"); b.set_title(r"$p_2=y_1\ell_1+y_2\ell_2+y_3\ell_3$")
-    a.set_ylim(-.25, 1.32); b.set_ylim(-.6, 3.75)
-    for c, ty in ((a, [0, 1]), (b, [0, 1, 2, 3])):
-        c.axhline(0, color=XAM, lw=.7, zorder=0); c.set_xticks(x, ["$x_1$", "$x_2$", "$x_3$"]); c.set_yticks(ty)
-    luu(fig, "minh_hoa_lagrange.png")
 
 
 # ---------- định lý cực tiểu: đếm dấu tại các đỉnh ----------
@@ -233,34 +212,6 @@ def mep_tang(buoc=4.0):
     luu(fig, "minh_hoa_mep_tang.png")
 
 
-# ---------- vì sao sai số trên lưới đều phân kỳ (Phụ lục A.2) ----------
-def phan_ky(M=20):
-    d = 1 / 5; m = np.arange(2, M + 1)
-    W = lambda z, k: np.abs(z * np.prod([z - (j / k) ** 2 for j in range(1, k + 1)]))
-    tu = np.array([W((1 - 1 / (2 * k)) ** 2, k) for k in m]); mau = np.array([W(-d * d, k) for k in m])
-    loi = tu / mau / (1 + 25 * (1 - 1 / (2 * m)) ** 2)
-    for k in (2, 6, 10):                                         # đối chiếu với nội suy thật
-        v = 1 - 1 / (2 * k); that = abs(f_runge(v) - float(poly_equal(f_runge, df_runge, -1, 1, 2 * k + 1)(v)))
-        assert abs(that / loi[k - 2] - 1) < 1e-9
-        print(f"m = {k} ({2*k+1} nút): sai số tại trung điểm khoảng cuối = {that:.4g}")
-    ht, hm = exp(2 * log(2) - 2), exp(log(1 + d * d) - 2 + 2 * d * atan(1 / d))
-    print(f"mỗi bước m: tử ×{ht:.4f}, mẫu ×{hm:.4f}, thương ×{ht/hm:.4f}")
-    fig, (a, b) = plt.subplots(1, 2, figsize=(6.3, 2.35))
-    fig.subplots_adjust(left=.09, right=.985, top=.88, bottom=.19, wspace=.26)
-    a.semilogy(m, tu, "o-", color=XANH, ms=4, lw=1.3)
-    a.semilogy(m, mau, "s-", color=CAM, ms=3.8, lw=1.3)
-    a.set_title("Tử số và mẫu số cùng giảm"); a.set_ylim(1e-14, 8)
-    a.text(20.3, 9e-5, "tử số: còn khoảng\n0,54 lần mỗi bước", ha="right", va="bottom", fontsize=8.5, linespacing=1.3)
-    a.text(1.8, 2.5e-13, "mẫu số: còn khoảng\n0,24 lần mỗi bước", ha="left", va="bottom", fontsize=8.5, linespacing=1.3)
-    b.semilogy(m, loi, "o-", color=XANH, ms=4, lw=1.3); b.set_title(r"Sai số tại $\xi_M$ tăng")
-    b.text(11.4, 2.2, "gấp khoảng 2,2 lần\nmỗi bước", ha="left", va="bottom", fontsize=8.5, linespacing=1.3)
-    for c in (a, b):
-        c.set_xlabel("$M$ (số nút là $2M+1$)"); c.set_xticks([2, 5, 10, 15, 20]); c.minorticks_off()
-        c.grid(True, axis="y", color="#ececec", lw=.7); c.set_axisbelow(True)
-    a.set_yticks([1e-12, 1e-8, 1e-4, 1]); b.set_yticks([1, 1e2, 1e4])
-    luu(fig, "minh_hoa_phan_ky.png")
-
-
 # ---------- sai lệch biên của spline tự nhiên tắt dần theo từng nút ----------
 def tat_dan(n=21):
     x = np.linspace(0, 1, n)
@@ -292,5 +243,5 @@ if __name__ == "__main__":
         HINH = args.output / "hinh"
     HINH.mkdir(parents=True, exist_ok=True)
     plt.rcdefaults(); plt.rcParams.update(KIEU)
-    for ve in (lagrange, runge, cuc_tieu_chuan, trong_so, chi_phi, do_uon, ba_cach_noi, tat_dan, mep_tang, phan_ky):
+    for ve in (runge, cuc_tieu_chuan, trong_so, chi_phi, do_uon, ba_cach_noi, tat_dan, mep_tang):
         ve()

@@ -28,7 +28,7 @@ Trong báo cáo, slide và vấn đáp, n là bậc tối đa của đa thức, 
   - `loi.py`: nút Chebyshev, Lagrange trực tiếp, **thuật toán barycentric** (nhóm tự cài)
   - `khi_quyen.py`: mô hình khí quyển chuẩn Hoa Kỳ 1976 (U.S. Standard Atmosphere, NOAA-S/T 76-1562), đối chiếu với bảng gốc
   - `minh_hoa_bao_cao.py`: sinh ba hình minh họa chứng minh và chia miền (không chạy lại benchmark)
-  - `minh_hoa_bo_sung.py`: sinh mười hình minh họa của báo cáo: hàm cơ sở Lagrange, Runge, định lý cực tiểu, trọng số Chebyshev, chi phí, độ uốn, ba cách nối, ảnh hưởng biên, mép tầng và Phụ lục A.2
+  - `minh_hoa_bo_sung.py`: sinh tám hình minh họa của báo cáo: Runge, định lý cực tiểu, trọng số Chebyshev, chi phí, độ uốn, ba cách nối, ảnh hưởng biên và mép tầng
   - `thi_nghiem.py`: các thí nghiệm T0–T10 (gồm T9: đồ thị q_{n+1}(x)), sinh hình vào `code/hinh/` và bảng số liệu vào `code/bang/`
 - `docs/`: trang web GitHub Pages; `tools/`: công cụ sinh trang web; `docs/pdfjs/`: trình xem PDF.js của Mozilla (Apache-2.0, không sửa) dùng để trình chiếu `docs/slide.pdf`
 - [`tai-lieu/noi-suy-ham.pdf`](tai-lieu/noi-suy-ham.pdf): bài giảng nền tảng 14 trang (đọc trước báo cáo nếu chưa nắm Rolle, Runge, Chebyshev)

@@ -27,10 +27,10 @@ Trên lưới đều, h = (b − a)/n. Sai số ≈ C·h^α: giảm h đi 2 lầ
 f ∈ C^{n+1} thì f(x) − p_n(x) = f^{(n+1)}(η)/(n+1)! · q_{n+1}(x), với q_{n+1}(x) = (x − x_1)…(x − x_{n+1}).
 
 **7. ★ Chứng minh trong 1 phút.**
-Nếu x là nút, sai số bằng 0. Nếu x khác các nút, giữ x cố định, đặt λ = (f(x) − p_n(x))/q_{n+1}(x) và F(u) = f(u) − p_n(u) − λ·q_{n+1}(u). F có n+2 nghiệm (n+1 nút cộng điểm x). Áp dụng Rolle n+1 lần thì F^{(n+1)}(η) = 0. Mà p_n^{(n+1)} = 0 và q_{n+1}^{(n+1)} = (n+1)!, nên λ = f^{(n+1)}(η)/(n+1)!.
+Nếu x là nút, sai số bằng 0. Nếu x khác các nút, giữ x cố định, đặt c = (f(x) − p_n(x))/q_{n+1}(x) và F(u) = f(u) − p_n(u) − c·q_{n+1}(u). F có n+2 nghiệm (n+1 nút cộng điểm x). Áp dụng Rolle n+1 lần thì F^{(n+1)}(η) = 0. Mà p_n^{(n+1)} = 0 và q_{n+1}^{(n+1)} = (n+1)!, nên c = f^{(n+1)}(η)/(n+1)!.
 
 **8. Vì sao phải xét riêng trường hợp x là nút?**
-Khi đó q_{n+1}(x) = 0 nên không chia được để định nghĩa λ. Nhưng hai vế đều bằng 0 nên đúng hiển nhiên.
+Khi đó q_{n+1}(x) = 0 nên không chia được để định nghĩa c. Nhưng hai vế đều bằng 0 nên đúng hiển nhiên.
 
 **9. Vì sao q_{n+1}^{(n+1)} = (n+1)!?**
 q_{n+1} là đa thức bậc n+1 có hệ số cao nhất bằng 1: x^{n+1} + (bậc thấp hơn). Đạo hàm n+1 lần thì chỉ còn (n+1)!.
@@ -44,7 +44,7 @@ q_{n+1} là đa thức bậc n+1 có hệ số cao nhất bằng 1: x^{n+1} + (b
 Với f = 1/(1+25x²) và nút cách đều, tăng số nút thì sai số lại tăng: 0,44 (5 nút), 3,66 (13 nút), 59,8 (21 nút). Sai số dồn ở hai đầu đoạn.
 
 **12. ★ Giải thích bằng định lý sai số.**
-Với 13 nút đều, đỉnh của |q| sát biên cao gấp khoảng 305 lần ở giữa. Với k chẵn, |f⁽ᵏ⁾(0)|/k! = 5ᵏ. Cận lớn chưa chứng minh phân kỳ. Phụ lục A.2 tính sai số tại trung điểm khoảng cuối và chứng minh nó tăng không bị chặn.
+Với 13 nút đều, đỉnh của |q| sát biên cao gấp khoảng 305 lần ở giữa. Với k chẵn, |f⁽ᵏ⁾(0)|/k! = 5ᵏ. Cận tăng chưa đủ để kết luận sai số thật tăng, nhưng số đo cho thấy đúng như vậy: 5, 13, 21 nút sai tới 0,44; 3,66; 59,8. Runge đã chỉ ra hiện tượng này năm 1901.
 
 **13. Hàm Runge trơn mọi cấp mà vẫn không hội tụ, vậy điều kiện thật là gì?**
 Một điều kiện đủ là tích của chuẩn đạo hàm cấp n+1 chia (n+1)! với chuẩn đa thức nút tiến về 0. Nếu cận này không về 0, riêng cận ấy chưa cho phép kết luận.
@@ -64,7 +64,7 @@ Theo ĐL 5.2 với n = 1: |f − L| ≤ ‖f''‖/2 · (x − x_i)(x_{i+1} − x
 Tự nhiên: s''(a) = s''(b) = 0. Kẹp: s'(a) = f'(a), s'(b) = f'(b). Với f ∈ C⁴ và lưới đều, sai số spline kẹp dùng đúng đạo hàm biên bị chặn bởi (5/384)h⁴‖f⁽⁴⁾‖. Spline tự nhiên có cận O(h²) trên cả đoạn và O(h⁴) ở miền trong. Báo cáo phát biểu hai kết quả này theo Holmes (ĐL 5.5, 5.6), không chứng minh lại, và kiểm chứng bằng số ở Bảng 4.
 
 **18. ★ Vì sao spline tự nhiên tụt xuống bậc 2?**
-Điều kiện s'' = 0 ở biên nói chung là sai (cos 2πx có f''(0) = −4π² ≠ 0). Đo trên 21 nút, cứ đi vào trong một nút thì sai lệch do biên chỉ còn khoảng 27% (Hình 11 của báo cáo). Thí nghiệm T7: sát biên sai số gấp khoảng 190 lần ở giữa.
+Điều kiện s'' = 0 ở biên nói chung là sai (cos 2πx có f''(0) = −4π² ≠ 0). Đo trên 21 nút, cứ đi vào trong một nút thì sai lệch do biên chỉ còn khoảng 27% (Hình 10 của báo cáo). Thí nghiệm T7: sát biên sai số gấp khoảng 190 lần ở giữa.
 
 **19. Nếu không biết f'(a) thì dùng gì?**
 Not-a-knot (đã học): ép đạo hàm bậc 3 liên tục tại nút thứ 2 và nút áp chót. Với f ∈ C⁴ trên lưới đều đủ mịn, sai số có bậc O(h⁴) mà không cần nhập đạo hàm biên. Báo cáo chỉ nêu định lý cho spline kẹp và tự nhiên, còn not-a-knot được đo bằng số ở Bảng 4.
@@ -82,7 +82,7 @@ q_{n+1} có hệ số đầu bằng 1, nên theo tính chất cực tiểu thì 
 Nói cho dễ hình dung: sai số bằng f^{(n+1)}(η)/(n+1)! nhân q_{n+1}(x), và chỉ q_{n+1} là ta chọn được qua vị trí nút, nên ta muốn đỉnh cao nhất của |q_{n+1}| thấp nhất. Ví dụ ba nút: cách đều −1, 0, 1 cho z³ − z, đỉnh 0,385; nút Chebyshev 0, ±√3/2 cho z³ − 0,75z = T_3/4, bốn đỉnh bằng nhau 0,25 tại −1, −½, ½, 1. Nếu một đa thức monic bậc 3 nằm hoàn toàn trong dải (−0,25; 0,25), hiệu với T₃/4 buộc đổi dấu ba lần tại bốn cực trị nhưng có bậc không quá 2. Mâu thuẫn; đây là ví dụ của lập luận câu 21. Hàm Runge 13 nút: sai số 3,66 (cách đều) so với 0,069 (Chebyshev). Giải thích từng bước ở mục 2.3 của báo cáo.
 
 **23. Công thức nút trên [a, b]? Hình dung?**
-x_i = c + r·cos θ_i, với c = (a+b)/2, r = (b−a)/2, θ_i = (2i−1)π/(2(n+1)). Chia nửa đường tròn thành các góc bằng nhau rồi chiếu xuống trục hoành: nút dày ở hai đầu, đúng chỗ Runge bị phình.
+x_i = (a+b)/2 + r·cos θ_i, với r = (b−a)/2, θ_i = (2i−1)π/(2(n+1)). Chia nửa đường tròn thành các góc bằng nhau rồi chiếu xuống trục hoành: nút dày ở hai đầu, đúng chỗ Runge bị phình.
 
 **24. Chebyshev có luôn tốt hơn spline không?**
 Không. Trong T5, Chebyshev có sai số tích phân nhỏ hơn ở mọi cỡ đã đo từ 69 nút với Runge và 385 nút với tanh. Đó là mốc lấy mẫu. Với tanh, thứ tự còn đảo giữa 4 và 5 nút.
@@ -153,13 +153,13 @@ Giữ tổng số nút cố định rồi thay một số nút đều bằng cá
 A dùng lưới đều, B thêm các mép tầng và vẫn dùng một spline, C giữ nguyên nút của B rồi chia tầng. Với bước 4 km có 21 và 25 nút, với 2 km có 41 và 45 nút. Chỉ B và C luôn có đầu vào giống nhau.
 
 **44. ★ Tại sao ln ρ vẫn có điểm gãy?**
-Trong từng tầng, (ln ρ)′ = −g₀M₀/(R*T) − β/T, với β là gradient nhiệt độ. Tại mép, nhiệt độ liên tục nhưng β đổi, nên đạo hàm nhảy một lượng −(β₊−β₋)/T. Báo cáo chỉ vẽ bước nhảy này (Hình 15), công thức dùng khi thầy hỏi thêm.
+Trong từng tầng, (ln ρ)′ = −g₀M₀/(R*T) − β/T, với β là gradient nhiệt độ. Tại mép, nhiệt độ liên tục nhưng β đổi, nên đạo hàm nhảy một lượng −(β₊−β₋)/T. Báo cáo chỉ vẽ bước nhảy này (Hình 14), công thức dùng khi thầy hỏi thêm.
 
 **45. Có thể dùng cận 5/384 cho T10b không?**
 Không áp dụng trực tiếp. Cận đó dành cho spline kẹp đúng đạo hàm trên lưới đều. T10b dùng not-a-knot và một số lưới được bổ sung nút.
 
 **46. Vì sao đa thức cực tiểu là duy nhất?**
-Trong Phụ lục A.1, hiệu hai đa thức monic bậc n+1 có hệ số bậc n+1 bằng 0. Khai triển Lagrange ở n+2 đỉnh biểu diễn hệ số này bằng tổng các số không âm. Từng số phải bằng 0 nên hiệu triệt tiêu ở mọi điểm đó.
+Báo cáo chỉ chứng minh không đa thức nào thấp hơn, phần này để đáp khi thầy hỏi thêm. Giả sử Q monic bậc n+1 cũng có max|Q| = 2^{−n}, đặt D = T̃ − Q. D có bậc không quá n nên hệ số của z^{n+1} bằng 0. Khai triển Lagrange của D ở n+2 đỉnh viết hệ số này thành tổng các số không âm, nên từng số bằng 0. Vậy D bằng 0 tại n+2 đỉnh mà bậc không quá n, suy ra D ≡ 0 và Q = T̃.
 
 **47. ★ Trọng số Chebyshev xuất phát từ đâu?**
 Lấy nghịch đảo đạo hàm của đa thức nút tại từng nghiệm. Từ T_{n+1}(cos θ) = cos((n+1)θ) suy ra T′_{n+1}(cos θ) = (n+1) sin((n+1)θ)/sin θ. Tại nghiệm, sin((n+1)θ) luân phiên ±1. Bỏ hệ số chung khác 0 trong dạng hai cho trọng số (−1)ⁱ sin θᵢ.

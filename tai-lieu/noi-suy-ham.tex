@@ -156,25 +156,25 @@ Nếu $f\in C^{n+1}[a,b]$ thì với mỗi $x\in[a,b]$ có một $\eta\in(a,b)$ 
 \begin{proof}
 Nếu $x$ là một nút thì hai vế đều bằng 0. Xét $x$ không phải nút, khi đó $q_{n+1}(x)\ne0$. Đặt hằng số
 \[
-\lambda=\frac{f(x)-p_n(x)}{q_{n+1}(x)}
+c=\frac{f(x)-p_n(x)}{q_{n+1}(x)}
 \]
 và hàm phụ theo biến $u$:
 \[
-F(u)=f(u)-p_n(u)-\lambda\,q_{n+1}(u).
+F(u)=f(u)-p_n(u)-c\,q_{n+1}(u).
 \]
-\textbf{Đếm nghiệm của $F$.} Tại mỗi nút $x_i$: $f(x_i)=p_n(x_i)$ và $q_{n+1}(x_i)=0$, nên $F(x_i)=0$, được $n+1$ nghiệm. Tại $u=x$: $F(x)=f(x)-p_n(x)-\lambda\,q_{n+1}(x)=0$ do cách chọn $\lambda$, thêm 1 nghiệm. Vậy $F$ có $n+2$ nghiệm phân biệt.
+\textbf{Đếm nghiệm của $F$.} Tại mỗi nút $x_i$: $f(x_i)=p_n(x_i)$ và $q_{n+1}(x_i)=0$, nên $F(x_i)=0$, được $n+1$ nghiệm. Tại $u=x$: $F(x)=f(x)-p_n(x)-c\,q_{n+1}(x)=0$ do cách chọn $c$, thêm 1 nghiệm. Vậy $F$ có $n+2$ nghiệm phân biệt.
 
 \textbf{Áp dụng Rolle mở rộng} với $k=n+1$: có $\eta$ sao cho $F^{(n+1)}(\eta)=0$.
 
 \textbf{Tính $F^{(n+1)}$.} $p_n$ có bậc $\le n$ nên $p_n^{(n+1)}\equiv0$. $q_{n+1}$ là đa thức monic bậc $n+1$, nên đạo hàm cấp $n+1$ của nó là hằng số $(n+1)!$ (chỉ còn lại từ $u^{n+1}$). Do đó
 \[
-0=F^{(n+1)}(\eta)=f^{(n+1)}(\eta)-\lambda\,(n+1)!\;\Longrightarrow\; \lambda=\frac{f^{(n+1)}(\eta)}{(n+1)!}.
+0=F^{(n+1)}(\eta)=f^{(n+1)}(\eta)-c\,(n+1)!\;\Longrightarrow\; c=\frac{f^{(n+1)}(\eta)}{(n+1)!}.
 \]
-Thay lại định nghĩa của $\lambda$ là được (5.25).
+Thay lại định nghĩa của $c$ là được (5.25).
 \end{proof}
 
 \begin{ytuong}
-Mẹo của chứng minh: chọn hằng số $\lambda$ sao cho $F$ có \emph{thêm} đúng một nghiệm tại điểm $x$ đang xét. Có $n+2$ nghiệm thì Rolle ép đạo hàm cấp $n+1$ phải bằng 0 ở đâu đó, và đạo hàm cấp $n+1$ ``nhìn thấy'' $f$ nhưng không ``nhìn thấy'' $p_n$.
+Mẹo của chứng minh: chọn hằng số $c$ sao cho $F$ có \emph{thêm} đúng một nghiệm tại điểm $x$ đang xét. Có $n+2$ nghiệm thì Rolle ép đạo hàm cấp $n+1$ phải bằng 0 ở đâu đó, và đạo hàm cấp $n+1$ ``nhìn thấy'' $f$ nhưng không ``nhìn thấy'' $p_n$.
 \end{ytuong}
 
 Công thức (5.25) tách sai số thành \textbf{hai thừa số độc lập}:
@@ -407,7 +407,7 @@ $q_{n+1}$ là đa thức monic bậc $n+1$. Theo Định lý 5.9, mọi cách ch
 \begin{dl}[Holmes 5.7]
 Trên $[a,b]$, các nút làm $\norm{q_{n+1}}$ nhỏ nhất là
 \[
-x_i=c+r z_i,\quad c=\tfrac{a+b}2,\ r=\tfrac{b-a}2,\qquad z_i=\cos\frac{(2i-1)\pi}{2(n+1)},\quad i=1,\dots,n+1.
+x_i=\tfrac{a+b}2+r z_i,\quad r=\tfrac{b-a}2,\qquad z_i=\cos\frac{(2i-1)\pi}{2(n+1)},\quad i=1,\dots,n+1.
 \]
 \end{dl}
 Đây là phép đổi biến tuyến tính từ $[-1,1]$ sang $[a,b]$: $z=-1\mapsto a$, $z=1\mapsto b$.
@@ -421,7 +421,7 @@ Với nút Chebyshev:
 \]
 \end{dl}
 \begin{proof}
-Với $x=c+rz$ thì $x-x_i=r(z-z_i)$, nên
+Với $x=\frac{a+b}2+rz$ thì $x-x_i=r(z-z_i)$, nên
 $q_{n+1}(x)=r^{n+1}\prod(z-z_i)=r^{n+1}2^{-n}T_{n+1}(z)$. Lấy max và thay vào Hệ quả 5.3.
 \end{proof}
 
@@ -535,7 +535,7 @@ T6 & Với $f=|x|$ và số nút chẵn, cả ba phương pháp có bậc đo g�
 \appendix
 \section{Đáp án ngắn}
 \begin{enumerate}[leftmargin=*]
-\item Rolle mở rộng với $k=n+1$ cần $k+1=n+2$ nghiệm thì mới chắc chắn $F^{(n+1)}$ có nghiệm. Nghiệm thứ $n+2$ là điểm $x$, có được nhờ cách chọn $\lambda$.
+\item Rolle mở rộng với $k=n+1$ cần $k+1=n+2$ nghiệm thì mới chắc chắn $F^{(n+1)}$ có nghiệm. Nghiệm thứ $n+2$ là điểm $x$, có được nhờ cách chọn $c$.
 \item $q_{n+1}=x^{n+1}+(\text{bậc thấp hơn})$; đạo hàm cấp $n+1$ của $x^{n+1}$ là $(n+1)!$, các hạng tử bậc thấp hơn biến mất.
 \item Xem ví dụ ở mục 3 và chứng minh ở mục 5.
 \item 4 lần ($2^2$) và 16 lần ($2^4$).
