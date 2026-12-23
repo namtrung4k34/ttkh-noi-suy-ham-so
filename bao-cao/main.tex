@@ -373,6 +373,13 @@ Spline gồm các đa thức bậc không quá 3, có giá trị, độ dốc v�
 \end{itemize}
 Spline tự nhiên làm nhỏ nhất $J(g)=\int_a^b(g'')^2dx$ trong các hàm $C^2$ nội suy cùng dữ liệu (Holmes 5.1). Có thể hình dung là đường ít uốn theo thước đo bình phương đạo hàm cấp hai; không đồng nghĩa với sai số so với $f$ nhỏ nhất. Chứng minh ở Phụ lục~\ref{sec:cuc-tieu}.
 
+Hình~\ref{fig:ba-cach-noi} so ba cách nối qua cùng sáu nút. Spline tự nhiên sai nhiều nhất ở hai khoảng sát biên. Spline kẹp sai ít hơn spline tự nhiên khoảng 10 lần.
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=.80\linewidth]{minh_hoa_ba_cach_noi.png}
+\caption{T1. Nội suy $\cos(2\pi x)$ qua cùng sáu nút. Hàng dưới là $|f-g|$ trên cùng một thang đo.}\label{fig:ba-cach-noi}
+\end{figure}
+
 \subsubsection{Vì sao điều kiện biên thay đổi bậc hội tụ?}
 Với lưới đều, $f\in C^4[a,b]$:
 \begin{dl}[Spline kẹp đúng độ dốc biên, Holmes 5.5]\label{dl:clamped}
@@ -387,12 +394,12 @@ Tồn tại đoạn bên trong $[a_h,b_h]$, $a_h\to a$, $b_h\to b$, sao cho
 \max_{[a_h,b_h]}|f-s_T|=\Oh(h^4).}
 \]
 \end{dl}
-\textbf{Cách hiểu spline kẹp.} Nếu biết đúng giá trị và độ dốc ở hai đầu một khoảng, đa thức Hermite bậc ba có lỗi cỡ $h^4$. Khi thay độ dốc thật bằng độ dốc spline, sai lệch độ dốc cỡ $h^3$ được nhân thêm $h$ trong công thức đa thức, cũng tạo lỗi cỡ $h^4$. Cộng hai lỗi cho hệ số $5/384$ (Phụ lục~\ref{sec:do-doc} và~\ref{sec:he-so}).
+\textbf{Cách hiểu spline kẹp.} Nếu biết đúng giá trị và độ dốc ở hai đầu một khoảng, đa thức Hermite bậc ba có lỗi cỡ $h^4$. Khi thay độ dốc thật bằng độ dốc spline, sai lệch độ dốc cỡ $h^3$ được nhân thêm $h$ trong công thức đa thức, cũng tạo lỗi cỡ $h^4$. Hai lỗi góp lần lượt $1/384$ và $4/384$, cộng lại được $5/384$ (Phụ lục~\ref{sec:do-doc} và~\ref{sec:he-so}).
 
-\textbf{Cách hiểu spline tự nhiên.} Ví dụ $f(x)=\cos(2\pi x)$ có $f''(0)=f''(1)=-4\pi^2$. Ép về 0 gây sai lệch biên. Ảnh hưởng giảm nhanh theo số khoảng đi vào trong, nên miền giữa có thể đạt bậc 4 dù trên toàn đoạn chỉ được bảo đảm bậc 2 (Phụ lục~\ref{sec:tat-dan}). Nếu $f''(a)=f''(b)=0$, cận bậc 4 đúng trên toàn đoạn.
+\textbf{Cách hiểu spline tự nhiên.} Ví dụ $f(x)=\cos(2\pi x)$ có $f''(0)=f''(1)=-4\pi^2$. Ép về 0 gây sai lệch biên. Cứ đi vào trong một khoảng, ảnh hưởng này chỉ còn khoảng 27\%, nên miền giữa có thể đạt bậc 4 dù trên toàn đoạn chỉ được bảo đảm bậc 2 (Phụ lục~\ref{sec:tat-dan}). Nếu $f''(a)=f''(b)=0$, cận bậc 4 đúng trên toàn đoạn.
 
 \subsubsection{Khi có điểm gãy}
-Hàm có thể liên tục mà độ dốc hai phía khác nhau, như $|x|$ tại 0 (Hình~\ref{fig:split-demo}). Spline toàn miền vẫn buộc đạo hàm liên tục dù điểm gãy là nút. Tách miền tại điểm gãy cho phép các spline đi qua cùng giá trị mép nhưng có độ dốc một phía khác nhau.
+Hàm có thể liên tục mà độ dốc hai phía khác nhau, như $|x|$ tại 0 (Hình~\ref{fig:split-demo}). Spline toàn miền vẫn buộc đạo hàm liên tục dù điểm gãy là nút. Với $|x|$ và spline not-a-knot, từ 9 đến 65 nút cách đều có 0 là nút, sai số lớn nhất luôn xấp xỉ $0{,}17h$, tức chỉ giảm theo bậc 1. Tách miền tại điểm gãy cho phép các spline đi qua cùng giá trị mép nhưng có độ dốc một phía khác nhau.
 
 Nếu $f$ liên tục và $C^4$ trên từng miền $I_j$, dùng spline kẹp đúng độ dốc một phía trên lưới đều từng miền cho
 \[
@@ -946,12 +953,7 @@ Spline kẹp & 0,009407 & 0,00356 & 0,03247\\
 \end{tabular}
 \end{table}
 
-Cận tuyến tính chỉ cao hơn số đo khoảng $3\%$, còn cận spline kẹp cao gấp khoảng $3{,}45$ lần. Với spline tự nhiên, Định lý~\ref{dl:natural} cho bậc tiệm cận nhưng chưa cho một hằng số cụ thể để điền vào bảng. Hình~\ref{fig:t1} vẽ ba đường nội suy.
-
-\begin{figure}[!htb]
-\centering\includegraphics[width=.57\textwidth]{T1_cos_6_diem.png}
-\caption{T1. Các đường cùng đi qua sáu nút. Khác biệt giữa hai spline thể hiện rõ gần hai đầu đoạn.}\label{fig:t1}
-\end{figure}
+Cận tuyến tính chỉ cao hơn số đo khoảng $3\%$, còn cận spline kẹp cao gấp khoảng $3{,}45$ lần. Với spline tự nhiên, Định lý~\ref{dl:natural} cho bậc tiệm cận nhưng chưa cho một hằng số cụ thể để điền vào bảng. Hình~\ref{fig:ba-cach-noi} vẽ ba đường nội suy.
 
 Với $\varepsilon=10^{-4}$, thay $h=1/(N-1)$ vào cận tuyến tính và spline kẹp cho hai điều kiện đủ
 \[
