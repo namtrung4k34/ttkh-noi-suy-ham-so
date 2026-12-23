@@ -187,11 +187,20 @@ Lấy trị tuyệt đối rồi cực đại trên đoạn, thu được
 Ở đây $\norm{u}=\max_{[a,b]}|u|$. Hai yếu tố của cận là độ trơn hàm gốc và cách đặt nút. Điểm $\eta$ có thể phụ thuộc $x$ lẫn bộ nút; nhưng sau khi lấy cận, với cùng hàm, đoạn và số nút, chỉ $\norm{q_{n+1}}$ là đại lượng ta điều chỉnh được.
 
 \subsubsection{Tại sao thêm nút cách đều có thể làm sai số tăng?}
-Hàm Runge $f(x)=1/(1+25x^2)$ trên $[-1,1]$ đủ trơn nhưng đa thức nội suy lưới đều dao động mạnh gần biên.
+Hàm Runge $f(x)=1/(1+25x^2)$ trên $[-1,1]$ đủ trơn nhưng đa thức nội suy lưới đều dao động mạnh gần biên. Càng thêm nút, đa thức bám càng sát ở giữa đoạn, còn sai số ở hai đầu càng lớn (Hình~\ref{fig:runge-them-nut}).
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=.94\linewidth]{minh_hoa_runge.png}
+\caption{Cùng hàm Runge, tăng dần số nút cách đều. Thang trục tung của ba đồ thị khác nhau.}\label{fig:runge-them-nut}
+\end{figure}
+
+Cận~\eqref{eq:bound} là tích của hai thừa số. Từ 5 nút trở đi, mỗi lần thêm hai nút cách đều, hai thừa số thay đổi như sau.
 \begin{itemize}[nosep,leftmargin=*]
-\item Gần đầu đoạn, nhiều khoảng cách đến các nút phía xa lớn cùng lúc; tích $|q_{n+1}|$ có đỉnh nổi bật.
-\item Đạo hàm cấp cao có thể lớn nhanh: khai triển $f(x)=\sum_{j\ge0}(-25)^jx^{2j}$ với $|x|<1/5$ cho $|f^{(2j)}(0)|/(2j)!=5^{2j}$.
+\item \textbf{Do vị trí nút.} Gần đầu đoạn, nhiều khoảng cách đến các nút phía xa lớn cùng lúc, nên tích $|q_{n+1}|$ có đỉnh nổi bật. Chuẩn $\norm{q_{n+1}}$ giảm chưa tới 3 lần.
+\item \textbf{Do hàm.} Khai triển $f(x)=\sum_{j\ge0}(-25)^jx^{2j}$ với $|x|<1/5$ cho $|f^{(2j)}(0)|/(2j)!=5^{2j}$. Giá trị này tăng 25 lần.
 \end{itemize}
+Thừa số sau tăng nhanh hơn nhiều so với mức giảm của thừa số trước, nên cận tăng theo số nút.
+
 \begin{vd}[So sánh tại cùng một điểm]\label{vd:runge}
 Tại $x=0{,}95$, sai số tuyệt đối với 5, 13, 21 nút đều lần lượt xấp xỉ $0{,}202;\ 3{,}657;\ 39{,}995$.
 \end{vd}
