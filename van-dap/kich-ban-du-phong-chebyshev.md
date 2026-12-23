@@ -110,14 +110,14 @@ Chọn trang theo câu hỏi:
 **Đáp:** Tại các điểm đó |T̃₃| = ¼ còn |Q| < ¼. Lấy ¼ trừ một số nhỏ hơn ¼ thì dương; lấy −¼ trừ một số lớn hơn −¼ thì âm.
 
 **Thầy hỏi:** Nếu max |Q| đúng bằng ¼ chứ không nhỏ hơn thì sao?
-**Đáp:** Thì nó không tốt hơn, nên không mâu thuẫn với kết luận "không nhỏ hơn ¼". Định lý còn nói thêm Chebyshev là cách duy nhất đạt ¼. Phần duy nhất này nhóm em chứng minh ở Phụ lục A.1 của báo cáo.
+**Đáp:** Thì nó không tốt hơn, nên không mâu thuẫn với kết luận "không nhỏ hơn ¼". Định lý còn nói thêm Chebyshev là cách duy nhất đạt ¼. Phần duy nhất này báo cáo không trình bày; nếu thầy hỏi tiếp thì đáp theo câu 46 trong bộ câu hỏi vấn đáp.
 
 **Thầy hỏi:** Ý trực quan là gì?
 **Đáp:** Đường của T̃ₙ₊₁ chạm trần và sàn luân phiên n+2 lần. Đường nào thấp hơn hẳn thì phải cắt nó giữa mỗi cặp đỉnh liền nhau, tức cắt n+1 lần, nhiều hơn bậc của hiệu cho phép.
 
 ## 2h · Đoạn [a, b] bất kỳ và cận sai số
 
-**Nói:** "Với đoạn [a, b], em đổi biến x = c + r·z, với c = (a+b)/2, r = (b−a)/2 và z trong [−1, 1]. Mỗi thừa số x − xᵢ thành r nhân (z − zᵢ). Vậy nút là ảnh của nút Chebyshev qua phép co giãn này, và max |q| = rⁿ⁺¹ · 2⁻ⁿ = 2((b−a)/4)ⁿ⁺¹. Thay vào định lý sai số ra cận 2/(n+1)! · ((b−a)/4)ⁿ⁺¹ · max |f⁽ⁿ⁺¹⁾|. Ví dụ 3 nút trên [0, 1]: nút 0,067; 0,5; 0,933, max |q| = 1/32 ≈ 0,031, cách đều là 0,048."
+**Nói:** "Với đoạn [a, b], em đổi biến x = (a+b)/2 + r·z, với r = (b−a)/2 và z trong [−1, 1]. Mỗi thừa số x − xᵢ thành r nhân (z − zᵢ). Vậy nút là ảnh của nút Chebyshev qua phép co giãn này, và max |q| = rⁿ⁺¹ · 2⁻ⁿ = 2((b−a)/4)ⁿ⁺¹. Thay vào định lý sai số ra cận 2/(n+1)! · ((b−a)/4)ⁿ⁺¹ · max |f⁽ⁿ⁺¹⁾|. Ví dụ 3 nút trên [0, 1]: nút 0,067; 0,5; 0,933, max |q| = 1/32 ≈ 0,031, cách đều là 0,048."
 
 **Thầy hỏi:** Cận này giảm nhanh cỡ nào?
 **Đáp:** Có (n+1)! ở mẫu và (b−a)/4 mũ n+1. Nếu đạo hàm bậc cao của f không tăng quá nhanh, ví dụ cos hay eˣ, thì sai số giảm nhanh hơn mọi hᵅ, nên trên hình T2 đường Chebyshev cong xuống chứ không thẳng như spline.
