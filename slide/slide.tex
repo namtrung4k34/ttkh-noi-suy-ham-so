@@ -375,7 +375,7 @@ f(x)-p_n(x)=\underbrace{\frac{f^{(n+1)}(\eta)}{(n+1)!}}_{\text{\ensuremath{\eta}
 \item Xét đoạn chuẩn $[-1,1]$, biến $z$: trong mọi đa thức $Q(z)$ bậc $n+1$ hệ số đầu 1, cái nào có $\norm{Q}$ nhỏ nhất? Nghiệm của nó là nút tốt nhất.
 \end{itemize}
 \begin{block}{Ba ý sẽ chứng minh}
-(1) Tối ưu khi mọi đỉnh \textbf{bằng nhau, đổi dấu luân phiên} \quad (2) đa thức đó là $\widetilde T_{n+1}=2^{-n}T_{n+1}$ \quad (3) không cách nào nhỏ hơn $2^{-n}$.
+(1) Tối ưu khi mọi đỉnh \textbf{bằng nhau, đổi dấu luân phiên} \quad (2) đa thức đó là $2^{-n}T_{n+1}$ \quad (3) không cách nào nhỏ hơn $2^{-n}$.
 \end{block}
 \end{frame}
 
@@ -394,7 +394,7 @@ $a$ & Giữa & Đầu mút & $\norm{Q}$\\
 0,5 & 0,25 & 0,75 & 0,75\\
 \bottomrule
 \end{tabular}\\[.12cm]
-Kéo nút vào: giữa hạ, đầu mút lên. Tốt nhất khi \hl{bằng nhau}: $a=\frac1{\sqrt2}$, \ $Q=z^2-\frac12=\widetilde T_2$.
+Kéo nút vào: giữa hạ, đầu mút lên. Tốt nhất khi \hl{bằng nhau}: $a=\frac1{\sqrt2}$, \ $Q=z^2-\frac12=\frac12T_2$.
 \column{.48\textwidth}
 \centering
 \begin{tikzpicture}[xscale=1.9,yscale=1.25]
@@ -408,7 +408,7 @@ Kéo nút vào: giữa hạ, đầu mút lên. Tốt nhất khi \hl{bằng nhau}
 \node[do,font=\scriptsize] at (0,.85){$z^2-\frac12$: $+\frac12,-\frac12,+\frac12$};
 \end{tikzpicture}
 \begin{block}{Không cách nào dưới $\frac12$}\footnotesize
-Giả sử có $Q$ bậc 2, hệ số đầu 1, $\norm{Q}<\frac12$. Đặt $D=\widetilde T_2-Q$: $z^2$ triệt tiêu, $D$ là \textbf{đường thẳng}.\\
+Giả sử có $Q$ bậc 2, hệ số đầu 1, $\norm{Q}<\frac12$. Đặt $D=\frac12T_2-Q$: $z^2$ triệt tiêu, $D$ là \textbf{đường thẳng}.\\
 Tại $z=-1,0,1$: $D$ có dấu $+,\,-,\,+$.\\
 Đường thẳng không đổi dấu 2 lần. \hl{Vô lý.}
 \end{block}
@@ -522,15 +522,15 @@ $z_i=\cos\theta_i$, \quad $\theta_i=\frac{(2i-1)\pi}{2(n+1)}=\big(i-\frac12\big)
 \end{columns}
 \end{frame}
 
-\begin{frame}{Dự phòng 2f · Chọn nút $=$ nghiệm $T_{n+1}$ $\Rightarrow Q=\widetilde T_{n+1}$}\label{dp2f}\veMucLuc
+\begin{frame}{Dự phòng 2f · Chọn nút $=$ nghiệm $T_{n+1}$ $\Rightarrow Q=2^{-n}T_{n+1}$}\label{dp2f}\veMucLuc
 \small
 \begin{itemize}
-\item $\widetilde T_{n+1}=2^{-n}T_{n+1}$ có hệ số đầu 1 (vì $T_{n+1}$ có hệ số đầu $2^n$).
-\item Chọn nút $z_i=\cos\frac{(2i-1)\pi}{2(n+1)}$, $i=1..n{+}1$. Khi đó $Q=\prod(z-z_i)$ và $\widetilde T_{n+1}$: \textbf{cùng bậc, cùng hệ số đầu, cùng $n+1$ nghiệm} $\Rightarrow$ hiệu có bậc $\le n$ mà có $n+1$ nghiệm $\Rightarrow$ \hl{bằng nhau}.
+\item $2^{-n}T_{n+1}$ có hệ số đầu 1 (vì $T_{n+1}$ có hệ số đầu $2^n$).
+\item Chọn nút $z_i=\cos\frac{(2i-1)\pi}{2(n+1)}$, $i=1..n{+}1$. Khi đó $Q=\prod(z-z_i)$ và $2^{-n}T_{n+1}$: \textbf{cùng bậc, cùng hệ số đầu, cùng $n+1$ nghiệm} $\Rightarrow$ hiệu có bậc $\le n$ mà có $n+1$ nghiệm $\Rightarrow$ \hl{bằng nhau}.
 \item Vậy $\norm{Q}=2^{-n}\norm{T_{n+1}}=2^{-n}$, mọi đỉnh bằng nhau.
 \end{itemize}
 \begin{block}{Kiểm tra}
-$n=2$: $\widetilde T_3=z^3-\frac34z$, \ $\norm{Q}=\frac14$ (khớp 2c).\\
+$n=2$: $\frac14T_3=z^3-\frac34z$, \ $\norm{Q}=\frac14$ (khớp 2c).\\
 5 nút: $0,\ \pm0{,}588,\ \pm0{,}951$; \ $\norm{Q}=\frac1{16}=0{,}0625$ (cách đều: $0{,}113$).\\
 13 nút: $2^{-12}=2{,}4\cdot10^{-4}$ (cách đều: $4{,}0\cdot10^{-3}$, gấp 16).
 \end{block}
@@ -539,24 +539,24 @@ $n=2$: $\widetilde T_3=z^3-\frac34z$, \ $\norm{Q}=\frac14$ (khớp 2c).\\
 
 \begin{frame}{Dự phòng 2g · Không cách đặt nút nào tốt hơn (chứng minh)}\label{dp2g}\veMucLuc
 \small
-\textbf{Làm với 3 nút.} Giả sử có $Q$ bậc 3, hệ số đầu 1, $\norm{Q}<\frac14$. Xét $D=\widetilde T_3-Q$.
+\textbf{Làm với 3 nút.} Giả sử có $Q$ bậc 3, hệ số đầu 1, $\norm{Q}<\frac14$. Xét $D=\frac14T_3-Q$.
 \begin{itemize}
 \item $z^3$ triệt tiêu $\Rightarrow$ $D$ có \textbf{bậc $\le2$}.
-\item Tại $-1,-\frac12,\frac12,1$: $\widetilde T_3=-\frac14,+\frac14,-\frac14,+\frac14$ mà $|Q|<\frac14$
+\item Tại $-1,-\frac12,\frac12,1$: $\frac14T_3=-\frac14,+\frac14,-\frac14,+\frac14$ mà $|Q|<\frac14$
 \end{itemize}
 \begin{center}
 \begin{tabular}{lcccc}
 \toprule
 $z$ & $-1$ & $-\frac12$ & $\frac12$ & $1$\\
 \midrule
-$\widetilde T_3(z)$ & $-\frac14$ & $+\frac14$ & $-\frac14$ & $+\frac14$\\
+$\frac14T_3(z)$ & $-\frac14$ & $+\frac14$ & $-\frac14$ & $+\frac14$\\
 dấu của $D(z)$ & $-$ & $+$ & $-$ & $+$\\
 \bottomrule
 \end{tabular}
 \end{center}
 $\Rightarrow$ $D$ đổi dấu 3 lần $\Rightarrow$ 3 nghiệm, nhưng bậc $\le2$ $\Rightarrow D\equiv0$, trái với $D(1)>0$. \hl{Mâu thuẫn.}
 
-\textbf{Tổng quát} (Holmes ĐL 5.9): dùng $n+2$ đỉnh $\bar z_j=\cos\frac{j\pi}{n+1}$; $D=\widetilde T_{n+1}-Q$ bậc $\le n$ nhưng đổi dấu $n+1$ lần $\Rightarrow D\equiv0$.\\[.1cm]
+\textbf{Tổng quát} (Holmes ĐL 5.9): dùng $n+2$ đỉnh $\bar z_j=\cos\frac{j\pi}{n+1}$; $D=2^{-n}T_{n+1}-Q$ bậc $\le n$ nhưng đổi dấu $n+1$ lần $\Rightarrow D\equiv0$.\\[.1cm]
 {\footnotesize Mấu chốt: đỉnh bằng nhau và luân phiên dấu. Đa thức nào ``thấp hơn hẳn'' phải cắt nó giữa mỗi cặp đỉnh, số lần cắt vượt quá bậc.}
 \end{frame}
 

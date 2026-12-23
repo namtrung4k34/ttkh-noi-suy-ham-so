@@ -75,7 +75,7 @@ Not-a-knot (đã học): ép đạo hàm bậc 3 liên tục tại nút thứ 2 
 T_0 = 1, T_1 = z, T_{k+1} = 2z·T_k − T_{k−1}. Trên [−1, 1] thì T_k(z) = cos(k·arccos z). Chứng minh: đặt z = cos θ, công thức cộng cho cos((k+1)θ) + cos((k−1)θ) = 2cos θ·cos(kθ), tức cùng công thức truy hồi.
 
 **21. ★ Tính chất cực tiểu (minimax) là gì, chứng minh?**
-Mọi đa thức Q bậc n+1 có hệ số đầu bằng 1 đều có max|Q| ≥ 2^{−n} trên [−1, 1]. Phản chứng: giả sử có Q thấp hơn. Đặt T̃ = 2^{−n}T_{n+1} và D = T̃ − Q. D có bậc ≤ n vì hai hệ số đầu triệt tiêu. Tại n+2 đỉnh z̄_j = cos(jπ/(n+1)), T̃ bằng ±2^{−n} luân phiên còn |Q| nhỏ hơn, nên D đổi dấu n+1 lần và có n+1 nghiệm. Vậy D ≡ 0, trái với D(1) > 0.
+Mọi đa thức Q bậc n+1 có hệ số đầu bằng 1 đều có max|Q| ≥ 2^{−n} trên [−1, 1]. Phản chứng: giả sử có Q thấp hơn. Đặt D = 2^{−n}T_{n+1} − Q. D có bậc ≤ n vì hai hệ số đầu triệt tiêu. Tại n+2 đỉnh z̄_j = cos(jπ/(n+1)), 2^{−n}T_{n+1} bằng ±2^{−n} luân phiên còn |Q| nhỏ hơn, nên D đổi dấu n+1 lần và có n+1 nghiệm. Vậy D ≡ 0, trái với D(1) > 0.
 
 **22. ★ Vì sao nghiệm của T_{n+1} là nút tối ưu?**
 q_{n+1} có hệ số đầu bằng 1, nên theo tính chất cực tiểu thì ‖q_{n+1}‖ ≥ 2^{−n}. Dấu bằng xảy ra khi q_{n+1} = 2^{−n}T_{n+1}, tức các nút là nghiệm của T_{n+1}.
@@ -159,7 +159,7 @@ Trong từng tầng, (ln ρ)′ = −g₀M₀/(R*T) − β/T, với β là gradi
 Không áp dụng trực tiếp. Cận đó dành cho spline kẹp đúng đạo hàm trên lưới đều. T10b dùng not-a-knot và một số lưới được bổ sung nút.
 
 **46. Vì sao đa thức cực tiểu là duy nhất?**
-Báo cáo chỉ chứng minh không đa thức nào thấp hơn, phần này để đáp khi thầy hỏi thêm. Giả sử Q monic bậc n+1 cũng có max|Q| = 2^{−n}, đặt D = T̃ − Q. D có bậc không quá n nên hệ số của z^{n+1} bằng 0. Khai triển Lagrange của D ở n+2 đỉnh viết hệ số này thành tổng các số không âm, nên từng số bằng 0. Vậy D bằng 0 tại n+2 đỉnh mà bậc không quá n, suy ra D ≡ 0 và Q = T̃.
+Báo cáo chỉ chứng minh không đa thức nào thấp hơn, phần này để đáp khi thầy hỏi thêm. Giả sử Q monic bậc n+1 cũng có max|Q| = 2^{−n}, đặt D = 2^{−n}T_{n+1} − Q. D có bậc không quá n nên hệ số của z^{n+1} bằng 0. Khai triển Lagrange của D ở n+2 đỉnh viết hệ số này thành tổng các số không âm, nên từng số bằng 0. Vậy D bằng 0 tại n+2 đỉnh mà bậc không quá n, suy ra D ≡ 0 và Q = 2^{−n}T_{n+1}.
 
 **47. ★ Trọng số Chebyshev xuất phát từ đâu?**
 Lấy nghịch đảo đạo hàm của đa thức nút tại từng nghiệm. Từ T_{n+1}(cos θ) = cos((n+1)θ) suy ra T′_{n+1}(cos θ) = (n+1) sin((n+1)θ)/sin θ. Tại nghiệm, sin((n+1)θ) luân phiên ±1. Bỏ hệ số chung khác 0 trong dạng hai cho trọng số (−1)ⁱ sin θᵢ.

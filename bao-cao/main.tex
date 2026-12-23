@@ -148,7 +148,7 @@ $p_n$,\; $L$,\; $s$ & đa thức nội suy; đường gấp khúc; spline bậc 
 $\norm{u}$ & giá trị lớn nhất của $|u|$ trên đoạn đang xét\\
 $\ell_i$,\; $w_i$ & hàm cơ sở Lagrange; trọng số barycentric\\
 $q_{n+1}$ & đa thức nút $\prod_{i=1}^{n+1}(x-x_i)$\\
-$z$,\; $T_k$,\; $\widetilde T_k$ & biến trên $[-1,1]$; đa thức Chebyshev; $\widetilde T_k=2^{1-k}T_k$ có hệ số đầu bằng 1\\
+$z$,\; $T_k$ & biến trên $[-1,1]$; đa thức Chebyshev bậc $k$\\
 $z_i=\cos\theta_i$,\; $\bar z_j$ & nghiệm và điểm đỉnh của đa thức Chebyshev\\
 $r$ & nửa độ dài $(b-a)/2$ của đoạn\\
 $E_\infty$,\; $E_1$;\; $\alpha$ & sai số lớn nhất, sai số tích phân; bậc hội tụ. Dấu mũ chỉ giá trị đo: $\widehat E_\infty$, $\widehat\alpha$\\
@@ -287,8 +287,8 @@ Khi giữ nguyên hàm $f$, đoạn $[a,b]$ và số nút, cận~\eqref{eq:bound
 Ta giải trên đoạn chuẩn $[-1,1]$ trước, theo ba ý:
 \begin{enumerate}[nosep,leftmargin=*]
 \item Mọi đa thức nút đều monic bậc $n+1$. Vậy hãy tìm đa thức monic bậc $n+1$ có chuẩn nhỏ nhất.
-\item Đa thức đó là $\widetilde T_{n+1}$, dựng từ đa thức Chebyshev.
-\item $\widetilde T_{n+1}$ có đủ $n+1$ nghiệm phân biệt trong đoạn. Lấy các nghiệm này làm nút.
+\item Đa thức đó là $2^{-n}T_{n+1}$, với $T_{n+1}$ là đa thức Chebyshev.
+\item $T_{n+1}$ có đủ $n+1$ nghiệm phân biệt trong đoạn. Lấy các nghiệm này làm nút.
 \end{enumerate}
 
 \subsubsection{Đa thức Chebyshev và các điểm đặc biệt}
@@ -323,15 +323,15 @@ Với $k\ge1$ và $\theta\in[0,\pi]$:
 \textbf{Bước 4. Chứng minh (d).} $T_1$ có hệ số đầu bằng $1=2^0$. Trong truy hồi, nhân với $2z$ làm hệ số đầu tăng gấp đôi, còn $T_{k-1}$ có bậc thấp hơn nên không ảnh hưởng. Quy nạp cho $2^{k-1}$.
 \end{proof}
 
-Chia $T_k$ cho hệ số đầu, ta được đa thức monic
+Chia $T_k$ cho hệ số đầu $2^{k-1}$, ta được đa thức monic $2^{1-k}T_k$. Vì $\norm{T_k}=1$ nên
 \[
-\widetilde T_k=2^{1-k}T_k,\qquad \norm{\widetilde T_k}=2^{1-k}.
+\norm{2^{1-k}T_k}=2^{1-k}.
 \]
-Hình~\ref{fig:cheb-demo} so sánh $\widetilde T_3$ với đa thức nút của ba nút cách đều.
+Hình~\ref{fig:cheb-demo} so sánh $\frac14T_3$ với đa thức nút của ba nút cách đều.
 
 \begin{figure}[!htb]\centering
 \includegraphics[width=.95\linewidth]{minh_hoa_cheb.png}
-\caption{Trái: đa thức nút đều $z^3-z$ có chuẩn $2/(3\sqrt3)\approx0{,}385$, còn $\widetilde T_3(z)=z^3-\frac34z$ có bốn đỉnh cùng độ cao $0{,}25$. Phải: chia nửa đường tròn thành ba cung bằng nhau, lấy điểm giữa mỗi cung rồi chiếu xuống trục, ta được ba nghiệm.}\label{fig:cheb-demo}
+\caption{Trái: đa thức nút đều $z^3-z$ có chuẩn $2/(3\sqrt3)\approx0{,}385$, còn $\frac14T_3(z)=z^3-\frac34z$ có bốn đỉnh cùng độ cao $0{,}25$. Phải: chia nửa đường tròn thành ba cung bằng nhau, lấy điểm giữa mỗi cung rồi chiếu xuống trục, ta được ba nghiệm.}\label{fig:cheb-demo}
 \end{figure}
 
 \subsubsection{Định lý cực tiểu}
@@ -340,24 +340,24 @@ Trên $[-1,1]$, mọi đa thức monic $Q$ bậc $n+1$ đều có
 \[
 \boxed{\norm{Q}\ge2^{-n}.}
 \]
-Đa thức $\widetilde T_{n+1}=2^{-n}T_{n+1}$ đạt dấu bằng.
+Đa thức $2^{-n}T_{n+1}$ đạt dấu bằng.
 \end{dl}
 
 \begin{ychinh}
-Các đỉnh của $\widetilde T_{n+1}$ cao bằng nhau và đổi dấu luân phiên. Muốn thấp hơn ở mọi đỉnh, hiệu $\widetilde T_{n+1}-Q$ phải đổi dấu $n+1$ lần, tức có $n+1$ nghiệm. Nhưng hiệu của hai đa thức monic bậc $n+1$ chỉ còn bậc không quá $n$, nên không thể có nhiều nghiệm như vậy.
+Các đỉnh của $2^{-n}T_{n+1}$ cao bằng nhau và đổi dấu luân phiên. Muốn thấp hơn ở mọi đỉnh, hiệu $2^{-n}T_{n+1}-Q$ phải đổi dấu $n+1$ lần, tức có $n+1$ nghiệm. Nhưng hiệu của hai đa thức monic bậc $n+1$ chỉ còn bậc không quá $n$, nên không thể có nhiều nghiệm như vậy.
 \end{ychinh}
 
 \begin{figure}[!htb]\centering
 \includegraphics[width=.86\linewidth]{minh_hoa_cuc_tieu.png}
-\caption{Bước 3 và Bước 4 của chứng minh với $n=3$. Tại mỗi đỉnh, $\widetilde T_{n+1}$ nằm ngoài dải chứa $Q$, nên dấu của $D$ do $\widetilde T_{n+1}$ quyết định.}\label{fig:cuc-tieu}
+\caption{Bước 3 và Bước 4 của chứng minh với $n=3$. Tại mỗi đỉnh, $2^{-n}T_{n+1}$ nằm ngoài dải chứa $Q$, nên dấu của $D$ do $2^{-n}T_{n+1}$ quyết định.}\label{fig:cuc-tieu}
 \end{figure}
 
 \begin{proof}
-\textbf{Bước 1. Giả sử ngược lại.} Theo Định lý~\ref{dl:cos}, $\widetilde T_{n+1}$ monic và có chuẩn $2^{-n}$. Giả sử có $Q$ monic bậc $n+1$ với $\norm{Q}<2^{-n}$. Đặt $D=\widetilde T_{n+1}-Q$.
+\textbf{Bước 1. Giả sử ngược lại.} Theo Định lý~\ref{dl:cos}, $2^{-n}T_{n+1}$ monic và có chuẩn $2^{-n}$. Giả sử có $Q$ monic bậc $n+1$ với $\norm{Q}<2^{-n}$. Đặt $D=2^{-n}T_{n+1}-Q$.
 
 \textbf{Bước 2. Bậc của $D$.} Hai số hạng $z^{n+1}$ triệt tiêu, nên $D$ có bậc không quá $n$.
 
-\textbf{Bước 3. Dấu của $D$ tại các đỉnh.} Tại đỉnh $\bar z_j=\cos(j\pi/(n+1))$ với $0\le j\le n+1$, $\widetilde T_{n+1}(\bar z_j)=(-1)^j2^{-n}$. Vì $|Q(\bar z_j)|<2^{-n}$, số $D(\bar z_j)$ cùng dấu với $\widetilde T_{n+1}(\bar z_j)$, tức mang dấu $(-1)^j$ (Hình~\ref{fig:cuc-tieu}).
+\textbf{Bước 3. Dấu của $D$ tại các đỉnh.} Tại đỉnh $\bar z_j=\cos(j\pi/(n+1))$ với $0\le j\le n+1$, $2^{-n}T_{n+1}(\bar z_j)=(-1)^j2^{-n}$. Vì $|Q(\bar z_j)|<2^{-n}$, số $D(\bar z_j)$ cùng dấu với $T_{n+1}(\bar z_j)$, tức mang dấu $(-1)^j$ (Hình~\ref{fig:cuc-tieu}).
 
 \textbf{Bước 4. Đếm nghiệm.} Có $n+2$ đỉnh và dấu của $D$ đổi luân phiên, nên giữa hai đỉnh liên tiếp có ít nhất một nghiệm. Tổng cộng $D$ có ít nhất $n+1$ nghiệm phân biệt.
 
@@ -381,7 +381,7 @@ q_{n+1}(x)=r^{n+1}Q(z),\qquad Q(z)=\prod_{i=1}^{n+1}(z-z_i).
 \]
 $Q$ monic bậc $n+1$, và hệ số $r^{n+1}$ không phụ thuộc cách chọn nút.
 
-\textbf{Bước 3. Áp dụng định lý cực tiểu.} Theo Định lý~\ref{dl:minimax}, $\norm{Q}$ không nhỏ hơn $2^{-n}$, và $Q=\widetilde T_{n+1}$ đạt giá trị này. Các $z_i$ khi đó là nghiệm của $T_{n+1}$, tức $z_i=\cos\theta_i$ theo Định lý~\ref{dl:cos}(b).
+\textbf{Bước 3. Áp dụng định lý cực tiểu.} Theo Định lý~\ref{dl:minimax}, $\norm{Q}$ không nhỏ hơn $2^{-n}$, và $Q=2^{-n}T_{n+1}$ đạt giá trị này. Các $z_i$ khi đó là nghiệm của $T_{n+1}$, tức $z_i=\cos\theta_i$ theo Định lý~\ref{dl:cos}(b).
 
 \textbf{Bước 4. Đổi biến ngược.} Thay $z_i=\cos\theta_i$ vào $x_i=\frac{a+b}2+rz_i$ được~\eqref{eq:nutcheb}. Giá trị nhỏ nhất là $r^{n+1}2^{-n}=2(r/2)^{n+1}=2\left(\frac{b-a}4\right)^{n+1}$.
 \end{proof}

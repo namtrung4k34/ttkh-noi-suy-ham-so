@@ -55,7 +55,7 @@ def cuc_tieu_chuan(k=4):
     a.set_xticks(tj, [rf"$\bar{{z}}_{j}$" for j in range(k + 1)]); a.tick_params(length=0)
     for s in ("left", "bottom"): a.spines[s].set_visible(False)
     kw = dict(transform=a.transAxes, fontsize=9, va="center", linespacing=1.35)
-    a.text(1.03, .87, r"Đường cam: $\widetilde{T}_{n+1}$ với $n=3$", **kw)
+    a.text(1.03, .87, r"Đường cam: $2^{-n}T_{n+1}$ với $n=3$", **kw)
     a.text(1.03, .61, "Dải xám: nơi chứa đồ thị $Q$\nnếu $Q$ có chuẩn nhỏ hơn", **kw)
     a.text(1.03, .27, "$D$ đổi dấu 4 lần nên có\nít nhất 4 nghiệm, trong khi\nbậc của $D$ không quá 3", **kw)
     luu(fig, "minh_hoa_cuc_tieu.png")

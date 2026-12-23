@@ -47,9 +47,9 @@ Chọn trang theo câu hỏi:
 
 ## 2b · Ví dụ 2 nút: vì sao không thể nhỏ hơn ½
 
-**Nói:** "Em làm với 2 nút trước cho dễ thấy. Đặt nút ở −a và a thì đa thức nút là Q(z) = z² − a². Nó có hai chỗ cao: ở giữa, |Q(0)| = a², và ở hai đầu, Q(±1) = 1 − a². Nếu đặt nút ngay ở hai đầu, a = 1, thì Q = z² − 1, đỉnh ở giữa cao tới 1. Kéo nút vào trong thì chỗ giữa hạ xuống nhưng hai đầu vồng lên. Tốt nhất là lúc hai chỗ bằng nhau: a² = 1 − a², tức a = 1/√2 ≈ 0,707. Khi đó Q = z² − ½, đỉnh chỉ còn ½. Đây chính là T̃₂ = ½T₂, và hai nút ±0,707 chính là nút Chebyshev."
+**Nói:** "Em làm với 2 nút trước cho dễ thấy. Đặt nút ở −a và a thì đa thức nút là Q(z) = z² − a². Nó có hai chỗ cao: ở giữa, |Q(0)| = a², và ở hai đầu, Q(±1) = 1 − a². Nếu đặt nút ngay ở hai đầu, a = 1, thì Q = z² − 1, đỉnh ở giữa cao tới 1. Kéo nút vào trong thì chỗ giữa hạ xuống nhưng hai đầu vồng lên. Tốt nhất là lúc hai chỗ bằng nhau: a² = 1 − a², tức a = 1/√2 ≈ 0,707. Khi đó Q = z² − ½, đỉnh chỉ còn ½. Đây chính là ½T₂, và hai nút ±0,707 chính là nút Chebyshev."
 
-"Vì sao không cách nào xuống dưới ½? Giả sử có Q bậc 2, hệ số đầu 1, mà |Q| < ½ trên cả đoạn. Lấy hiệu D = T̃₂ − Q. Hai số hạng z² triệt nhau, nên D là một đường thẳng. Tại z = −1, 0, 1, T̃₂ bằng +½, −½, +½, còn Q bị kẹt giữa −½ và ½. Nên D dương, rồi âm, rồi dương. Một đường thẳng không đổi dấu hai lần được, nên vô lý."
+"Vì sao không cách nào xuống dưới ½? Giả sử có Q bậc 2, hệ số đầu 1, mà |Q| < ½ trên cả đoạn. Lấy hiệu D = ½T₂ − Q. Hai số hạng z² triệt nhau, nên D là một đường thẳng. Tại z = −1, 0, 1, ½T₂ bằng +½, −½, +½, còn Q bị kẹt giữa −½ và ½. Nên D dương, rồi âm, rồi dương. Một đường thẳng không đổi dấu hai lần được, nên vô lý."
 
 **Thầy hỏi:** Sao dấu của D lại là +, −, +?
 **Đáp:** Tại z = −1: D = ½ − Q(−1), mà Q(−1) < ½ nên D > 0. Tại z = 0: D = −½ − Q(0), mà Q(0) > −½ nên D < 0. Tại z = 1 giống z = −1.
@@ -97,23 +97,23 @@ Chọn trang theo câu hỏi:
 
 ## 2f · Chọn nút bằng nghiệm của Tₙ₊₁
 
-**Nói:** "Tₙ₊₁ có hệ số đầu 2ⁿ, nên T̃ₙ₊₁ = 2⁻ⁿTₙ₊₁ có hệ số đầu 1. Nếu em đặt n+1 nút đúng bằng n+1 nghiệm của Tₙ₊₁ thì đa thức nút Q và T̃ₙ₊₁ cùng bậc, cùng hệ số đầu, cùng nghiệm, nên bằng nhau. Suy ra max |Q| = 2⁻ⁿ, và mọi đỉnh của Q đều bằng 2⁻ⁿ. Kiểm tra: 3 nút ra ¼, khớp ví dụ ở trang 2c. 5 nút ra 1/16 = 0,0625, cách đều là 0,113. 13 nút ra 2⁻¹² ≈ 2,4·10⁻⁴, nhỏ hơn cách đều 16 lần."
+**Nói:** "Tₙ₊₁ có hệ số đầu 2ⁿ, nên 2⁻ⁿTₙ₊₁ có hệ số đầu 1. Nếu em đặt n+1 nút đúng bằng n+1 nghiệm của Tₙ₊₁ thì đa thức nút Q và 2⁻ⁿTₙ₊₁ cùng bậc, cùng hệ số đầu, cùng nghiệm, nên bằng nhau. Suy ra max |Q| = 2⁻ⁿ, và mọi đỉnh của Q đều bằng 2⁻ⁿ. Kiểm tra: 3 nút ra ¼, khớp ví dụ ở trang 2c. 5 nút ra 1/16 = 0,0625, cách đều là 0,113. 13 nút ra 2⁻¹² ≈ 2,4·10⁻⁴, nhỏ hơn cách đều 16 lần."
 
 **Thầy hỏi:** Sao "cùng bậc, cùng hệ số đầu, cùng nghiệm" thì bằng nhau?
 **Đáp:** Hiệu của chúng có bậc ≤ n vì hệ số đầu triệt tiêu, nhưng lại có n+1 nghiệm. Đa thức bậc ≤ n có n+1 nghiệm thì phải bằng 0.
 
 ## 2g · Không cách đặt nút nào tốt hơn
 
-**Nói:** "Em chứng minh với 3 nút trước. Giả sử có đa thức Q bậc 3, hệ số đầu 1, mà max |Q| nhỏ hơn ¼. Xét D = T̃₃ − Q, với T̃₃ = ¼T₃. Hai cái cùng hệ số đầu 1 nên z³ triệt tiêu, D có bậc tối đa 2. Tại 4 điểm −1, −½, ½, 1, T̃₃ lần lượt bằng −¼, +¼, −¼, +¼, mà |Q| < ¼ nên D có dấu −, +, −, + y như T̃₃. D đổi dấu 3 lần nên có 3 nghiệm, nhưng bậc tối đa 2, nên D ≡ 0. Nhưng D(1) > 0, mâu thuẫn. Trường hợp tổng quát y hệt: dùng n+2 điểm cực trị của Tₙ₊₁, D có bậc ≤ n nhưng đổi dấu n+1 lần."
+**Nói:** "Em chứng minh với 3 nút trước. Giả sử có đa thức Q bậc 3, hệ số đầu 1, mà max |Q| nhỏ hơn ¼. Xét D = ¼T₃ − Q. Hai cái cùng hệ số đầu 1 nên z³ triệt tiêu, D có bậc tối đa 2. Tại 4 điểm −1, −½, ½, 1, ¼T₃ lần lượt bằng −¼, +¼, −¼, +¼, mà |Q| < ¼ nên D có dấu −, +, −, + y như ¼T₃. D đổi dấu 3 lần nên có 3 nghiệm, nhưng bậc tối đa 2, nên D ≡ 0. Nhưng D(1) > 0, mâu thuẫn. Trường hợp tổng quát y hệt: dùng n+2 điểm cực trị của Tₙ₊₁, D có bậc ≤ n nhưng đổi dấu n+1 lần."
 
-**Thầy hỏi:** Sao dấu của D lại giống dấu của T̃₃?
-**Đáp:** Tại các điểm đó |T̃₃| = ¼ còn |Q| < ¼. Lấy ¼ trừ một số nhỏ hơn ¼ thì dương; lấy −¼ trừ một số lớn hơn −¼ thì âm.
+**Thầy hỏi:** Sao dấu của D lại giống dấu của ¼T₃?
+**Đáp:** Tại các điểm đó |¼T₃| = ¼ còn |Q| < ¼. Lấy ¼ trừ một số nhỏ hơn ¼ thì dương; lấy −¼ trừ một số lớn hơn −¼ thì âm.
 
 **Thầy hỏi:** Nếu max |Q| đúng bằng ¼ chứ không nhỏ hơn thì sao?
 **Đáp:** Thì nó không tốt hơn, nên không mâu thuẫn với kết luận "không nhỏ hơn ¼". Định lý còn nói thêm Chebyshev là cách duy nhất đạt ¼. Phần duy nhất này báo cáo không trình bày; nếu thầy hỏi tiếp thì đáp theo câu 46 trong bộ câu hỏi vấn đáp.
 
 **Thầy hỏi:** Ý trực quan là gì?
-**Đáp:** Đường của T̃ₙ₊₁ chạm trần và sàn luân phiên n+2 lần. Đường nào thấp hơn hẳn thì phải cắt nó giữa mỗi cặp đỉnh liền nhau, tức cắt n+1 lần, nhiều hơn bậc của hiệu cho phép.
+**Đáp:** Đường của 2⁻ⁿTₙ₊₁ chạm trần và sàn luân phiên n+2 lần. Đường nào thấp hơn hẳn thì phải cắt nó giữa mỗi cặp đỉnh liền nhau, tức cắt n+1 lần, nhiều hơn bậc của hiệu cho phép.
 
 ## 2h · Đoạn [a, b] bất kỳ và cận sai số
 
