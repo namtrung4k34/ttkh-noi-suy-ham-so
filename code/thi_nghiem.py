@@ -26,6 +26,16 @@ BANG = Path(__file__).with_name("bang")      # bảng số dạng CSV để dán
 plt.rcParams.update({"font.size": 13, "axes.titlesize": 14, "legend.fontsize": 11,
                      "savefig.dpi": 300})
 
+def phay(v, dang):
+    """Viết số thập phân bằng dấu phẩy để đặt lên hình."""
+    return format(v, dang).replace(".", ",")
+
+def truc_phay(ax):
+    """Trục tuyến tính: nhãn dùng dấu phẩy thập phân."""
+    for truc in (ax.xaxis, ax.yaxis):
+        if truc.get_scale() == "linear":
+            truc.set_major_formatter(lambda v, _: f"{v:.4g}".replace(".", ",").replace("-", "−"))
+
 # ---------- hàm thử ----------
 def f_cos(x):  return np.cos(2 * np.pi * x)
 def df_cos(x): return -2 * np.pi * np.sin(2 * np.pi * x)
@@ -94,8 +104,9 @@ def t1():
         ax[k].plot(xx, f_cos(xx), "k", label="f(x) = cos(2πx)")
         ax[k].plot(xx, g(xx), "--", label=ten)
         ax[k].plot(np.linspace(a, b, n), f_cos(np.linspace(a, b, n)), "o")
-        ax[k].set_title(f"{ten}: sai số max = {emax:.3g}")
+        ax[k].set_title(f"{ten}: sai số lớn nhất = {phay(emax, '.3g')}")
         ax[k].legend(loc="upper center")
+        truc_phay(ax[k])
         print(f"T1  {ten:22s} max = {emax:.4g}")
         dong_t1.append((ten, emax, E))
     print("T1  chặn lý thuyết: PL π²/50 ≈ %.3g, kẹp π⁴/3000 ≈ %.3g" % (np.pi**2/50, np.pi**4/3000))
@@ -115,12 +126,12 @@ def t2():
     for ten, pp in [("Tuyến tính từng khúc", pl), ("Spline tự nhiên", spline_natural),
                     ("Spline kẹp", spline_clamped)]:
         errs = [sai_so(f_cos, pp(f_cos, df_cos, a, b, n), a, b)[0] for n in ns]
-        ax.loglog(ns, errs, "o-", ms=3, label=f"{ten} (bậc ≈ {bac_hoi_tu(ns, errs):.2f})")
+        ax.loglog(ns, errs, "o-", ms=3, label=f"{ten} (bậc ≈ {phay(bac_hoi_tu(ns, errs), '.2f')})")
     nc = np.arange(3, 40)
     errs = [max(sai_so(f_cos, poly_cheb(f_cos, df_cos, a, b, n), a, b)[0], 1e-17) for n in nc]
     ax.loglog(nc, errs, "s-", ms=3, label="Chebyshev")
-    ax.set_xlabel("số nút"); ax.set_ylabel("sai số max"); ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2, fontsize=10); ax.grid(True, which="both", alpha=.3)
-    ax.set_title("cos(2πx) trên [0,1]: tốc độ hội tụ")
+    ax.set_xlabel("số nút"); ax.set_ylabel("sai số lớn nhất"); ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2, fontsize=10); ax.grid(True, which="both", alpha=.3)
+    ax.set_title("cos(2πx) trên [0, 1]: tốc độ hội tụ")
     fig.tight_layout(); fig.savefig(HINH / "T2_hoi_tu_loglog.png")
 
 # ---------- T3: số điểm thực sự cần để sai số ≤ 1e-4 ----------
@@ -151,11 +162,11 @@ def t4(n=13):
     a, b = -1.0, 1.0
     xx = np.linspace(a, b, 2001)
     fig, ax = plt.subplots(figsize=(7, 4.5))
-    ax.plot(xx, f_runge(xx), "k", label="Runge 1/(1+25x²)")
-    for ten, pp in [("Đa thức, điểm cách đều", poly_equal), ("Đa thức, điểm Chebyshev", poly_cheb)]:
+    ax.plot(xx, f_runge(xx), "k", label="Hàm Runge 1/(1 + 25x²)")
+    for ten, pp in [("Đa thức, nút cách đều", poly_equal), ("Đa thức, nút Chebyshev", poly_cheb)]:
         g = pp(f_runge, df_runge, a, b, n)
-        ax.plot(xx, g(xx), "--", label=f"{ten} (max = {sai_so(f_runge, g, a, b)[0]:.3g})")
-    ax.legend(loc="lower center", fontsize=10); ax.set_title(f"Hiện tượng Runge, {n} điểm")
+        ax.plot(xx, g(xx), "--", label=f"{ten} (sai tới {phay(sai_so(f_runge, g, a, b)[0], '.3g')})")
+    ax.legend(loc="lower center", fontsize=10); ax.set_title(f"Hàm Runge, {n} nút"); truc_phay(ax)
     fig.tight_layout(); fig.savefig(HINH / "T4_runge.png")
 
 # ---------- T5: Chebyshev vs spline (Hình 5.19, 5.21) ----------
@@ -171,8 +182,8 @@ def t5():
             curves.append(E)
             ax.loglog(ns, E, "o-", ms=3, label=ten)
         rows.extend((ten_f, *row) for row in zip(ns, *curves))
-        ax.set_xlabel("số nút"); ax.set_ylabel("E = ∫|f − g| dx"); ax.legend()
-        ax.grid(True, which="both", alpha=.3); ax.set_title(f"{ten_f}: Chebyshev vs spline")
+        ax.set_xlabel("số nút"); ax.set_ylabel("$E_1$ = ∫|f − g| dx"); ax.legend()
+        ax.grid(True, which="both", alpha=.3); ax.set_title({"Runge": "Hàm Runge"}.get(ten_f, "tanh(100x − 30)"))
         fig.tight_layout(); fig.savefig(HINH / f"T5_{ten_f.split('(')[0]}.png")
 
     with (BANG / "T5.csv").open("w", newline="", encoding="utf-8") as out:
@@ -192,9 +203,9 @@ def t6():
     for ten, pp in [("Tuyến tính từng khúc", pl), ("Spline tự nhiên", spline_natural),
                     ("Chebyshev", poly_cheb)]:
         errs = [sai_so(f, pp(f, df, a, b, n), a, b)[0] for n in ns]
-        ax.loglog(ns, errs, "o-", ms=3, label=f"{ten} (bậc ≈ {bac_hoi_tu(ns, errs):.2f})")
-    ax.set_xlabel("số nút"); ax.set_ylabel("sai số max"); ax.legend(); ax.grid(True, which="both", alpha=.3)
-    ax.set_title("f(x) = |x|: không thoả f ∈ C², bậc hội tụ tụt")
+        ax.loglog(ns, errs, "o-", ms=3, label=f"{ten} (bậc ≈ {phay(bac_hoi_tu(ns, errs), '.2f')})")
+    ax.set_xlabel("số nút"); ax.set_ylabel("sai số lớn nhất"); ax.legend(); ax.grid(True, which="both", alpha=.3)
+    ax.set_title("f(x) = |x|: không trơn tại 0 nên bậc chỉ còn khoảng 1")
     fig.tight_layout(); fig.savefig(HINH / "T6_abs.png")
 
 # ---------- T7: sai số theo vị trí x – spline tự nhiên vs kẹp (ĐL 5.6) ----------
@@ -209,7 +220,7 @@ def t7(n=21):
         ax.semilogy(xx, error + 1e-17, label=ten)
     ax.set_xlabel("x"); ax.set_ylabel("|f(x) − s(x)|"); ax.set_ylim(1e-9, 1e-2)
     ax.legend(); ax.grid(True, which="both", alpha=.3)
-    ax.set_title(f"cos(2πx), {n} điểm: sai số dồn ở hai đầu với spline tự nhiên")
+    ax.set_title(f"cos(2πx), {n} nút: spline tự nhiên sai nhiều nhất ở hai đầu"); truc_phay(ax)
     fig.tight_layout(); fig.savefig(HINH / "T7_spline_vi_tri.png")
 
 # ---------- T8: thời gian chạy theo n (kiểm chứng độ phức tạp) ----------
