@@ -43,6 +43,8 @@ def build():
     body=re.sub(r'(?:\\cmidrule(?:\([a-z]+\))?\{[^}]+\})+',r'\\midrule',body)
     # pandoc bỏ mất nhãn A, B, C khi danh sách có tùy chọn
     body=re.sub(r'\\begin\{description\}\[[^\]]*\]',r'\\begin{description}',body)
+    # pandoc chỉ hiểu kiểu đánh số (a), (b) khi viết gọn
+    body=re.sub(r'\\begin\{enumerate\}\[[^\]]*label=\(\\alph\*\)[^\]]*\]',lambda m:r'\begin{enumerate}[(a)]',body)
     # KaTeX thiếu metric cho chữ Việt trong nhãn cột công thức; dùng ký hiệu tổng tương đương.
     body=body.replace(r'\text{Tổng}',r'\sum')
     # đánh số phương trình
@@ -106,7 +108,7 @@ def build():
     seg=h[a:b]; c=iter(keys)
     seg=re.sub(r'<li>',lambda m:f'<li id="ref-{next(c)}">',seg); seg=seg.replace('<ol','<ol class="refs"',1)
     h=h[:a]+seg+h[b:]
-    h=re.sub(r'<img src="([^"/]+\.png)"',r'<img loading="lazy" src="hinh/\1"',h)
+    h=re.sub(r'<img\s+src="([^"/]+\.png)"',r'<img loading="lazy" src="hinh/\1"',h)
     h=h.replace(' alt="image"',' alt=""')
     # mục lục
     toc=[]
