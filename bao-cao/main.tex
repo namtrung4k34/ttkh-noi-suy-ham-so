@@ -17,7 +17,6 @@
 \setlist[description]{nosep,leftmargin=2em,style=sameline}
 \usepackage[most]{tcolorbox}
 \usepackage{caption}
-\usepackage[title,titletoc]{appendix}   % phụ lục tự đánh số A, B, ...
 \usepackage[nottoc]{tocbibind}          % đưa Tài liệu tham khảo vào mục lục
 \usepackage[hidelinks]{hyperref}
 \hypersetup{bookmarksnumbered,bookmarksdepth=2,pdftitle={Nội suy hàm số: sai số, tốc độ hội tụ và ứng dụng},
@@ -37,7 +36,7 @@
 \newtheorem{hq}[dn]{Hệ quả}
 \newtheorem{vd}[dn]{Ví dụ}
 
-\newtcolorbox{ytuong}{colback=blue!4,colframe=blue!50!black,title=Ý chính,fonttitle=\bfseries}
+\newtcolorbox{ytuong}{colback=blue!4,colframe=blue!50!black,title=Ghi nhớ,fonttitle=\bfseries}
 \newtcolorbox{ychinh}{enhanced,frame hidden,sharp corners,boxrule=0pt,colback=orange!6,
   borderline west={2.5pt}{0pt}{orange!70!black},left=9pt,right=7pt,top=4pt,bottom=4pt,
   before upper={\textbf{Ý chính.}\ }}
@@ -119,7 +118,7 @@ Bảng~\ref{tab:tom-tat} trả lời ngắn các câu hỏi chính và chỉ ch�
 \toprule
 Câu hỏi & Trả lời ngắn & Xem ở\\
 \midrule
-Vì sao thêm nút có thể làm sai số tăng? & Với hàm Runge, tăng từ 5 lên 13 nút cách đều làm sai số lớn nhất tăng từ $0{,}44$ lên $3{,}66$. & Mục~\ref{sec:runge}, Phụ lục~\ref{sec:runge-phan-ky}\\
+Vì sao thêm nút có thể làm sai số tăng? & Với hàm Runge, tăng từ 5 lên 13 nút cách đều làm sai số lớn nhất tăng từ $0{,}44$ lên $3{,}66$. & Mục~\ref{sec:runge}\\
 Nút Chebyshev tối ưu theo nghĩa nào? & Làm nhỏ nhất chuẩn của đa thức nút, tức một thừa số trong cận sai số. & Mục~\ref{sec:cheb}, \ref{sec:positions}\\
 Làm sao tính nhanh cùng một đa thức? & Công thức barycentric giảm chi phí mỗi điểm từ $\Oh(n^2)$ xuống $\Oh(n)$. & Mục~\ref{sec:bary}, \ref{sec:t8}\\
 Điều kiện biên ảnh hưởng thế nào đến spline? & Kẹp đúng độ dốc thì bậc đo được gần 4. Spline tự nhiên chỉ gần 2, do sai số sát biên. & Mục~\ref{sec:spline-error}, \ref{sec:tol}\\
@@ -151,7 +150,7 @@ $\ell_i$,\; $w_i$ & hàm cơ sở Lagrange; trọng số barycentric\\
 $q_{n+1}$ & đa thức nút $\prod_{i=1}^{n+1}(x-x_i)$\\
 $z$,\; $T_k$,\; $\widetilde T_k$ & biến trên $[-1,1]$; đa thức Chebyshev; $\widetilde T_k=2^{1-k}T_k$ có hệ số đầu bằng 1\\
 $z_i=\cos\theta_i$,\; $\bar z_j$ & nghiệm và điểm đỉnh của đa thức Chebyshev\\
-$c$,\; $r$ & trung điểm $(a+b)/2$ và nửa độ dài $(b-a)/2$ của đoạn\\
+$r$ & nửa độ dài $(b-a)/2$ của đoạn\\
 $E_\infty$,\; $E_1$;\; $\alpha$ & sai số lớn nhất, sai số tích phân; bậc hội tụ. Dấu mũ chỉ giá trị đo: $\widehat E_\infty$, $\widehat\alpha$\\
 $m$ & số điểm cần tra\\
 $T$,\; $\rho$ & nhiệt độ và mật độ không khí (chỉ dùng ở mục~\ref{sec:atm})\\
@@ -171,17 +170,12 @@ $E_\infty$ đo chỗ sai nhiều nhất, $E_1$ đo diện tích giữa hai đồ
 \textbf{Bậc hội tụ.} Viết $E(h)=\Oh(h^\alpha)$ nghĩa là $E(h)\le Ch^\alpha$ khi $h$ đủ nhỏ, với $C$ không phụ thuộc $h$. Nếu $\alpha>0$, sai số tiến về 0. Nếu thêm $E(h)/h^\alpha\to C_0>0$ thì giảm $h$ một nửa làm sai số giảm khoảng $2^\alpha$ lần: bậc 2 giảm 4 lần, bậc 4 giảm 16 lần. Chỉ một cận trên thì chưa khẳng định được tỷ số này.
 
 \subsubsection{Các công thức dùng trong báo cáo}
-\textbf{Công thức Lagrange.} Với mỗi nút $x_i$, dựng một đa thức $\ell_i$ bằng 1 tại $x_i$ và bằng 0 tại mọi nút khác~\cite{soict}. Nhân $\ell_i$ với $y_i$ rồi cộng lại (Hình~\ref{fig:lagrange}):
+\textbf{Công thức Lagrange.} Với mỗi nút $x_i$, dựng một đa thức $\ell_i$ bằng 1 tại $x_i$ và bằng 0 tại mọi nút khác~\cite{soict}. Nhân $\ell_i$ với $y_i$ rồi cộng lại:
 \begin{equation}\label{eq:lagrange}
 \boxed{p_n(x)=\sum_{i=1}^{n+1}y_i\,\ell_i(x),\qquad
 \ell_i(x)=\prod_{j\ne i}\frac{x-x_j}{x_i-x_j}.}
 \end{equation}
 Tại nút $x_k$, chỉ còn số hạng $y_k\ell_k(x_k)=y_k$, nên $p_n$ đi qua mọi điểm đã cho.
-
-\begin{figure}[!htb]\centering
-\includegraphics[width=.86\linewidth]{minh_hoa_lagrange.png}
-\caption{Công thức Lagrange với ba nút. Trái: mỗi hàm cơ sở bằng 1 tại đúng một nút. Phải: ba phần $y_i\ell_i$ (nét đứt) cộng lại thành $p_2$ (nét liền).}\label{fig:lagrange}
-\end{figure}
 
 \textbf{Tính duy nhất.} Giả sử hai đa thức bậc không quá $n$ cùng đi qua $n+1$ điểm đã cho. Hiệu của chúng có bậc không quá $n$ nhưng có $n+1$ nghiệm, nên hiệu đồng nhất bằng 0. Vì vậy đổi cách viết đa thức ở mục~\ref{sec:bary} không làm đổi giá trị của nó.
 
@@ -213,26 +207,26 @@ Nếu $x$ là nút, hai vế đều bằng 0. Xét $x$ không trùng nút và gi
 
 \textbf{Bước 1. Chọn hàm phụ.} Đặt
 \[
-\lambda=\frac{f(x)-p_n(x)}{q_{n+1}(x)},\qquad
-F(u)=f(u)-p_n(u)-\lambda\,q_{n+1}(u).
+c=\frac{f(x)-p_n(x)}{q_{n+1}(x)},\qquad
+F(u)=f(u)-p_n(u)-c\,q_{n+1}(u).
 \]
-Số $\lambda$ là hằng số vì $x$ đã cố định. Biến của $F$ là $u$.
+Số $c$ là hằng số vì $x$ đã cố định. Biến của $F$ là $u$.
 
-\textbf{Bước 2. Đếm nghiệm của $F$.} Tại mỗi nút, $f=p_n$ và $q_{n+1}=0$ nên $F=0$. Tại $u=x$, $F(x)=0$ do cách chọn $\lambda$. Vậy $F$ có ít nhất $n+2$ nghiệm phân biệt.
+\textbf{Bước 2. Đếm nghiệm của $F$.} Tại mỗi nút, $f=p_n$ và $q_{n+1}=0$ nên $F=0$. Tại $u=x$, $F(x)=0$ do cách chọn $c$. Vậy $F$ có ít nhất $n+2$ nghiệm phân biệt.
 
 \textbf{Bước 3. Dùng định lý Rolle $n+1$ lần.} $F'$ có ít nhất $n+1$ nghiệm, $F''$ có ít nhất $n$ nghiệm, và cứ thế. $F^{(n+1)}$ có ít nhất một nghiệm, gọi là $\eta$.
 
 \textbf{Bước 4. Tính $F^{(n+1)}$.} Đa thức $p_n$ có bậc không quá $n$ nên đạo hàm cấp $n+1$ bằng 0. Đa thức $q_{n+1}$ có số hạng cao nhất $u^{n+1}$ nên đạo hàm cấp $n+1$ bằng $(n+1)!$. Do đó
 \[
-0=F^{(n+1)}(\eta)=f^{(n+1)}(\eta)-\lambda\,(n+1)!,\qquad\text{suy ra}\qquad
-\lambda=\frac{f^{(n+1)}(\eta)}{(n+1)!}.
+0=F^{(n+1)}(\eta)=f^{(n+1)}(\eta)-c\,(n+1)!,\qquad\text{suy ra}\qquad
+c=\frac{f^{(n+1)}(\eta)}{(n+1)!}.
 \]
 
-\textbf{Bước 5. Kết luận.} Thay $\lambda$ vào $f(x)-p_n(x)=\lambda\,q_{n+1}(x)$, ta được~\eqref{eq:saiso}.
+\textbf{Bước 5. Kết luận.} Thay $c$ vào $f(x)-p_n(x)=c\,q_{n+1}(x)$, ta được~\eqref{eq:saiso}.
 \end{proof}
 
 \begin{vd}
-Lấy $f(x)=x^3$ và hai nút $0$, $2$, tức $n=1$. Khi đó $p_1(x)=4x$ và $q_2(x)=x(x-2)$. Tại $x=1$, $\lambda=(1-4)/(-1)=3$. Hàm phụ là
+Lấy $f(x)=x^3$ và hai nút $0$, $2$, tức $n=1$. Khi đó $p_1(x)=4x$ và $q_2(x)=x(x-2)$. Tại $x=1$, $c=(1-4)/(-1)=3$. Hàm phụ là
 \[
 F(u)=u^3-4u-3u(u-2)=u(u-1)(u-2).
 \]
@@ -282,7 +276,7 @@ Mức tăng 25 lần lớn hơn nhiều so với mức giảm chưa tới 3 lầ
 \begin{vd}[So sánh tại cùng một điểm]\label{vd:runge}
 Tại $x=0{,}95$, sai số tuyệt đối với 5, 13 và 21 nút cách đều lần lượt là $0{,}202$; $3{,}657$ và $39{,}995$.
 \end{vd}
-Cận trên tăng chưa chứng minh được sai số thật tăng. Phụ lục~\ref{sec:runge-phan-ky} tính chính xác sai số tại một dãy điểm gần biên và chứng minh nó không bị chặn. Có hai cách xử lý: chọn lại vị trí nút (mục~\ref{sec:cheb}) hoặc giữ bậc thấp và chia nhỏ miền (mục~\ref{sec:spline-error}).
+Cận trên tăng chưa đủ để kết luận sai số thật tăng. Ví dụ~\ref{vd:runge} cho thấy ở đây sai số thật cũng tăng, đúng như hiện tượng Runge đã chỉ ra~\cite{runge}. Có hai cách xử lý: chọn lại vị trí nút (mục~\ref{sec:cheb}) hoặc giữ bậc thấp và chia nhỏ miền (mục~\ref{sec:spline-error}).
 
 \subsection{Chọn nút Chebyshev để giảm cận sai số}\label{sec:cheb}
 \subsubsection{Bài toán cực tiểu}
@@ -346,12 +340,17 @@ Trên $[-1,1]$, mọi đa thức monic $Q$ bậc $n+1$ đều có
 \[
 \boxed{\norm{Q}\ge2^{-n}.}
 \]
-Đa thức duy nhất đạt dấu bằng là $\widetilde T_{n+1}=2^{-n}T_{n+1}$.
+Đa thức $\widetilde T_{n+1}=2^{-n}T_{n+1}$ đạt dấu bằng.
 \end{dl}
 
 \begin{ychinh}
 Các đỉnh của $\widetilde T_{n+1}$ cao bằng nhau và đổi dấu luân phiên. Muốn thấp hơn ở mọi đỉnh, hiệu $\widetilde T_{n+1}-Q$ phải đổi dấu $n+1$ lần, tức có $n+1$ nghiệm. Nhưng hiệu của hai đa thức monic bậc $n+1$ chỉ còn bậc không quá $n$, nên không thể có nhiều nghiệm như vậy.
 \end{ychinh}
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=.86\linewidth]{minh_hoa_cuc_tieu.png}
+\caption{Bước 3 và Bước 4 của chứng minh với $n=3$. Tại mỗi đỉnh, $\widetilde T_{n+1}$ nằm ngoài dải chứa $Q$, nên dấu của $D$ do $\widetilde T_{n+1}$ quyết định.}\label{fig:cuc-tieu}
+\end{figure}
 
 \begin{proof}
 \textbf{Bước 1. Giả sử ngược lại.} Theo Định lý~\ref{dl:cos}, $\widetilde T_{n+1}$ monic và có chuẩn $2^{-n}$. Giả sử có $Q$ monic bậc $n+1$ với $\norm{Q}<2^{-n}$. Đặt $D=\widetilde T_{n+1}-Q$.
@@ -362,26 +361,19 @@ Các đỉnh của $\widetilde T_{n+1}$ cao bằng nhau và đổi dấu luân p
 
 \textbf{Bước 4. Đếm nghiệm.} Có $n+2$ đỉnh và dấu của $D$ đổi luân phiên, nên giữa hai đỉnh liên tiếp có ít nhất một nghiệm. Tổng cộng $D$ có ít nhất $n+1$ nghiệm phân biệt.
 
-\textbf{Bước 5. Mâu thuẫn.} Đa thức bậc không quá $n$ có $n+1$ nghiệm phải đồng nhất bằng 0. Nhưng $D(\bar z_0)>0$. Vậy không có $Q$ nào như giả sử.
-
-Trường hợp $\norm{Q}=2^{-n}$, $D$ có thể bằng 0 tại vài đỉnh nên phép đếm dấu chưa đủ. Phụ lục~\ref{sec:duy-nhat} chứng minh khi đó $Q=\widetilde T_{n+1}$.
+\textbf{Bước 5. Mâu thuẫn.} Đa thức bậc không quá $n$ có $n+1$ nghiệm phải đồng nhất bằng 0. Nhưng $D(\bar z_0)>0$. Vậy không có $Q$ nào như giả sử, tức mọi $Q$ đều có $\norm{Q}\ge2^{-n}$.
 \end{proof}
-
-\begin{figure}[!htb]\centering
-\includegraphics[width=.86\linewidth]{minh_hoa_cuc_tieu.png}
-\caption{Bước 3 và Bước 4 của chứng minh với $n=3$. Tại mỗi đỉnh, $\widetilde T_{n+1}$ nằm ngoài dải chứa $Q$, nên dấu của $D$ do $\widetilde T_{n+1}$ quyết định.}\label{fig:cuc-tieu}
-\end{figure}
 
 \subsubsection{Chuyển từ đoạn chuẩn sang đoạn bất kỳ}
 \begin{dl}[Holmes, Định lý 5.7]\label{dl:cheb-ab}
-Đặt $c=(a+b)/2$ và $r=(b-a)/2$. Bộ nút làm $\norm{q_{n+1}}$ nhỏ nhất trên $[a,b]$ là
+Đặt $r=(b-a)/2$. Bộ nút sau làm $\norm{q_{n+1}}$ nhỏ nhất trên $[a,b]$:
 \begin{equation}\label{eq:nutcheb}
-\boxed{x_i=c+r\cos\theta_i,\qquad\theta_i=\frac{(2i-1)\pi}{2(n+1)},\qquad i=1,\ldots,n+1,}
+\boxed{x_i=\frac{a+b}2+r\cos\theta_i,\qquad\theta_i=\frac{(2i-1)\pi}{2(n+1)},\qquad i=1,\ldots,n+1,}
 \end{equation}
-và giá trị nhỏ nhất đó bằng $2\left(\dfrac{b-a}4\right)^{n+1}$.
+Giá trị nhỏ nhất đó bằng $2\left(\dfrac{b-a}4\right)^{n+1}$.
 \end{dl}
 \begin{proof}
-\textbf{Bước 1. Đổi biến.} Đặt $x=c+rt$. Khi $z$ chạy từ $-1$ đến $1$, $x$ chạy từ $a$ đến $b$. Viết mỗi nút dưới dạng $x_i=c+rz_i$.
+\textbf{Bước 1. Đổi biến.} Đặt $x=\frac{a+b}2+rz$. Khi $z$ chạy từ $-1$ đến $1$, $x$ chạy từ $a$ đến $b$. Viết mỗi nút dưới dạng $x_i=\frac{a+b}2+rz_i$.
 
 \textbf{Bước 2. Tách hệ số chung.} Mỗi thừa số là $x-x_i=r(z-z_i)$. Nhân $n+1$ thừa số:
 \[
@@ -389,13 +381,13 @@ q_{n+1}(x)=r^{n+1}Q(z),\qquad Q(z)=\prod_{i=1}^{n+1}(z-z_i).
 \]
 $Q$ monic bậc $n+1$, và hệ số $r^{n+1}$ không phụ thuộc cách chọn nút.
 
-\textbf{Bước 3. Áp dụng định lý cực tiểu.} Theo Định lý~\ref{dl:minimax}, $\norm{Q}$ nhỏ nhất bằng $2^{-n}$ khi $Q=\widetilde T_{n+1}$. Các $z_i$ khi đó là nghiệm của $T_{n+1}$, tức $z_i=\cos\theta_i$ theo Định lý~\ref{dl:cos}(b).
+\textbf{Bước 3. Áp dụng định lý cực tiểu.} Theo Định lý~\ref{dl:minimax}, $\norm{Q}$ không nhỏ hơn $2^{-n}$, và $Q=\widetilde T_{n+1}$ đạt giá trị này. Các $z_i$ khi đó là nghiệm của $T_{n+1}$, tức $z_i=\cos\theta_i$ theo Định lý~\ref{dl:cos}(b).
 
-\textbf{Bước 4. Đổi biến ngược.} Thay $z_i=\cos\theta_i$ vào $x_i=c+rz_i$ được~\eqref{eq:nutcheb}. Giá trị nhỏ nhất là $r^{n+1}2^{-n}=2(r/2)^{n+1}=2\left(\frac{b-a}4\right)^{n+1}$.
+\textbf{Bước 4. Đổi biến ngược.} Thay $z_i=\cos\theta_i$ vào $x_i=\frac{a+b}2+rz_i$ được~\eqref{eq:nutcheb}. Giá trị nhỏ nhất là $r^{n+1}2^{-n}=2(r/2)^{n+1}=2\left(\frac{b-a}4\right)^{n+1}$.
 \end{proof}
 
 \begin{vd}[{Ba nút trên $[0,4]$}]\label{vd:ba-nut}
-Ở đây $n=2$ và $c=r=2$. Các nút là $2+\sqrt3$, $2$, $2-\sqrt3$ và $\norm{q_3}=2\cdot1^3=2$. Nếu chọn ba nút cách đều $0,2,4$ thì $\norm{q_3}=16/(3\sqrt3)\approx3{,}08$. Cùng số nút, chỉ đổi vị trí, cận sai số đã giảm khoảng 1,5 lần.
+Ở đây $n=2$, trung điểm của đoạn là 2 và $r=2$. Các nút là $2+\sqrt3$, $2$, $2-\sqrt3$ và $\norm{q_3}=2\cdot1^3=2$. Nếu chọn ba nút cách đều $0,2,4$ thì $\norm{q_3}=16/(3\sqrt3)\approx3{,}08$. Cùng số nút, chỉ đổi vị trí, cận sai số đã giảm khoảng 1,5 lần.
 \end{vd}
 
 \subsubsection{Chặn sai số và tốc độ hội tụ}
@@ -455,21 +447,6 @@ Công thức không dùng được khi $x$ trùng một nút $x_k$. Khi đó tr�
 
 \textbf{Nhân mọi trọng số với cùng một hằng số.} Hằng số xuất hiện ở cả tử và mẫu của~\eqref{eq:bary} nên triệt tiêu. Ta dùng điều này để viết gọn trọng số Chebyshev ở phần sau.
 
-\begin{vd}[Tính tay với ba nút]
-Dữ liệu $(0,0)$, $(1,1)$, $(2,4)$ của $f(x)=x^2$. Theo~\eqref{eq:weights}, $w_1=\frac1{(0-1)(0-2)}=\frac12$, $w_2=\frac1{(1-0)(1-2)}=-1$, $w_3=\frac1{(2-0)(2-1)}=\frac12$. Tại $x=\frac12$:
-\[
-\begin{array}{c|r|r|r|r}
-i&x_i&y_i&w_i/(x-x_i)&w_iy_i/(x-x_i)\\\hline
-1&0&0&1&0\\
-2&1&1&2&2\\
-3&2&4&-1/3&-4/3\\\hline
-\text{Tổng}&&&8/3&2/3
-\end{array}\qquad
-p_2\!\left(\tfrac12\right)=\frac{2/3}{8/3}=\frac14.
-\]
-Kết quả đúng bằng $f(\frac12)$ vì $f$ có bậc 2. Khi đổi $x$, chỉ phải tính lại hai cột cuối.
-\end{vd}
-
 \subsubsection{Chứng minh công thức trọng số Chebyshev}\label{sec:trong-so}
 \begin{dl}\label{dl:weights}
 Với các nút~\eqref{eq:nutcheb}, có thể dùng trong~\eqref{eq:bary} bộ trọng số
@@ -488,7 +465,7 @@ Trọng số $w_i$ là nghịch đảo đạo hàm của đa thức nút tại $
 q_{n+1}'(x_i)=\prod_{j\ne i}(x_i-x_j)=\frac1{w_i}.
 \]
 
-\textbf{Bước 2. Đưa về $T_{n+1}$.} Theo chứng minh Định lý~\ref{dl:cheb-ab}, $q_{n+1}(x)=r^{n+1}2^{-n}\,T_{n+1}(z)$ với $z=(x-c)/r$. Đạo hàm theo $x$ có thêm hệ số $1/r$:
+\textbf{Bước 2. Đưa về $T_{n+1}$.} Theo chứng minh Định lý~\ref{dl:cheb-ab}, $q_{n+1}(x)=r^{n+1}2^{-n}\,T_{n+1}(z)$ với $x=\frac{a+b}2+rz$. Khi $x$ tăng 1, $z$ tăng $1/r$, nên đạo hàm theo $x$ có thêm hệ số $1/r$:
 \[
 q_{n+1}'(x_i)=r^n2^{-n}\,T_{n+1}'(\cos\theta_i).
 \]
@@ -865,90 +842,6 @@ Chỉ cần cách tính đơn giản&Đường gấp khúc, nếu đạt sai s�
 \begin{ytuong}
 Trước khi thêm dữ liệu, hãy xem hàm có trơn trên cả miền không, có được chọn vị trí nút không và cần tra bao nhiêu lần. Ba câu hỏi này dẫn đến phương pháp phù hợp.
 \end{ytuong}
-
-\begin{appendices}
-\section{Hai chứng minh về vị trí nút}\label{sec:phuluc}
-Phụ lục này bổ sung hai chứng minh được nhắc ở phần 2.
-
-\subsection{Tính duy nhất trong định lý cực tiểu}\label{sec:duy-nhat}
-
-\begin{ychinh}
-Khi $\norm{Q}$ đúng bằng $2^{-n}$, hiệu $D$ có thể bằng 0 ở vài đỉnh nên đếm dấu không còn đủ. Ta viết hệ số cao nhất của $D$ thành một tổng các số không âm. Tổng này bằng 0, nên mọi số hạng đều bằng 0.
-\end{ychinh}
-
-Cho $Q$ monic bậc $n+1$ có $\norm{Q}=2^{-n}$ trên $[-1,1]$. Ta chứng minh $Q=\widetilde T_{n+1}$.
-
-\textbf{Bước 1. Dấu của $D$ tại các đỉnh.} Đặt $D=\widetilde T_{n+1}-Q$ và $\bar z_j=\cos(j\pi/(n+1))$ với $0\le j\le n+1$, khi đó $\bar z_0>\bar z_1>\cdots>\bar z_{n+1}$. Như ở Định lý~\ref{dl:minimax}, $D$ có bậc không quá $n$. Vì $|Q(\bar z_j)|\le2^{-n}=|\widetilde T_{n+1}(\bar z_j)|$, mỗi giá trị $D(\bar z_j)$ hoặc bằng 0, hoặc mang dấu $(-1)^j$.
-
-\textbf{Bước 2. Viết $D$ bằng công thức Lagrange.} Lấy $n+2$ đỉnh $\bar z_j$ làm nút. Đa thức nội suy của $D$ qua các nút này là chính $D$, do tính duy nhất:
-\[
-D(z)=\sum_{j=0}^{n+1}D(\bar z_j)\prod_{k\ne j}\frac{z-\bar z_k}{\bar z_j-\bar z_k}.
-\]
-
-\textbf{Bước 3. So sánh hệ số của $z^{n+1}$.} Vế trái có bậc không quá $n$ nên hệ số này bằng 0. Ở vế phải, mỗi tích góp hệ số $1/\prod_{k\ne j}(\bar z_j-\bar z_k)$. Do đó
-\[
-0=\sum_{j=0}^{n+1}\frac{D(\bar z_j)}{\prod_{k\ne j}(\bar z_j-\bar z_k)}.
-\]
-
-\textbf{Bước 4. Mọi số hạng đều không âm.} Hiệu $\bar z_j-\bar z_k$ âm khi $k<j$ và dương khi $k>j$. Mẫu số thứ $j$ có đúng $j$ thừa số âm nên mang dấu $(-1)^j$. Theo Bước 1, tử số bằng 0 hoặc cùng dấu với mẫu số.
-
-\textbf{Bước 5. Kết luận.} Tổng các số không âm bằng 0 thì từng số bằng 0, nên $D(\bar z_j)=0$ với mọi $j$. Đa thức $D$ có $n+2$ nghiệm mà bậc không quá $n$, nên $D=0$ và $Q=\widetilde T_{n+1}$.
-
-\subsection{Phân kỳ trên lưới đều với hàm Runge}\label{sec:runge-phan-ky}
-
-\begin{ychinh}
-Muốn chứng minh phân kỳ, phải chỉ ra sai số thật tăng, không chỉ cận trên tăng. Nhờ hàm Runge là hàm chẵn, sai số viết được chính xác thành một phân số. Xét sai số ở giữa khoảng cuối cùng của lưới. Mỗi lần thêm hai nút, tử số còn khoảng $0{,}54$ lần, mẫu số chỉ còn khoảng $0{,}24$ lần, nên sai số tăng khoảng $2{,}2$ lần.
-\end{ychinh}
-
-Xét $f(x)=1/(1+25x^2)$ và lưới đều gồm $2M+1$ nút $j/M$ với $-M\le j\le M$ trên $[-1,1]$. Khi đó $n=2M$.
-
-\textbf{Bước 1. Đưa về biến $v=x^2$.} Vì $f$ chẵn và lưới đối xứng, $p_n(-x)$ và $p_n(x)$ cùng nội suy một bộ dữ liệu. Theo tính duy nhất, hai đa thức này bằng nhau, nên $p_n$ chỉ chứa lũy thừa chẵn. Viết $p_n(x)=G(v)$, với $G$ có bậc không quá $M$.
-
-\textbf{Bước 2. Tìm công thức chính xác của sai số.} Đặt $v_j=(j/M)^2$ với $0\le j\le M$ và xét đa thức
-\[
-R(v)=1-(1+25v)G(v).
-\]
-Tại mỗi nút, $G(v_j)=1/(1+25v_j)$ nên $R(v_j)=0$. Đa thức $R$ có $M+1$ nghiệm đã biết và bậc không quá $M+1$, do đó
-\[
-R(v)=\kappa\,W(v),\qquad W(v)=\prod_{j=0}^M(v-v_j),
-\]
-với $\kappa$ là một hằng số. Thay $v=-1/25$: vế trái bằng 1, nên $\kappa=1/W(-1/25)$. Số $W(-1/25)$ khác 0 vì mọi $v_j\ge0$. Cuối cùng, $f(x)-p_n(x)=R(v)/(1+25v)$, tức là
-\begin{equation}\label{eq:runge-exact}
-f(x)-p_n(x)=\frac{W(x^2)}{(1+25x^2)\,W(-1/25)}.
-\end{equation}
-
-\textbf{Bước 3. Chọn điểm đo.} Lấy $\xi_M=1-\dfrac1{2M}$, điểm giữa khoảng cuối cùng của lưới. Trong~\eqref{eq:runge-exact}, thừa số $1+25\xi_M^2$ luôn nằm giữa 1 và 26 nên không quyết định tốc độ tăng. Chỉ còn phải so sánh $|W(\xi_M^2)|$ ở tử số với $|W(-1/25)|$ ở mẫu số.
-
-\textbf{Bước 4. Tử số giảm chậm.} Tách $\xi_M^2-(j/M)^2=(\xi_M-j/M)(\xi_M+j/M)$, ta thấy $|W(\xi_M^2)|$ bằng $\xi_M$ nhân với tích khoảng cách từ $\xi_M$ đến mọi nút. Khoảng cách đến nút cuối là $\frac1{2M}$, các khoảng cách còn lại là $\frac{k+1/2}M$ với $0\le k\le2M-1$. Do đó
-\[
-|W(\xi_M^2)|=\xi_M\prod_{j=-M}^M\left|\xi_M-\frac jM\right|
-=\frac{\xi_M}{2M}\cdot\frac{(4M)!}{4^{2M}\,(2M)!\,M^{2M}}.
-\]
-Dùng $\ln(k!)=k\ln k-k+\Oh(\ln k)$, ta được
-\[
-\lim_{M\to\infty}\frac1M\ln|W(\xi_M^2)|=2\ln2-2\approx-0{,}61.
-\]
-Vậy khi $M$ tăng thêm 1, tử số còn khoảng $e^{-0{,}61}\approx0{,}54$ lần.
-
-\textbf{Bước 5. Mẫu số giảm nhanh.} Ta có $|W(-1/25)|=\frac1{25}\prod_{j=1}^M\left(\frac1{25}+\frac{j^2}{M^2}\right)$. Lấy logarit rồi chia cho $M$, ta được một tổng Riemann, nên
-\[
-\lim_{M\to\infty}\frac1M\ln|W(-1/25)|=\int_0^1\ln\left(\frac1{25}+u^2\right)du
-=\ln\frac{26}{25}-2+\frac25\arctan5\approx-1{,}41.
-\]
-Đẳng thức thứ hai thu được bằng tích phân từng phần. Vậy khi $M$ tăng thêm 1, mẫu số còn khoảng $e^{-1{,}41}\approx0{,}24$ lần.
-
-\textbf{Bước 6. So sánh.} Lấy hiệu hai giới hạn:
-\[
-\lim_{M\to\infty}\frac1M\ln|f(\xi_M)-p_{2M}(\xi_M)|\approx-0{,}61+1{,}41=0{,}80>0.
-\]
-Sai số tại $\xi_M$ tăng khoảng $e^{0{,}80}\approx2{,}2$ lần sau mỗi lần thêm hai nút (Hình~\ref{fig:runge-phan-ky}). Sai số lớn nhất trên đoạn không nhỏ hơn sai số tại $\xi_M$, nên cũng tăng không bị chặn. Kết luận này dùng một điểm đo thay đổi theo $M$, không khẳng định đa thức phân kỳ tại mọi điểm cố định.
-
-\begin{figure}[!htb]\centering
-\includegraphics[width=.88\linewidth]{minh_hoa_phan_ky.png}
-\caption{Kiểm tra bằng số. Trái: tử số $|W(\xi_M^2)|$ (xanh) và mẫu số $|W(-1/25)|$ (cam). Phải: sai số $|f(\xi_M)-p_{2M}(\xi_M)|$.}\label{fig:runge-phan-ky}
-\end{figure}
-
-\end{appendices}
 
 \begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}
 \bibitem{holmes} M.~H. Holmes, \emph{Introduction to Scientific Computing and Data Analysis}, Texts in Computational Science and Engineering 13, Springer, 2016, tr.~202–216. \href{https://doi.org/10.1007/978-3-319-30256-0}{DOI 10.1007/978-3-319-30256-0}.
