@@ -9,7 +9,7 @@ Chủ đề: mục 5.5 *Function Interpolation* trong sách M. H. Holmes, *Intro
 |---|---|
 | Đỗ Quang Vinh | 202516941 |
 | Nguyễn Thanh Tùng | 202516937 |
-| Trần Minh Phú | 202526876 |
+| Trần Minh Phú | 202516876 |
 | Nguyễn Trần Nam Trung | 202516925 |
 
 **Trang web:** https://vylkdajia.github.io/ttkh-noi-suy-ham-so/ (báo cáo HTML, slide, trình chiếu, thí nghiệm, mã nguồn, vấn đáp; không cần tải file)

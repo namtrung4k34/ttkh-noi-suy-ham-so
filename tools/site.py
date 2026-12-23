@@ -161,7 +161,7 @@ body=f'''<div class="pdfbar"><a class="btn" href="bao-cao.pdf">Xem bản PDF g�
 <article>
 <div style="text-align:center;margin-bottom:1.2rem"><h1 style="border:0;margin:0;font-size:1.7rem">Nội suy hàm số: sai số, tốc độ hội tụ và ứng dụng</h1>
 <p class="mut" style="margin:.3rem 0">Báo cáo bài tập lớn IT4110 · Mục 5.5 <em>Function Interpolation</em> (M. H. Holmes) · GVHD: TS. Tạ Duy Hoàng · Nhóm 20</p>
-<p style="font-size:.93rem">Đỗ Quang Vinh (202516941) · Nguyễn Thanh Tùng (202516937) · Trần Minh Phú (202526876) · Nguyễn Trần Nam Trung (202516925)</p></div>
+<p style="font-size:.93rem">Đỗ Quang Vinh (202516941) · Nguyễn Thanh Tùng (202516937) · Trần Minh Phú (202516876) · Nguyễn Trần Nam Trung (202516925)</p></div>
 {h}
 </article></div>
 {LIGHTBOX}'''+TOCJS
@@ -355,6 +355,6 @@ body=f'''<section class="hero">
 <div class="card"><h2 style="margin-top:0">Thành viên</h2><div class="tw"><table style="margin:0">
 <thead><tr><th>Họ và tên</th><th>MSSV</th></tr></thead><tbody>
 <tr><td>Đỗ Quang Vinh</td><td>202516941</td></tr><tr><td>Nguyễn Thanh Tùng</td><td>202516937</td></tr>
-<tr><td>Trần Minh Phú</td><td>202526876</td></tr><tr><td>Nguyễn Trần Nam Trung</td><td>202516925</td></tr></tbody></table></div></div>'''
+<tr><td>Trần Minh Phú</td><td>202516876</td></tr><tr><td>Nguyễn Trần Nam Trung</td><td>202516925</td></tr></tbody></table></div></div>'''
 page('index.html','Trang chủ',body)
 print('ok', nq, ns)
