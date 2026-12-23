@@ -2,12 +2,36 @@
 import re, subprocess, html, os
 SRC=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/bao-cao/main.tex'
 
+def danh_so_phu_luc(body):
+    """pandoc không biết môi trường appendices, nên đổi về mục không số và tự ghi A, A.1, ..."""
+    m=re.search(r'\\begin\{appendices\}(.*?)\\end\{appendices\}',body,re.S)
+    if not m: return body
+    so={}; ra=[]; t=re.sub(r'\\addtocontents\{toc\}\{.*\}\n','',m[1]); chuong=muc=cuoi=0
+    for d in re.finditer(r'\\(section|subsection)\{',t):
+        i=d.end(); sau=1
+        while sau: sau+={'{':1,'}':-1}.get(t[i],0); i+=1       # ngoặc đóng khớp với tên mục
+        if d[1]=='section': chuong+=1; muc=0; n=chr(64+chuong); ten='Phụ lục '+n
+        else: muc+=1; n=ten=f'{chr(64+chuong)}.{muc}'
+        nhan=re.match(r'\\label\{([^}]+)\}',t[i:])
+        if nhan: so[nhan[1]]=n
+        ra.append(t[cuoi:d.start()]+f'\\{d[1]}*{{{ten}. {t[d.end():i-1]}}}'); cuoi=i
+    body=body[:m.start()]+''.join(ra)+t[cuoi:]+body[m.end():]
+    return re.sub(r'\\ref\{([^}]+)\}',lambda r:f'\\hyperref[{r[1]}]{{{so[r[1]]}}}' if r[1] in so else r[0],body)
+
 def build():
     t=open(SRC,encoding='utf8').read()
     body=t[t.index('\\begin{document}')+len('\\begin{document}'):t.index('\\end{document}')]
     pre=t[:t.index('\\begin{document}')]
     body=re.sub(r'\\begin\{titlepage\}.*?\\end\{titlepage\}','',body,flags=re.S)
     body=body.replace('\\tableofcontents','').replace('\\newpage','')
+    body=danh_so_phu_luc(body)
+    # khung thuật toán: in tên và số, kèm neo để nhắc tới
+    alg={}
+    def thuat_toan(m):
+        n=len(alg)+1; alg[m[1] or f'alg:{n}']=n
+        return '\\begin{thuattoan}\\hypertarget{%s}{\\textbf{Thuật toán %d: %s}}\n\n'%(m[1] or f'alg:{n}',n,m[2])
+    body=re.sub(r'\\begin\{thuattoan\}(?:\[label=([^\]]+)\])?\{([^}]*)\}',thuat_toan,body)
+    body=re.sub(r'\\ref\{(alg:[^}]+)\}',lambda m:'\\hyperref[%s]{%d}'%(m[1],alg[m[1]]),body)
     body=re.sub(r'\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}',lambda m:r'''\begin{itemize}
 \item Có điểm gãy đã biết: chia miền và xét từng đoạn trơn.
 \item Nếu được chọn nút trên đoạn trơn, thử Chebyshev kết hợp barycentric.
@@ -15,6 +39,10 @@ def build():
 \end{itemize}''',body,flags=re.S)
     body=re.sub(r', tr\.~\\pageref\{[^}]+\}', '', body)
     body=body.replace(r'\clearpage','')
+    # pandoc in nguyên tham số của \cmidrule, nên thay bằng \midrule: hàng trên vẫn là đầu bảng
+    body=re.sub(r'(?:\\cmidrule(?:\([a-z]+\))?\{[^}]+\})+',r'\\midrule',body)
+    # pandoc bỏ mất nhãn A, B, C khi danh sách có tùy chọn
+    body=re.sub(r'\\begin\{description\}\[[^\]]*\]',r'\\begin{description}',body)
     # KaTeX thiếu metric cho chữ Việt trong nhãn cột công thức; dùng ký hiệu tổng tương đương.
     body=body.replace(r'\text{Tổng}',r'\sum')
     # đánh số phương trình
@@ -72,7 +100,7 @@ def build():
     def cite(m):
         ks=m.group(1).split()
         return '<span class="cite">['+', '.join(f'<a href="#ref-{k}">{keys.index(k)+1}</a>' for k in ks)+']</span>'
-    h=re.sub(r'<span class="citation" data-cites="([^"]+)"></span>',cite,h)
+    h=re.sub(r'<span\s+class="citation"\s+data-cites="([^"]+)"\s*></span>',cite,h)   # pandoc có thể xuống dòng giữa thẻ
     # danh sách TLTK: thêm id
     a=h.rfind('<ol'); b=h.find('</ol>',a)
     seg=h[a:b]; c=iter(keys)
@@ -84,7 +112,7 @@ def build():
     toc=[]
     for m in re.finditer(r'<(h[12]) data-number="([\d.]+)"><span class="header-section-number">[\d.]+</span> (.*?)</\1>',h):
         pass
-    for m in re.finditer(r'<section id="([^"]+)" class="level([12])[^"]*"[^>]*>\s*<h[12][^>]*>(.*?)</h[12]>',h,re.S):
+    for m in re.finditer(r'<section\s+id="([^"]+)"\s+class="level([12])[^"]*"[^>]*>\s*<h[12][^>]*>(.*?)</h[12]>',h,re.S):   # thẻ dài bị xuống dòng
         txt=re.sub(r'<[^>]+>',' ',m.group(3)); txt=re.sub(r'\s+',' ',txt).strip()
         toc.append((m.group(1),int(m.group(2)),txt))
     return h,toc,len(eqn)

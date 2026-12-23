@@ -28,6 +28,7 @@ Trong báo cáo và slide, N là số nút, n = N − 1 là bậc tối đa củ
   - `loi.py`: nút Chebyshev, Lagrange trực tiếp, **thuật toán barycentric** (nhóm tự cài)
   - `khi_quyen.py`: mô hình khí quyển chuẩn Hoa Kỳ 1976 (U.S. Standard Atmosphere, NOAA-S/T 76-1562), đối chiếu với bảng gốc
   - `minh_hoa_bao_cao.py`: sinh ba hình minh họa chứng minh và chia miền (không chạy lại benchmark)
+  - `minh_hoa_bo_sung.py`: sinh sáu hình minh họa hiện tượng Runge, chi phí, ba cách nối, mép tầng và hai phép kiểm tra ở Phụ lục A.2, B.3
   - `thi_nghiem.py`: các thí nghiệm T0–T10 (gồm T9: đồ thị q_{n+1}(x)), sinh hình vào `code/hinh/` và bảng số liệu vào `code/bang/`
 - `docs/`: trang web GitHub Pages; `tools/`: công cụ sinh trang web; `docs/pdfjs/`: trình xem PDF.js của Mozilla (Apache-2.0, không sửa) dùng để trình chiếu `docs/slide.pdf`
 - [`tai-lieu/noi-suy-ham.pdf`](tai-lieu/noi-suy-ham.pdf): bài giảng nền tảng 14 trang (đọc trước báo cáo nếu chưa nắm Rolle, Runge, Chebyshev)
@@ -47,7 +48,7 @@ Môi trường đã dùng: Python 3.13, NumPy 2.5, SciPy 1.18, Matplotlib 3.11, 
 
 ## Biên dịch LaTeX
 
-Cần XeLaTeX (TeX Live) và font Latin Modern:
+Cần XeLaTeX (TeX Live) với các gói `tcolorbox`, `appendix`, `tocbibind` và font Latin Modern:
 
 ```bash
 cd bao-cao && xelatex main.tex && xelatex main.tex

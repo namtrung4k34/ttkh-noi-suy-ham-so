@@ -119,7 +119,7 @@ def t2():
     nc = np.arange(3, 40)
     errs = [max(sai_so(f_cos, poly_cheb(f_cos, df_cos, a, b, n), a, b)[0], 1e-17) for n in nc]
     ax.loglog(nc, errs, "s-", ms=3, label="Chebyshev")
-    ax.set_xlabel("số nút N"); ax.set_ylabel("sai số max"); ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2, fontsize=10); ax.grid(True, which="both", alpha=.3)
+    ax.set_xlabel("số nút"); ax.set_ylabel("sai số max"); ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2, fontsize=10); ax.grid(True, which="both", alpha=.3)
     ax.set_title("cos(2πx) trên [0,1]: tốc độ hội tụ")
     fig.tight_layout(); fig.savefig(HINH / "T2_hoi_tu_loglog.png")
 
@@ -171,7 +171,7 @@ def t5():
             curves.append(E)
             ax.loglog(ns, E, "o-", ms=3, label=ten)
         rows.extend((ten_f, *row) for row in zip(ns, *curves))
-        ax.set_xlabel("số nút N"); ax.set_ylabel("E = ∫|f − g| dx"); ax.legend()
+        ax.set_xlabel("số nút"); ax.set_ylabel("E = ∫|f − g| dx"); ax.legend()
         ax.grid(True, which="both", alpha=.3); ax.set_title(f"{ten_f}: Chebyshev vs spline")
         fig.tight_layout(); fig.savefig(HINH / f"T5_{ten_f.split('(')[0]}.png")
 
@@ -193,7 +193,7 @@ def t6():
                     ("Chebyshev", poly_cheb)]:
         errs = [sai_so(f, pp(f, df, a, b, n), a, b)[0] for n in ns]
         ax.loglog(ns, errs, "o-", ms=3, label=f"{ten} (bậc ≈ {bac_hoi_tu(ns, errs):.2f})")
-    ax.set_xlabel("số nút N"); ax.set_ylabel("sai số max"); ax.legend(); ax.grid(True, which="both", alpha=.3)
+    ax.set_xlabel("số nút"); ax.set_ylabel("sai số max"); ax.legend(); ax.grid(True, which="both", alpha=.3)
     ax.set_title("f(x) = |x|: không thoả f ∈ C², bậc hội tụ tụt")
     fig.tight_layout(); fig.savefig(HINH / "T6_abs.png")
 
@@ -251,7 +251,7 @@ def t8(m=1000):
         sl = np.polyfit(np.log(ns[ok][-5:]), np.log(v[ok][-5:]), 1)[0]
         ax.loglog(ns[ok], v[ok], "o-", ms=3, label=f"{k} (độ dốc ≈ {sl:.1f})")
         print(f"T8  {k:40s} độ dốc cuối ≈ {sl:.2f}")
-    ax.set_xlabel("số nút N"); ax.set_ylabel(f"thời gian dựng + tính {m} điểm (giây)")
+    ax.set_xlabel("số nút"); ax.set_ylabel(f"thời gian dựng + tính {m} điểm (giây)")
     ax.grid(True, which="both", alpha=.3)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=1, fontsize=10)
     ax.set_title("Thời gian chạy theo số nút")
@@ -283,7 +283,7 @@ def t9(so_nut=13):
     ax2.semilogy(ns, m_deu, "o-", ms=3, label="Nút cách đều")
     ax2.semilogy(ns, m_cheb, "s-", ms=3, label="Nút Chebyshev")
     ax2.semilogy(ns, 2.0 ** (1 - ns), "k:", label=r"$2^{-n}$")
-    ax2.set_xlabel("số nút N"); ax2.set_title(r"$\|q_{n+1}\|_\infty$ theo số nút"); ax2.legend()
+    ax2.set_xlabel("số nút"); ax2.set_title(r"$\|q_{n+1}\|_\infty$ theo số nút"); ax2.legend()
     fig.tight_layout(); fig.savefig(HINH / "T9_q_n1.png")
     # tỉ số max|q| sát biên / ở khúc giữa (báo cáo mục Runge dẫn số này)
     giua = np.abs(xx) <= (b - a) / (so_nut - 1) / 2 + 1e-12
@@ -319,7 +319,7 @@ def t10a():
             bac = bac_hoi_tu(ns, v); ax.loglog(ns, v, "o-", ms=3, label=f"{k} (bậc ≈ {bac:.2f})")
             fo.write(f"{k},{bac:.2f}\n"); print(f"T10a {k:22s} bậc ≈ {bac:.2f}")
     fo.close()
-    ax.set_xlabel("số nút N"); ax.set_ylabel("sai số tương đối lớn nhất của ρ")
+    ax.set_xlabel("số nút"); ax.set_ylabel("sai số tương đối lớn nhất của ρ")
     ax.grid(True, which="both", alpha=.3)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=2, fontsize=10)
     ax.set_title("Mật độ không khí, tầng đối lưu 0–11 km")
