@@ -429,7 +429,7 @@ T0 đối chiếu Lagrange và barycentric của nhóm với SciPy trên 30 nút
 \textbf{Câu hỏi.} Giữ số nút cố định, đổi vị trí có tác dụng gì? Dùng hàm Runge với 13 nút trên $[-1,1]$, so sánh đa thức lưới đều và Chebyshev (Hình~\ref{fig:t4} và Bảng~\ref{tab:t4}).
 
 \begin{figure}[!htb]\centering
-\includegraphics[width=.69\linewidth]{T4_runge.png}
+\includegraphics[width=.56\linewidth]{T4_runge.png}
 \caption{T4. Đa thức trên nút đều dao động gần biên. Cùng 13 nút, Chebyshev giảm rõ dao động.}\label{fig:t4}
 \end{figure}
 
@@ -450,7 +450,7 @@ Tỷ số giảm&52,9&16,4\\\bottomrule
 \textbf{Câu hỏi.} Làm mịn lưới có làm sai số giảm nhanh hơn và điều kiện biên ảnh hưởng ra sao? Dùng $f(x)=\cos(2\pi x)$ trên $[0,1]$. T2 thay số nút; T3 lần lượt thử để đạt dung sai $10^{-4}$; T7 giữ 21 nút và so sai số ở biên với miền trong. Hình~\ref{fig:t2} và Bảng~\ref{tab:t3} ghi kết quả T2 và T3, Hình~\ref{fig:t7-main} ghi kết quả T7.
 
 \begin{figure}[!htb]\centering
-\includegraphics[width=.59\linewidth]{T2_hoi_tu_loglog.png}
+\includegraphics[width=.51\linewidth]{T2_hoi_tu_loglog.png}
 \caption{T2. Đồ thị log–log theo số nút; bậc được ước lượng theo bước $h$. Chebyshev giảm nhanh rồi chạm mức sai số làm tròn.}\label{fig:t2}
 \end{figure}
 
@@ -469,7 +469,7 @@ Chebyshev&giảm nhanh (xem hình)&9&10\\\bottomrule
 \textbf{Kết luận.} Cận lý thuyết bảo đảm toàn đoạn nên có thể cần nhiều nút hơn số đo. T7: với 21 nút, spline tự nhiên có lỗi toàn đoạn $4{,}91\cdot10^{-3}$, trong nửa giữa chỉ $2{,}57\cdot10^{-5}$, chênh khoảng 191 lần. Spline kẹp ở mức $2{,}57\cdot10^{-5}$ trên cả đoạn. Điều kiện biên gây khác biệt.
 
 \begin{figure}[!htb]\centering
-\includegraphics[width=.66\linewidth]{T7_spline_vi_tri.png}
+\includegraphics[width=.54\linewidth]{T7_spline_vi_tri.png}
 \caption{T7. So sai số theo vị trí trên cùng 21 nút: lỗi spline tự nhiên lớn sát biên, giảm nhanh khi đi vào trong.}\label{fig:t7-main}
 \end{figure}
 
@@ -488,12 +488,20 @@ Trực tiếp / Chebyshev&56,7 lần&57,3 lần\\\bottomrule
 \end{tabular}
 \end{table}
 
+\textbf{Giải thích.} Cách trực tiếp cần $100\cdot99\cdot1\,000\approx9{,}9$ triệu thừa số. Barycentric chỉ cộng $100\cdot1\,000$, tức 100 nghìn số hạng. Tỷ số thời gian nhỏ hơn tỷ số này, vì thời gian đo còn gồm chi phí cấp phát và truy cập bộ nhớ.
+
 \textbf{Kết luận.} Barycentric giữ nguyên đa thức nhưng giảm phép tính nhờ lưu trọng số. Hệ số nhanh hơn là của cấu hình đã thử, không phải hằng số chung; độ phức tạp xuất phát từ đếm phép tính ở mục~\ref{sec:bary}. Bảng và đồ thị nhiều cỡ lưới ở Phụ lục~\ref{sec:t8-day-du}.
 
 \subsection{Bảng khí quyển: thêm nút đã đủ chưa? (T10b)}\label{sec:atm}
-\textbf{Bài toán.} Mật độ $\rho$ giảm mạnh khi lên cao, nên nhóm nội suy $\ln\rho$ rồi lấy hàm mũ. Ở mép tầng, nhiệt độ liên tục nhưng đổi quy luật độ dốc; $\ln\rho$ vì vậy cũng có thể đổi độ dốc. Spline toàn miền lại ép nối trơn như Hình~\ref{fig:split-demo}.
+\textbf{Bài toán.} Mật độ $\rho$ giảm mạnh khi lên cao, nên nhóm nội suy $\ln\rho$ rồi lấy hàm mũ. Ở mép tầng, nhiệt độ liên tục nhưng đổi quy luật độ dốc; $\ln\rho$ vì vậy cũng đổi độ dốc (Hình~\ref{fig:mep-tang}, trên). Spline toàn miền lại ép nối trơn như Hình~\ref{fig:split-demo}.
 
-\textbf{Cách thử.} Với mô hình chuẩn 1976 từ 0–80 km, đặt $X$ là lưới đều, $Z$ là $X$ bổ sung các mép tầng. Ba phương án đều dùng not-a-knot:
+\textbf{Cách thử.} Với mô hình chuẩn 1976 từ 0–80 km, đặt $X$ là lưới đều, $Z$ là $X$ bổ sung các mép tầng. Ba phương án đều dùng not-a-knot (Hình~\ref{fig:mep-tang}, dưới).
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=.84\linewidth]{minh_hoa_mep_tang.png}
+\caption{Trên: nhiệt độ, $\ln\rho$ và đạo hàm của $\ln\rho$ theo độ cao. Dưới: ba phương án với bước 4~km. Chấm trắng là mép tầng được thêm làm nút. Ở phương án C, mỗi đoạn màu là một spline.}\label{fig:mep-tang}
+\end{figure}
+
 \begin{description}
 \item[A.] Một spline toàn miền dùng $X$.
 \item[B.] Một spline toàn miền dùng $Z$.
@@ -514,7 +522,7 @@ Bước&$N_A$&$N_{B,C}$&$E_A$&$E_B$&$E_C$\\\midrule
 Ở bước 1 km, mọi mép tầng đã là nút nên A=B. C không thêm nút nào, nhưng giảm sai số khoảng 5\,114 lần, tính từ dữ liệu chưa làm tròn (Bảng~\ref{tab:t10b-chinh} và Hình~\ref{fig:t10b}).
 
 \begin{figure}[!htb]\centering
-\includegraphics[width=.78\linewidth]{T10b_theo_do_cao.png}
+\includegraphics[width=.57\linewidth]{T10b_theo_do_cao.png}
 \caption{T10b ở bước 1 km: sai số spline toàn miền phình gần các mép tầng (nét đứt). Tách miền giảm sai số trên cùng dữ liệu.}\label{fig:t10b}
 \end{figure}
 
