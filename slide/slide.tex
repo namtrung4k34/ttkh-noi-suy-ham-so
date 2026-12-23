@@ -88,7 +88,7 @@ f(x)-p_n(x)=\underbrace{\frac{f^{(n+1)}(\eta)}{(n+1)!}}_{\text{\ensuremath{\eta}
 \]
 \end{block}
 \begin{itemize}
-\item Chứng minh: $F(z)=f-p_n-c\,q_{n+1}$ có $n+2$ nghiệm $\Rightarrow$ Rolle $n+1$ lần $\Rightarrow F^{(n+1)}(\eta)=0$.
+\item Chứng minh: $F(u)=f(u)-p_n(u)-\lambda\,q_{n+1}(u)$ có $n+2$ nghiệm $\Rightarrow$ Rolle $n+1$ lần $\Rightarrow F^{(n+1)}(\eta)=0$.
 \item Hai cách làm nhỏ sai số:
 \begin{itemize}
 \item \textbf{Hạ bậc}: chia nhỏ đoạn, dùng đa thức bậc thấp trên từng khúc (tuyến tính $\frac{h^2}{8}\norm{f''}$, spline kẹp $\frac{5}{384}h^4\norm{f^{(4)}}$).
@@ -152,7 +152,7 @@ Cận tăng chưa chứng minh phân kỳ. Xem Phụ lục A.2.
 \end{tikzpicture}\\[.05cm]
 {\footnotesize 9 nút: 9 cung bằng nhau, mỗi cung $20^\circ$.}
 \column{.48\textwidth}\small
-Trong sai số chỉ có $q_{n+1}(x)=\prod(x-x_i)$ là do mình chọn. Cách đặt $n+1$ nút trên $[-1,1]$:
+Trong sai số chỉ có $q_{n+1}(x)=\prod(x-x_i)$ là do mình chọn. Cách đặt $n+1$ nút $z_i$ trên $[-1,1]$:
 \begin{enumerate}\setlength\itemsep{1pt}
 \item Chia nửa đường tròn thành $n+1$ cung bằng nhau.
 \item Lấy \textbf{điểm giữa} mỗi cung.
@@ -177,18 +177,18 @@ Nút Chebyshev đạt \hl{đúng $2^{-n}$}, và mọi đỉnh của $|q|$ bằng
 Ví dụ 2 nút trên $[-1,1]$:\\[.05cm]
 \centering
 \begin{tikzpicture}[xscale=1.75,yscale=1.05]
-\draw[->,gray] (-1.15,0)--(1.2,0) node[right,font=\scriptsize]{$x$};
+\draw[->,gray] (-1.15,0)--(1.2,0) node[right,font=\scriptsize]{$z$};
 \draw[gray!70,dashed] (-1,.5)--(1,.5) (-1,-.5)--(1,-.5);
 \node[left,font=\scriptsize] at (-1,.5){$\frac12$};\node[left,font=\scriptsize] at (-1,-.5){$-\frac12$};
 \draw[gray,thick,domain=-1:1,samples=60] plot (\x,{\x*\x-1});
 \draw[do,thick,domain=-1:1,samples=60] plot (\x,{\x*\x-0.5});
 \foreach \t/\v in {-1/.5,0/-.5,1/.5} \fill[navy] (\t,\v) circle (.035);
-\node[gray,font=\scriptsize] at (0,-1.25){nút $\pm1$: $x^2-1$, đỉnh $1$};
-\node[do,font=\scriptsize] at (0,.85){nút $\pm0{,}707$: $x^2-\frac12$, đỉnh $\frac12$};
+\node[gray,font=\scriptsize] at (0,-1.25){nút $\pm1$: $z^2-1$, đỉnh $1$};
+\node[do,font=\scriptsize] at (0,.85){nút $\pm0{,}707$: $z^2-\frac12$, đỉnh $\frac12$};
 \end{tikzpicture}\\[.05cm]
 \raggedright{\scriptsize Vì sao không thể dưới $\frac12$: \hyperlink{dp2b}{dự phòng 2b}; tổng quát: \hyperlink{dp2g}{2g}.}
 \column{.48\textwidth}\small
-\textbf{Với $\cos(2\pi x)$ trên $[0,1]$:} cận giảm như $2(\pi/2)^N/N!$, $N=n+1$.\\[.2cm]
+\textbf{Với $\cos(2\pi x)$ trên $[0,1]$:} cận là $\dfrac{2(\pi/2)^{n+1}}{(n+1)!}$, giảm rất nhanh.\\[.2cm]
 Hàm Runge $\frac1{1+25x^2}$, \textbf{13 nút}:\\[.1cm]
 \centering
 \setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lcc@{}}
@@ -211,26 +211,26 @@ Cùng số nút, chỉ đổi chỗ đặt: sai số giảm khoảng \textbf{53 
 Lagrange trực tiếp: $n+1$ tích, mỗi tích $n$ thừa số $\Rightarrow\Oh(n^2)$ \textbf{mỗi điểm}.
 
 \vspace{.15cm}
-Đặt $w_i=1/\prod_{j\ne i}(x_i-x_j)$ thì $\ell_i(x)=q_{n+1}(x)\frac{w_i}{x-x_i}$. Chia cho cùng công thức với $f\equiv1$, $q_{n+1}$ triệt tiêu:
+Đặt $w_i=1/\prod_{j\ne i}(x_i-x_j)$ thì $\ell_i(x)=q_{n+1}(x)\frac{w_i}{x-x_i}$. Chia cho cùng công thức với $y_i=1$, $q_{n+1}$ triệt tiêu:
 \[
 p_n(x)=\frac{\sum_i \frac{w_i}{x-x_i}y_i}{\sum_i\frac{w_i}{x-x_i}}
 \]
-Nút Chebyshev: $w_i=(-1)^i\sin\frac{(2i-1)\pi}{2(n+1)}$ (công thức đóng).
+Nút Chebyshev: $\widetilde w_i=(-1)^i\sin\theta_i$, $\theta_i=\frac{(2i-1)\pi}{2(n+1)}$.
 \column{.46\textwidth}\small
 \begin{block}{Thuật toán}
 \textbf{B1} (1 lần): tính $w_i$. $\Oh(n^2)$; Chebyshev $\Oh(n)$.\\
-\textbf{B2} (mỗi $t$): nếu $t=x_k$ trả $y_k$; ngược lại $c_i=w_i/(t-x_i)$, trả $\sum c_iy_i/\sum c_i$. $\Oh(n)$.
+\textbf{B2} (mỗi $x$): nếu $x=x_k$ trả $y_k$; ngược lại tính tử và mẫu của công thức bên trái rồi chia. $\Oh(n)$.
 \end{block}
 \begin{tabular}{@{}lc@{}}
 \toprule
-$m$ điểm, $n$ nút & Chi phí\\
+$m$ điểm, $n+1$ nút & Chi phí\\
 \midrule
 Lagrange trực tiếp & $\Oh(mn^2)$\\
 Barycentric & $\Oh(n^2+mn)$\\
 Bary.\ + Chebyshev & $\Oh(mn)$\\
 \bottomrule
 \end{tabular}\\[.1cm]
-{\footnotesize Cài đặt: tính $w_i$ bằng tổng log để không tràn số.}
+{\footnotesize Cài đặt: tính $w_i$ bằng tổng $\ln$ để không tràn số.}
 \end{columns}
 \end{frame}
 
@@ -240,7 +240,7 @@ Bary.\ + Chebyshev & $\Oh(mn)$\\
 \column{.5\textwidth}
 \includegraphics[width=\textwidth]{T2_hoi_tu_loglog.png}
 \column{.48\textwidth}\small
-$\log e\approx\log C+p\log h$.\\[.15cm]
+$\ln E\approx\ln C+\alpha\ln h$, bậc $\alpha$ là độ dốc.\\[.15cm]
 \setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lcc@{}}
 \toprule
 Phương pháp & Lý thuyết & Đo được\\
@@ -283,14 +283,14 @@ Tại mép tầng, nhiệt độ đổi độ dốc. Tách spline cho phép hai 
 \toprule
 Phương pháp & Dựng & 1 điểm\\
 \midrule
-Tuyến tính & $\Oh(1)$ & $\Oh(\log n)$\\
-Spline bậc ba & $\Oh(n)$ (Thomas) & $\Oh(\log n)$\\
+Tuyến tính & $\Oh(1)$ & $\Oh(\ln n)$\\
+Spline bậc ba & $\Oh(n)$ (Thomas) & $\Oh(\ln n)$\\
 Lagrange trực tiếp & — & $\Oh(n^2)$\\
 Barycentric & $\Oh(n^2)$ & $\Oh(n)$\\
 Bary.\ + Chebyshev & $\Oh(n)$ & $\Oh(n)$\\
 \bottomrule
 \end{tabular}\\[.2cm]
-Đo với $m=1\,000$ điểm. Trong bảng này $n$ là số nút $N$.
+Đo với $m=1\,000$ điểm.
 \begin{itemize}
 \item 100 nút trên máy ảo: 31,59 ms so với 0,5572 ms cho barycentric Chebyshev.
 \item Tỷ số thời gian: \hl{56,7 lần} trên máy ảo và \hl{57,3 lần} trên Dragon.
@@ -303,7 +303,7 @@ Bary.\ + Chebyshev & $\Oh(n)$ & $\Oh(n)$\\
 \begin{itemize}
 \item \textbf{Vị trí nút.} Chebyshev cực tiểu hóa chuẩn của đa thức nút. Với hàm Runge và 13 nút, sai số đo giảm khoảng 53 lần so với lưới đều.
 \item \textbf{Điều kiện biên.} Trên hàm cosin, bậc đo được là 1,97 cho tuyến tính, 2,03 cho spline tự nhiên và 4,03 cho spline kẹp.
-\item \textbf{Chi phí.} Barycentric giữ nguyên đa thức và chỉ cần $\Oh(N)$ phép tính mỗi điểm sau khi có trọng số.
+\item \textbf{Chi phí.} Barycentric giữ nguyên đa thức và chỉ cần $\Oh(n)$ phép tính mỗi điểm sau khi có trọng số.
 \end{itemize}
 \begin{block}{Khi dữ liệu chỉ trơn từng khúc}
 Bảng tra khí quyển đạt dung sai tương đối $10^{-6}$ trên lưới đo với \hl{81 nút} khi chia tầng. Một spline toàn miền với 161 nút vẫn chưa đạt.
@@ -354,39 +354,39 @@ Bảng tra khí quyển đạt dung sai tương đối $10^{-6}$ trên lưới �
 
 \begin{frame}{Dự phòng 1: chứng minh ĐL 5.2 đầy đủ}\label{dp1}\veMucLuc
 \small
-Cho $x$ không trùng nút, đặt $c=\dfrac{f(x)-p_n(x)}{q_{n+1}(x)}$, $F(z)=f(z)-p_n(z)-c\,q_{n+1}(z)$.
+Cho $x$ không trùng nút, đặt $\lambda=\dfrac{f(x)-p_n(x)}{q_{n+1}(x)}$, $F(u)=f(u)-p_n(u)-\lambda\,q_{n+1}(u)$.
 \begin{enumerate}
-\item $F(x_i)=0$ tại $n+1$ nút, và $F(x)=0$ do cách chọn $c$: \textbf{$n+2$ nghiệm}.
+\item $F(x_i)=0$ tại $n+1$ nút, và $F(x)=0$ do cách chọn $\lambda$: \textbf{$n+2$ nghiệm}.
 \item Rolle: giữa 2 nghiệm của $F$ có 1 nghiệm của $F'$ $\Rightarrow$ $F'$ có $n+1$ nghiệm, \dots, $F^{(n+1)}$ có $\ge1$ nghiệm $\eta$.
 \item $p_n^{(n+1)}\equiv0$ (bậc $\le n$), $q_{n+1}^{(n+1)}\equiv(n+1)!$ (bậc $n+1$, hệ số đầu 1).
-\item $0=f^{(n+1)}(\eta)-c\,(n+1)!\Rightarrow c=\dfrac{f^{(n+1)}(\eta)}{(n+1)!}$.
+\item $0=f^{(n+1)}(\eta)-\lambda\,(n+1)!\Rightarrow \lambda=\dfrac{f^{(n+1)}(\eta)}{(n+1)!}$.
 \end{enumerate}
-\textbf{Hệ quả, tuyến tính từng khúc} ($n=1$ trên mỗi khúc): $|q_2|=|(x-x_i)(x-x_i-h)|\le h^2/4$ tại trung điểm $\Rightarrow\norm{f-g}\le\frac{h^2}{8}\norm{f''}$. Bậc đa thức không tăng theo số nút nên không có Runge.
+\textbf{Hệ quả, tuyến tính từng khúc} ($n=1$ trên mỗi khúc): $|q_2|=(x-x_i)(x_{i+1}-x)\le h^2/4$ tại trung điểm $\Rightarrow\norm{f-L}\le\frac{h^2}{8}\norm{f''}$. Bậc đa thức không tăng theo số nút nên không có Runge.
 \end{frame}
 
 %---------------- Dự phòng 2: Chebyshev chi tiết (2a–2k) ----------------
 \begin{frame}{Dự phòng 2a · Chebyshev: ta được chọn cái gì?}\label{dp2a}\veMucLuc
 \[
-f(x)-p_n(x)=\underbrace{\frac{f^{(n+1)}(\eta)}{(n+1)!}}_{\text{\ensuremath{\eta} phụ thuộc cả nút}}\cdot\underbrace{(x-x_0)(x-x_1)\cdots(x-x_n)}_{q_{n+1}(x)\text{: chỉ phụ thuộc nút}}
+f(x)-p_n(x)=\underbrace{\frac{f^{(n+1)}(\eta)}{(n+1)!}}_{\text{\ensuremath{\eta} phụ thuộc cả nút}}\cdot\underbrace{(x-x_1)(x-x_2)\cdots(x-x_{n+1})}_{q_{n+1}(x)\text{: chỉ phụ thuộc nút}}
 \]
 \begin{itemize}
-\item Muốn sai số nhỏ ở \textbf{mọi} $x$ $\Rightarrow$ làm nhỏ \hl{đỉnh cao nhất} $\norm{q_{n+1}}=\max_{[-1,1]}|q_{n+1}(x)|$. Đây là bài toán \textbf{minimax}.
+\item Muốn sai số nhỏ ở \textbf{mọi} $x$ $\Rightarrow$ làm nhỏ \hl{đỉnh cao nhất} $\norm{q_{n+1}}=\max|q_{n+1}(x)|$. Đây là bài toán \textbf{minimax}.
 \item Ràng buộc duy nhất: $q_{n+1}$ có bậc $n+1$ và \textbf{hệ số đầu bằng 1} (khai triển tích luôn ra $x^{n+1}+\dots$).
-\item Câu hỏi: trong mọi đa thức bậc $n+1$ hệ số đầu 1, cái nào có $\max|\cdot|$ trên $[-1,1]$ nhỏ nhất? Nghiệm của nó là nút tốt nhất.
+\item Xét đoạn chuẩn $[-1,1]$, biến $z$: trong mọi đa thức $Q(z)$ bậc $n+1$ hệ số đầu 1, cái nào có $\norm{Q}$ nhỏ nhất? Nghiệm của nó là nút tốt nhất.
 \end{itemize}
 \begin{block}{Ba ý sẽ chứng minh}
-(1) Tối ưu khi mọi đỉnh \textbf{bằng nhau, đổi dấu luân phiên} \quad (2) đa thức đó là $T_{n+1}/2^n$ \quad (3) không cách nào nhỏ hơn $2^{-n}$.
+(1) Tối ưu khi mọi đỉnh \textbf{bằng nhau, đổi dấu luân phiên} \quad (2) đa thức đó là $\widetilde T_{n+1}=2^{-n}T_{n+1}$ \quad (3) không cách nào nhỏ hơn $2^{-n}$.
 \end{block}
 \end{frame}
 
 \begin{frame}{Dự phòng 2b · Ví dụ 2 nút: vì sao không thể nhỏ hơn $\frac12$}\label{dp2b}\veMucLuc
 \begin{columns}[T]
 \column{.5\textwidth}\small
-Nút $\pm a$ $\Rightarrow$ $q_2=x^2-a^2$. Hai chỗ cao:\\
-giữa $|q_2(0)|=a^2$, \ đầu mút $q_2(\pm1)=1-a^2$.\\[.12cm]
+Nút $\pm a$ $\Rightarrow$ $Q(z)=z^2-a^2$. Hai chỗ cao:\\
+giữa $|Q(0)|=a^2$, \ đầu mút $Q(\pm1)=1-a^2$.\\[.12cm]
 \begin{tabular}{@{}cccc@{}}
 \toprule
-$a$ & Giữa & Đầu mút & $\norm{q_2}$\\
+$a$ & Giữa & Đầu mút & $\norm{Q}$\\
 \midrule
 1 (ở hai đầu) & 1 & 0 & 1\\
 0,9 & 0,81 & 0,19 & 0,81\\
@@ -394,22 +394,22 @@ $a$ & Giữa & Đầu mút & $\norm{q_2}$\\
 0,5 & 0,25 & 0,75 & 0,75\\
 \bottomrule
 \end{tabular}\\[.12cm]
-Kéo nút vào: giữa hạ, đầu mút lên. Tốt nhất khi \hl{bằng nhau}: $a=\frac1{\sqrt2}$, \ $q_2=x^2-\frac12=\frac12T_2$.
+Kéo nút vào: giữa hạ, đầu mút lên. Tốt nhất khi \hl{bằng nhau}: $a=\frac1{\sqrt2}$, \ $Q=z^2-\frac12=\widetilde T_2$.
 \column{.48\textwidth}
 \centering
 \begin{tikzpicture}[xscale=1.9,yscale=1.25]
-\draw[->,gray] (-1.15,0)--(1.2,0) node[right,font=\scriptsize]{$x$};
+\draw[->,gray] (-1.15,0)--(1.2,0) node[right,font=\scriptsize]{$z$};
 \draw[gray!70,dashed] (-1,.5)--(1,.5) (-1,-.5)--(1,-.5);
 \node[left,font=\scriptsize] at (-1,.5){$\frac12$};\node[left,font=\scriptsize] at (-1,-.5){$-\frac12$};
 \draw[gray,thick,domain=-1:1,samples=60] plot (\x,{\x*\x-1});
 \draw[do,thick,domain=-1:1,samples=60] plot (\x,{\x*\x-0.5});
 \foreach \t/\v in {-1/.5,0/-.5,1/.5} \fill[navy] (\t,\v) circle (.035);
-\node[gray,font=\scriptsize] at (0,-1.22){$x^2-1$: đỉnh 1};
-\node[do,font=\scriptsize] at (0,.85){$x^2-\frac12$: $+\frac12,-\frac12,+\frac12$};
+\node[gray,font=\scriptsize] at (0,-1.22){$z^2-1$: đỉnh 1};
+\node[do,font=\scriptsize] at (0,.85){$z^2-\frac12$: $+\frac12,-\frac12,+\frac12$};
 \end{tikzpicture}
 \begin{block}{Không cách nào dưới $\frac12$}\footnotesize
-Giả sử $\tilde q=x^2+bx+c$ có $|\tilde q|<\frac12$. Đặt $d=(x^2-\frac12)-\tilde q$: $x^2$ triệt tiêu, $d$ là \textbf{đường thẳng}.\\
-Tại $x=-1,0,1$: $d$ có dấu $+,\,-,\,+$.\\
+Giả sử có $Q$ bậc 2, hệ số đầu 1, $\norm{Q}<\frac12$. Đặt $D=\widetilde T_2-Q$: $z^2$ triệt tiêu, $D$ là \textbf{đường thẳng}.\\
+Tại $z=-1,0,1$: $D$ có dấu $+,\,-,\,+$.\\
 Đường thẳng không đổi dấu 2 lần. \hl{Vô lý.}
 \end{block}
 \end{columns}
@@ -418,11 +418,11 @@ Tại $x=-1,0,1$: $d$ có dấu $+,\,-,\,+$.\\
 \begin{frame}{Dự phòng 2c · Ví dụ 3 nút trên $[-1,1]$: kéo nút vào trong}\label{dp2c}\veMucLuc
 \begin{columns}[T]
 \column{.48\textwidth}\small
-Nút $-a,\,0,\,a$ $\Rightarrow$ $q_3=x(x^2-a^2)$. Hai loại đỉnh:\\
-bướu trong $\dfrac{2a^3}{3\sqrt3}$, đầu mút $|q_3(\pm1)|=1-a^2$.\\[.15cm]
+Nút $-a,\,0,\,a$ $\Rightarrow$ $Q(z)=z(z^2-a^2)$. Hai loại đỉnh:\\
+bướu trong $\dfrac{2a^3}{3\sqrt3}$, đầu mút $|Q(\pm1)|=1-a^2$.\\[.15cm]
 \begin{tabular}{@{}cccc@{}}
 \toprule
-$a$ & Bướu & Đầu mút & $\norm{q_3}$\\
+$a$ & Bướu & Đầu mút & $\norm{Q}$\\
 \midrule
 1 (cách đều) & 0,385 & 0 & 0,385\\
 0,9 & 0,281 & 0,190 & 0,281\\
@@ -435,43 +435,43 @@ Kéo vào: bướu hạ, đầu mút vồng lên. Tốt nhất khi \hl{hai đỉ
 \column{.5\textwidth}
 \centering
 \begin{tikzpicture}[xscale=2.3,yscale=4.2]
-\draw[->,gray] (-1.1,0)--(1.15,0) node[right,font=\scriptsize]{$x$};
+\draw[->,gray] (-1.1,0)--(1.15,0) node[right,font=\scriptsize]{$z$};
 \draw[gray!60] (-1,-.42)--(-1,.42) (1,-.42)--(1,.42);
 \draw[gray!70,dashed] (-1,.25)--(1,.25) (-1,-.25)--(1,-.25);
 \node[left,font=\scriptsize] at (-1,.25){$0{,}25$};
 \draw[gray,thick,domain=-1:1,samples=80] plot (\x,{\x*\x*\x-\x});
 \draw[do,thick,domain=-1:1,samples=80] plot (\x,{\x*\x*\x-0.75*\x});
 \foreach \t in {-0.866,0,0.866} \fill[do] (\t,0) circle (.025);
-\node[gray,font=\scriptsize] at (-.45,.47){cách đều: $x^3-x$};
-\node[do,font=\scriptsize] at (.5,-.43){Chebyshev: $x^3-\frac34x$};
+\node[gray,font=\scriptsize] at (-.45,.47){cách đều: $z^3-z$};
+\node[do,font=\scriptsize] at (.5,-.43){Chebyshev: $z^3-\frac34z$};
 \end{tikzpicture}\\
-{\footnotesize Đường đỏ: 4 đỉnh $-\frac14,+\frac14,-\frac14,+\frac14$ tại $x=-1,-\frac12,\frac12,1$.}
+{\footnotesize Đường đỏ: 4 đỉnh $-\frac14,+\frac14,-\frac14,+\frac14$ tại $z=-1,-\frac12,\frac12,1$.}
 \end{columns}
 \end{frame}
 
 \begin{frame}{Dự phòng 2d · Đa thức có mọi đỉnh bằng nhau: $T_k$}\label{dp2d}\veMucLuc
 \begin{columns}[T]
 \column{.56\textwidth}\small
-\textbf{Định nghĩa}: $x=\cos\theta$, $\theta\in[0,\pi]$, \ $T_k(x)=\cos(k\theta)$ (Holmes ĐL 5.10).\\[.1cm]
+\textbf{Định nghĩa}: $z=\cos\theta$, $\theta\in[0,\pi]$, \ $T_k(z)=\cos(k\theta)$ (Holmes ĐL 5.10).\\[.1cm]
 \textbf{Là đa thức}: $\cos((k{+}1)\theta)+\cos((k{-}1)\theta)=2\cos\theta\cos(k\theta)$
 \[
-\Rightarrow\ T_{k+1}=2x\,T_k-T_{k-1},\quad T_0=1,\ T_1=x.
+\Rightarrow\ T_{k+1}=2z\,T_k-T_{k-1},\quad T_0=1,\ T_1=z.
 \]
 \textbf{Bốn tính chất} (đọc thẳng từ $\cos$):
 \begin{enumerate}
 \item $|T_k|\le1$ trên $[-1,1]$.
-\item Chạm $\pm1$ luân phiên tại $k{+}1$ điểm $\cos\frac{j\pi}{k}$, \textbf{kể cả hai đầu mút}.
-\item $k$ nghiệm $\cos\frac{(2i-1)\pi}{2k}$.
-\item Hệ số đầu $2^{k-1}$ (mỗi bước nhân $2x$).
+\item Chạm $\pm1$ luân phiên tại $k{+}1$ đỉnh $\bar z_j=\cos\frac{j\pi}{k}$, \textbf{kể cả hai đầu mút}.
+\item $k$ nghiệm $z_i=\cos\frac{(2i-1)\pi}{2k}$.
+\item Hệ số đầu $2^{k-1}$ (mỗi bước nhân $2z$).
 \end{enumerate}
 \column{.42\textwidth}\small
 \begin{tabular}{@{}ll@{}}
 \toprule
 $T_0$ & $1$\\
-$T_1$ & $x$\\
-$T_2$ & $2x^2-1$\\
-$T_3$ & $4x^3-3x$\\
-$T_4$ & $8x^4-8x^2+1$\\
+$T_1$ & $z$\\
+$T_2$ & $2z^2-1$\\
+$T_3$ & $4z^3-3z$\\
+$T_4$ & $8z^4-8z^2+1$\\
 \bottomrule
 \end{tabular}\\[.2cm]
 \begin{tikzpicture}[xscale=1.9,yscale=.8]
@@ -487,11 +487,11 @@ $T_4$ & $8x^4-8x^2+1$\\
 \begin{frame}{Dự phòng 2e · Từ công thức nút đến hình: trung điểm các cung}\label{dp2e}\veMucLuc
 \begin{columns}[T]
 \column{.55\textwidth}\small
-$x_i=\cos\theta_i$, \quad $\theta_i=\frac{(2i-1)\pi}{2(n+1)}=\big(i-\frac12\big)\cdot\frac{\pi}{n+1}$
+$z_i=\cos\theta_i$, \quad $\theta_i=\frac{(2i-1)\pi}{2(n+1)}=\big(i-\frac12\big)\cdot\frac{\pi}{n+1}$
 \begin{enumerate}\setlength\itemsep{1pt}
 \item \textbf{Chia cung}: nửa đường tròn (góc $0\to\pi$) chia $n{+}1$ cung, mỗi cung $\frac{\pi}{n+1}$. Cung $i$ từ $(i{-}1)\frac{\pi}{n+1}$ đến $i\frac{\pi}{n+1}$.
 \item \textbf{Lấy giữa}: $(i-\frac12)\frac{\pi}{n+1}$ là \hl{trung điểm} cung $i$.
-\item \textbf{Chiếu xuống}: điểm ở góc $\theta$ là $(\cos\theta,\sin\theta)$, chiếu xuống trục $x$ được $\cos\theta=x_i$.
+\item \textbf{Chiếu xuống}: điểm ở góc $\theta$ là $(\cos\theta,\sin\theta)$, chiếu xuống trục hoành được $z=\cos\theta$.
 \end{enumerate}
 \begin{tabular}{@{}lll@{}}
 \toprule
@@ -501,7 +501,7 @@ $x_i=\cos\theta_i$, \quad $\theta_i=\frac{(2i-1)\pi}{2(n+1)}=\big(i-\frac12\big)
 4 nút & $22{,}5^\circ,67{,}5^\circ,\dots$ & $\pm0{,}924;\ \pm0{,}383$\\
 \bottomrule
 \end{tabular}\\[.1cm]
-\footnotesize Vì $T_{n+1}(\cos\theta)=\cos((n{+}1)\theta)$: \textbf{đầu cung} $\to$ $\cos=\pm1$ (đỉnh của $q$), \ \textbf{giữa cung} $\to$ $\cos=0$ (nút).
+\footnotesize Vì $T_{n+1}(\cos\theta)=\cos((n{+}1)\theta)$: \textbf{đầu cung} $\to$ $\cos=\pm1$ (đỉnh $\bar z_j$), \ \textbf{giữa cung} $\to$ $\cos=0$ (nút $z_i$).
 \column{.43\textwidth}
 \centering
 \begin{tikzpicture}[scale=1.75]
@@ -518,20 +518,20 @@ $x_i=\cos\theta_i$, \quad $\theta_i=\frac{(2i-1)\pi}{2(n+1)}=\big(i-\frac12\big)
 \node[font=\tiny,gray] at (.62,.17){$45^\circ$};
 \foreach \l/\x in {0{,}29/.85,0{,}71/.35,0{,}71/-.35,0{,}29/-.85} \node[font=\tiny,gray] at (\x,-.17){\l};
 \end{tikzpicture}\\[.05cm]
-{\footnotesize 4 cung bằng nhau ($45^\circ$), nhưng \textbf{bóng} trên trục $x$ dài $0{,}29;\,0{,}71;\,0{,}71;\,0{,}29$. Gần hai đầu cung gần như dựng đứng nên bóng ngắn $\Rightarrow$ \hl{nút dày ở hai đầu}.}
+{\footnotesize 4 cung bằng nhau ($45^\circ$), nhưng \textbf{bóng} trên trục hoành dài $0{,}29;\,0{,}71;\,0{,}71;\,0{,}29$. Gần hai đầu cung gần như dựng đứng nên bóng ngắn $\Rightarrow$ \hl{nút dày ở hai đầu}.}
 \end{columns}
 \end{frame}
 
-\begin{frame}{Dự phòng 2f · Chọn nút $=$ nghiệm $T_{n+1}$ $\Rightarrow q_{n+1}=T_{n+1}/2^n$}\label{dp2f}\veMucLuc
+\begin{frame}{Dự phòng 2f · Chọn nút $=$ nghiệm $T_{n+1}$ $\Rightarrow Q=\widetilde T_{n+1}$}\label{dp2f}\veMucLuc
 \small
 \begin{itemize}
-\item $2^{-n}T_{n+1}$ có hệ số đầu 1 (vì $T_{n+1}$ có hệ số đầu $2^n$).
-\item Chọn nút $x_i=\cos\frac{(2i-1)\pi}{2(n+1)}$, $i=1..n{+}1$. Khi đó $q_{n+1}$ và $2^{-n}T_{n+1}$: \textbf{cùng bậc, cùng hệ số đầu, cùng $n+1$ nghiệm} $\Rightarrow$ hiệu có bậc $\le n$ mà có $n+1$ nghiệm $\Rightarrow$ \hl{bằng nhau}.
-\item Vậy $\norm{q_{n+1}}=2^{-n}\norm{T_{n+1}}=2^{-n}$, mọi đỉnh bằng nhau.
+\item $\widetilde T_{n+1}=2^{-n}T_{n+1}$ có hệ số đầu 1 (vì $T_{n+1}$ có hệ số đầu $2^n$).
+\item Chọn nút $z_i=\cos\frac{(2i-1)\pi}{2(n+1)}$, $i=1..n{+}1$. Khi đó $Q=\prod(z-z_i)$ và $\widetilde T_{n+1}$: \textbf{cùng bậc, cùng hệ số đầu, cùng $n+1$ nghiệm} $\Rightarrow$ hiệu có bậc $\le n$ mà có $n+1$ nghiệm $\Rightarrow$ \hl{bằng nhau}.
+\item Vậy $\norm{Q}=2^{-n}\norm{T_{n+1}}=2^{-n}$, mọi đỉnh bằng nhau.
 \end{itemize}
 \begin{block}{Kiểm tra}
-$n=2$: $T_3/4=x^3-\frac34x$, \ $\norm{q_3}=\frac14$ (khớp 2c).\\
-5 nút: $0,\ \pm0{,}588,\ \pm0{,}951$; \ $\norm{q_5}=\frac1{16}=0{,}0625$ (cách đều: $0{,}113$).\\
+$n=2$: $\widetilde T_3=z^3-\frac34z$, \ $\norm{Q}=\frac14$ (khớp 2c).\\
+5 nút: $0,\ \pm0{,}588,\ \pm0{,}951$; \ $\norm{Q}=\frac1{16}=0{,}0625$ (cách đều: $0{,}113$).\\
 13 nút: $2^{-12}=2{,}4\cdot10^{-4}$ (cách đều: $4{,}0\cdot10^{-3}$, gấp 16).
 \end{block}
 {\footnotesize Vị trí các nút trên hình: xem 2e (trung điểm các cung chiếu xuống).}
@@ -539,32 +539,32 @@ $n=2$: $T_3/4=x^3-\frac34x$, \ $\norm{q_3}=\frac14$ (khớp 2c).\\
 
 \begin{frame}{Dự phòng 2g · Không cách đặt nút nào tốt hơn (chứng minh)}\label{dp2g}\veMucLuc
 \small
-\textbf{Làm với 3 nút.} Giả sử có $q_3$ hệ số đầu 1 với $\norm{q_3}<\frac14$. Xét $D=\frac14T_3-q_3$.
+\textbf{Làm với 3 nút.} Giả sử có $Q$ bậc 3, hệ số đầu 1, $\norm{Q}<\frac14$. Xét $D=\widetilde T_3-Q$.
 \begin{itemize}
-\item $x^3$ triệt tiêu $\Rightarrow$ $D$ có \textbf{bậc $\le2$}.
-\item Tại $-1,-\frac12,\frac12,1$: $\frac14T_3=-\frac14,+\frac14,-\frac14,+\frac14$ mà $|q_3|<\frac14$
+\item $z^3$ triệt tiêu $\Rightarrow$ $D$ có \textbf{bậc $\le2$}.
+\item Tại $-1,-\frac12,\frac12,1$: $\widetilde T_3=-\frac14,+\frac14,-\frac14,+\frac14$ mà $|Q|<\frac14$
 \end{itemize}
 \begin{center}
 \begin{tabular}{lcccc}
 \toprule
-$x$ & $-1$ & $-\frac12$ & $\frac12$ & $1$\\
+$z$ & $-1$ & $-\frac12$ & $\frac12$ & $1$\\
 \midrule
-$\frac14T_3(x)$ & $-\frac14$ & $+\frac14$ & $-\frac14$ & $+\frac14$\\
-dấu của $D(x)$ & $-$ & $+$ & $-$ & $+$\\
+$\widetilde T_3(z)$ & $-\frac14$ & $+\frac14$ & $-\frac14$ & $+\frac14$\\
+dấu của $D(z)$ & $-$ & $+$ & $-$ & $+$\\
 \bottomrule
 \end{tabular}
 \end{center}
-$\Rightarrow$ $D$ đổi dấu 3 lần $\Rightarrow$ 3 nghiệm, nhưng bậc $\le2$ $\Rightarrow D\equiv0$ $\Rightarrow\norm{q_3}=\frac14$. \hl{Mâu thuẫn.}
+$\Rightarrow$ $D$ đổi dấu 3 lần $\Rightarrow$ 3 nghiệm, nhưng bậc $\le2$ $\Rightarrow D\equiv0$, trái với $D(1)>0$. \hl{Mâu thuẫn.}
 
-\textbf{Tổng quát} (Holmes ĐL 5.9): dùng $n+2$ điểm $\cos\frac{j\pi}{n+1}$; $D=2^{-n}T_{n+1}-q_{n+1}$ bậc $\le n$ nhưng đổi dấu $n+1$ lần $\Rightarrow D\equiv0$.\\[.1cm]
+\textbf{Tổng quát} (Holmes ĐL 5.9): dùng $n+2$ đỉnh $\bar z_j=\cos\frac{j\pi}{n+1}$; $D=\widetilde T_{n+1}-Q$ bậc $\le n$ nhưng đổi dấu $n+1$ lần $\Rightarrow D\equiv0$.\\[.1cm]
 {\footnotesize Mấu chốt: đỉnh bằng nhau và luân phiên dấu. Đa thức nào ``thấp hơn hẳn'' phải cắt nó giữa mỗi cặp đỉnh, số lần cắt vượt quá bậc.}
 \end{frame}
 
 \begin{frame}{Dự phòng 2h · Đoạn $[a,b]$ bất kỳ và cận sai số}\label{dp2h}\veMucLuc
 \small
-\textbf{Đổi biến} $x=\frac{a+b}2+\frac{b-a}2t$, $t\in[-1,1]$: mỗi thừa số $x-x_i=\frac{b-a}2(t-t_i)$
+\textbf{Đổi biến} $x=c+rz$, $z\in[-1,1]$, với $c=\frac{a+b}2$, $r=\frac{b-a}2$: mỗi thừa số $x-x_i=r(z-z_i)$
 \[
-\Rightarrow\ x_i=\tfrac{a+b}2+\tfrac{b-a}2\cos\tfrac{(2i-1)\pi}{2(n+1)},\qquad \norm{q_{n+1}}=\Big(\tfrac{b-a}2\Big)^{n+1}2^{-n}=2\Big(\tfrac{b-a}4\Big)^{n+1}.
+\Rightarrow\ x_i=c+r\cos\tfrac{(2i-1)\pi}{2(n+1)},\qquad \norm{q_{n+1}}=r^{n+1}2^{-n}=2\Big(\tfrac{b-a}4\Big)^{n+1}.
 \]
 \textbf{Cận sai số} (Holmes ĐL 5.7–5.8):
 \[
@@ -578,7 +578,7 @@ Cách đều $0;\,0{,}5;\,1$: $0{,}048$.
 \end{block}
 \column{.46\textwidth}
 \begin{block}{Ví dụ $f(x)=\cos(2\pi x)$ trên $[0,1]$}
-Với $N=n+1$, cận là $2(\pi/2)^N/N!$. Từ 10 nút, cận dưới $10^{-4}$.
+Cận là $\dfrac{2(\pi/2)^{n+1}}{(n+1)!}$. Từ 10 nút, cận dưới $10^{-4}$.
 \end{block}
 \end{columns}
 \end{frame}
@@ -618,8 +618,8 @@ Số nút & Cách đều & Chebyshev & Gấp & Cách đều & Chebyshev\\
 \begin{frame}{Dự phòng 2k · Thầy hỏi vặn (2/2)}\label{dp2k}\veMucLuc
 \small
 \hoi{Dữ liệu đo sẵn trên lưới cách đều thì sao?}{Không chọn được nút nên không dùng được Chebyshev; dùng nội suy từng khúc (spline). Chebyshev chỉ dùng khi \textbf{được chọn chỗ đo}.}
-\hoi{Ngoài cận sai số, nút Chebyshev còn lợi gì?}{Có trọng số đóng $w_i=(-1)^i\sin\theta_i$ trong dạng barycentric thứ hai. Chi phí dựng trọng số giảm từ $\Oh(N^2)$ xuống $\Oh(N)$.}
-\hoi{Vì sao $T_k$ là đa thức, hệ số đầu $2^{k-1}$?}{Từ $\cos((k{+}1)\theta)+\cos((k{-}1)\theta)=2\cos\theta\cos k\theta$ ra truy hồi $T_{k+1}=2xT_k-T_{k-1}$; mỗi bước nhân $2x$, bắt đầu từ $T_1=x$.}
+\hoi{Ngoài cận sai số, nút Chebyshev còn lợi gì?}{Có trọng số đóng $\widetilde w_i=(-1)^i\sin\theta_i$ trong dạng barycentric thứ hai. Chi phí dựng trọng số giảm từ $\Oh(n^2)$ xuống $\Oh(n)$.}
+\hoi{Vì sao $T_k$ là đa thức, hệ số đầu $2^{k-1}$?}{Từ $\cos((k{+}1)\theta)+\cos((k{-}1)\theta)=2\cos\theta\cos k\theta$ ra truy hồi $T_{k+1}=2zT_k-T_{k-1}$; mỗi bước nhân $2z$, bắt đầu từ $T_1=z$.}
 \hoi{Sao Chebyshev đi ngang ở $10^{-15}$ (hình T2)?}{Đó là sai số làm tròn của số thực 64 bit ($\approx2{,}2\cdot10^{-16}$), không giảm thêm được.}
 \hoi{Tóm tắt một câu?}{Chỉ $q_{n+1}$ là ta chọn được; nghiệm của $T_{n+1}$ làm mọi đỉnh của $q_{n+1}$ bằng nhau và bằng $2^{-n}$, và không đa thức hệ số đầu 1 nào có đỉnh thấp hơn.}
 \end{frame}
@@ -638,8 +638,8 @@ Số nút & Cách đều & Chebyshev & Gấp & Cách đều & Chebyshev\\
 \begin{frame}{Dự phòng 4: dữ liệu và môi trường}\label{dp4}\veMucLuc
 \small
 \begin{itemize}
-\item \textbf{Nguồn}: \emph{U.S. Standard Atmosphere, 1976}, NOAA-S/T 76-1562, NASA-TM-X-74335. Đáy tầng $H=0,11,20,32,47,51,71$ km; $L=-6{,}5;0;1;2{,}8;0;-2{,}8;-2$ K/km; $T_0=288{,}15$ K, $P_0=101\,325$ Pa.
-\item Trong tầng: $T=T_b+L(H-H_b)$; $P$ từ $dP/dH=-\rho g_0$; $\rho=PM_0/(R^*T)$.
+\item \textbf{Nguồn}: \emph{U.S. Standard Atmosphere, 1976}, NOAA-S/T 76-1562, NASA-TM-X-74335. Đáy tầng $H=0,11,20,32,47,51,71$ km; gradient $\beta=-6{,}5;0;1;2{,}8;0;-2{,}8;-2$ K/km; $T_0=288{,}15$ K, $P_0=101\,325$ Pa.
+\item Trong tầng: $T=T_b+\beta(H-H_b)$; $P$ từ $dP/dH=-\rho g_0$; $\rho=PM_0/(R^*T)$.
 \item \textbf{Mô hình tham chiếu}: tính được mật độ tại từng điểm kiểm tra, tách sai số nội suy khỏi nhiễu đo.
 \item \textbf{Nội suy $\ln\rho$}: $\rho$ giảm gần hàm mũ nên $\ln\rho$ gần tuyến tính.
 \item \textbf{Môi trường}: máy ảo, Intel Xeon 2,10 GHz (4 lõi ảo), RAM 15 GiB, Ubuntu 24.04, Python 3.13, NumPy 2.5, SciPy 1.18. Kiểm tra: barycentric tự cài lệch SciPy $\le1{,}6\cdot10^{-15}$.
