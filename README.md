@@ -47,7 +47,7 @@ Môi trường đã dùng: Python 3.13, NumPy 2.5, SciPy 1.18, Matplotlib 3.11, 
 
 ## Biên dịch LaTeX
 
-Cần XeLaTeX (TeX Live) và font Latin Modern:
+Cần XeLaTeX (TeX Live) với các gói `tcolorbox`, `appendix`, `tocbibind` và font Latin Modern:
 
 ```bash
 cd bao-cao && xelatex main.tex && xelatex main.tex
