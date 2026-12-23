@@ -73,7 +73,7 @@ def cuc_tieu_chuan(k=4):
         a.annotate("", (x, s * .93), (x, s * r), arrowprops=dict(arrowstyle="-|>", color=DEN, lw=1.1, shrinkA=0, shrinkB=0, mutation_scale=9))
         a.text(x, s * 1.27, "$D>0$" if s > 0 else "$D<0$", ha="center", va="center", fontsize=9)
     a.set_ylim(-1.5, 1.5); a.set_xlim(-1.13, 1.13); a.set_yticks([1, 0, -1], ["$2^{-n}$", "0", "$-2^{-n}$"])
-    a.set_xticks(tj, [f"$t_{j}$" for j in range(k + 1)]); a.tick_params(length=0)
+    a.set_xticks(tj, [rf"$\bar{{z}}_{j}$" for j in range(k + 1)]); a.tick_params(length=0)
     for s in ("left", "bottom"): a.spines[s].set_visible(False)
     kw = dict(transform=a.transAxes, fontsize=9, va="center", linespacing=1.35)
     a.text(1.03, .87, r"Đường cam: $\widetilde{T}_{n+1}$ với $n=3$", **kw)
@@ -161,8 +161,8 @@ def chi_phi(N=8, m=3):
         y = .84 - k * .235
         hang(x2, y, XANH); a.text(x2 + W + .05, y - o / 2, f"$x^{{({k+1})}}$", va="center", fontsize=9)
     a.text(x2 + W / 2, .90, "từng điểm", ha="center", fontsize=9)
-    a.text(0, .015, f"Mỗi ô là một thừa số. Mỗi điểm cần $N(N-1)={N*(N-1)}$ ô.", fontsize=9)
-    a.text(x1, .015, f"Mỗi điểm mới chỉ cần $N={N}$ số hạng.", fontsize=9)
+    a.text(0, .015, f"Mỗi ô là một thừa số. Mỗi điểm cần $(n+1)\\,n={N*(N-1)}$ ô.", fontsize=9)
+    a.text(x1, .015, f"Mỗi điểm mới chỉ cần $n+1={N}$ số hạng.", fontsize=9)
     a.set_xlim(-.03, x2 + W + .22); a.set_ylim(-.06, 1.21); a.set_aspect("equal"); a.axis("off")
     luu(fig, "minh_hoa_chi_phi.png")
 

@@ -121,7 +121,7 @@ Câu hỏi & Trả lời ngắn & Xem ở\\
 \midrule
 Vì sao thêm nút có thể làm sai số tăng? & Với hàm Runge, tăng từ 5 lên 13 nút cách đều làm sai số lớn nhất tăng từ $0{,}44$ lên $3{,}66$. & Mục~\ref{sec:runge}, Phụ lục~\ref{sec:runge-phan-ky}\\
 Nút Chebyshev tối ưu theo nghĩa nào? & Làm nhỏ nhất chuẩn của đa thức nút, tức một thừa số trong cận sai số. & Mục~\ref{sec:cheb}, \ref{sec:positions}\\
-Làm sao tính nhanh cùng một đa thức? & Công thức barycentric giảm chi phí mỗi điểm từ $\Oh(N^2)$ xuống $\Oh(N)$. & Mục~\ref{sec:bary}, \ref{sec:t8}\\
+Làm sao tính nhanh cùng một đa thức? & Công thức barycentric giảm chi phí mỗi điểm từ $\Oh(n^2)$ xuống $\Oh(n)$. & Mục~\ref{sec:bary}, \ref{sec:t8}\\
 Điều kiện biên ảnh hưởng thế nào đến spline? & Kẹp đúng độ dốc thì bậc đo được gần 4. Spline tự nhiên chỉ gần 2, do sai số sát biên. & Mục~\ref{sec:spline-error}, \ref{sec:tol}\\
 Khi nào chọn Chebyshev, khi nào chọn spline? & Với hàm cosin, Chebyshev cần 9 nút và spline kẹp cần 16 nút để đạt $10^{-4}$. Với hàm Runge và ít nút, spline tự nhiên có lợi thế. & Mục~\ref{sec:tol}, \ref{sec:sosanh}\\
 Đặt nút tại mép tầng khí quyển đã đủ chưa? & Chưa. Cùng 81 nút, tách spline theo tầng làm sai số giảm khoảng 5\,100 lần. & Mục~\ref{sec:atm}\\
@@ -132,7 +132,7 @@ Khi nào chọn Chebyshev, khi nào chọn spline? & Với hàm cosin, Chebyshev
 \section{Cơ sở lý thuyết và thuật toán}
 \subsection{Ký hiệu và kiến thức đã học}\label{sec:nhaclai}
 \subsubsection{Nút, bậc đa thức và bước lưới}
-Báo cáo dùng $n$ cho bậc tối đa của đa thức và $N=n+1$ cho số nút. Công thức về đa thức viết theo $n$, giống sách của Holmes. Số phép tính và số liệu thực nghiệm viết theo $N$. Bảng~\ref{tab:ky-hieu} liệt kê các ký hiệu dùng xuyên suốt.
+Báo cáo dùng $n$ cho bậc tối đa của đa thức nội suy, giống sách của Holmes. Số nút luôn là $n+1$. Bảng~\ref{tab:ky-hieu} liệt kê các ký hiệu dùng xuyên suốt.
 
 \begin{table}[!htb]\centering\small
 \caption{Ký hiệu dùng trong báo cáo.}\label{tab:ky-hieu}
@@ -141,7 +141,7 @@ Báo cáo dùng $n$ cho bậc tối đa của đa thức và $N=n+1$ cho số n�
 \toprule
 Ký hiệu & Ý nghĩa\\
 \midrule
-$n$,\; $N=n+1$ & bậc tối đa của đa thức nội suy; số nút\\
+$n$ & bậc tối đa của đa thức nội suy; số nút là $n+1$\\
 $x$;\; $x_i$,\; $y_i=f(x_i)$ & điểm cần tính; nút thứ $i$ và giá trị tại nút, $1\le i\le n+1$\\
 $h_i=x_{i+1}-x_i$,\; $h$ & độ dài khoảng thứ $i$; bước lưới $h=\max_i h_i$\\
 $f$,\; $g$ & hàm gốc; hàm nội suy bất kỳ\\
@@ -149,8 +149,8 @@ $p_n$,\; $L$,\; $s$ & đa thức nội suy; đường gấp khúc; spline bậc 
 $\norm{u}$ & giá trị lớn nhất của $|u|$ trên đoạn đang xét\\
 $\ell_i$,\; $w_i$ & hàm cơ sở Lagrange; trọng số barycentric\\
 $q_{n+1}$ & đa thức nút $\prod_{i=1}^{n+1}(x-x_i)$\\
-$t$,\; $T_k$,\; $\widetilde T_k$ & biến trên $[-1,1]$; đa thức Chebyshev; $\widetilde T_k=2^{1-k}T_k$ có hệ số đầu bằng 1\\
-$z_i=\cos\theta_i$,\; $t_j$ & nghiệm và điểm đỉnh của đa thức Chebyshev\\
+$z$,\; $T_k$,\; $\widetilde T_k$ & biến trên $[-1,1]$; đa thức Chebyshev; $\widetilde T_k=2^{1-k}T_k$ có hệ số đầu bằng 1\\
+$z_i=\cos\theta_i$,\; $\bar z_j$ & nghiệm và điểm đỉnh của đa thức Chebyshev\\
 $c$,\; $r$ & trung điểm $(a+b)/2$ và nửa độ dài $(b-a)/2$ của đoạn\\
 $E_\infty$,\; $E_1$;\; $\alpha$ & sai số lớn nhất, sai số tích phân; bậc hội tụ. Dấu mũ chỉ giá trị đo: $\widehat E_\infty$, $\widehat\alpha$\\
 $m$ & số điểm cần tra\\
@@ -159,7 +159,7 @@ $T$,\; $\rho$ & nhiệt độ và mật độ không khí (chỉ dùng ở mục
 \end{tabular}
 \end{table}
 
-Khi nội suy từng khúc, các nút xếp tăng dần và hai đầu đoạn là nút. Lưới đều có $h=(b-a)/n$. Khi dùng một đa thức trên toàn miền, các nút có thể nằm hoàn toàn bên trong đoạn, như nút Chebyshev ở mục~\ref{sec:cheb}. Trong mã Python, tham số \texttt{n} là số nút $N$.
+Khi nội suy từng khúc, các nút xếp tăng dần và hai đầu đoạn là nút. Lưới đều có $h=(b-a)/n$. Khi dùng một đa thức trên toàn miền, các nút có thể nằm hoàn toàn bên trong đoạn, như nút Chebyshev ở mục~\ref{sec:cheb}. Riêng trong mã Python, tham số \texttt{n} là số nút, tức $n+1$ của báo cáo.
 
 \subsubsection{Đo sai số và mô tả tốc độ hội tụ}
 Đặt $e(x)=f(x)-g(x)$. Sai số tuyệt đối tại $x$ là $|e(x)|$, sai số tương đối là $|e(x)|/|f(x)|$ khi $f(x)\ne0$. Trên cả đoạn, ta dùng hai cách đo:
@@ -301,17 +301,17 @@ Ta giải trên đoạn chuẩn $[-1,1]$ trước, theo ba ý:
 \begin{dn}\label{dn:cheb}
 Đa thức Chebyshev loại một được cho bởi
 \[
-T_0(t)=1,\qquad T_1(t)=t,\qquad T_{k+1}(t)=2t\,T_k(t)-T_{k-1}(t)\quad(k\ge1).
+T_0(z)=1,\qquad T_1(z)=z,\qquad T_{k+1}(z)=2z\,T_k(z)-T_{k-1}(z)\quad(k\ge1).
 \]
 \end{dn}
-Chẳng hạn $T_2(t)=2t^2-1$ và $T_3(t)=4t^3-3t$.
+Chẳng hạn $T_2(z)=2z^2-1$ và $T_3(z)=4z^3-3z$.
 
 \begin{dl}[Tính chất của $T_k$, Holmes 5.10]\label{dl:cos}
 Với $k\ge1$ và $\theta\in[0,\pi]$:
 \begin{enumerate}[nosep,leftmargin=*,label=(\alph*)]
 \item $T_k(\cos\theta)=\cos(k\theta)$, do đó $\norm{T_k}=1$ trên $[-1,1]$;
 \item $T_k$ có $k$ nghiệm $z_i=\cos\dfrac{(2i-1)\pi}{2k}$ với $1\le i\le k$;
-\item $T_k$ đạt giá trị $(-1)^j$ tại $k+1$ điểm đỉnh $t_j=\cos\dfrac{j\pi}{k}$ với $0\le j\le k$;
+\item $T_k$ đạt giá trị $(-1)^j$ tại $k+1$ điểm đỉnh $\bar z_j=\cos\dfrac{j\pi}{k}$ với $0\le j\le k$;
 \item hệ số cao nhất của $T_k$ là $2^{k-1}$.
 \end{enumerate}
 \end{dl}
@@ -320,13 +320,13 @@ Với $k\ge1$ và $\theta\in[0,\pi]$:
 \[
 \cos((k+1)\theta)=2\cos\theta\cos(k\theta)-\cos((k-1)\theta).
 \]
-Đây đúng là công thức truy hồi trong Định nghĩa~\ref{dn:cheb} với $t=\cos\theta$. Hai dãy $T_k(\cos\theta)$ và $\cos(k\theta)$ có cùng hai giá trị đầu và cùng truy hồi, nên bằng nhau với mọi $k$. Khi $t$ chạy khắp $[-1,1]$, $\theta$ chạy khắp $[0,\pi]$ và $|\cos(k\theta)|\le1$, dấu bằng đạt tại $\theta=0$.
+Đây đúng là công thức truy hồi trong Định nghĩa~\ref{dn:cheb} với $z=\cos\theta$. Hai dãy $T_k(\cos\theta)$ và $\cos(k\theta)$ có cùng hai giá trị đầu và cùng truy hồi, nên bằng nhau với mọi $k$. Khi $z$ chạy khắp $[-1,1]$, $\theta$ chạy khắp $[0,\pi]$ và $|\cos(k\theta)|\le1$, dấu bằng đạt tại $\theta=0$.
 
 \textbf{Bước 2. Chứng minh (b).} $\cos(k\theta)=0$ khi $k\theta$ là bội lẻ của $\pi/2$, tức $\theta=(2i-1)\pi/(2k)$. Trong $[0,\pi]$ có đúng $k$ góc như vậy.
 
 \textbf{Bước 3. Chứng minh (c).} $\cos(k\theta)=\pm1$ khi $k\theta=j\pi$, tức $\theta=j\pi/k$, và giá trị khi đó là $\cos(j\pi)=(-1)^j$.
 
-\textbf{Bước 4. Chứng minh (d).} $T_1$ có hệ số đầu bằng $1=2^0$. Trong truy hồi, nhân với $2t$ làm hệ số đầu tăng gấp đôi, còn $T_{k-1}$ có bậc thấp hơn nên không ảnh hưởng. Quy nạp cho $2^{k-1}$.
+\textbf{Bước 4. Chứng minh (d).} $T_1$ có hệ số đầu bằng $1=2^0$. Trong truy hồi, nhân với $2z$ làm hệ số đầu tăng gấp đôi, còn $T_{k-1}$ có bậc thấp hơn nên không ảnh hưởng. Quy nạp cho $2^{k-1}$.
 \end{proof}
 
 Chia $T_k$ cho hệ số đầu, ta được đa thức monic
@@ -337,7 +337,7 @@ Hình~\ref{fig:cheb-demo} so sánh $\widetilde T_3$ với đa thức nút của 
 
 \begin{figure}[!htb]\centering
 \includegraphics[width=.95\linewidth]{minh_hoa_cheb.png}
-\caption{Trái: đa thức nút đều $t^3-t$ có chuẩn $2/(3\sqrt3)\approx0{,}385$, còn $\widetilde T_3(t)=t^3-\frac34t$ có bốn đỉnh cùng độ cao $0{,}25$. Phải: chia nửa đường tròn thành ba cung bằng nhau, lấy điểm giữa mỗi cung rồi chiếu xuống trục, ta được ba nghiệm.}\label{fig:cheb-demo}
+\caption{Trái: đa thức nút đều $z^3-z$ có chuẩn $2/(3\sqrt3)\approx0{,}385$, còn $\widetilde T_3(z)=z^3-\frac34z$ có bốn đỉnh cùng độ cao $0{,}25$. Phải: chia nửa đường tròn thành ba cung bằng nhau, lấy điểm giữa mỗi cung rồi chiếu xuống trục, ta được ba nghiệm.}\label{fig:cheb-demo}
 \end{figure}
 
 \subsubsection{Định lý cực tiểu}
@@ -356,13 +356,13 @@ Các đỉnh của $\widetilde T_{n+1}$ cao bằng nhau và đổi dấu luân p
 \begin{proof}
 \textbf{Bước 1. Giả sử ngược lại.} Theo Định lý~\ref{dl:cos}, $\widetilde T_{n+1}$ monic và có chuẩn $2^{-n}$. Giả sử có $Q$ monic bậc $n+1$ với $\norm{Q}<2^{-n}$. Đặt $D=\widetilde T_{n+1}-Q$.
 
-\textbf{Bước 2. Bậc của $D$.} Hai số hạng $t^{n+1}$ triệt tiêu, nên $D$ có bậc không quá $n$.
+\textbf{Bước 2. Bậc của $D$.} Hai số hạng $z^{n+1}$ triệt tiêu, nên $D$ có bậc không quá $n$.
 
-\textbf{Bước 3. Dấu của $D$ tại các đỉnh.} Tại đỉnh $t_j=\cos(j\pi/(n+1))$ với $0\le j\le n+1$, $\widetilde T_{n+1}(t_j)=(-1)^j2^{-n}$. Vì $|Q(t_j)|<2^{-n}$, số $D(t_j)$ cùng dấu với $\widetilde T_{n+1}(t_j)$, tức mang dấu $(-1)^j$ (Hình~\ref{fig:cuc-tieu}).
+\textbf{Bước 3. Dấu của $D$ tại các đỉnh.} Tại đỉnh $\bar z_j=\cos(j\pi/(n+1))$ với $0\le j\le n+1$, $\widetilde T_{n+1}(\bar z_j)=(-1)^j2^{-n}$. Vì $|Q(\bar z_j)|<2^{-n}$, số $D(\bar z_j)$ cùng dấu với $\widetilde T_{n+1}(\bar z_j)$, tức mang dấu $(-1)^j$ (Hình~\ref{fig:cuc-tieu}).
 
 \textbf{Bước 4. Đếm nghiệm.} Có $n+2$ đỉnh và dấu của $D$ đổi luân phiên, nên giữa hai đỉnh liên tiếp có ít nhất một nghiệm. Tổng cộng $D$ có ít nhất $n+1$ nghiệm phân biệt.
 
-\textbf{Bước 5. Mâu thuẫn.} Đa thức bậc không quá $n$ có $n+1$ nghiệm phải đồng nhất bằng 0. Nhưng $D(t_0)>0$. Vậy không có $Q$ nào như giả sử.
+\textbf{Bước 5. Mâu thuẫn.} Đa thức bậc không quá $n$ có $n+1$ nghiệm phải đồng nhất bằng 0. Nhưng $D(\bar z_0)>0$. Vậy không có $Q$ nào như giả sử.
 
 Trường hợp $\norm{Q}=2^{-n}$, $D$ có thể bằng 0 tại vài đỉnh nên phép đếm dấu chưa đủ. Phụ lục~\ref{sec:duy-nhat} chứng minh khi đó $Q=\widetilde T_{n+1}$.
 \end{proof}
@@ -381,11 +381,11 @@ Trường hợp $\norm{Q}=2^{-n}$, $D$ có thể bằng 0 tại vài đỉnh nê
 và giá trị nhỏ nhất đó bằng $2\left(\dfrac{b-a}4\right)^{n+1}$.
 \end{dl}
 \begin{proof}
-\textbf{Bước 1. Đổi biến.} Đặt $x=c+rt$. Khi $t$ chạy từ $-1$ đến $1$, $x$ chạy từ $a$ đến $b$. Viết mỗi nút dưới dạng $x_i=c+rz_i$.
+\textbf{Bước 1. Đổi biến.} Đặt $x=c+rt$. Khi $z$ chạy từ $-1$ đến $1$, $x$ chạy từ $a$ đến $b$. Viết mỗi nút dưới dạng $x_i=c+rz_i$.
 
-\textbf{Bước 2. Tách hệ số chung.} Mỗi thừa số là $x-x_i=r(t-z_i)$. Nhân $n+1$ thừa số:
+\textbf{Bước 2. Tách hệ số chung.} Mỗi thừa số là $x-x_i=r(z-z_i)$. Nhân $n+1$ thừa số:
 \[
-q_{n+1}(x)=r^{n+1}Q(t),\qquad Q(t)=\prod_{i=1}^{n+1}(t-z_i).
+q_{n+1}(x)=r^{n+1}Q(z),\qquad Q(z)=\prod_{i=1}^{n+1}(z-z_i).
 \]
 $Q$ monic bậc $n+1$, và hệ số $r^{n+1}$ không phụ thuộc cách chọn nút.
 
@@ -488,7 +488,7 @@ Trọng số $w_i$ là nghịch đảo đạo hàm của đa thức nút tại $
 q_{n+1}'(x_i)=\prod_{j\ne i}(x_i-x_j)=\frac1{w_i}.
 \]
 
-\textbf{Bước 2. Đưa về $T_{n+1}$.} Theo chứng minh Định lý~\ref{dl:cheb-ab}, $q_{n+1}(x)=r^{n+1}2^{-n}\,T_{n+1}(t)$ với $t=(x-c)/r$. Đạo hàm theo $x$ có thêm hệ số $1/r$:
+\textbf{Bước 2. Đưa về $T_{n+1}$.} Theo chứng minh Định lý~\ref{dl:cheb-ab}, $q_{n+1}(x)=r^{n+1}2^{-n}\,T_{n+1}(z)$ với $z=(x-c)/r$. Đạo hàm theo $x$ có thêm hệ số $1/r$:
 \[
 q_{n+1}'(x_i)=r^n2^{-n}\,T_{n+1}'(\cos\theta_i).
 \]
@@ -528,29 +528,29 @@ Hình~\ref{fig:trong-so} đọc cả hai đại lượng trên nửa đường t
 \textbf{Đầu ra.} Giá trị $p_n$ tại $m$ điểm.
 \end{thuattoan}
 
-\textbf{Đếm phép tính.} Lagrange trực tiếp lập $N$ tích, mỗi tích có $N-1$ thừa số, và làm lại ở mỗi điểm. Thuật toán~\ref{alg:barycentric} chỉ lập các tích một lần, sau đó mỗi điểm chỉ cộng $N$ số hạng (Hình~\ref{fig:chi-phi}). Với nút Chebyshev, mỗi trọng số chỉ cần một số phép tính cố định, nên không phải lập tích nào (Bảng~\ref{tab:chi-phi}).
+\textbf{Đếm phép tính.} Lagrange trực tiếp lập $n+1$ tích, mỗi tích có $n$ thừa số, và làm lại ở mỗi điểm. Thuật toán~\ref{alg:barycentric} chỉ lập các tích một lần, sau đó mỗi điểm chỉ cộng $n+1$ số hạng (Hình~\ref{fig:chi-phi}). Với nút Chebyshev, mỗi trọng số chỉ cần một số phép tính cố định, nên không phải lập tích nào (Bảng~\ref{tab:chi-phi}).
 
 \begin{figure}[!htb]\centering
 \includegraphics[width=.90\linewidth]{minh_hoa_chi_phi.png}
-\caption{Số phép tính khi tra ba điểm với $N=8$ nút bất kỳ.}\label{fig:chi-phi}
+\caption{Số phép tính khi tra ba điểm với 8 nút bất kỳ ($n=7$).}\label{fig:chi-phi}
 \end{figure}
 
 \begin{table}[!htb]\centering\small
-\caption{Chi phí tính $p_n$ tại $m$ điểm với $N$ nút.}\label{tab:chi-phi}
+\caption{Chi phí tính $p_n$ tại $m$ điểm với $n+1$ nút.}\label{tab:chi-phi}
 \begin{tabular}{@{}lcc@{}}
 \toprule
 Cách tính&Tiền xử lý&Tổng cho $m$ điểm\\\midrule
-Lagrange trực tiếp&Không&$\Oh(mN^2)$\\
-Barycentric, nút bất kỳ&$\Oh(N^2)$&$\Oh(N^2+mN)$\\
-Barycentric, nút Chebyshev&$\Oh(N)$&$\Oh(N+mN)$\\\bottomrule
+Lagrange trực tiếp&Không&$\Oh(mn^2)$\\
+Barycentric, nút bất kỳ&$\Oh(n^2)$&$\Oh(n^2+mn)$\\
+Barycentric, nút Chebyshev&$\Oh(n)$&$\Oh(n+mn)$\\\bottomrule
 \end{tabular}
 \end{table}
 
 \subsubsection{Các lưu ý khi cài đặt}
 \begin{itemize}[nosep,leftmargin=*]
-\item \textbf{Tránh tràn số.} Khi $N$ lớn, tích trong~\eqref{eq:weights} có thể quá lớn hoặc quá nhỏ. Trong \texttt{loi.py}, nhóm lưu dấu riêng và tính $\ln|w_i|=-\sum_{j\ne i}\ln|x_i-x_j|$, rồi trừ đi giá trị lớn nhất trước khi lấy mũ. Việc trừ này chỉ nhân mọi trọng số với một hằng số chung. Trọng số quá nhỏ vẫn có thể bị làm tròn về 0.
+\item \textbf{Tránh tràn số.} Khi có nhiều nút, tích trong~\eqref{eq:weights} có thể quá lớn hoặc quá nhỏ. Trong \texttt{loi.py}, nhóm lưu dấu riêng và tính $\ln|w_i|=-\sum_{j\ne i}\ln|x_i-x_j|$, rồi trừ đi giá trị lớn nhất trước khi lấy mũ. Việc trừ này chỉ nhân mọi trọng số với một hằng số chung. Trọng số quá nhỏ vẫn có thể bị làm tròn về 0.
 \item \textbf{Điểm trùng nút.} Chương trình trả thẳng giá trị tại nút, các điểm còn lại mới đi qua phép chia.
-\item \textbf{Bộ nhớ.} Tính theo mảng $m\times N$ nhanh nhưng tốn bộ nhớ. Có thể xử lý từng điểm một.
+\item \textbf{Bộ nhớ.} Tính theo mảng $m\times(n+1)$ nhanh nhưng tốn bộ nhớ. Có thể xử lý từng điểm một.
 \end{itemize}
 Mục~\ref{sec:setup} đối chiếu các cách tính với thư viện, mục~\ref{sec:t8} đo thời gian. Hai cách tính khớp nhau không có nghĩa là đa thức xấp xỉ tốt hàm gốc.
 
@@ -665,7 +665,7 @@ Tồn tại đoạn bên trong $[a_h,b_h]$ với $a_h\to a$, $b_h\to b$ khi $h\t
 \toprule
 & & \multicolumn{2}{c}{Spline tự nhiên} & & & \\
 \cmidrule(lr){3-4}
-$N$ & $h$ & Cả đoạn & Giữa đoạn & Spline kẹp & Not-a-knot & Cận~\eqref{eq:clamped}\\
+Số nút & $h$ & Cả đoạn & Giữa đoạn & Spline kẹp & Not-a-knot & Cận~\eqref{eq:clamped}\\
 \midrule
 11 & 0,1 & $2{,}0\cdot10^{-2}$ & $1{,}3\cdot10^{-3}$ & $4{,}3\cdot10^{-4}$ & $3{,}5\cdot10^{-3}$ & $2{,}0\cdot10^{-3}$\\
 21 & 0,05 & $4{,}9\cdot10^{-3}$ & $2{,}6\cdot10^{-5}$ & $2{,}6\cdot10^{-5}$ & $2{,}6\cdot10^{-4}$ & $1{,}3\cdot10^{-4}$\\
@@ -696,10 +696,10 @@ Cận này dành cho spline kẹp, không áp dụng trực tiếp cho spline no
 \begin{tabular}{@{}lccc@{}}
 \toprule
 Phương pháp&Cận của $E_\infty$&Dựng hàm&Tra một điểm\\\midrule
-Tuyến tính từng khúc&$h^2\norm{f''}/8$&$\Oh(1)$&$\Oh(\ln N)$\\
-Spline kẹp&$5h^4\norm{f^{(4)}}/384$&$\Oh(N)$&$\Oh(\ln N)$\\
-Spline tự nhiên&$\Oh(h^2)$&$\Oh(N)$&$\Oh(\ln N)$\\
-Chebyshev, barycentric&\eqref{eq:cheb-bound}&$\Oh(N)$&$\Oh(N)$\\\bottomrule
+Tuyến tính từng khúc&$h^2\norm{f''}/8$&$\Oh(1)$&$\Oh(\ln n)$\\
+Spline kẹp&$5h^4\norm{f^{(4)}}/384$&$\Oh(n)$&$\Oh(\ln n)$\\
+Spline tự nhiên&$\Oh(h^2)$&$\Oh(n)$&$\Oh(\ln n)$\\
+Chebyshev, barycentric&\eqref{eq:cheb-bound}&$\Oh(n)$&$\Oh(n)$\\\bottomrule
 \end{tabular}
 \end{table}
 
@@ -830,14 +830,14 @@ Bước (km)&Số nút A&Số nút B, C&A&B&C\\\midrule
 
 \textbf{Kết quả.} Ở bước 1~km, cả ba phương án có cùng 81 nút và cùng dữ liệu. Tách spline theo tầng làm sai số giảm khoảng 5\,100 lần (Bảng~\ref{tab:t10b}, Hình~\ref{fig:t10b}). Phương án B với 161 nút vẫn kém xa phương án C với 81 nút. Ở đây, nối đúng cách quan trọng hơn thêm dữ liệu.
 
-Tại 10,5~km, mô hình cho $0{,}3877252$ kg/m$^3$; một spline cho $0{,}3886141$, spline theo tầng cho $0{,}3877250$.
+Tại 10,5~km, mô hình cho $0{,}38773$ kg/m$^3$; một spline cho $0{,}38861$, spline theo tầng cho $0{,}38773$.
 
 \section{Kết luận}\label{sec:conclusion}
 \subsection{Kết quả chính}
 \begin{itemize}[leftmargin=*]
 \item \textbf{Độ chính xác và vị trí nút.} Sai số nội suy đa thức là tích của một thừa số do hàm và một thừa số do vị trí nút. Nút Chebyshev làm nhỏ nhất thừa số thứ hai. Với hàm Runge và 13 nút, sai số giảm khoảng 53 lần.
 \item \textbf{Hội tụ và điều kiện biên.} Tăng số nút cách đều có thể làm đa thức toàn miền phân kỳ. Nội suy từng khúc giữ bậc thấp nên tránh được điều này. Spline kẹp đạt bậc 4, spline tự nhiên chỉ đạt bậc 2 trên cả đoạn do sai số sát biên.
-\item \textbf{Chi phí.} Công thức barycentric giữ nguyên đa thức nhưng giảm chi phí mỗi điểm từ $\Oh(N^2)$ xuống $\Oh(N)$.
+\item \textbf{Chi phí.} Công thức barycentric giữ nguyên đa thức nhưng giảm chi phí mỗi điểm từ $\Oh(n^2)$ xuống $\Oh(n)$.
 \item \textbf{Bảng tra khí quyển.} Khi hàm có điểm gãy, cần chia miền tại đó. Với cùng 81 giá trị, chia theo tầng làm sai số giảm khoảng 5\,100 lần.
 \end{itemize}
 
@@ -878,21 +878,21 @@ Khi $\norm{Q}$ đúng bằng $2^{-n}$, hiệu $D$ có thể bằng 0 ở vài đ
 
 Cho $Q$ monic bậc $n+1$ có $\norm{Q}=2^{-n}$ trên $[-1,1]$. Ta chứng minh $Q=\widetilde T_{n+1}$.
 
-\textbf{Bước 1. Dấu của $D$ tại các đỉnh.} Đặt $D=\widetilde T_{n+1}-Q$ và $t_j=\cos(j\pi/(n+1))$ với $0\le j\le n+1$, khi đó $t_0>t_1>\cdots>t_{n+1}$. Như ở Định lý~\ref{dl:minimax}, $D$ có bậc không quá $n$. Vì $|Q(t_j)|\le2^{-n}=|\widetilde T_{n+1}(t_j)|$, mỗi giá trị $D(t_j)$ hoặc bằng 0, hoặc mang dấu $(-1)^j$.
+\textbf{Bước 1. Dấu của $D$ tại các đỉnh.} Đặt $D=\widetilde T_{n+1}-Q$ và $\bar z_j=\cos(j\pi/(n+1))$ với $0\le j\le n+1$, khi đó $\bar z_0>\bar z_1>\cdots>\bar z_{n+1}$. Như ở Định lý~\ref{dl:minimax}, $D$ có bậc không quá $n$. Vì $|Q(\bar z_j)|\le2^{-n}=|\widetilde T_{n+1}(\bar z_j)|$, mỗi giá trị $D(\bar z_j)$ hoặc bằng 0, hoặc mang dấu $(-1)^j$.
 
-\textbf{Bước 2. Viết $D$ bằng công thức Lagrange.} Lấy $n+2$ đỉnh $t_j$ làm nút. Đa thức nội suy của $D$ qua các nút này là chính $D$, do tính duy nhất:
+\textbf{Bước 2. Viết $D$ bằng công thức Lagrange.} Lấy $n+2$ đỉnh $\bar z_j$ làm nút. Đa thức nội suy của $D$ qua các nút này là chính $D$, do tính duy nhất:
 \[
-D(t)=\sum_{j=0}^{n+1}D(t_j)\prod_{k\ne j}\frac{t-t_k}{t_j-t_k}.
+D(z)=\sum_{j=0}^{n+1}D(\bar z_j)\prod_{k\ne j}\frac{z-\bar z_k}{\bar z_j-\bar z_k}.
 \]
 
-\textbf{Bước 3. So sánh hệ số của $t^{n+1}$.} Vế trái có bậc không quá $n$ nên hệ số này bằng 0. Ở vế phải, mỗi tích góp hệ số $1/\prod_{k\ne j}(t_j-t_k)$. Do đó
+\textbf{Bước 3. So sánh hệ số của $z^{n+1}$.} Vế trái có bậc không quá $n$ nên hệ số này bằng 0. Ở vế phải, mỗi tích góp hệ số $1/\prod_{k\ne j}(\bar z_j-\bar z_k)$. Do đó
 \[
-0=\sum_{j=0}^{n+1}\frac{D(t_j)}{\prod_{k\ne j}(t_j-t_k)}.
+0=\sum_{j=0}^{n+1}\frac{D(\bar z_j)}{\prod_{k\ne j}(\bar z_j-\bar z_k)}.
 \]
 
-\textbf{Bước 4. Mọi số hạng đều không âm.} Hiệu $t_j-t_k$ âm khi $k<j$ và dương khi $k>j$. Mẫu số thứ $j$ có đúng $j$ thừa số âm nên mang dấu $(-1)^j$. Theo Bước 1, tử số bằng 0 hoặc cùng dấu với mẫu số.
+\textbf{Bước 4. Mọi số hạng đều không âm.} Hiệu $\bar z_j-\bar z_k$ âm khi $k<j$ và dương khi $k>j$. Mẫu số thứ $j$ có đúng $j$ thừa số âm nên mang dấu $(-1)^j$. Theo Bước 1, tử số bằng 0 hoặc cùng dấu với mẫu số.
 
-\textbf{Bước 5. Kết luận.} Tổng các số không âm bằng 0 thì từng số bằng 0, nên $D(t_j)=0$ với mọi $j$. Đa thức $D$ có $n+2$ nghiệm mà bậc không quá $n$, nên $D=0$ và $Q=\widetilde T_{n+1}$.
+\textbf{Bước 5. Kết luận.} Tổng các số không âm bằng 0 thì từng số bằng 0, nên $D(\bar z_j)=0$ với mọi $j$. Đa thức $D$ có $n+2$ nghiệm mà bậc không quá $n$, nên $D=0$ và $Q=\widetilde T_{n+1}$.
 
 \subsection{Phân kỳ trên lưới đều với hàm Runge}\label{sec:runge-phan-ky}
 
@@ -902,17 +902,17 @@ Muốn chứng minh phân kỳ, phải chỉ ra sai số thật tăng, không ch
 
 Xét $f(x)=1/(1+25x^2)$ và lưới đều gồm $2M+1$ nút $j/M$ với $-M\le j\le M$ trên $[-1,1]$. Khi đó $n=2M$.
 
-\textbf{Bước 1. Đưa về biến $\zeta=x^2$.} Vì $f$ chẵn và lưới đối xứng, $p_n(-x)$ và $p_n(x)$ cùng nội suy một bộ dữ liệu. Theo tính duy nhất, hai đa thức này bằng nhau, nên $p_n$ chỉ chứa lũy thừa chẵn. Viết $p_n(x)=G(\zeta)$, với $G$ có bậc không quá $M$.
+\textbf{Bước 1. Đưa về biến $v=x^2$.} Vì $f$ chẵn và lưới đối xứng, $p_n(-x)$ và $p_n(x)$ cùng nội suy một bộ dữ liệu. Theo tính duy nhất, hai đa thức này bằng nhau, nên $p_n$ chỉ chứa lũy thừa chẵn. Viết $p_n(x)=G(v)$, với $G$ có bậc không quá $M$.
 
-\textbf{Bước 2. Tìm công thức chính xác của sai số.} Đặt $\zeta_j=(j/M)^2$ với $0\le j\le M$ và xét đa thức
+\textbf{Bước 2. Tìm công thức chính xác của sai số.} Đặt $v_j=(j/M)^2$ với $0\le j\le M$ và xét đa thức
 \[
-R(\zeta)=1-(1+25\zeta)G(\zeta).
+R(v)=1-(1+25v)G(v).
 \]
-Tại mỗi nút, $G(\zeta_j)=1/(1+25\zeta_j)$ nên $R(\zeta_j)=0$. Đa thức $R$ có $M+1$ nghiệm đã biết và bậc không quá $M+1$, do đó
+Tại mỗi nút, $G(v_j)=1/(1+25v_j)$ nên $R(v_j)=0$. Đa thức $R$ có $M+1$ nghiệm đã biết và bậc không quá $M+1$, do đó
 \[
-R(\zeta)=\kappa\,W(\zeta),\qquad W(\zeta)=\prod_{j=0}^M(\zeta-\zeta_j),
+R(v)=\kappa\,W(v),\qquad W(v)=\prod_{j=0}^M(v-v_j),
 \]
-với $\kappa$ là một hằng số. Thay $\zeta=-1/25$: vế trái bằng 1, nên $\kappa=1/W(-1/25)$. Số $W(-1/25)$ khác 0 vì mọi $\zeta_j\ge0$. Cuối cùng, $f(x)-p_n(x)=R(\zeta)/(1+25\zeta)$, tức là
+với $\kappa$ là một hằng số. Thay $v=-1/25$: vế trái bằng 1, nên $\kappa=1/W(-1/25)$. Số $W(-1/25)$ khác 0 vì mọi $v_j\ge0$. Cuối cùng, $f(x)-p_n(x)=R(v)/(1+25v)$, tức là
 \begin{equation}\label{eq:runge-exact}
 f(x)-p_n(x)=\frac{W(x^2)}{(1+25x^2)\,W(-1/25)}.
 \end{equation}
