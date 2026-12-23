@@ -90,6 +90,7 @@ article{background:var(--card);border-radius:12px;padding:1.6rem 2.1rem;box-shad
 article h1{font-size:1.5rem;border-bottom:2px solid var(--navy);padding-bottom:.3rem;margin-top:2.2rem}
 article h2{font-size:1.22rem;margin-top:1.8rem}article>section:first-child h1{margin-top:0}
 .header-section-number{color:var(--red);margin-right:.35rem}
+article dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem .9rem}article dt{font-weight:700}article dd,article dd p{margin:0}
 .dn,.dl,.hq,.vd{border-left:4px solid var(--navy);background:#00376f08;padding:.5rem 1rem;margin:1rem 0;border-radius:0 8px 8px 0}
 .proof{padding:0 1rem;border-left:2px dotted #b0b8c4;margin:.6rem 0 1rem}
 .ytuong{border:1.5px solid var(--navy);border-radius:10px;padding:.2rem 1.1rem .4rem;background:#eef3fa;margin:1rem 0}
