@@ -84,25 +84,32 @@ STT & Họ và tên & MSSV\\
 
 \section{Đặt vấn đề}
 \subsection{Bài toán nội suy}\label{sec:bai-toan}
-Giả sử bảng mật độ không khí chỉ có một giá trị tại mỗi độ cao nguyên kilômét. Muốn tra ở độ cao 10,5 km, ta phải dựng một hàm đi qua các giá trị đã biết rồi dùng nó để ước lượng giá trị ở giữa.
+Giả sử bảng mật độ không khí chỉ có một giá trị tại mỗi độ cao nguyên kilômét. Muốn tra ở độ cao 10,5~km, ta phải dựng một hàm đi qua các giá trị đã biết rồi dùng nó để ước lượng giá trị ở giữa.
 
-Cho $N=n+1$ nút phân biệt $x_i\in[a,b]$ và dữ liệu $y_i=f(x_i)$. \textbf{Nội suy} là dựng hàm $g$ thỏa mãn
+Cho $n+1$ nút phân biệt $x_1,\ldots,x_{n+1}\in[a,b]$ và dữ liệu $y_i=f(x_i)$. \textbf{Nội suy} là dựng hàm $g$ thỏa mãn
 \[
-g(x_i)=y_i,\qquad i=1,\ldots,N,
+g(x_i)=y_i,\qquad i=1,\ldots,n+1,
 \]
-rồi dùng $g(x)$ để ước lượng $f(x)$. Tại các nút, sai số bằng 0 trong số học chính xác; tại những điểm khác, hai hàm có thể không trùng nhau.
+rồi dùng $g(x)$ để ước lượng $f(x)$. Tại các nút, sai số bằng 0. Tại những điểm khác, hai hàm có thể không trùng nhau.
 
-Từ mục 5.5 của Holmes~\cite{holmes}, nhóm khảo sát ba quyết định:
+Từ mục 5.5 của Holmes~\cite{holmes}, nhóm khảo sát ba câu hỏi:
 \begin{enumerate}[nosep,leftmargin=*]
-\item \textbf{Đặt nút ở đâu?} Tăng số nút cách đều có luôn làm sai số giảm?
-\item \textbf{Dùng hàm nào?} Một đa thức toàn miền, đường gấp khúc hay spline? Xử lý điểm gãy thế nào?
-\item \textbf{Tính bằng cách nào?} Khi tra nhiều lần, có thể tính nhanh hơn mà vẫn giữ nguyên đa thức?
+\item \textbf{Độ chính xác.} Vị trí nút và độ trơn của hàm ảnh hưởng thế nào đến sai số?
+\item \textbf{Hội tụ.} Khi tăng số nút, sai số có tiến về 0 không và nhanh đến mức nào?
+\item \textbf{Chi phí.} Khi tra nhiều lần, có thể tính nhanh hơn mà vẫn giữ nguyên đa thức không?
 \end{enumerate}
-Nội suy từ lâu được dùng trong các bảng số~\cite{meijering}, xử lý ảnh và tài chính~\cite{hagan}. Runge chỉ ra rằng tăng số nút đều có thể làm đa thức nội suy dao động mạnh~\cite{runge}. Hai hướng xử lý là đổi vị trí nút và chia miền, trong đó spline là cách nối những đa thức bậc thấp~\cite{schoenberg}.
 
-Với bảng khí quyển, nhóm sử dụng mô hình khí quyển chuẩn Hoa Kỳ 1976~\cite{ussa} làm nguồn tham chiếu tại mọi độ cao. Nhờ đó ta đo riêng sai số nội suy, không lẫn biến động thời tiết hoặc nhiễu đo. Mục tiêu là tái tạo \emph{mô hình chuẩn}, không dự báo khí quyển thực.
+\subsection{Lịch sử phát triển}\label{sec:lich-su}
+Từ các bảng thiên văn cổ đại, người ta đã dùng nội suy để ước lượng giá trị giữa hai lần quan sát~\cite{meijering}. Năm 1901, Runge chỉ ra rằng với một số hàm, tăng số nút cách đều có thể khiến đa thức nội suy sai lệch ngày càng lớn gần hai đầu đoạn~\cite{runge}.
 
-\subsection{Tóm tắt kết quả}\label{sec:tom-tat}
+Báo cáo khảo sát hai hướng xử lý hiện tượng này. Hướng thứ nhất đổi vị trí nút, dùng nghiệm của đa thức Chebyshev. Hướng thứ hai chia miền thành các khoảng nhỏ và dùng đa thức bậc thấp trên từng khoảng, tiêu biểu là spline do Schoenberg nghiên cứu từ năm 1946~\cite{schoenberg}.
+
+\subsection{Ứng dụng}\label{sec:ung-dung}
+Trong xử lý ảnh, nội suy cho giá trị điểm ảnh sau phép xoay hoặc đổi kích thước~\cite{meijering}. Trong tài chính, nội suy giúp dựng đường cong lãi suất từ một số kỳ hạn có sẵn~\cite{hagan}. Ở cả hai ví dụ, vị trí lấy mẫu thường đã được ấn định.
+
+Với bảng tra ở mục~\ref{sec:bai-toan}, nhóm dùng mô hình khí quyển chuẩn Hoa Kỳ 1976~\cite{ussa} để tính cả dữ liệu tại nút và giá trị tham chiếu giữa các nút. Nhờ đó ta đo riêng sai số nội suy, không lẫn biến động thời tiết hay nhiễu đo. Kết quả đánh giá khả năng tái tạo \emph{mô hình chuẩn}, không phải dự báo khí quyển thực.
+
+\subsection{Tóm tắt nội dung báo cáo}\label{sec:tom-tat}
 Bảng~\ref{tab:tom-tat} trả lời ngắn các câu hỏi chính và chỉ chỗ trình bày.
 
 \begin{table}[!htb]\centering\small
@@ -114,214 +121,414 @@ Câu hỏi & Trả lời ngắn & Xem ở\\
 \midrule
 Vì sao thêm nút có thể làm sai số tăng? & Với hàm Runge, tăng từ 5 lên 13 nút cách đều làm sai số lớn nhất tăng từ $0{,}44$ lên $3{,}66$. & Mục~\ref{sec:runge}, Phụ lục~\ref{sec:runge-phan-ky}\\
 Nút Chebyshev tối ưu theo nghĩa nào? & Làm nhỏ nhất chuẩn của đa thức nút, tức một thừa số trong cận sai số. & Mục~\ref{sec:cheb}, \ref{sec:positions}\\
-Làm sao tính nhanh cùng một đa thức? & Barycentric giảm chi phí mỗi điểm từ $\Oh(N^2)$ xuống $\Oh(N)$. & Mục~\ref{sec:bary}, \ref{sec:t8}\\
+Làm sao tính nhanh cùng một đa thức? & Công thức barycentric giảm chi phí mỗi điểm từ $\Oh(N^2)$ xuống $\Oh(N)$. & Mục~\ref{sec:bary}, \ref{sec:t8}\\
 Điều kiện biên ảnh hưởng thế nào đến spline? & Kẹp đúng độ dốc thì bậc đo được gần 4. Spline tự nhiên chỉ gần 2, do sai số sát biên. & Mục~\ref{sec:spline-error}, \ref{sec:tol}\\
+Khi nào chọn Chebyshev, khi nào chọn spline? & Với hàm cosin, Chebyshev cần 9 nút và spline kẹp cần 16 nút để đạt $10^{-4}$. Với hàm Runge và ít nút, spline tự nhiên có lợi thế. & Mục~\ref{sec:tol}, \ref{sec:sosanh}\\
 Đặt nút tại mép tầng khí quyển đã đủ chưa? & Chưa. Cùng 81 nút, tách spline theo tầng làm sai số giảm khoảng 5\,100 lần. & Mục~\ref{sec:atm}\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{ytuong}
-Mạch báo cáo: giải thích sai số bằng toán học, từ đó chọn nút hoặc chia miền; sau đó dùng thí nghiệm để kiểm chứng và ứng dụng vào bảng khí quyển.
-\end{ytuong}
-
 \section{Cơ sở lý thuyết và thuật toán}
-\subsection{Kiến thức nền: sai số, nút và đa thức}\label{sec:nhaclai}
-Ký hiệu $p_n$ là đa thức nội suy bậc không quá $n=N-1$. Với nút xếp tăng dần, $h_i=x_{i+1}-x_i$ và $h=\max_i h_i$. Nội suy từng khúc dùng hai đầu mút là nút; lưới đều có $h=(b-a)/(N-1)$. Nút Chebyshev nằm bên trong đoạn. Trong mã Python, tham số \texttt{n} là số nút $N$.
+\subsection{Ký hiệu và kiến thức đã học}\label{sec:nhaclai}
+\subsubsection{Nút, bậc đa thức và bước lưới}
+Báo cáo dùng $n$ cho bậc tối đa của đa thức và $N=n+1$ cho số nút. Công thức về đa thức viết theo $n$, giống sách của Holmes. Số phép tính và số liệu thực nghiệm viết theo $N$. Bảng~\ref{tab:ky-hieu} liệt kê các ký hiệu dùng xuyên suốt.
 
-\textbf{Đo sai số.} Đặt $e(x)=f(x)-g(x)$. Sai số tuyệt đối là $|e(x)|$, tương đối là $|e(x)|/|f(x)|$ nếu $f(x)\ne0$.
-\begin{equation}\label{eq:norms}
-\boxed{E_\infty=\max_{x\in[a,b]}|e(x)|,\qquad E_1=\int_a^b|e(x)|\,dx.}
-\end{equation}
-$E_\infty$ đo chỗ sai nhiều nhất; $E_1$ đo diện tích giữa hai đường. Một đỉnh cao nhưng hẹp ảnh hưởng mạnh tới $E_\infty$ nhưng ít tới $E_1$. Máy tính đo cực đại trên lưới hữu hạn $\widehat E_\infty$, có thể bỏ sót đỉnh giữa hai điểm kiểm tra.
+\begin{table}[!htb]\centering\small
+\caption{Ký hiệu dùng trong báo cáo.}\label{tab:ky-hieu}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}p{.24\linewidth}p{.71\linewidth}@{}}
+\toprule
+Ký hiệu & Ý nghĩa\\
+\midrule
+$n$,\; $N=n+1$ & bậc tối đa của đa thức nội suy; số nút\\
+$x$;\; $x_i$,\; $y_i=f(x_i)$ & điểm cần tính; nút thứ $i$ và giá trị tại nút, $1\le i\le n+1$\\
+$h_i=x_{i+1}-x_i$,\; $h$ & độ dài khoảng thứ $i$; bước lưới $h=\max_i h_i$\\
+$f$,\; $g$ & hàm gốc; hàm nội suy bất kỳ\\
+$p_n$,\; $L$,\; $s$ & đa thức nội suy; đường gấp khúc; spline bậc ba ($s_K$: kẹp, $s_T$: tự nhiên)\\
+$\norm{u}$ & giá trị lớn nhất của $|u|$ trên đoạn đang xét\\
+$\ell_i$,\; $w_i$ & hàm cơ sở Lagrange; trọng số barycentric\\
+$q_{n+1}$ & đa thức nút $\prod_{i=1}^{n+1}(x-x_i)$\\
+$t$,\; $T_k$,\; $\widetilde T_k$ & biến trên $[-1,1]$; đa thức Chebyshev; $\widetilde T_k=2^{1-k}T_k$ có hệ số đầu bằng 1\\
+$z_i=\cos\theta_i$,\; $t_j$ & nghiệm và điểm đỉnh của đa thức Chebyshev\\
+$c$,\; $r$ & trung điểm $(a+b)/2$ và nửa độ dài $(b-a)/2$ của đoạn\\
+$E_\infty$,\; $E_1$;\; $\alpha$ & sai số lớn nhất, sai số tích phân; bậc hội tụ. Dấu mũ chỉ giá trị đo: $\widehat E_\infty$, $\widehat\alpha$\\
+$m$ & số điểm cần tra\\
+$T$,\; $\rho$ & nhiệt độ và mật độ không khí (chỉ dùng ở mục~\ref{sec:atm})\\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\textbf{Bậc hội tụ.} $E(h)=\Oh(h^p)$ nghĩa là $E(h)\le Ch^p$ khi $h$ đủ nhỏ, với $C$ độc lập với $h$. Nếu $p>0$, sai số về 0. Nếu còn có $E(h)/h^p\to C_0>0$ thì giảm $h$ một nửa cho sai số xấp xỉ giảm $2^p$ lần: bậc 2 giảm 4 lần, bậc 4 giảm 16 lần. Cận trên đơn thuần chưa khẳng định đúng tỷ số này.
+Khi nội suy từng khúc, các nút xếp tăng dần và hai đầu đoạn là nút. Lưới đều có $h=(b-a)/n$. Khi dùng một đa thức trên toàn miền, các nút có thể nằm hoàn toàn bên trong đoạn, như nút Chebyshev ở mục~\ref{sec:cheb}. Trong mã Python, tham số \texttt{n} là số nút $N$.
 
-\textbf{Lagrange.} Dựng mỗi hàm cơ sở nhận 1 tại nút thứ $i$ và 0 tại các nút khác~\cite{soict}:
+\subsubsection{Đo sai số và mô tả tốc độ hội tụ}
+Đặt $e(x)=f(x)-g(x)$. Sai số tuyệt đối tại $x$ là $|e(x)|$, sai số tương đối là $|e(x)|/|f(x)|$ khi $f(x)\ne0$. Trên cả đoạn, ta dùng hai cách đo:
+\[
+\boxed{E_\infty=\norm{f-g}=\max_{x\in[a,b]}|e(x)|,\qquad E_1=\int_a^b|e(x)|\,dx.}
+\]
+$E_\infty$ đo chỗ sai nhiều nhất, $E_1$ đo diện tích giữa hai đồ thị. Một đỉnh cao nhưng hẹp ảnh hưởng mạnh tới $E_\infty$ mà ít tới $E_1$. Máy tính chỉ lấy cực đại trên một lưới hữu hạn, nên giá trị đo $\widehat E_\infty$ có thể bỏ sót đỉnh nằm giữa hai điểm kiểm tra.
+
+\textbf{Bậc hội tụ.} Viết $E(h)=\Oh(h^\alpha)$ nghĩa là $E(h)\le Ch^\alpha$ khi $h$ đủ nhỏ, với $C$ không phụ thuộc $h$. Nếu $\alpha>0$, sai số tiến về 0. Nếu thêm $E(h)/h^\alpha\to C_0>0$ thì giảm $h$ một nửa làm sai số giảm khoảng $2^\alpha$ lần: bậc 2 giảm 4 lần, bậc 4 giảm 16 lần. Chỉ một cận trên thì chưa khẳng định được tỷ số này.
+
+\subsubsection{Các công thức dùng trong báo cáo}
+\textbf{Công thức Lagrange.} Với mỗi nút $x_i$, dựng một đa thức $\ell_i$ bằng 1 tại $x_i$ và bằng 0 tại mọi nút khác~\cite{soict}. Nhân $\ell_i$ với $y_i$ rồi cộng lại (Hình~\ref{fig:lagrange}):
 \begin{equation}\label{eq:lagrange}
-p_n(x)=\sum_{i=1}^Ny_i\ell_i(x),\qquad
-\ell_i(x)=\prod_{j\ne i}\frac{x-x_j}{x_i-x_j}.
+\boxed{p_n(x)=\sum_{i=1}^{n+1}y_i\,\ell_i(x),\qquad
+\ell_i(x)=\prod_{j\ne i}\frac{x-x_j}{x_i-x_j}.}
 \end{equation}
-Tại mỗi nút chỉ còn số hạng tương ứng. Đa thức duy nhất: nếu có hai đa thức bậc $\le n$ qua cùng $N$ nút thì hiệu có bậc $\le n$ nhưng có $n+1$ nghiệm, nên bằng 0. Nhờ tính duy nhất, đổi Lagrange sang barycentric chỉ đổi cách tính, không đổi đa thức.
-
-\subsection{Sai số và hiện tượng Runge}\label{sec:runge}
-\subsubsection{Sai số đến từ đâu?}
-Hai đường cùng đi qua các nút, nên sai số triệt tiêu ở đó. Đặt tích khoảng cách có dấu (đa thức nút)
-\[
-q_{n+1}(x)=\prod_{i=1}^N(x-x_i).
-\]
-Nó có bậc $N$ và hệ số cao nhất bằng 1 (gọi là monic).
-
-\begin{dl}[Holmes, Định lý 5.2]\label{dl:52}
-Nếu $f\in C^N[a,b]$, tức có đạo hàm liên tục đến cấp $N$, thì với mỗi $x\in[a,b]$ tồn tại $\eta\in(a,b)$ sao cho
-\begin{equation}\label{eq:saiso}
-\boxed{f(x)-p_n(x)=\frac{f^{(N)}(\eta)}{N!}q_{n+1}(x).}
-\end{equation}
-\end{dl}
-\textbf{Ví dụ.} Lấy $f(t)=t^3$ và hai nút $0,2$, nên $p_1(t)=4t$. Xét $x=1$. Đặt
-\[
-c=\frac{f(1)-p_1(1)}{q(1)}=3,\qquad
-F(t)=f(t)-p_1(t)-cq(t)=t(t-1)(t-2).
-\]
-Hàm $F$ có ba nghiệm $0,1,2$. Theo Rolle, giữa hai nghiệm liên tiếp có nghiệm của đạo hàm; sau hai lần đạo hàm vẫn còn một nghiệm (Hình~\ref{fig:rolle}).
+Tại nút $x_k$, chỉ còn số hạng $y_k\ell_k(x_k)=y_k$, nên $p_n$ đi qua mọi điểm đã cho.
 
 \begin{figure}[!htb]\centering
-\includegraphics[width=.97\linewidth]{minh_hoa_rolle.png}
-\caption{Rolle trong ví dụ hai nút: ba nghiệm của $F$, hai nghiệm của $F'$ và một nghiệm của $F''$.}\label{fig:rolle}
+\includegraphics[width=.86\linewidth]{minh_hoa_lagrange.png}
+\caption{Công thức Lagrange với ba nút. Trái: mỗi hàm cơ sở bằng 1 tại đúng một nút. Phải: ba phần $y_i\ell_i$ (nét đứt) cộng lại thành $p_2$ (nét liền).}\label{fig:lagrange}
 \end{figure}
 
-\begin{proof}[Chứng minh tổng quát]
-Nếu $x$ là nút, hai vế bằng 0. Nếu không, thực hiện ba bước.
-\begin{enumerate}[leftmargin=*]
-\item \textbf{Tạo đủ nghiệm:} giữ $x$ cố định, đặt $c=(f(x)-p_n(x))/q_{n+1}(x)$ và $F(t)=f(t)-p_n(t)-cq_{n+1}(t)$. Hàm $F$ bằng 0 tại $x$ và tại $N$ nút, tức $N+1$ nghiệm phân biệt.
-\item \textbf{Đạo hàm để loại đa thức:} Rolle $N$ lần cho $F^{(N)}(\eta)=0$. Vì $p_n$ có bậc nhỏ hơn $N$, đạo hàm cấp $N$ bằng 0; còn $q_{n+1}^{(N)}=N!$ do hệ số đầu bằng 1.
-\item \textbf{Tìm hệ số sai số:} từ $0=f^{(N)}(\eta)-cN!$ suy ra $c=f^{(N)}(\eta)/N!$. Thay vào định nghĩa $c$.
-\end{enumerate}
+\textbf{Tính duy nhất.} Giả sử hai đa thức bậc không quá $n$ cùng đi qua $n+1$ điểm đã cho. Hiệu của chúng có bậc không quá $n$ nhưng có $n+1$ nghiệm, nên hiệu đồng nhất bằng 0. Vì vậy đổi cách viết đa thức ở mục~\ref{sec:bary} không làm đổi giá trị của nó.
+
+\textbf{Định lý Rolle.} Nếu $F$ khả vi và $F(u_1)=F(u_2)=0$ với $u_1<u_2$ thì $F'$ có nghiệm trong $(u_1,u_2)$. Do đó nếu $F$ có $k$ nghiệm phân biệt thì $F'$ có ít nhất $k-1$ nghiệm phân biệt.
+
+\textbf{Nội suy từng khúc.} Dùng một đa thức bậc thấp riêng trên mỗi khoảng $[x_i,x_{i+1}]$. Mục~\ref{sec:spline-error} xét hai trường hợp là đường gấp khúc và spline bậc ba.
+
+\subsection{Sai số nội suy đa thức và hiện tượng Runge}\label{sec:runge}
+\subsubsection{Công thức phần dư}
+Đa thức nút
+\[
+q_{n+1}(x)=\prod_{i=1}^{n+1}(x-x_i)
+\]
+có bậc $n+1$, hệ số cao nhất bằng 1 (gọi là \emph{monic}) và bằng 0 tại đúng các nút.
+
+\begin{dl}[Holmes, Định lý 5.2]\label{dl:52}
+Nếu $f$ có đạo hàm liên tục đến cấp $n+1$ trên $[a,b]$ thì với mỗi $x\in[a,b]$ tồn tại $\eta\in(a,b)$ sao cho
+\begin{equation}\label{eq:saiso}
+\boxed{f(x)-p_n(x)=\frac{f^{(n+1)}(\eta)}{(n+1)!}\,q_{n+1}(x).}
+\end{equation}
+\end{dl}
+
+\begin{ychinh}
+Tạo một hàm phụ có nhiều hơn số nút một nghiệm. Mỗi lần lấy đạo hàm, theo định lý Rolle, chỉ mất nhiều nhất một nghiệm. Sau $n+1$ lần vẫn còn một nghiệm, và nghiệm đó cho đúng hệ số của sai số.
+\end{ychinh}
+
+\begin{proof}
+Nếu $x$ là nút, hai vế đều bằng 0. Xét $x$ không trùng nút và giữ $x$ cố định.
+
+\textbf{Bước 1. Chọn hàm phụ.} Đặt
+\[
+\lambda=\frac{f(x)-p_n(x)}{q_{n+1}(x)},\qquad
+F(u)=f(u)-p_n(u)-\lambda\,q_{n+1}(u).
+\]
+Số $\lambda$ là hằng số vì $x$ đã cố định. Biến của $F$ là $u$.
+
+\textbf{Bước 2. Đếm nghiệm của $F$.} Tại mỗi nút, $f=p_n$ và $q_{n+1}=0$ nên $F=0$. Tại $u=x$, $F(x)=0$ do cách chọn $\lambda$. Vậy $F$ có ít nhất $n+2$ nghiệm phân biệt.
+
+\textbf{Bước 3. Dùng định lý Rolle $n+1$ lần.} $F'$ có ít nhất $n+1$ nghiệm, $F''$ có ít nhất $n$ nghiệm, và cứ thế. $F^{(n+1)}$ có ít nhất một nghiệm, gọi là $\eta$.
+
+\textbf{Bước 4. Tính $F^{(n+1)}$.} Đa thức $p_n$ có bậc không quá $n$ nên đạo hàm cấp $n+1$ bằng 0. Đa thức $q_{n+1}$ có số hạng cao nhất $u^{n+1}$ nên đạo hàm cấp $n+1$ bằng $(n+1)!$. Do đó
+\[
+0=F^{(n+1)}(\eta)=f^{(n+1)}(\eta)-\lambda\,(n+1)!,\qquad\text{suy ra}\qquad
+\lambda=\frac{f^{(n+1)}(\eta)}{(n+1)!}.
+\]
+
+\textbf{Bước 5. Kết luận.} Thay $\lambda$ vào $f(x)-p_n(x)=\lambda\,q_{n+1}(x)$, ta được~\eqref{eq:saiso}.
 \end{proof}
+
+\begin{vd}
+Lấy $f(x)=x^3$ và hai nút $0$, $2$, tức $n=1$. Khi đó $p_1(x)=4x$ và $q_2(x)=x(x-2)$. Tại $x=1$, $\lambda=(1-4)/(-1)=3$. Hàm phụ là
+\[
+F(u)=u^3-4u-3u(u-2)=u(u-1)(u-2).
+\]
+Nó có ba nghiệm $0,1,2$; $F'$ có hai nghiệm; $F''$ có một nghiệm (Hình~\ref{fig:rolle}).
+\end{vd}
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=.90\linewidth]{minh_hoa_rolle.png}
+\caption{Đếm nghiệm bằng định lý Rolle trong ví dụ hai nút: ba nghiệm của $F$, hai nghiệm của $F'$, một nghiệm của $F''$.}\label{fig:rolle}
+\end{figure}
+
+\subsubsection{Cận sai số và vai trò của vị trí nút}
 \begin{hq}[Holmes, Định lý 5.3]\label{dl:53}
-Lấy trị tuyệt đối rồi cực đại trên đoạn, thu được
+Với các giả thiết của Định lý~\ref{dl:52},
 \begin{equation}\label{eq:bound}
-\boxed{\norm{f-p_n}\le\frac{\norm{f^{(N)}}}{N!}\,\norm{q_{n+1}}.}
+\boxed{\norm{f-p_n}\le\frac{\norm{f^{(n+1)}}}{(n+1)!}\;\norm{q_{n+1}}.}
 \end{equation}
 \end{hq}
-Ở đây $\norm{u}=\max_{[a,b]}|u|$. Hai yếu tố của cận là độ trơn hàm gốc và cách đặt nút. Điểm $\eta$ có thể phụ thuộc $x$ lẫn bộ nút; nhưng sau khi lấy cận, với cùng hàm, đoạn và số nút, chỉ $\norm{q_{n+1}}$ là đại lượng ta điều chỉnh được.
+\begin{proof}
+\textbf{Bước 1.} Lấy trị tuyệt đối hai vế của~\eqref{eq:saiso} và dùng $|f^{(n+1)}(\eta)|\le\norm{f^{(n+1)}}$.
 
-\subsubsection{Tại sao thêm nút cách đều có thể làm sai số tăng?}
-Hàm Runge $f(x)=1/(1+25x^2)$ trên $[-1,1]$ đủ trơn nhưng đa thức nội suy lưới đều dao động mạnh gần biên. Càng thêm nút, đa thức bám càng sát ở giữa đoạn, còn sai số ở hai đầu càng lớn (Hình~\ref{fig:runge-them-nut}).
+\textbf{Bước 2.} Thay $|q_{n+1}(x)|$ bằng giá trị lớn nhất $\norm{q_{n+1}}$. Vế phải không còn phụ thuộc $x$, nên cận đúng cho cả giá trị lớn nhất của vế trái.
+\end{proof}
+Cận là tích của hai thừa số. Thừa số thứ nhất do hàm $f$ quyết định. Thừa số thứ hai chỉ phụ thuộc vị trí nút, nên đây là phần ta điều chỉnh được khi được chọn điểm lấy mẫu.
+
+\subsubsection{Vì sao thêm nút cách đều có thể làm sai số tăng?}
+Xét hàm Runge $f(x)=1/(1+25x^2)$ trên $[-1,1]$. Càng thêm nút cách đều, đa thức bám càng sát ở giữa đoạn, còn sai số ở hai đầu càng lớn (Hình~\ref{fig:runge-them-nut}).
 
 \begin{figure}[!htb]\centering
 \includegraphics[width=.94\linewidth]{minh_hoa_runge.png}
 \caption{Cùng hàm Runge, tăng dần số nút cách đều. Thang trục tung của ba đồ thị khác nhau.}\label{fig:runge-them-nut}
 \end{figure}
 
-Cận~\eqref{eq:bound} là tích của hai thừa số. Từ 5 nút trở đi, mỗi lần thêm hai nút cách đều, hai thừa số thay đổi như sau.
-\begin{itemize}[nosep,leftmargin=*]
-\item \textbf{Do vị trí nút.} Gần đầu đoạn, nhiều khoảng cách đến các nút phía xa lớn cùng lúc, nên tích $|q_{n+1}|$ có đỉnh nổi bật. Chuẩn $\norm{q_{n+1}}$ giảm chưa tới 3 lần.
-\item \textbf{Do hàm.} Khai triển $f(x)=\sum_{j\ge0}(-25)^jx^{2j}$ với $|x|<1/5$ cho $|f^{(2j)}(0)|/(2j)!=5^{2j}$. Giá trị này tăng 25 lần.
-\end{itemize}
-Thừa số sau tăng nhanh hơn nhiều so với mức giảm của thừa số trước, nên cận tăng theo số nút.
+Hai thừa số trong cận~\eqref{eq:bound} giải thích hiện tượng này. Xét mỗi lần thêm hai nút cách đều, kể từ 5 nút.
+
+\textbf{Thừa số do vị trí nút giảm chậm.} Ở gần đầu đoạn, $x$ cách xa phần lớn các nút, nên tích $|q_{n+1}(x)|$ có đỉnh cao ở đó. Với các lưới đến 41 nút, $\norm{q_{n+1}}$ chỉ giảm từ 1,9 đến 2,6 lần sau mỗi lần thêm hai nút.
+
+\textbf{Thừa số do hàm tăng nhanh.} Với $|x|<1/5$, khai triển chuỗi cấp số nhân cho
+\[
+f(x)=\sum_{j=0}^{\infty}(-25)^jx^{2j},\qquad\text{nên}\qquad
+\frac{|f^{(2j)}(0)|}{(2j)!}=25^j.
+\]
+Khi cấp đạo hàm tăng thêm 2, giá trị này tăng 25 lần. Các cấp lẻ, xét giá trị lớn nhất trên đoạn, cũng tăng với tốc độ gần như vậy.
+
+Mức tăng 25 lần lớn hơn nhiều so với mức giảm chưa tới 3 lần, nên cận sai số tăng theo số nút.
 
 \begin{vd}[So sánh tại cùng một điểm]\label{vd:runge}
-Tại $x=0{,}95$, sai số tuyệt đối với 5, 13, 21 nút đều lần lượt xấp xỉ $0{,}202;\ 3{,}657;\ 39{,}995$.
+Tại $x=0{,}95$, sai số tuyệt đối với 5, 13 và 21 nút cách đều lần lượt là $0{,}202$; $3{,}657$ và $39{,}995$.
 \end{vd}
-Lưu ý, cận trên tăng chưa chứng minh phân kỳ. Phụ lục~\ref{sec:runge-phan-ky} tính sai số chính xác và chỉ ra một dãy điểm gần biên tại đó sai số không bị chặn. T4 và T9 ở mục~\ref{sec:positions} kiểm chứng bằng số.
+Cận trên tăng chưa chứng minh được sai số thật tăng. Phụ lục~\ref{sec:runge-phan-ky} tính chính xác sai số tại một dãy điểm gần biên và chứng minh nó không bị chặn. Có hai cách xử lý: chọn lại vị trí nút (mục~\ref{sec:cheb}) hoặc giữ bậc thấp và chia nhỏ miền (mục~\ref{sec:spline-error}).
 
-\subsection{Chọn nút Chebyshev}\label{sec:cheb}
-\subsubsection{Mục tiêu: hạ đỉnh cao nhất của đa thức nút}
-Với $N$ cố định, muốn làm nhỏ nhất $\norm{q_{n+1}}$. Trên $[-1,1]$, xét đa thức Chebyshev loại một:
+\subsection{Chọn nút Chebyshev để giảm cận sai số}\label{sec:cheb}
+\subsubsection{Bài toán cực tiểu}
+Khi giữ nguyên hàm $f$, đoạn $[a,b]$ và số nút, cận~\eqref{eq:bound} nhỏ nhất khi $\norm{q_{n+1}}$ nhỏ nhất. Bài toán là chọn $n+1$ nút để đỉnh cao nhất của $|q_{n+1}|$ thấp nhất:
 \[
-T_0(t)=1,\quad T_1(t)=t,\quad T_{k+1}(t)=2tT_k(t)-T_{k-1}(t).
+\min_{x_1,\ldots,x_{n+1}\in[a,b]}\;\max_{x\in[a,b]}\;\prod_{i=1}^{n+1}|x-x_i|.
 \]
-Ví dụ $T_2(t)=2t^2-1$, $T_3(t)=4t^3-3t$.
-\begin{dl}[Tính chất $T_k$, Holmes 5.10]\label{dl:cos}
-Với $k\ge1$, đa thức $T_k$ có hệ số đầu $2^{k-1}$ và
+Ta giải trên đoạn chuẩn $[-1,1]$ trước, theo ba ý:
+\begin{enumerate}[nosep,leftmargin=*]
+\item Mọi đa thức nút đều monic bậc $n+1$. Vậy hãy tìm đa thức monic bậc $n+1$ có chuẩn nhỏ nhất.
+\item Đa thức đó là $\widetilde T_{n+1}$, dựng từ đa thức Chebyshev.
+\item $\widetilde T_{n+1}$ có đủ $n+1$ nghiệm phân biệt trong đoạn. Lấy các nghiệm này làm nút.
+\end{enumerate}
+
+\subsubsection{Đa thức Chebyshev và các điểm đặc biệt}
+\begin{dn}\label{dn:cheb}
+Đa thức Chebyshev loại một được cho bởi
 \[
-T_k(\cos\theta)=\cos(k\theta),\qquad \norm{T_k}=1\quad\text{trên }[-1,1].
+T_0(t)=1,\qquad T_1(t)=t,\qquad T_{k+1}(t)=2t\,T_k(t)-T_{k-1}(t)\quad(k\ge1).
 \]
-Nghiệm và các điểm đạt biên độ cực đại lần lượt là
-\[
-z_i=\cos\frac{(2i-1)\pi}{2k},\quad 1\le i\le k;\qquad
-t_j=\cos\frac{j\pi}{k},\quad 0\le j\le k.
-\]
-Tại $t_j$, giá trị là $(-1)^j$ (Hình~\ref{fig:cheb-demo}).
+\end{dn}
+Chẳng hạn $T_2(t)=2t^2-1$ và $T_3(t)=4t^3-3t$.
+
+\begin{dl}[Tính chất của $T_k$, Holmes 5.10]\label{dl:cos}
+Với $k\ge1$ và $\theta\in[0,\pi]$:
+\begin{enumerate}[nosep,leftmargin=*,label=(\alph*)]
+\item $T_k(\cos\theta)=\cos(k\theta)$, do đó $\norm{T_k}=1$ trên $[-1,1]$;
+\item $T_k$ có $k$ nghiệm $z_i=\cos\dfrac{(2i-1)\pi}{2k}$ với $1\le i\le k$;
+\item $T_k$ đạt giá trị $(-1)^j$ tại $k+1$ điểm đỉnh $t_j=\cos\dfrac{j\pi}{k}$ với $0\le j\le k$;
+\item hệ số cao nhất của $T_k$ là $2^{k-1}$.
+\end{enumerate}
 \end{dl}
 \begin{proof}
-Công thức cộng cosin cho dãy $\cos(k\theta)$ có đúng truy hồi và hai giá trị đầu như $T_k(\cos\theta)$. Cosin nhận 0 tại bội lẻ của $\pi/2$ và $\pm1$ tại bội của $\pi$. Hệ số đầu suy ra bằng quy nạp: nhân với $2t$ tăng bậc một và nhân đôi hệ số đầu; trừ $T_{k-1}$ không đổi hệ số ấy.
+\textbf{Bước 1. Chứng minh (a).} Công thức cộng cho
+\[
+\cos((k+1)\theta)=2\cos\theta\cos(k\theta)-\cos((k-1)\theta).
+\]
+Đây đúng là công thức truy hồi trong Định nghĩa~\ref{dn:cheb} với $t=\cos\theta$. Hai dãy $T_k(\cos\theta)$ và $\cos(k\theta)$ có cùng hai giá trị đầu và cùng truy hồi, nên bằng nhau với mọi $k$. Khi $t$ chạy khắp $[-1,1]$, $\theta$ chạy khắp $[0,\pi]$ và $|\cos(k\theta)|\le1$, dấu bằng đạt tại $\theta=0$.
+
+\textbf{Bước 2. Chứng minh (b).} $\cos(k\theta)=0$ khi $k\theta$ là bội lẻ của $\pi/2$, tức $\theta=(2i-1)\pi/(2k)$. Trong $[0,\pi]$ có đúng $k$ góc như vậy.
+
+\textbf{Bước 3. Chứng minh (c).} $\cos(k\theta)=\pm1$ khi $k\theta=j\pi$, tức $\theta=j\pi/k$, và giá trị khi đó là $\cos(j\pi)=(-1)^j$.
+
+\textbf{Bước 4. Chứng minh (d).} $T_1$ có hệ số đầu bằng $1=2^0$. Trong truy hồi, nhân với $2t$ làm hệ số đầu tăng gấp đôi, còn $T_{k-1}$ có bậc thấp hơn nên không ảnh hưởng. Quy nạp cho $2^{k-1}$.
+\end{proof}
+
+Chia $T_k$ cho hệ số đầu, ta được đa thức monic
+\[
+\widetilde T_k=2^{1-k}T_k,\qquad \norm{\widetilde T_k}=2^{1-k}.
+\]
+Hình~\ref{fig:cheb-demo} so sánh $\widetilde T_3$ với đa thức nút của ba nút cách đều.
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=.95\linewidth]{minh_hoa_cheb.png}
+\caption{Trái: đa thức nút đều $t^3-t$ có chuẩn $2/(3\sqrt3)\approx0{,}385$, còn $\widetilde T_3(t)=t^3-\frac34t$ có bốn đỉnh cùng độ cao $0{,}25$. Phải: chia nửa đường tròn thành ba cung bằng nhau, lấy điểm giữa mỗi cung rồi chiếu xuống trục, ta được ba nghiệm.}\label{fig:cheb-demo}
+\end{figure}
+
+\subsubsection{Định lý cực tiểu}
+\begin{dl}[Holmes, Định lý 5.9]\label{dl:minimax}
+Trên $[-1,1]$, mọi đa thức monic $Q$ bậc $n+1$ đều có
+\[
+\boxed{\norm{Q}\ge2^{-n}.}
+\]
+Đa thức duy nhất đạt dấu bằng là $\widetilde T_{n+1}=2^{-n}T_{n+1}$.
+\end{dl}
+
+\begin{ychinh}
+Các đỉnh của $\widetilde T_{n+1}$ cao bằng nhau và đổi dấu luân phiên. Muốn thấp hơn ở mọi đỉnh, hiệu $\widetilde T_{n+1}-Q$ phải đổi dấu $n+1$ lần, tức có $n+1$ nghiệm. Nhưng hiệu của hai đa thức monic bậc $n+1$ chỉ còn bậc không quá $n$, nên không thể có nhiều nghiệm như vậy.
+\end{ychinh}
+
+\begin{proof}
+\textbf{Bước 1. Giả sử ngược lại.} Theo Định lý~\ref{dl:cos}, $\widetilde T_{n+1}$ monic và có chuẩn $2^{-n}$. Giả sử có $Q$ monic bậc $n+1$ với $\norm{Q}<2^{-n}$. Đặt $D=\widetilde T_{n+1}-Q$.
+
+\textbf{Bước 2. Bậc của $D$.} Hai số hạng $t^{n+1}$ triệt tiêu, nên $D$ có bậc không quá $n$.
+
+\textbf{Bước 3. Dấu của $D$ tại các đỉnh.} Tại đỉnh $t_j=\cos(j\pi/(n+1))$ với $0\le j\le n+1$, $\widetilde T_{n+1}(t_j)=(-1)^j2^{-n}$. Vì $|Q(t_j)|<2^{-n}$, số $D(t_j)$ cùng dấu với $\widetilde T_{n+1}(t_j)$, tức mang dấu $(-1)^j$ (Hình~\ref{fig:cuc-tieu}).
+
+\textbf{Bước 4. Đếm nghiệm.} Có $n+2$ đỉnh và dấu của $D$ đổi luân phiên, nên giữa hai đỉnh liên tiếp có ít nhất một nghiệm. Tổng cộng $D$ có ít nhất $n+1$ nghiệm phân biệt.
+
+\textbf{Bước 5. Mâu thuẫn.} Đa thức bậc không quá $n$ có $n+1$ nghiệm phải đồng nhất bằng 0. Nhưng $D(t_0)>0$. Vậy không có $Q$ nào như giả sử.
+
+Trường hợp $\norm{Q}=2^{-n}$, $D$ có thể bằng 0 tại vài đỉnh nên phép đếm dấu chưa đủ. Phụ lục~\ref{sec:duy-nhat} chứng minh khi đó $Q=\widetilde T_{n+1}$.
 \end{proof}
 
 \begin{figure}[!htb]\centering
-\includegraphics[width=\linewidth]{minh_hoa_cheb.png}
-\caption{Trái: đa thức nút đều $x^3-x$ có chuẩn $2/(3\sqrt3)\approx0{,}385$, còn Chebyshev $x^3-\frac34x$ có bốn đỉnh cùng biên độ $0{,}25$. Phải: chia nửa đường tròn thành ba cung, lấy trung điểm cung và chiếu xuống trục.}\label{fig:cheb-demo}
+\includegraphics[width=.86\linewidth]{minh_hoa_cuc_tieu.png}
+\caption{Bước 3 và Bước 4 của chứng minh với $n=3$. Tại mỗi đỉnh, $\widetilde T_{n+1}$ nằm ngoài dải chứa $Q$, nên dấu của $D$ do $\widetilde T_{n+1}$ quyết định.}\label{fig:cuc-tieu}
 \end{figure}
 
-\subsubsection{Vì sao đỉnh bằng nhau là tối ưu?}
-\begin{dl}[Holmes, Định lý 5.9]\label{dl:minimax}
-Trên $[-1,1]$, mọi đa thức monic $P$ bậc $k$ đều có $\norm{P}\ge 2^{1-k}$. Đa thức duy nhất đạt cận là $C_k=2^{1-k}T_k$.
-\end{dl}
-\textbf{Ví dụ bậc 3.} Giả sử một đa thức monic $P$ nằm hẳn trong dải $(-0{,}25;0{,}25)$. Tại bốn cực trị của $C_3$, hiệu $D=C_3-P$ phải có dấu:
-\[
-\begin{array}{c|cccc}
-t&-1&-1/2&1/2&1\\\hline
-C_3(t)&-1/4&1/4&-1/4&1/4\\
-D(t)&-&+&-&+
-\end{array}
-\]
-Ba khoảng đổi dấu tạo ít nhất ba nghiệm. Nhưng $D$ có bậc không quá 2 vì hai hệ số bậc 3 đã triệt tiêu. Mâu thuẫn.
-\begin{proof}[Tổng quát]
-$C_k$ monic và có chuẩn $2^{1-k}$. Nếu $\norm{P}<2^{1-k}$ thì tại $k+1$ điểm $t_j$, $(-1)^j(C_k-P)(t_j)=2^{1-k}-(-1)^jP(t_j)>0$. Hiệu có bậc $\le k-1$ nhưng có ít nhất $k$ nghiệm và không đồng nhất bằng 0. Mâu thuẫn. Trường hợp đạt đúng cận cần chứng minh thêm tính duy nhất (Phụ lục~\ref{sec:duy-nhat}).
-\end{proof}
-$C_N$ có $N$ nghiệm phân biệt trong đoạn, nên bộ nghiệm ấy giải bài toán chọn nút.
-\subsubsection{Đổi sang đoạn bất kỳ}
+\subsubsection{Chuyển từ đoạn chuẩn sang đoạn bất kỳ}
 \begin{dl}[Holmes, Định lý 5.7]\label{dl:cheb-ab}
-Đặt $c=(a+b)/2$, $r=(b-a)/2$. Bộ nút tối ưu là
+Đặt $c=(a+b)/2$ và $r=(b-a)/2$. Bộ nút làm $\norm{q_{n+1}}$ nhỏ nhất trên $[a,b]$ là
 \begin{equation}\label{eq:nutcheb}
-\boxed{x_i=c+r\cos\theta_i,\quad \theta_i=\frac{(2i-1)\pi}{2N},\quad i=1,\ldots,N.}
+\boxed{x_i=c+r\cos\theta_i,\qquad\theta_i=\frac{(2i-1)\pi}{2(n+1)},\qquad i=1,\ldots,n+1,}
 \end{equation}
-Chuẩn nhỏ nhất của đa thức nút là $2((b-a)/4)^N$.
+và giá trị nhỏ nhất đó bằng $2\left(\dfrac{b-a}4\right)^{n+1}$.
 \end{dl}
 \begin{proof}
-Đổi biến $x=c+rt$ kéo giãn đoạn chuẩn. Mỗi khoảng cách $x-x_i=r(t-z_i)$, nên tích $N$ khoảng cách nhận hệ số chung $r^N$. Bài toán tối ưu chỉ nhân một hằng số dương. Chọn đa thức chuẩn $C_N$ rồi đổi biến ngược: chuẩn nhỏ nhất là $r^N2^{1-N}$.
+\textbf{Bước 1. Đổi biến.} Đặt $x=c+rt$. Khi $t$ chạy từ $-1$ đến $1$, $x$ chạy từ $a$ đến $b$. Viết mỗi nút dưới dạng $x_i=c+rz_i$.
+
+\textbf{Bước 2. Tách hệ số chung.} Mỗi thừa số là $x-x_i=r(t-z_i)$. Nhân $n+1$ thừa số:
+\[
+q_{n+1}(x)=r^{n+1}Q(t),\qquad Q(t)=\prod_{i=1}^{n+1}(t-z_i).
+\]
+$Q$ monic bậc $n+1$, và hệ số $r^{n+1}$ không phụ thuộc cách chọn nút.
+
+\textbf{Bước 3. Áp dụng định lý cực tiểu.} Theo Định lý~\ref{dl:minimax}, $\norm{Q}$ nhỏ nhất bằng $2^{-n}$ khi $Q=\widetilde T_{n+1}$. Các $z_i$ khi đó là nghiệm của $T_{n+1}$, tức $z_i=\cos\theta_i$ theo Định lý~\ref{dl:cos}(b).
+
+\textbf{Bước 4. Đổi biến ngược.} Thay $z_i=\cos\theta_i$ vào $x_i=c+rz_i$ được~\eqref{eq:nutcheb}. Giá trị nhỏ nhất là $r^{n+1}2^{-n}=2(r/2)^{n+1}=2\left(\frac{b-a}4\right)^{n+1}$.
 \end{proof}
-Ví dụ ba nút trên $[0,4]$ là $2+\sqrt3,2,2-\sqrt3$. Đặt $u=x-2$: đa thức nút $u^3-3u$ có chuẩn 2; với ba nút đều $0,2,4$, chuẩn của $u^3-4u$ là $16/(3\sqrt3)\approx3{,}08$.
+
+\begin{vd}[{Ba nút trên $[0,4]$}]\label{vd:ba-nut}
+Ở đây $n=2$ và $c=r=2$. Các nút là $2+\sqrt3$, $2$, $2-\sqrt3$ và $\norm{q_3}=2\cdot1^3=2$. Nếu chọn ba nút cách đều $0,2,4$ thì $\norm{q_3}=16/(3\sqrt3)\approx3{,}08$. Cùng số nút, chỉ đổi vị trí, cận sai số đã giảm khoảng 1,5 lần.
+\end{vd}
+
+\subsubsection{Chặn sai số và tốc độ hội tụ}
 \begin{hq}[Holmes, Định lý 5.8]\label{dl:cheb-bound}
-Thay chuẩn tối ưu vào cận~\eqref{eq:bound}:
+Nếu dùng các nút~\eqref{eq:nutcheb} thì
 \begin{equation}\label{eq:cheb-bound}
-\boxed{\norm{f-p_n}\le\frac{2}{N!}\left(\frac{b-a}{4}\right)^N\norm{f^{(N)}}.}
+\boxed{\norm{f-p_n}\le\frac{2}{(n+1)!}\left(\frac{b-a}4\right)^{n+1}\norm{f^{(n+1)}}.}
 \end{equation}
 \end{hq}
-Với $f(x)=\cos(2\pi x)$ trên $[0,1]$, cận $B_N=2(\pi/2)^N/N!$. Tỷ số $B_{N+1}/B_N=\pi/[2(N+1)]\to0$, nên cận giảm rất nhanh. $B_9\approx3{,}21\cdot10^{-4}$ và $B_{10}\approx5{,}04\cdot10^{-5}$; 10 nút đủ bảo đảm dung sai $10^{-4}$.
+\begin{proof}
+Thay giá trị nhỏ nhất của $\norm{q_{n+1}}$ ở Định lý~\ref{dl:cheb-ab} vào cận~\eqref{eq:bound}.
+\end{proof}
+
+\begin{vd}[Số nút đủ cho hàm cosin]\label{vd:cosin}
+Lấy $f(x)=\cos(2\pi x)$ trên $[0,1]$, khi đó $\norm{f^{(n+1)}}=(2\pi)^{n+1}$. Gọi $B_n$ là vế phải của~\eqref{eq:cheb-bound}:
+\[
+B_n=\frac{2}{(n+1)!}\left(\frac14\right)^{n+1}(2\pi)^{n+1}=\frac{2\,(\pi/2)^{n+1}}{(n+1)!},\qquad
+\frac{B_n}{B_{n-1}}=\frac{\pi}{2(n+1)}\longrightarrow0.
+\]
+Mỗi lần thêm nút, cận được nhân với một số ngày càng nhỏ, nên giảm nhanh hơn mọi cấp số nhân. Với 9 nút, $B_8\approx3{,}21\cdot10^{-4}$. Với 10 nút, $B_9\approx5{,}04\cdot10^{-5}$. Vậy 10 nút đủ bảo đảm dung sai $10^{-4}$.
+\end{vd}
+
 \begin{ytuong}
-Chebyshev tối ưu chuẩn của đa thức nút, tức một thừa số trong \textbf{cận} sai số. Sai số thực không nhất thiết nhỏ nhất với mọi hàm.
+Nút Chebyshev làm nhỏ nhất $\norm{q_{n+1}}$, tức một thừa số trong \textbf{cận} sai số. Sai số thật của một hàm cụ thể không nhất thiết nhỏ nhất.
 \end{ytuong}
 
-\subsection{Barycentric: tính nhanh cùng một đa thức}\label{sec:bary}
-Lagrange trực tiếp tạo $N$ tích, mỗi tích có $N-1$ thừa số, và lặp lại ở mỗi điểm mới. Barycentric tách phần chỉ phụ thuộc bộ nút để tính trước.
+\subsection{Tính đa thức nội suy bằng thuật toán barycentric}\label{sec:bary}
+\subsubsection{Hai dạng công thức barycentric}
+Tính trực tiếp theo~\eqref{eq:lagrange} phải lập lại cả $n+1$ tích ở mỗi điểm $x$ mới. Công thức barycentric tách phần chỉ phụ thuộc các nút ra để tính trước một lần.
 
-\textbf{Bước 1. Tính trọng số.}
+\textbf{Bước 1. Tách trọng số khỏi $\ell_i$.} Mẫu số của $\ell_i$ chỉ chứa các nút. Đặt
+\begin{equation}\label{eq:weights}
+w_i=\frac1{\prod_{j\ne i}(x_i-x_j)}.
+\end{equation}
+Tử số của $\ell_i$ là $q_{n+1}(x)$ bỏ đi thừa số $x-x_i$. Với $x$ không trùng nút,
 \[
-w_i=\frac1{\prod_{j\ne i}(x_i-x_j)}=\frac1{q_{n+1}'(x_i)}.
+\ell_i(x)=w_i\prod_{j\ne i}(x-x_j)=q_{n+1}(x)\,\frac{w_i}{x-x_i}.
 \]
-Khi đạo hàm tích rồi thế $x=x_i$, chỉ số hạng lấy đạo hàm của $(x-x_i)$ khác 0. Với $x$ không trùng nút, $\ell_i(x)=q_{n+1}(x)w_i/(x-x_i)$. Thế vào~\eqref{eq:lagrange}:
+
+\textbf{Bước 2. Thay vào công thức Lagrange.} Thừa số $q_{n+1}(x)$ có mặt trong mọi số hạng nên đưa được ra ngoài tổng. Đây là \emph{dạng thứ nhất}:
 \begin{equation}\label{eq:bary-one}
-p_n(x)=q_{n+1}(x)\sum_i\frac{w_i y_i}{x-x_i}.
+p_n(x)=q_{n+1}(x)\sum_{i=1}^{n+1}\frac{w_i\,y_i}{x-x_i}.
 \end{equation}
 
-\textbf{Bước 2. Viết công thức cho dữ liệu $y_i=1$.} Công thức~\eqref{eq:bary-one} đúng với mọi bộ giá trị $y_i$, còn $q_{n+1}$ và $w_i$ chỉ phụ thuộc nút. Vì vậy ta được chọn $y_i=1$ với mọi $i$ mà không phải tính lại hai đại lượng này. Hàm hằng 1 có bậc 0 và đi qua mọi điểm $(x_i,1)$, nên theo tính duy nhất, nó chính là đa thức nội suy của dữ liệu này. Vế trái trở thành 1:
+\textbf{Bước 3. Áp dụng cho dữ liệu $y_i=1$.} Công thức~\eqref{eq:bary-one} đúng với mọi bộ giá trị $y_i$, còn $q_{n+1}$ và $w_i$ chỉ phụ thuộc nút. Vì vậy ta được chọn $y_i=1$ với mọi $i$ mà không phải tính lại hai đại lượng này. Hàm hằng 1 là đa thức bậc 0 đi qua mọi điểm $(x_i,1)$. Theo tính duy nhất, nó chính là đa thức nội suy của dữ liệu này. Vế trái bằng 1:
 \[
-1=q_{n+1}(x)\sum_i\frac{w_i}{x-x_i}.
+1=q_{n+1}(x)\sum_{i=1}^{n+1}\frac{w_i}{x-x_i}.
 \]
 
-\textbf{Bước 3. Loại thừa số chung.} Chia~\eqref{eq:bary-one} cho đẳng thức vừa có, tích chung $q_{n+1}(x)$ triệt tiêu~\cite{berrut}:
+\textbf{Bước 4. Chia hai đẳng thức.} Chia~\eqref{eq:bary-one} cho đẳng thức vừa có, $q_{n+1}(x)$ triệt tiêu. Đây là \emph{dạng thứ hai}~\cite{berrut}:
 \begin{equation}\label{eq:bary}
-\boxed{p_n(x)=\frac{\displaystyle\sum_i w_iy_i/(x-x_i)}
-{\displaystyle\sum_i w_i/(x-x_i)}.}
+\boxed{p_n(x)=\frac{\displaystyle\sum_{i=1}^{n+1}\frac{w_i\,y_i}{x-x_i}}
+{\displaystyle\sum_{i=1}^{n+1}\frac{w_i}{x-x_i}}.}
 \end{equation}
-Tại $x=x_k$, trả trực tiếp $y_k$ thay vì chia cho 0. Nhân mọi trọng số với cùng một hằng số khác 0, thương không đổi.
-\begin{vd}[Tính tay với ba nút]
-Dữ liệu $(0,0),(1,1),(2,4)$ của $f(x)=x^2$. Tính trước $w=(1/2,-1,1/2)$. Tại $t=1/2$:
-\[
-\begin{array}{c|r|r|r}
-x_i&y_i&d_i=w_i/(t-x_i)&d_i y_i\\\hline
-0&0&1&0\\
-1&1&2&2\\
-2&4&-1/3&-4/3\\\hline
-\text{Tổng}&&8/3&2/3
-\end{array}\qquad
-p_2(1/2)=\frac{2/3}{8/3}=\frac14.
-\]
-Khi đổi $t$, chỉ tính lại hai cột cuối, không tính lại trọng số.
-\end{vd}
-Với thứ tự nút Chebyshev trong~\eqref{eq:nutcheb} có công thức đóng $\widetilde w_i=(-1)^i\sin\theta_i$. Chứng minh từ nghịch đảo đạo hàm đa thức nút ở Phụ lục~\ref{sec:trong-so}. Mỗi trọng số chỉ cần số phép tính cố định.
 
-\begin{thuattoan}[label=alg:barycentric]{Tính đa thức tại nhiều điểm}
+Công thức không dùng được khi $x$ trùng một nút $x_k$. Khi đó trả ngay $y_k$.
+
+\textbf{Nhân mọi trọng số với cùng một hằng số.} Hằng số xuất hiện ở cả tử và mẫu của~\eqref{eq:bary} nên triệt tiêu. Ta dùng điều này để viết gọn trọng số Chebyshev ở phần sau.
+
+\begin{vd}[Tính tay với ba nút]
+Dữ liệu $(0,0)$, $(1,1)$, $(2,4)$ của $f(x)=x^2$. Theo~\eqref{eq:weights}, $w_1=\frac1{(0-1)(0-2)}=\frac12$, $w_2=\frac1{(1-0)(1-2)}=-1$, $w_3=\frac1{(2-0)(2-1)}=\frac12$. Tại $x=\frac12$:
+\[
+\begin{array}{c|r|r|r|r}
+i&x_i&y_i&w_i/(x-x_i)&w_iy_i/(x-x_i)\\\hline
+1&0&0&1&0\\
+2&1&1&2&2\\
+3&2&4&-1/3&-4/3\\\hline
+\text{Tổng}&&&8/3&2/3
+\end{array}\qquad
+p_2\!\left(\tfrac12\right)=\frac{2/3}{8/3}=\frac14.
+\]
+Kết quả đúng bằng $f(\frac12)$ vì $f$ có bậc 2. Khi đổi $x$, chỉ phải tính lại hai cột cuối.
+\end{vd}
+
+\subsubsection{Chứng minh công thức trọng số Chebyshev}\label{sec:trong-so}
+\begin{dl}\label{dl:weights}
+Với các nút~\eqref{eq:nutcheb}, có thể dùng trong~\eqref{eq:bary} bộ trọng số
+\[
+\boxed{\widetilde w_i=(-1)^i\sin\theta_i,\qquad i=1,\ldots,n+1.}
+\]
+\end{dl}
+
+\begin{ychinh}
+Trọng số $w_i$ là nghịch đảo đạo hàm của đa thức nút tại $x_i$. Với nút Chebyshev, đạo hàm này tính được từ $T_{n+1}(\cos\theta)=\cos((n+1)\theta)$. Phần giống nhau ở mọi $i$ được bỏ đi.
+\end{ychinh}
+
+\begin{proof}
+\textbf{Bước 1. Viết $w_i$ qua đạo hàm.} Lấy đạo hàm tích $q_{n+1}(x)=(x-x_i)\prod_{j\ne i}(x-x_j)$ rồi thay $x=x_i$. Số hạng còn chứa $x-x_i$ bằng 0, nên
+\[
+q_{n+1}'(x_i)=\prod_{j\ne i}(x_i-x_j)=\frac1{w_i}.
+\]
+
+\textbf{Bước 2. Đưa về $T_{n+1}$.} Theo chứng minh Định lý~\ref{dl:cheb-ab}, $q_{n+1}(x)=r^{n+1}2^{-n}\,T_{n+1}(t)$ với $t=(x-c)/r$. Đạo hàm theo $x$ có thêm hệ số $1/r$:
+\[
+q_{n+1}'(x_i)=r^n2^{-n}\,T_{n+1}'(\cos\theta_i).
+\]
+
+\textbf{Bước 3. Tính $T_{n+1}'$.} Lấy đạo hàm hai vế của $T_{n+1}(\cos\theta)=\cos((n+1)\theta)$ theo $\theta$:
+\[
+-\sin\theta\;T_{n+1}'(\cos\theta)=-(n+1)\sin((n+1)\theta),\qquad\text{nên}\qquad
+T_{n+1}'(\cos\theta)=\frac{(n+1)\sin((n+1)\theta)}{\sin\theta}.
+\]
+
+\textbf{Bước 4. Thay góc của nút.} Với $\theta=\theta_i$, $(n+1)\theta_i=(2i-1)\frac\pi2$ nên $\sin((n+1)\theta_i)=(-1)^{i-1}$. Vì $(-1)^{i-1}$ bằng nghịch đảo của chính nó,
+\[
+w_i=\frac{2^n}{(n+1)\,r^n}\,(-1)^{i-1}\sin\theta_i.
+\]
+
+\textbf{Bước 5. Bỏ hằng số chung.} Phân số đứng trước giống nhau ở mọi $i$. Nhân mọi $w_i$ với $-(n+1)r^n/2^n$ không làm đổi~\eqref{eq:bary} và cho $\widetilde w_i=(-1)^i\sin\theta_i$.
+\end{proof}
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=.84\linewidth]{minh_hoa_trong_so.png}
+\caption{Nút và trọng số Chebyshev trên đoạn $[-1,1]$ với 7 nút. Nút càng gần biên, trọng số càng nhỏ.}\label{fig:trong-so}
+\end{figure}
+
+Hình~\ref{fig:trong-so} đọc cả hai đại lượng trên nửa đường tròn: hoành độ cho nút, tung độ cho độ lớn của trọng số. Với ba nút trên $[0,4]$ ở Ví dụ~\ref{vd:ba-nut}, $\widetilde w=(-\frac12,1,-\frac12)$. Nếu xếp lại thứ tự nút, phải xếp lại $y_i$ và $\widetilde w_i$ theo cùng thứ tự.
+
+\subsubsection{Thuật toán và chi phí}
+\begin{thuattoan}[label=alg:barycentric]{Tính $p_n$ tại $m$ điểm bằng công thức barycentric}
+\textbf{Đầu vào.} Các nút phân biệt $x_i$, giá trị $y_i$ và $m$ điểm cần tra.
 \begin{enumerate}[nosep,leftmargin=*]
-\item Tính trọng số một lần: $\Oh(N^2)$ cho nút bất kỳ; $\Oh(N)$ cho Chebyshev.
-\item Mỗi điểm $t$: nếu trùng nút, trả giá trị nút; nếu không, tính từng $d_i=w_i/(t-x_i)$ rồi cộng hai tổng $\sum d_i y_i$, $\sum d_i$.
-\item Chia hai tổng. Mỗi điểm chỉ cần $\Oh(N)$.
+\item Tính một lần các trọng số: theo~\eqref{eq:weights} với nút bất kỳ, hoặc theo Định lý~\ref{dl:weights} với nút Chebyshev.
+\item Với mỗi điểm $x$ cần tra:
+\begin{itemize}[nosep,leftmargin=*]
+\item nếu $x$ trùng nút $x_k$, trả về $y_k$;
+\item nếu không, tính các thương $w_i/(x-x_i)$, cộng thành tử số và mẫu số của~\eqref{eq:bary} rồi chia.
+\end{itemize}
 \end{enumerate}
+\textbf{Đầu ra.} Giá trị $p_n$ tại $m$ điểm.
 \end{thuattoan}
 
-Bảng~\ref{tab:chi-phi} so chi phí của Thuật toán~\ref{alg:barycentric} với Lagrange trực tiếp. Hình~\ref{fig:chi-phi} đếm phép tính khi tra ba điểm. Cách trực tiếp làm lại mọi tích ở từng điểm. Barycentric chỉ nhân một lần, sau đó mỗi điểm cộng $N$ số hạng.
+\textbf{Đếm phép tính.} Lagrange trực tiếp lập $N$ tích, mỗi tích có $N-1$ thừa số, và làm lại ở mỗi điểm. Thuật toán~\ref{alg:barycentric} chỉ lập các tích một lần, sau đó mỗi điểm chỉ cộng $N$ số hạng (Hình~\ref{fig:chi-phi}). Với nút Chebyshev, mỗi trọng số chỉ cần một số phép tính cố định, nên không phải lập tích nào (Bảng~\ref{tab:chi-phi}).
 
 \begin{figure}[!htb]\centering
 \includegraphics[width=.90\linewidth]{minh_hoa_chi_phi.png}
@@ -334,488 +541,131 @@ Bảng~\ref{tab:chi-phi} so chi phí của Thuật toán~\ref{alg:barycentric} v
 \toprule
 Cách tính&Tiền xử lý&Tổng cho $m$ điểm\\\midrule
 Lagrange trực tiếp&Không&$\Oh(mN^2)$\\
-Barycentric tổng quát&$\Oh(N^2)$&$\Oh(N^2+mN)$\\
-Barycentric Chebyshev&$\Oh(N)$&$\Oh(N+mN)$\\\bottomrule
+Barycentric, nút bất kỳ&$\Oh(N^2)$&$\Oh(N^2+mN)$\\
+Barycentric, nút Chebyshev&$\Oh(N)$&$\Oh(N+mN)$\\\bottomrule
 \end{tabular}
 \end{table}
 
-Trong \texttt{loi.py}, nhóm lưu dấu riêng và tính độ lớn của tích qua tổng logarit để tránh tràn số; chia chung cho trọng số có độ lớn lớn nhất. Trọng số quá nhỏ vẫn có thể làm tròn về 0. Tính theo mảng $m\times N$ nhanh nhưng tốn bộ nhớ; có thể xử lý từng điểm. T0 kiểm tra tính đúng cùng đa thức, T8 kiểm tra tốc độ.
+\subsubsection{Các lưu ý khi cài đặt}
+\begin{itemize}[nosep,leftmargin=*]
+\item \textbf{Tránh tràn số.} Khi $N$ lớn, tích trong~\eqref{eq:weights} có thể quá lớn hoặc quá nhỏ. Trong \texttt{loi.py}, nhóm lưu dấu riêng và tính $\ln|w_i|=-\sum_{j\ne i}\ln|x_i-x_j|$, rồi trừ đi giá trị lớn nhất trước khi lấy mũ. Việc trừ này chỉ nhân mọi trọng số với một hằng số chung. Trọng số quá nhỏ vẫn có thể bị làm tròn về 0.
+\item \textbf{Điểm trùng nút.} Chương trình trả thẳng giá trị tại nút, các điểm còn lại mới đi qua phép chia.
+\item \textbf{Bộ nhớ.} Tính theo mảng $m\times N$ nhanh nhưng tốn bộ nhớ. Có thể xử lý từng điểm một.
+\end{itemize}
+Mục~\ref{sec:setup} đối chiếu các cách tính với thư viện, mục~\ref{sec:t8} đo thời gian. Hai cách tính khớp nhau không có nghĩa là đa thức xấp xỉ tốt hàm gốc.
 
-\subsection{Chia miền và điều kiện biên}\label{sec:spline-error}
-\subsubsection{Tuyến tính từng khúc: tại sao bậc 2?}
-Nối các nút kề nhau bằng đoạn thẳng. Khi làm mịn lưới, bậc trên mỗi khoảng vẫn là 1, không tăng cấp đạo hàm như đa thức toàn miền.
+\subsection{Chia miền và ảnh hưởng của điều kiện biên}\label{sec:spline-error}
+\subsubsection{Nội suy tuyến tính từng khúc}
+Nối hai nút kề nhau bằng một đoạn thẳng. Khi thêm nút, các khoảng ngắn lại còn bậc đa thức trên mỗi khoảng vẫn là 1. Vì vậy cận sai số chỉ chứa $f''$, không chứa đạo hàm cấp ngày càng cao như~\eqref{eq:bound}.
+
 \begin{dl}[Holmes, Định lý 5.4]\label{dl:54}
-Nếu $f\in C^2[a,b]$ và $L$ là nội suy tuyến tính từng khúc thì
+Nếu $f$ có đạo hàm cấp hai liên tục trên $[a,b]$ và $L$ là nội suy tuyến tính từng khúc thì
 \[
-\boxed{\norm{f-L}\le\frac{h^2}{8}\norm{f''}.}
+\boxed{\norm{f-L}\le\frac{h^2}8\,\norm{f''}.}
 \]
 \end{dl}
 \begin{proof}
-Dùng công thức sai số cho đúng hai nút $x_i,x_{i+1}$. Đặt $t=x-x_i$ và $h_i=x_{i+1}-x_i$. Khi đó
+\textbf{Bước 1. Xét một khoảng.} Trên $[x_i,x_{i+1}]$, $L$ là đa thức nội suy bậc 1 qua hai nút. Áp dụng~\eqref{eq:saiso} với $n=1$:
 \[
-|f(x)-L(x)|\le\frac{\norm{f''}}2\,t(h_i-t).
+|f(x)-L(x)|\le\frac{\norm{f''}}{2}\,(x-x_i)(x_{i+1}-x).
 \]
-Tích $t(h_i-t)=h_i^2/4-(t-h_i/2)^2$ lớn nhất ở trung điểm, bằng $h_i^2/4$. Nhân hệ số $\norm{f''}/2$ rồi lấy khoảng dài nhất cho $h^2/8$.
+
+\textbf{Bước 2. Tìm giá trị lớn nhất của tích.} Hai thừa số không âm và có tổng không đổi bằng $h_i$. Tích của chúng lớn nhất khi hai thừa số bằng nhau, tức $x$ ở giữa khoảng, và bằng $h_i^2/4$.
+
+\textbf{Bước 3. Gộp các khoảng.} Trên mỗi khoảng, sai số không quá $\frac{\norm{f''}}2\cdot\frac{h_i^2}4=\frac{h_i^2}8\norm{f''}$. Vì $h_i\le h$, cận đúng trên cả đoạn.
 \end{proof}
-Với $f(x)=x^2$ trên $[0,1]$, dùng một khoảng có sai số lớn nhất $1/4$; chia đôi còn $1/16$. Đây là ví dụ đạt cận và minh họa bậc 2.
+Với $f(x)=x^2$ trên $[0,1]$, một khoảng cho sai số lớn nhất $1/4$, chia đôi còn $1/16$ (Hình~\ref{fig:split-demo}, trái). Cả hai đều bằng đúng cận, và $h$ giảm một nửa thì sai số giảm 4 lần.
 
 \begin{figure}[!htb]\centering
 \includegraphics[width=\linewidth]{minh_hoa_chia_mien.png}
-\caption{Trái: sai số đường thẳng lớn nhất ở giữa khoảng; giảm bước một nửa thì sai số giảm bốn lần đối với $x^2$. Phải: spline toàn miền ép nối trơn qua điểm gãy của $|x|$, dù đã có nút tại 0.}\label{fig:split-demo}
+\caption{Trái: sai số của đường gấp khúc lớn nhất ở giữa khoảng. Phải: một spline toàn miền vẫn nối trơn qua điểm gãy của $|x|$, dù 0 đã là nút.}\label{fig:split-demo}
 \end{figure}
 
-\subsubsection{Spline bậc ba: cùng đi qua nút, khác cách nối}
-Spline gồm các đa thức bậc không quá 3, có giá trị, độ dốc và đạo hàm cấp hai liên tục tại nút trong. Trên $n$ khoảng có $4n$ hệ số. Nội suy ở hai đầu mỗi khoảng cho $2n$ điều kiện; nối hai đạo hàm ở $n-1$ nút trong cho $2(n-1)$. Còn thiếu hai điều kiện biên:
-\begin{itemize}[nosep,leftmargin=*]
-\item Tự nhiên: $s''(a)=s''(b)=0$.
-\item Kẹp: cho trước hai độ dốc; trong cận bên dưới dùng đúng $f'(a),f'(b)$.
-\item Not-a-knot: hai khúc đầu cùng thuộc một đa thức, hai khúc cuối cũng vậy (đạo hàm cấp ba liên tục ở nút thứ hai và áp chót). Với hai hoặc ba nút, SciPy xử lý riêng bằng đường thẳng hoặc parabol.
-\end{itemize}
-Spline tự nhiên làm nhỏ nhất $J(g)=\int_a^b(g'')^2dx$ trong các hàm $C^2$ nội suy cùng dữ liệu (Holmes 5.1). Có thể hình dung là đường ít uốn theo thước đo bình phương đạo hàm cấp hai; không đồng nghĩa với sai số so với $f$ nhỏ nhất. Chứng minh ở Phụ lục~\ref{sec:cuc-tieu}.
+\subsubsection{Spline bậc ba và điều kiện biên}
+Đường gấp khúc bị gãy tại nút. Spline bậc ba $s$ dùng một đa thức bậc không quá 3 trên mỗi khoảng và yêu cầu $s$, $s'$, $s''$ liên tục tại các nút trong.
 
-Hình~\ref{fig:ba-cach-noi} so ba cách nối qua cùng sáu nút. Spline tự nhiên sai nhiều nhất ở hai khoảng sát biên. Spline kẹp sai ít hơn spline tự nhiên khoảng 10 lần.
+\textbf{Đếm điều kiện.} Trên $n$ khoảng có $4n$ hệ số cần tìm.
+\begin{itemize}[nosep,leftmargin=*]
+\item Đi qua dữ liệu ở hai đầu mỗi khoảng: $2n$ điều kiện.
+\item $s'$ và $s''$ liên tục tại $n-1$ nút trong: $2(n-1)$ điều kiện.
+\end{itemize}
+Tổng là $4n-2$, còn thiếu hai điều kiện. Chúng được đặt ở biên~\cite{soict}:
+\begin{itemize}[nosep,leftmargin=*]
+\item \textbf{Tự nhiên} ($s_T$): $s''(a)=s''(b)=0$.
+\item \textbf{Kẹp} ($s_K$): cho trước hai độ dốc, trong báo cáo là $s'(a)=f'(a)$ và $s'(b)=f'(b)$.
+\item \textbf{Not-a-knot}: đạo hàm cấp ba liên tục tại nút thứ hai và nút áp chót, nên hai khúc đầu thuộc cùng một đa thức, hai khúc cuối cũng vậy. Đây là mặc định của \texttt{CubicSpline} trong SciPy. Khi chỉ có hai hoặc ba nút, SciPy dùng đường thẳng hoặc parabol.
+\end{itemize}
+
+Hình~\ref{fig:ba-cach-noi} vẽ ba cách nối qua cùng sáu nút. Spline tự nhiên sai nhiều nhất ở hai khoảng sát biên. Chỉ đổi điều kiện biên sang kẹp, sai số lớn nhất giảm khoảng 10 lần.
 
 \begin{figure}[!htb]\centering
-\includegraphics[width=.80\linewidth]{minh_hoa_ba_cach_noi.png}
-\caption{T1. Nội suy $\cos(2\pi x)$ qua cùng sáu nút. Hàng dưới là $|f-g|$ trên cùng một thang đo.}\label{fig:ba-cach-noi}
+\includegraphics[width=.84\linewidth]{minh_hoa_ba_cach_noi.png}
+\caption{Nội suy $\cos(2\pi x)$ qua cùng sáu nút. Hàng dưới là $|f-g|$ trên cùng một thang đo.}\label{fig:ba-cach-noi}
 \end{figure}
 
-\subsubsection{Vì sao điều kiện biên thay đổi bậc hội tụ?}
-Với lưới đều, $f\in C^4[a,b]$:
-\begin{dl}[Spline kẹp đúng độ dốc biên, Holmes 5.5]\label{dl:clamped}
+\subsubsection{Tính cực tiểu của spline tự nhiên}\label{sec:cuc-tieu}
+Đo độ uốn của một hàm $g$ bằng $J(g)=\int_a^b\big(g''(x)\big)^2dx$.
+\begin{dl}[Holmes, Định lý 5.1]\label{dl:51}
+Trong mọi hàm $g$ có đạo hàm cấp hai liên tục và đi qua cùng dữ liệu, spline tự nhiên $s_T$ là hàm duy nhất làm $J(g)$ nhỏ nhất.
+\end{dl}
+
+\begin{ychinh}
+Viết $g$ bằng spline tự nhiên cộng phần sai khác $v$. Khai triển $J(g)$ cho ba số hạng. Số hạng chéo bằng 0 nhờ điều kiện nối và điều kiện biên tự nhiên. Số hạng còn lại $J(v)$ không âm, nên $J(g)$ không thể nhỏ hơn $J(s_T)$.
+\end{ychinh}
+
+\begin{proof}
+\textbf{Bước 1. Tách $g$.} Đặt $v=g-s_T$. Hai hàm cùng đi qua dữ liệu nên $v(x_i)=0$ tại mọi nút. Thay $g''=s_T''+v''$ rồi khai triển bình phương:
+\[
+J(g)=J(s_T)+2\int_a^bs_T''\,v''\,dx+J(v).
+\]
+
+\textbf{Bước 2. Tích phân từng phần trên một khoảng.} Trên $[x_i,x_{i+1}]$, $s_T$ có bậc không quá 3 nên $s_T'''$ là một hằng số, gọi là $\gamma_i$. Do đó
+\[
+\int_{x_i}^{x_{i+1}}s_T''\,v''\,dx
+=\Big[s_T''\,v'\Big]_{x_i}^{x_{i+1}}-\gamma_i\big(v(x_{i+1})-v(x_i)\big)
+=\Big[s_T''\,v'\Big]_{x_i}^{x_{i+1}},
+\]
+vì $v$ bằng 0 tại cả hai nút.
+
+\textbf{Bước 3. Cộng các khoảng.} Vì $s_T''$ và $v'$ liên tục, giá trị $s_T''v'$ tại mỗi nút trong xuất hiện hai lần với dấu ngược nhau và triệt tiêu. Chỉ còn hai giá trị ở biên, và chúng bằng 0 vì $s_T''(a)=s_T''(b)=0$. Vậy số hạng chéo bằng 0.
+
+\textbf{Bước 4. So sánh.} Còn lại $J(g)=J(s_T)+J(v)\ge J(s_T)$.
+
+\textbf{Bước 5. Tính duy nhất.} Dấu bằng chỉ xảy ra khi $J(v)=0$, tức $v''=0$ trên cả đoạn. Khi đó $v$ có bậc không quá 1 mà bằng 0 tại ít nhất hai nút, nên $v=0$ và $g=s_T$.
+\end{proof}
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=.84\linewidth]{minh_hoa_do_uon.png}
+\caption{Bình phương đạo hàm cấp hai của hai spline ở Hình~\ref{fig:ba-cach-noi}. Diện tích dưới đường cong là $J(s)$.}\label{fig:do-uon}
+\end{figure}
+
+Uốn ít nhất không có nghĩa là sai ít nhất. Trong Hình~\ref{fig:do-uon}, spline tự nhiên có $J$ nhỏ hơn spline kẹp, nhưng sai số lớn nhất của nó lại gấp khoảng 10 lần.
+
+\subsubsection{Sai số của spline kẹp và spline tự nhiên}\label{sec:sai-so-spline}
+Hai định lý sau lấy từ Holmes. Báo cáo không chứng minh lại, chỉ giải thích ý nghĩa và kiểm chứng bằng số. Xét lưới đều với bước $h$ và $f$ có đạo hàm cấp bốn liên tục trên $[a,b]$.
+
+\begin{dl}[Spline kẹp, Holmes 5.5]\label{dl:clamped}
+Nếu $s_K$ dùng đúng độ dốc $f'(a)$, $f'(b)$ thì
 \begin{equation}\label{eq:clamped}
-\boxed{\norm{f-s_K}\le\frac5{384}h^4\norm{f^{(4)}}.}
+\boxed{\norm{f-s_K}\le\frac5{384}\,h^4\,\norm{f^{(4)}}.}
 \end{equation}
 \end{dl}
 \begin{dl}[Spline tự nhiên, Holmes 5.6]\label{dl:natural}
-Tồn tại đoạn bên trong $[a_h,b_h]$, $a_h\to a$, $b_h\to b$, sao cho
+Tồn tại đoạn bên trong $[a_h,b_h]$ với $a_h\to a$, $b_h\to b$ khi $h\to0$ sao cho
 \[
-\boxed{\norm{f-s_T}=\Oh(h^2),\qquad
-\max_{[a_h,b_h]}|f-s_T|=\Oh(h^4).}
+\boxed{\norm{f-s_T}=\Oh(h^2),\qquad\max_{x\in[a_h,b_h]}|f(x)-s_T(x)|=\Oh(h^4).}
 \]
 \end{dl}
-\textbf{Cách hiểu spline kẹp.} Nếu biết đúng giá trị và độ dốc ở hai đầu một khoảng, đa thức Hermite bậc ba có lỗi cỡ $h^4$. Khi thay độ dốc thật bằng độ dốc spline, sai lệch độ dốc cỡ $h^3$ được nhân thêm $h$ trong công thức đa thức, cũng tạo lỗi cỡ $h^4$. Hai lỗi góp lần lượt $1/384$ và $4/384$, cộng lại được $5/384$ (Phụ lục~\ref{sec:do-doc} và~\ref{sec:he-so}).
 
-\textbf{Cách hiểu spline tự nhiên.} Ví dụ $f(x)=\cos(2\pi x)$ có $f''(0)=f''(1)=-4\pi^2$. Ép về 0 gây sai lệch biên. Cứ đi vào trong một khoảng, ảnh hưởng này chỉ còn khoảng 27\%, nên miền giữa có thể đạt bậc 4 dù trên toàn đoạn chỉ được bảo đảm bậc 2 (Phụ lục~\ref{sec:tat-dan}). Nếu $f''(a)=f''(b)=0$, cận bậc 4 đúng trên toàn đoạn.
-
-\subsubsection{Khi có điểm gãy}
-Hàm có thể liên tục mà độ dốc hai phía khác nhau, như $|x|$ tại 0 (Hình~\ref{fig:split-demo}). Spline toàn miền vẫn buộc đạo hàm liên tục dù điểm gãy là nút. Với $|x|$ và spline not-a-knot, từ 9 đến 65 nút cách đều có 0 là nút, sai số lớn nhất luôn xấp xỉ $0{,}17h$, tức chỉ giảm theo bậc 1. Tách miền tại điểm gãy cho phép các spline đi qua cùng giá trị mép nhưng có độ dốc một phía khác nhau.
-
-Nếu $f$ liên tục và $C^4$ trên từng miền $I_j$, dùng spline kẹp đúng độ dốc một phía trên lưới đều từng miền cho
-\[
-\norm{f-s}\le\frac5{384}h^4\max_j\max_{I_j}|f_j^{(4)}|,
-\]
-bằng cách lấy cực đại các cận riêng. Không áp dụng trực tiếp hệ số trên cho phương pháp not-a-knot của T10b. Bảng~\ref{tab:tongket} tổng hợp các phương pháp.
+\textbf{Đọc hai kết quả.} Với spline kẹp, $h$ giảm một nửa thì cận giảm $2^4=16$ lần. Với spline tự nhiên, trên cả đoạn chỉ bảo đảm bậc 2, còn bên trong vẫn đạt bậc 4. Bảng~\ref{tab:sai-so-spline} cho thấy đúng như vậy: từ 41 lên 81 nút, sai số cả đoạn của spline tự nhiên giảm khoảng 4 lần, còn sai số giữa đoạn và sai số của spline kẹp giảm khoảng 16 lần.
 
 \begin{table}[!htb]\centering\small
-\caption{So sánh trên dữ liệu đã sắp thứ tự. Với lưới đều có thể tính chỉ số khoảng trực tiếp; tuyến tính dùng hai giá trị kề nhau.}\label{tab:tongket}
-\begin{tabular}{@{}lccc@{}}
+\caption{Sai số lớn nhất khi nội suy $\cos(2\pi x)$ trên $[0,1]$. “Giữa đoạn” là đoạn $[0{,}25;\,0{,}75]$.}\label{tab:sai-so-spline}
+\begin{tabular}{@{}rcccccc@{}}
 \toprule
-Phương pháp&Cận (theo giả thiết)&Dựng&Tra một điểm\\\midrule
-Tuyến tính&$h^2\norm{f''}/8$&$\Oh(1)$&$\Oh(\log N)$\\
-Spline kẹp&$5h^4\norm{f^{(4)}}/384$&$\Oh(N)$&$\Oh(\log N)$\\
-Spline tự nhiên&$\Oh(h^2)$ toàn miền&$\Oh(N)$&$\Oh(\log N)$\\
-Chebyshev, barycentric&\eqref{eq:cheb-bound}&$\Oh(N)$&$\Oh(N)$\\\bottomrule
-\end{tabular}
-\end{table}
-
-\section{Thực nghiệm và phân tích}\label{sec:thucnghiem}
-\subsection{Cách đo chung}\label{sec:setup}
-Nhóm dùng các hàm có giá trị tham chiếu tại mọi điểm. Đo $|f-g|$ trên lưới rồi lấy cực đại; khi cần, tính thêm diện tích sai số bằng quy tắc hình thang. T1–T6 dùng 10\,001 điểm; T7 và T9 dùng 4\,001 điểm; T10a dùng 20\,001 điểm; T10b dùng 80\,001 điểm. Với $E(h)\approx Ch^p$, hồi quy $\log E$ theo $\log h$ cho bậc quan sát $\widehat p$.
-
-T0 đối chiếu Lagrange và barycentric của nhóm với SciPy trên 30 nút Chebyshev của Runge, sai lệch lớn nhất tương ứng $9{,}99\cdot10^{-16}$ và $6{,}66\cdot10^{-16}$ trên Dragon. Đây là kiểm tra tính cùng đa thức, không phải sai số so với hàm gốc. Các lượt đo và quy trình tái lập ở Phụ lục~\ref{sec:repro} và~\ref{sec:chi-tiet}.
-
-\subsection{Đặt nút ở đâu? (T4 + T9)}\label{sec:positions}
-\textbf{Câu hỏi.} Giữ số nút cố định, đổi vị trí có tác dụng gì? Dùng hàm Runge với 13 nút trên $[-1,1]$, so sánh đa thức lưới đều và Chebyshev (Hình~\ref{fig:t4} và Bảng~\ref{tab:t4}).
-
-\begin{figure}[!htb]\centering
-\includegraphics[width=.56\linewidth]{T4_runge.png}
-\caption{T4. Đa thức trên nút đều dao động gần biên. Cùng 13 nút, Chebyshev giảm rõ dao động.}\label{fig:t4}
-\end{figure}
-
-\begin{table}[!htb]\centering\small
-\caption{T4 và T9. Hai bộ 13 nút trên hàm Runge.}\label{tab:t4}
-\begin{tabular}{@{}lcc@{}}
-\toprule
-Vị trí nút&$\widehat E_\infty$ của hàm&$\max|q_{13}|$ đo được\\\midrule
-Cách đều&3,6634&$4{,}008\cdot10^{-3}$\\
-Chebyshev&0,06922&$2{,}441\cdot10^{-4}$\\
-Tỷ số giảm&52,9&16,4\\\bottomrule
-\end{tabular}
-\end{table}
-
-\textbf{Kết luận.} Chỉ đổi vị trí nút, sai số giảm khoảng 53 lần trong bài thử; chuẩn đa thức nút giảm 16,4 lần. Hai tỷ số không giống nhau vì định lý tối ưu một thừa số trong cận, không trực tiếp tối ưu sai số thực. T9 đầy đủ ở Phụ lục~\ref{sec:t9}.
-
-\subsection{Tăng số nút và điều kiện biên (T2 + T3 + T7)}\label{sec:tol}
-\textbf{Câu hỏi.} Làm mịn lưới có làm sai số giảm nhanh hơn và điều kiện biên ảnh hưởng ra sao? Dùng $f(x)=\cos(2\pi x)$ trên $[0,1]$. T2 thay số nút; T3 lần lượt thử để đạt dung sai $10^{-4}$; T7 giữ 21 nút và so sai số ở biên với miền trong. Hình~\ref{fig:t2} và Bảng~\ref{tab:t3} ghi kết quả T2 và T3, Hình~\ref{fig:t7-main} ghi kết quả T7.
-
-\begin{figure}[!htb]\centering
-\includegraphics[width=.51\linewidth]{T2_hoi_tu_loglog.png}
-\caption{T2. Đồ thị log–log theo số nút; bậc được ước lượng theo bước $h$. Chebyshev giảm nhanh rồi chạm mức sai số làm tròn.}\label{fig:t2}
-\end{figure}
-
-\begin{table}[!htb]\centering\small
-\caption{T2–T3: dung sai $10^{-4}$ trên hàm cosin. T3 không thử spline tự nhiên. Cột đạt chỉ xác nhận trên lưới đo.}\label{tab:t3}
-\begin{tabular}{@{}lccc@{}}
-\toprule
-Phương pháp&Bậc lý thuyết / đo&Nút đầu tiên đạt&Nút đủ theo cận\\\midrule
-Tuyến tính&2 / 1,97&224&224\\
-Spline tự nhiên&2 / 2,03&–&–\\
-Spline kẹp&4 / 4,03&16&23\\
-Chebyshev&giảm nhanh (xem hình)&9&10\\\bottomrule
-\end{tabular}
-\end{table}
-
-\textbf{Kết luận.} Cận lý thuyết bảo đảm toàn đoạn nên có thể cần nhiều nút hơn số đo. T7: với 21 nút, spline tự nhiên có lỗi toàn đoạn $4{,}91\cdot10^{-3}$, trong nửa giữa chỉ $2{,}57\cdot10^{-5}$, chênh khoảng 191 lần. Spline kẹp ở mức $2{,}57\cdot10^{-5}$ trên cả đoạn. Điều kiện biên gây khác biệt.
-
-\begin{figure}[!htb]\centering
-\includegraphics[width=.54\linewidth]{T7_spline_vi_tri.png}
-\caption{T7. So sai số theo vị trí trên cùng 21 nút: lỗi spline tự nhiên lớn sát biên, giảm nhanh khi đi vào trong.}\label{fig:t7-main}
-\end{figure}
-
-\subsection{Tính nhanh hơn bằng cách nào? (T8)}\label{sec:t8}
-\textbf{Câu hỏi.} Giữ cùng đa thức, tính trước trọng số tiết kiệm thời gian ra sao? Dùng 100 nút Chebyshev của Runge, dựng và tính 1\,000 điểm trên $[-1,1]$. Mỗi cấu hình chạy ba lần, lấy thời gian nhỏ nhất. Đây là số liệu đã lưu của nhóm, không phải lần đo mới (Bảng~\ref{tab:t8}).
-
-\begin{table}[!htb]\centering
-\caption{T8. Thời gian dựng và đánh giá với 100 nút và 1\,000 điểm.}\label{tab:t8}
-\begin{tabular}{@{}lrr@{}}
-\toprule
-Cách tính&Máy ảo (ms)&Dragon (ms)\\\midrule
-Lagrange trực tiếp&31,59&19,67\\
-Barycentric tổng quát&0,6148&0,4075\\
-Barycentric Chebyshev&0,5572&0,3432\\\midrule
-Trực tiếp / Chebyshev&56,7 lần&57,3 lần\\\bottomrule
-\end{tabular}
-\end{table}
-
-\textbf{Giải thích.} Cách trực tiếp cần $100\cdot99\cdot1\,000\approx9{,}9$ triệu thừa số. Barycentric chỉ cộng $100\cdot1\,000$, tức 100 nghìn số hạng. Tỷ số thời gian nhỏ hơn tỷ số này, vì thời gian đo còn gồm chi phí cấp phát và truy cập bộ nhớ.
-
-\textbf{Kết luận.} Barycentric giữ nguyên đa thức nhưng giảm phép tính nhờ lưu trọng số. Hệ số nhanh hơn là của cấu hình đã thử, không phải hằng số chung; độ phức tạp xuất phát từ đếm phép tính ở mục~\ref{sec:bary}. Bảng và đồ thị nhiều cỡ lưới ở Phụ lục~\ref{sec:t8-day-du}.
-
-\subsection{Bảng khí quyển: thêm nút đã đủ chưa? (T10b)}\label{sec:atm}
-\textbf{Bài toán.} Mật độ $\rho$ giảm mạnh khi lên cao, nên nhóm nội suy $\ln\rho$ rồi lấy hàm mũ. Ở mép tầng, nhiệt độ liên tục nhưng đổi quy luật độ dốc; $\ln\rho$ vì vậy cũng đổi độ dốc (Hình~\ref{fig:mep-tang}, trên). Spline toàn miền lại ép nối trơn như Hình~\ref{fig:split-demo}.
-
-\textbf{Cách thử.} Với mô hình chuẩn 1976 từ 0–80 km, đặt $X$ là lưới đều, $Z$ là $X$ bổ sung các mép tầng. Ba phương án đều dùng not-a-knot (Hình~\ref{fig:mep-tang}, dưới).
-
-\begin{figure}[!htb]\centering
-\includegraphics[width=.84\linewidth]{minh_hoa_mep_tang.png}
-\caption{Trên: nhiệt độ, $\ln\rho$ và đạo hàm của $\ln\rho$ theo độ cao. Dưới: ba phương án với bước 4~km. Chấm trắng là mép tầng được thêm làm nút. Ở phương án C, mỗi đoạn màu là một spline.}\label{fig:mep-tang}
-\end{figure}
-
-\begin{description}
-\item[A.] Một spline toàn miền dùng $X$.
-\item[B.] Một spline toàn miền dùng $Z$.
-\item[C.] Cùng đúng $Z$ như B nhưng dựng spline riêng từng tầng.
-\end{description}
-So sánh A–B thay cả số nút và vị trí khi lưới thưa. Chỉ B–C giữ nguyên dữ liệu và thay cách ghép. Đo $\widehat E_{\rm rel}=\max_{H\in G}|\exp S(H)-\rho(H)|/\rho(H)$ trên $G=\{0,1,\ldots,80000\}$ m, với $S$ là spline của $\ln\rho$.
-
-\begin{table}[!htb]\centering\small
-\caption{T10b. Sai số tương đối lớn nhất của ba phương án ở hai bước lưới.}\label{tab:t10b-chinh}
-\begin{tabular}{@{}rrrccc@{}}
-\toprule
-Bước&$N_A$&$N_{B,C}$&$E_A$&$E_B$&$E_C$\\\midrule
-4 km&21&25&$1{,}53\cdot10^{-2}$&$1{,}12\cdot10^{-2}$&$1{,}04\cdot10^{-4}$\\
-1 km&81&81&$2{,}65\cdot10^{-3}$&$2{,}65\cdot10^{-3}$&$5{,}18\cdot10^{-7}$\\\bottomrule
-\end{tabular}
-\end{table}
-
-Ở bước 1 km, mọi mép tầng đã là nút nên A=B. C không thêm nút nào, nhưng giảm sai số khoảng 5\,114 lần, tính từ dữ liệu chưa làm tròn (Bảng~\ref{tab:t10b-chinh} và Hình~\ref{fig:t10b}).
-
-\begin{figure}[!htb]\centering
-\includegraphics[width=.57\linewidth]{T10b_theo_do_cao.png}
-\caption{T10b ở bước 1 km: sai số spline toàn miền phình gần các mép tầng (nét đứt). Tách miền giảm sai số trên cùng dữ liệu.}\label{fig:t10b}
-\end{figure}
-
-Trở lại ví dụ 10,5 km: mô hình cho $0{,}387725215$ kg/m$^3$; spline toàn miền của $\ln\rho$ cho $0{,}388614138$, chia tầng cho $0{,}387725032$. C đạt dung sai tương đối $10^{-6}$ trên lưới đo với 81 nút, còn B dùng 161 nút vẫn chưa đạt. Công thức vật lý ở Phụ lục~\ref{sec:atm-app}, bảng đủ các bước ở Phụ lục~\ref{sec:t10b-day-du}.
-
-\section{Kết luận}\label{sec:conclusion}
-\subsection{Ba quyết định khi xây dựng bảng tra}
-\begin{enumerate}[leftmargin=*]
-\item \textbf{Vị trí nút:} nếu chọn được nút của hàm trơn, Chebyshev làm nhỏ nhất chuẩn cực đại của đa thức nút. Không khẳng định sai số thực luôn nhỏ nhất.
-\item \textbf{Lớp hàm:} nếu nút cố định, nội suy từng khúc tránh tăng bậc đa thức toàn miền. Nếu có điểm gãy, chia miền trước; trong miền trơn, chọn tuyến tính hoặc spline phù hợp. T10b cho thấy cách nối có thể quan trọng hơn tăng số mẫu.
-\item \textbf{Cách tính:} nếu tra nhiều lần cùng đa thức, dùng barycentric để giảm chi phí mỗi điểm từ $\Oh(N^2)$ xuống $\Oh(N)$ sau tiền xử lý.
-\end{enumerate}
-
-\subsection{Chọn phương pháp nào?}\label{sec:choice}
-Bảng~\ref{tab:choice} gợi ý phương án nên thử trước theo thông tin có sẵn.
-
-\begin{table}[!htb]\centering
-\caption{Phương án nên thử trước theo tình huống.}\label{tab:choice}
-\begin{tabular}{@{}p{.36\linewidth}p{.58\linewidth}@{}}
-\toprule
-Tình huống&Phương án ban đầu\\\midrule
-Biết có điểm gãy&Tách miền tại điểm gãy, dùng chung giá trị mép.\\
-Hàm trơn, chọn được nút&Thử Chebyshev + barycentric.\\
-Nút cố định, biết độ dốc biên đúng&Thử spline kẹp, kiểm tra cận và sai số.\\
-Nút cố định, chưa biết độ dốc&Thử spline tự nhiên hoặc not-a-knot; kiểm tra sát biên.\\
-Chỉ cần đủ chính xác, cách tính đơn giản&Dùng đường gấp khúc nếu đạt dung sai.\\\bottomrule
-\end{tabular}
-\end{table}
-
-Không có phương pháp tốt nhất cho mọi hàm. T5 cho thấy thứ tự spline và Chebyshev theo sai số tích phân thay đổi với hàm và số nút; khi so sánh phải cùng ngân sách lấy mẫu, cùng thước đo.
-
-\subsection{Giới hạn và hướng phát triển}
-Sai số cực đại trên lưới hữu hạn chưa bảo đảm toàn đoạn. Làm tròn ảnh hưởng khi sai số rất nhỏ. Thời gian phụ thuộc máy và cách triển khai. Kết quả T10 tái tạo mô hình chuẩn chứ không đánh giá khí quyển thực. Hai mức lưới cuối T10b chỉ gợi ý bậc quan sát, không chứng minh bậc tiệm cận.
-
-Có thể khảo sát việc thay một số nút đều bằng mép tầng mà giữ tổng số mẫu để tách tác động vị trí khỏi lượng dữ liệu; thử thêm áp suất và lưới kiểm tra mịn quanh đỉnh sai số.
-\begin{ytuong}
-Trước khi tăng số mẫu, hãy xác định hàm có trơn trên cả miền không, có chọn được vị trí nút không và cần tra bao nhiêu lần. Ba câu hỏi ấy dẫn đến phương pháp phù hợp.
-\end{ytuong}
-
-\begin{appendices}
-\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}
-\section{Chứng minh về nút và trọng số}\label{sec:phuluc}
-
-\subsection{Tính duy nhất trong định lý cực tiểu}\label{sec:duy-nhat}
-
-\begin{ychinh}
-Khi một đa thức khác đạt đúng cận, hiệu có thể bằng 0 ở vài điểm, nên đếm đổi dấu không còn đủ. Ta dùng chính công thức Lagrange để biến hệ số cao nhất bằng 0 thành một tổng các số không âm; từng số bắt buộc bằng 0.
-\end{ychinh}
-
-Chứng minh Định lý~\ref{dl:minimax} còn một trường hợp chưa xét, khi đa thức monic $P$ bậc $k$ có $\norm{P}$ đúng bằng $2^{1-k}$ trên $[-1,1]$. Ta chứng minh khi đó $P=C_k$, với $C_k=2^{1-k}T_k$.
-
-\textbf{Bước 1. Dấu của $D$ tại các đỉnh.} Đặt $D=C_k-P$ và $t_j=\cos(j\pi/k)$, sao cho $t_0>t_1>\cdots>t_k$. Hai số hạng bậc $k$ triệt tiêu nên $D$ có bậc không quá $k-1$. Vì $|P(t_j)|\le2^{1-k}=|C_k(t_j)|$, mỗi giá trị $D(t_j)$ hoặc bằng 0, hoặc mang dấu $(-1)^j$.
-
-\textbf{Bước 2. Viết hệ số bậc $k$ của $D$.} Nội suy $D$ tại $k+1$ điểm $t_j$ thì được lại chính $D$, do tính duy nhất. So sánh hệ số của $t^k$ ở hai vế công thức Lagrange. Hệ số này ở vế trái bằng 0, nên
-\[
- 0=\sum_{j=0}^k\frac{D(t_j)}{\prod_{\ell\ne j}(t_j-t_\ell)}.
-\]
-
-\textbf{Bước 3. Mọi số hạng đều không âm.} Ở mẫu số thứ $j$, hiệu $t_j-t_\ell$ âm khi $\ell<j$ và dương khi $\ell>j$. Có đúng $j$ thừa số âm nên mẫu số mang dấu $(-1)^j$. Theo Bước 1, tử số bằng 0 hoặc cùng dấu với mẫu số.
-
-\textbf{Bước 4. Kết luận.} Tổng các số không âm bằng 0 thì từng số bằng 0, nên $D(t_j)=0$ với mọi $j$. Đa thức $D$ có $k+1$ nghiệm mà bậc không quá $k-1$, nên $D\equiv0$ và $P=C_k$. Phép đổi biến tuyến tính sang $[a,b]$ giữ nguyên tính duy nhất này.
-
-\subsection{Phân kỳ trên lưới đều với hàm Runge}\label{sec:runge-phan-ky}
-
-\begin{ychinh}
-Muốn chứng minh phân kỳ, ta phải chỉ ra sai số thật tăng, không chỉ một cận trên tăng. Nhờ tính chẵn của hàm, sai số viết được chính xác dưới dạng một phân số. Xét sai số tại trung điểm khoảng cuối của lưới. Mỗi lần thêm hai nút, tử số còn khoảng $0{,}54$ lần, mẫu số chỉ còn khoảng $0{,}24$ lần, nên sai số ở đó tăng khoảng $2{,}2$ lần. Sai số tại một dãy điểm đã không bị chặn thì đa thức không hội tụ đều.
-\end{ychinh}
-
-\textbf{Bước 1. Đưa về đa thức theo $x^2$.} Xét $n+1=2m+1$ nút đối xứng $0,\pm u_1,\ldots,\pm u_m$ với $0<u_1<\cdots<u_m$. Vì $f$ chẵn, $p_n(-x)$ và $p_n(x)$ cùng nội suy một bộ dữ liệu. Theo tính duy nhất, $p_n(-x)=p_n(x)$. Do đó $p_n$ chỉ chứa lũy thừa chẵn và viết được $p_n(x)=P_m(x^2)$, với $P_m$ có bậc không quá $m$.
-
-\textbf{Bước 2. Tìm công thức chính xác của sai số.} Đặt $z=x^2$, $z_0=0$ và $z_j=u_j^2$ với $1\le j\le m$. Xét đa thức
-\[
- R(z)=1-(1+25z)P_m(z).
-\]
-Tại mỗi nút, $P_m(z_j)=1/(1+25z_j)$ nên $R(z_j)=0$. Như vậy $R$ có $m+1$ nghiệm đã biết và bậc không quá $m+1$, nên
-\[
- R(z)=C\,W(z),\qquad W(z)=\prod_{j=0}^m(z-z_j).
-\]
-Để tìm hằng số $C$, thế $z=-1/25$. Khi đó $1+25z=0$, nên $R(-1/25)=1$ và $C=1/W(-1/25)$. Số $W(-1/25)$ khác 0 vì mọi $z_j\ge0$. Sai số $f(x)-p_n(x)$ bằng $R(x^2)$ chia cho $1+25x^2$, do đó
-\begin{equation}\label{eq:runge-exact}
- f(x)-p_n(x)=\frac{W(x^2)}{(1+25x^2)\,W(-1/25)}.
-\end{equation}
-Thay $u_j=j/m$, $x=0{,}95$ và $m=2,6,10$, ta được đúng các giá trị trong Ví dụ~\ref{vd:runge}. Bảng~\ref{tab:pl-runge} ghi sai số lớn nhất theo số nút.
-
-\textbf{Bước 3. Chọn điểm đo.} Trên lưới đều $j/m$ với $-m\le j\le m$, lấy $v_m=1-1/(2m)$ là trung điểm của khoảng cuối cùng. Trong~\eqref{eq:runge-exact}, thừa số $1+25v_m^2$ luôn nằm giữa 1 và 26, nên không quyết định tốc độ tăng. Chỉ còn phải so sánh $|W(v_m^2)|$ ở tử số với $|W(-1/25)|$ ở mẫu số.
-
-\textbf{Bước 4. Tốc độ giảm của tử số.} Tách $v_m^2-(j/m)^2=(v_m-j/m)(v_m+j/m)$, ta thấy $|W(v_m^2)|$ bằng $v_m$ nhân với tích các khoảng cách từ $v_m$ đến mọi nút. Khoảng cách đến nút cuối là $1/(2m)$, các khoảng cách còn lại là $(k+1/2)/m$ với $k=0,\ldots,2m-1$. Do đó
-\[
- |W(v_m^2)|=v_m\prod_{j=-m}^m\left|v_m-\frac jm\right|
- =\frac{v_m}{2m}\,\frac{(4m)!}{4^{2m}(2m)!\,m^{2m}}.
-\]
-So sánh $\sum_{j\le k}\log j$ với $\int_1^k\log t\,dt$ cho $\log(k!)=k\log k-k+\Oh(\log k)$. Thay vào, ta được
-\[
- \lim_{m\to\infty}\frac1m\log|W(v_m^2)|=2\log2-2\approx-0{,}61.
-\]
-Vậy khi $m$ tăng thêm 1, tử số còn khoảng $e^{-0{,}61}\approx0{,}54$ lần.
-
-\textbf{Bước 5. Tốc độ giảm của mẫu số.} Đặt $d=1/5$. Khi đó $|W(-1/25)|=d^2\prod_{j=1}^m\big(d^2+(j/m)^2\big)$. Lấy logarit rồi chia cho $m$, ta được một tổng Riemann của hàm liên tục $\log(d^2+t^2)$ trên $[0,1]$. Vì vậy
-\[
- \lim_{m\to\infty}\frac1m\log|W(-1/25)|
- =\int_0^1\log(d^2+t^2)\,dt
- =\log(1+d^2)-2+2d\arctan(1/d)\approx-1{,}41,
-\]
-trong đó đẳng thức thứ hai thu được bằng tích phân từng phần. Vậy khi $m$ tăng thêm 1, mẫu số còn khoảng $e^{-1{,}41}\approx0{,}24$ lần.
-
-\textbf{Bước 6. So sánh.} Lấy hiệu hai giới hạn, ta được
-\[
- \lim_{m\to\infty}\frac1m\log|f(v_m)-p_{2m}(v_m)|
- =\log\frac{4}{1+d^2}-2d\arctan(1/d)\approx1{,}35-0{,}55=0{,}80>0.
-\]
-Sai số tại $v_m$ vì thế tăng gần như theo cấp số nhân, khoảng $e^{0{,}80}\approx2{,}2$ lần sau mỗi lần thêm hai nút (Hình~\ref{fig:runge-phan-ky}). Sai số lớn nhất trên đoạn không nhỏ hơn sai số tại $v_m$, nên cũng tăng không bị chặn. Kết luận này dùng một điểm đo di động, không khẳng định đa thức phân kỳ tại mọi điểm cố định.
-
-\begin{figure}[!htb]
-\centering\includegraphics[width=.88\textwidth]{minh_hoa_phan_ky.png}
-\caption{Kiểm tra bằng số. Trái: $|W(v_m^2)|$ và $|W(-1/25)|$. Phải: $|f(v_m)-p_{2m}(v_m)|$.}\label{fig:runge-phan-ky}
-\end{figure}
-
-\begin{table}[!htb]
-\centering
-\caption{Hàm Runge $1/(1+25x^2)$ trên $[-1,1]$: thừa số $\norm{q_{n+1}}$ và sai số lớn nhất.}\label{tab:pl-runge}
-\begin{tabular}{rccrcc}
-\toprule
-& \multicolumn{3}{c}{$\norm{q_{n+1}}$} & \multicolumn{2}{c}{Sai số lớn nhất}\\
-\cmidrule(lr){2-4}\cmidrule(lr){5-6}
-Số nút & Cách đều & Chebyshev $2^{-n}$ & Gấp & Cách đều & Chebyshev\\
-\midrule
-5 & $1{,}1\cdot10^{-1}$ & $6{,}3\cdot10^{-2}$ & 1,8 & 0,44 & 0,40\\
-9 & $1{,}9\cdot10^{-2}$ & $3{,}9\cdot10^{-3}$ & 4,8 & 1,05 & 0,17\\
-13 & $4{,}0\cdot10^{-3}$ & $2{,}4\cdot10^{-4}$ & 16 & 3,66 & 0,069\\
-17 & $9{,}4\cdot10^{-4}$ & $1{,}5\cdot10^{-5}$ & 62 & 14,4 & 0,033\\
-21 & $2{,}3\cdot10^{-4}$ & $9{,}5\cdot10^{-7}$ & 245 & 59,8 & 0,015\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Trọng số Chebyshev xuất phát từ đâu?}\label{sec:trong-so}
-
-\begin{ychinh}
-Trọng số chính là nghịch đảo độ dốc của đa thức nút tại nghiệm. Với Chebyshev, độ dốc lấy được từ công thức cosin; một hằng số chung triệt tiêu trong thương barycentric.
-\end{ychinh}
-
-\textbf{Mệnh đề.} Với thứ tự nút trong~\eqref{eq:nutcheb}, có thể dùng $\widetilde w_i=(-1)^i\sin\theta_i$ trong~\eqref{eq:bary}.
-
-\textbf{Bước 1. Đưa về đạo hàm của $T_N$.} Theo mục~\ref{sec:bary}, $w_i=1/q_{n+1}'(x_i)$. Theo phép đổi biến ở mục~\ref{sec:cheb}, $q_{n+1}(x)=r^N2^{1-N}T_N((x-c)/r)$. Lấy đạo hàm theo $x$, ta được
-\[
- q_{n+1}'(x_i)=r^{N-1}2^{1-N}T_N'(\cos\theta_i).
-\]
-
-\textbf{Bước 2. Tính $T_N'$.} Lấy đạo hàm hai vế của $T_N(\cos\theta)=\cos(N\theta)$ theo $\theta$:
-\[
- -\sin\theta\,T_N'(\cos\theta)=-N\sin(N\theta),\qquad\text{nên}\qquad
- T_N'(\cos\theta)=N\frac{\sin(N\theta)}{\sin\theta}\quad(0<\theta<\pi).
-\]
-
-\textbf{Bước 3. Thế góc của nút.} Tại nút, $N\theta_i=(2i-1)\pi/2$ nên $\sin(N\theta_i)=(-1)^{i-1}$. Do đó
-\[
- w_i=\frac{2^{N-1}}{Nr^{N-1}}(-1)^{i-1}\sin\theta_i.
-\]
-
-\textbf{Bước 4. Bỏ hằng số chung.} Phân số đứng trước giống nhau với mọi $i$. Nhân mọi $w_i$ với $-Nr^{N-1}/2^{N-1}$ không đổi thương~\eqref{eq:bary} và cho đúng $\widetilde w_i=(-1)^i\sin\theta_i$.
-
-\textbf{Cách nhớ.} Trên nửa đường tròn ở Hình~\ref{fig:cheb-demo}, điểm giữa cung thứ $i$ có tọa độ $(\cos\theta_i,\sin\theta_i)$. Hoành độ cho nút, tung độ cho độ lớn của trọng số. Trong ví dụ ba nút trên $[0,4]$, bộ trọng số rút gọn là $(-1/2,1,-1/2)$. Nếu sắp xếp lại nút, phải áp dụng cùng hoán vị cho giá trị hàm và trọng số.
-
-\section{Chứng minh sai số spline trên lưới đều}\label{sec:phuluc-b}
-Xét $f\in C^4[a,b]$ trên lưới đều $x_i=a+(i-1)h$ với $i=1,\ldots,N$ và $h=(b-a)/(N-1)$. Đặt $M=\norm{f^{(4)}}$ và $f_i=f(x_i)$. Các chứng minh sau áp dụng cho lưới đều của T2 và T7.
-
-\subsection{Sai số độ dốc của spline kẹp}\label{sec:do-doc}
-
-\begin{ychinh}
-Spline bậc ba được xác định hoàn toàn bởi giá trị và độ dốc tại các nút. Giá trị tại nút đã đúng, nên chỉ cần xem độ dốc sai bao nhiêu. Các độ dốc của spline thỏa một hệ phương trình. Độ dốc thật của $f$ gần như thỏa cùng hệ đó, chỉ lệch một lượng cỡ $h^3$. Xét phương trình tại nút có độ dốc sai nhiều nhất, ta thấy sai số độ dốc cũng chỉ cỡ $h^3$.
-\end{ychinh}
-
-\textbf{Bước 1. Viết spline theo độ dốc tại nút.} Đặt $d_i=s_K'(x_i)$ và, trên một khoảng, $t=(x-x_i)/h$. Đa thức bậc ba có giá trị $f_i,f_{i+1}$ và độ dốc $d_i,d_{i+1}$ ở hai đầu là
-\begin{align}
- s_K(x)={}&(1-3t^2+2t^3)f_i+(3t^2-2t^3)f_{i+1}\notag\\
- &+h\big[t(1-t)^2d_i-t^2(1-t)d_{i+1}\big].\label{eq:hermite}
-\end{align}
-Có thể kiểm tra bốn điều kiện bằng cách lấy đạo hàm rồi thay $t=0$ và $t=1$. Đa thức này là duy nhất, vì hiệu của hai đa thức như vậy có nghiệm kép ở cả hai đầu, tức bốn nghiệm, trong khi bậc không quá ba.
-
-\textbf{Bước 2. Dùng điều kiện đạo hàm cấp hai liên tục.} Từ~\eqref{eq:hermite}, đạo hàm cấp hai tại đầu trái và đầu phải của khoảng lần lượt là
-\[
- \frac{6(f_{i+1}-f_i)}{h^2}-\frac{4d_i+2d_{i+1}}h,\qquad
- -\frac{6(f_{i+1}-f_i)}{h^2}+\frac{2d_i+4d_{i+1}}h.
-\]
-Tại mỗi nút trong, giá trị tính từ khoảng bên trái bằng giá trị tính từ khoảng bên phải. Do đó
-\begin{equation}\label{eq:slopes}
- d_{i-1}+4d_i+d_{i+1}=\frac3h(f_{i+1}-f_{i-1}),\qquad 2\le i<N.
-\end{equation}
-
-\textbf{Bước 3. Thay độ dốc thật vào hệ.} Gọi $R_i$ là phần lệch khi thay $d_i$ bằng $f'(x_i)$ trong~\eqref{eq:slopes}:
-\[
- R_i=f'(x_{i-1})+4f'(x_i)+f'(x_{i+1})-\frac3h(f_{i+1}-f_{i-1}).
-\]
-Đại lượng $hR_i/3$ chính là sai số của công thức Simpson khi tính $\int f'(x)\,dx=f_{i+1}-f_{i-1}$ trên $[x_{i-1},x_{i+1}]$. Để chặn $R_i$, viết $F(u)=f(x_i+hu)$ và dùng khai triển Taylor với phần dư tích phân
-\[
- F(u)=\sum_{k=0}^3\frac{F^{(k)}(0)}{k!}u^k+
- \int_0^u\frac{(u-v)^3}{6}F^{(4)}(v)\,dv.
-\]
-Thay vào $hR_i=F'(-1)+4F'(0)+F'(1)-3(F(1)-F(-1))$, các số hạng đến bậc ba triệt tiêu. Phần dư tại $u=1$ góp $\frac12\int_0^1\big[(1-v)^2-(1-v)^3\big]F^{(4)}(v)\,dv$. Phần dư tại $u=-1$ góp biểu thức tương tự với $F^{(4)}(-v)$ và dấu ngược lại. Do đó
-\[
- R_i=\frac{h^3}{2}\int_0^1 v(1-v)^2
- \big[f^{(4)}(x_i+hv)-f^{(4)}(x_i-hv)\big]\,dv.
-\]
-Hiệu trong ngoặc có trị tuyệt đối không quá $2M$, và $\int_0^1 v(1-v)^2\,dv=1/12$. Vậy $|R_i|\le Mh^3/12$.
-
-\textbf{Bước 4. Xét nút có độ dốc sai nhiều nhất.} Đặt $e_i=d_i-f'(x_i)$. Vì spline kẹp dùng đúng độ dốc ở hai đầu, $e_1=e_N=0$. Trừ hai hệ ở Bước 2 và Bước 3 cho nhau, ta được
-\[
- e_{i-1}+4e_i+e_{i+1}=-R_i.
-\]
-Gọi $D=\max_i|e_i|$. Nếu $D>0$, giá trị này đạt tại một nút trong. Phương trình tại nút đó cho $4D\le|e_{i-1}|+|e_{i+1}|+|R_i|\le2D+Mh^3/12$. Suy ra, kể cả khi $D=0$,
-\begin{equation}\label{eq:slope-bound}
- D\le Mh^3/24.
-\end{equation}
-
-\subsection{Nguồn gốc của hệ số \texorpdfstring{$5/384$}{5/384}}\label{sec:he-so}
-
-\begin{ychinh}
-Thêm một hàm trung gian $H_i$ là đa thức Hermite dùng độ dốc thật. Từ $f$ tới $H_i$ có lỗi nội suy bậc bốn; từ $H_i$ tới spline kẹp có lỗi do độ dốc sai ở hai nút. Cộng hai cận lại. Hai hằng số là $1/384$ và $4/384$, tổng là $5/384$.
-\end{ychinh}
-
-\textbf{Bước 1. Từ $f$ đến đa thức trung gian.} Gọi $H_i$ là đa thức~\eqref{eq:hermite} dùng độ dốc thật $f'(x_i)$ và $f'(x_{i+1})$. Ta lặp lại cách chứng minh công thức phần dư ở mục~\ref{sec:runge}. Với $x$ nằm trong khoảng, đặt
-\[
- w(u)=(u-x_i)^2(u-x_{i+1})^2,\qquad c=\frac{f(x)-H_i(x)}{w(x)},\qquad G(u)=f(u)-H_i(u)-c\,w(u).
-\]
-Hàm $G$ có nghiệm kép ở hai đầu khoảng và một nghiệm tại $x$. Vì vậy $G'$ bằng 0 tại hai đầu khoảng và tại ít nhất hai điểm bên trong, theo định lý Rolle, tổng cộng bốn nghiệm. Dùng định lý Rolle thêm ba lần, $G^{(4)}$ có một nghiệm $\xi$, nên $f^{(4)}(\xi)=24c$. Vì $w(x)=h^4t^2(1-t)^2$ và $t(1-t)\le1/4$,
-\[
- |f(x)-H_i(x)|\le\frac{Mh^4}{24}t^2(1-t)^2\le\frac{Mh^4}{384}.
-\]
-
-\textbf{Bước 2. Từ đa thức trung gian đến spline.} $H_i$ và $s_K$ cùng có dạng~\eqref{eq:hermite} và cùng giá trị ở hai đầu, chỉ khác độ dốc một lượng không quá $D$. Theo~\eqref{eq:slope-bound},
-\[
- |H_i(x)-s_K(x)|\le hD\big[t(1-t)^2+t^2(1-t)\big]=hD\,t(1-t)\le\frac{hD}4
- \le\frac{Mh^4}{96}.
-\]
-
-\textbf{Bước 3. Cộng hai phần.} Trên mọi khoảng, $|f-s_K|\le\big(\frac1{384}+\frac4{384}\big)Mh^4=\frac5{384}Mh^4$. Đây là cận~\eqref{eq:clamped}.
-
-\subsection{Sự suy giảm ảnh hưởng biên của spline tự nhiên}\label{sec:tat-dan}
-
-\begin{ychinh}
-Spline kẹp đã đạt bậc 4, nên chỉ cần xem spline tự nhiên khác spline kẹp bao nhiêu. Hai spline chỉ khác nhau ở điều kiện biên. Sai lệch đạo hàm cấp hai tại biên không giảm khi lưới mịn hơn. Nhưng cứ đi vào trong một nút, sai lệch này đổi dấu và chỉ còn khoảng $27\%$. Vì vậy sai số cỡ $h^2$ chỉ xuất hiện ở sát biên.
-\end{ychinh}
-
-\textbf{Bước 1. Xét hiệu hai spline.} Đặt $v=s_T-s_K$ và $A_i=v''(x_i)$. Hai spline cùng đi qua dữ liệu nên $v$ bằng 0 tại mọi nút. Trên mỗi khoảng, $v''$ là hàm tuyến tính. Tích phân hai lần với hai giá trị ở đầu khoảng bằng 0, ta được
-\begin{equation}\label{eq:spline-diff}
- v(x)=\frac{h^2}{6}\big[((1-t)^3-(1-t))A_i+(t^3-t)A_{i+1}\big].
-\end{equation}
-Hai hệ số trong ngoặc đều không dương, tổng trị tuyệt đối bằng $3t(1-t)\le3/4$. Vì vậy
-\[
- |v(x)|\le\frac{h^2}8\max(|A_i|,|A_{i+1}|).
-\]
-Chỉ còn phải xem $A_i$ lớn bao nhiêu.
-
-\textbf{Bước 2. Lập hệ phương trình cho $A_i$.} Từ~\eqref{eq:spline-diff}, $v'$ bằng $-h(2A_i+A_{i+1})/6$ ở đầu trái và bằng $h(A_i+2A_{i+1})/6$ ở đầu phải của khoảng. Vì $v'$ liên tục tại mỗi nút trong,
-\[
- A_{i-1}+4A_i+A_{i+1}=0\quad(2\le i<N).
-\]
-Ở hai đầu, $s_T''=0$ nên $A_1=-s_K''(a)$ và $A_N=-s_K''(b)$. Vế phải của hệ bằng 0, nên mọi $A_i$ chỉ do hai giá trị biên này quyết định.
-
-\textbf{Bước 3. Giá trị ở biên không giảm theo $h$.} Thay
-\begin{align*}
- f_2-f_1&=hf'(a)+\tfrac12 h^2f''(a)+\tfrac16h^3f^{(3)}(a)+\Oh(h^4),\\
- d_2&=f'(a)+hf''(a)+\tfrac12h^2f^{(3)}(a)+\Oh(h^3)
-\end{align*}
-vào công thức đạo hàm cấp hai ở đầu trái trong mục~\ref{sec:do-doc}, với $d_1=f'(a)$. Các số hạng chứa $f'$ và $f^{(3)}$ triệt tiêu, nên $s_K''(a)=f''(a)+\Oh(h^2)$. Làm tương tự ở $b$. Như vậy $A_1$ và $A_N$ bị chặn, nhưng không tiến về 0 nếu $f''$ khác 0 ở hai đầu.
-
-\textbf{Bước 4. Giải hệ.} Tìm nghiệm dạng $A_i=r^i$, ta được $r^2+4r+1=0$, tức $r=-q$ hoặc $r=-1/q$ với $q=2-\sqrt3\approx0{,}268$. Nghiệm tổng quát viết được dưới dạng
-\[
- A_i=\alpha(-q)^{i-1}+\beta(-q)^{N-i}.
-\]
-Số hạng đầu tắt dần từ $a$ vào trong, số hạng sau tắt dần từ $b$ vào trong. Hai giá trị biên cho hệ hai ẩn $\alpha,\beta$ có định thức $1-q^{2(N-1)}\ge1-q^2>0$, nên $|\alpha|+|\beta|$ bị chặn độc lập với $h$. Suy ra tồn tại $C$ không phụ thuộc $h$ sao cho
-\[
- |A_i|\le Cq^{\min(i-1,\,N-i)}.
-\]
-Hình~\ref{fig:tat-dan} kiểm tra điều này bằng số.
-
-\begin{figure}[!htb]
-\centering\includegraphics[width=.86\textwidth]{minh_hoa_tat_dan.png}
-\caption{Sai lệch $A_i=s_T''(x_i)-s_K''(x_i)$ với 21 nút của $\cos(2\pi x)$. Trục tung dùng thang logarit.}\label{fig:tat-dan}
-\end{figure}
-
-\textbf{Bước 5. Kết luận.} Trên cả đoạn, các $A_i$ bị chặn nên $\norm{v}=\Oh(h^2)$. Cộng với sai số của spline kẹp, ta được $\norm{f-s_T}=\Oh(h^2)$. Để có cận bên trong, đặt $k=\lceil 2\log n/|\log q|\rceil$. Khi $n$ đủ lớn, $2k<n$ và trên $[a+kh,b-kh]$, cả hai nút của mỗi khoảng đều cách biên ít nhất $k$ bước. Khi đó $|A_i|\le Cq^k\le Cn^{-2}$, nên $|v|=\Oh(h^2n^{-2})=\Oh(h^4)$. Vì $kh\to0$, hai đầu của miền trong tiến tới $a$ và $b$, đúng như Định lý~\ref{dl:natural}.
-
-\textbf{Trường hợp riêng.} Nếu $f''(a)=f''(b)=0$, theo Bước 3, $A_1$ và $A_N$ đều là $\Oh(h^2)$. Khi đó $\alpha,\beta=\Oh(h^2)$, nên cận bậc bốn đúng trên toàn đoạn.
-
-\begin{table}[!htb]
-\centering\small
-\caption{Spline bậc ba của $\cos2\pi x$ trên $[0,1]$: sai số lớn nhất theo số nút. “Giữa đoạn” là sai số lớn nhất trên $[0{,}25;\,0{,}75]$.}\label{tab:plb-sai}
-\begin{tabular}{rcccccc}
-\toprule
-& & \multicolumn{2}{c}{Tự nhiên} & & & Cận Định lý 5.5\\
+& & \multicolumn{2}{c}{Spline tự nhiên} & & & \\
 \cmidrule(lr){3-4}
-Số nút & $h$ & Cả đoạn & Giữa đoạn & Kẹp & Not-a-knot & $\frac5{384}h^4\norm{f^{(4)}}$\\
+$N$ & $h$ & Cả đoạn & Giữa đoạn & Spline kẹp & Not-a-knot & Cận~\eqref{eq:clamped}\\
 \midrule
 11 & 0,1 & $2{,}0\cdot10^{-2}$ & $1{,}3\cdot10^{-3}$ & $4{,}3\cdot10^{-4}$ & $3{,}5\cdot10^{-3}$ & $2{,}0\cdot10^{-3}$\\
 21 & 0,05 & $4{,}9\cdot10^{-3}$ & $2{,}6\cdot10^{-5}$ & $2{,}6\cdot10^{-5}$ & $2{,}6\cdot10^{-4}$ & $1{,}3\cdot10^{-4}$\\
@@ -825,362 +675,278 @@ Số nút & $h$ & Cả đoạn & Giữa đoạn & Kẹp & Not-a-knot & $\frac5{3
 \end{tabular}
 \end{table}
 
-Bảng~\ref{tab:plb-sai} minh họa sự khác biệt giữa cực đại trên toàn đoạn và trên một đoạn con cố định. Với 21 nút, tỷ số tính trước khi làm tròn xấp xỉ 191, phù hợp với T7.
+\textbf{Vì sao spline tự nhiên kém ở biên?} Hàm $f(x)=\cos(2\pi x)$ có $f''(0)=f''(1)=-4\pi^2$, nhưng spline tự nhiên ép đạo hàm cấp hai ở biên về 0. Sai lệch này không nhỏ đi khi lưới mịn hơn. Hình~\ref{fig:tat-dan} đo sai lệch tại từng nút: cứ đi vào trong một nút, nó đổi dấu và chỉ còn khoảng 27\%. Vì vậy ảnh hưởng của biên chỉ rõ ở vài khoảng sát hai đầu. Nếu $f''(a)=f''(b)=0$, điều kiện tự nhiên khớp với hàm gốc và nguồn sai lệch này không còn.
 
-\subsection{Vì sao spline tự nhiên ít uốn nhất?}\label{sec:cuc-tieu}
+\begin{figure}[!htb]\centering
+\includegraphics[width=.82\linewidth]{minh_hoa_tat_dan.png}
+\caption{Độ lệch đạo hàm cấp hai $\delta_i=s_T''(x_i)-s_K''(x_i)$ giữa hai spline của $\cos(2\pi x)$ với 21 nút. Trục tung dùng thang logarit.}\label{fig:tat-dan}
+\end{figure}
 
-\begin{ychinh}
-So với một hàm nội suy khác, viết hàm đó bằng spline tự nhiên cộng phần sai khác $v$. Bình phương đạo hàm cấp hai sinh ra ba số hạng. Số hạng chéo triệt tiêu nhờ các điều kiện nối, phần dư $\int(v'')^2$ không âm nên không thể làm tốt hơn spline tự nhiên.
-\end{ychinh}
+\subsubsection{Hàm trơn từng khúc}\label{sec:tron-tung-khuc}
+Một hàm có thể liên tục mà độ dốc hai phía khác nhau, như $|x|$ tại 0. Dù điểm gãy là nút, spline toàn miền vẫn buộc $s'$ liên tục tại đó nên không thể khớp cả hai phía (Hình~\ref{fig:split-demo}, phải). Với $|x|$ trên $[-1,1]$ và spline not-a-knot, dùng 9 đến 65 nút cách đều có 0 là nút, sai số lớn nhất luôn xấp xỉ $0{,}17h$, tức chỉ giảm theo bậc 1.
 
-\textbf{Mệnh đề (Holmes 5.1).} Trong mọi hàm $g\in C^2[a,b]$ đi qua cùng dữ liệu, spline tự nhiên $s$ là hàm duy nhất làm nhỏ nhất $J(g)=\int_a^b(g''(x))^2\,dx$.
-
-\textbf{Bước 1. Tách $g$ thành hai phần.} Đặt $v=g-s$. Vì $g$ và $s$ cùng đi qua dữ liệu, $v(x_i)=0$ tại mọi nút. Khai triển bình phương cho
+\textbf{Cách xử lý.} Chia miền tại các điểm gãy thành các đoạn $I_1,I_2,\ldots$ và dựng spline riêng trên từng đoạn. Hai spline kề nhau dùng chung giá trị tại mép nhưng được phép có độ dốc khác nhau. Nếu trên mỗi đoạn $f$ có đạo hàm cấp bốn liên tục, lưới đều và spline kẹp đúng độ dốc một phía, áp dụng~\eqref{eq:clamped} cho từng đoạn rồi lấy giá trị lớn nhất:
 \[
- J(g)=J(s)+2\int_a^b s''v''\,dx+J(v).
+\norm{f-s}\le\frac5{384}\,h^4\,\max_j\,\max_{x\in I_j}|f^{(4)}(x)|.
 \]
-
-\textbf{Bước 2. Tích phân ở giữa bằng 0.} Trên mỗi khoảng, $s^{(3)}$ là hằng số. Tích phân từng phần cho
-\[
- \int_{x_i}^{x_{i+1}}s''v''\,dx
- =[s''v']_{x_i}^{x_{i+1}}-s^{(3)}|_{(x_i,x_{i+1})}
- \big(v(x_{i+1})-v(x_i)\big).
-\]
-Số hạng cuối bằng 0 vì $v$ bằng 0 tại hai nút. Khi cộng các khoảng, các số hạng $s''v'$ tại nút trong triệt tiêu từng cặp do $s''$ và $v'$ liên tục. Hai số hạng ở biên bằng 0 vì $s''(a)=s''(b)=0$.
-
-\textbf{Bước 3. Kết luận.} Vậy $J(g)=J(s)+J(v)\ge J(s)$. Dấu bằng chỉ xảy ra khi $v''\equiv0$. Khi đó $v$ có bậc không quá một và bằng 0 tại ít nhất hai nút, nên $v\equiv0$ và $g=s$.
-
-$J$ nhỏ nhất không có nghĩa là sai số nhỏ nhất. Với sáu nút của $\cos(2\pi x)$, $J$ của spline tự nhiên khoảng 542, nhỏ hơn mức 775 của spline kẹp, nhưng sai số lớn nhất là $0{,}0952$ so với $0{,}00941$.
-
-\section{Tính giá trị tham chiếu khí quyển}\label{sec:atm-app}
-
-\begin{ychinh}
-Mô hình chia khí quyển thành từng tầng. Trong mỗi tầng, nhiệt độ biến thiên tuyến tính; áp suất và mật độ tính từ hai phương trình vật lý. Tại mép, nhiệt độ và áp suất vẫn nối liên tục nhưng độ dốc nhiệt độ thay đổi. Điều này làm đạo hàm của $\ln\rho$ thay đổi; đó là nguyên nhân cần chia tầng.
-\end{ychinh}
-
-Trong \texttt{khi\_quyen.py}, $H$ tính bằng m, $T$ bằng K và $P$ bằng Pa. Nhóm dùng $g_0=9{,}80665$ m/s$^2$, $M_0=0{,}0289644$ kg/mol, $R^*=8{,}31432$ J/(mol\,K), $T(0)=288{,}15$ K và $P(0)=101\,325$ Pa theo mô hình chuẩn~\cite{ussa}.
-
-Gọi $H_b,T_b,P_b$ là các giá trị ở đáy tầng. Với $T=T_b+L(H-H_b)$, tích phân $d\ln P/dH=-g_0M_0/(R^*T)$ từ $H_b$ đến $H$ cho
-\[
- P(H)=P_b
- \begin{cases}
- \exp\!\left(-\dfrac{g_0M_0(H-H_b)}{R^*T_b}\right), & L=0,\\[5pt]
- \left(\dfrac{T_b}{T(H)}\right)^{g_0M_0/(R^*L)}, & L\ne0.
- \end{cases}
-\]
-Giá trị cuối tầng trước được dùng làm giá trị đầu tầng sau. Bảng~\ref{tab:ap-suat} đối chiếu áp suất tính được với mô hình gốc. Cột gradient cần chia cho 1\,000 trước khi thế vào công thức tính theo mét.
+Cận này dành cho spline kẹp, không áp dụng trực tiếp cho spline not-a-knot dùng ở mục~\ref{sec:atm}. Bảng~\ref{tab:tongket} tổng hợp các phương pháp trong phần này.
 
 \begin{table}[!htb]\centering\small
-\caption{Gradient nhiệt độ và áp suất ở đáy mỗi tầng.}\label{tab:ap-suat}
-\begin{tabular}{@{}rrrr@{}}
-\toprule
-Tầng (km) & Gradient (K/km) & $P_b$ tính được (Pa) & $P_b$ đối chiếu (Pa)\\
-\midrule
-0–11 & $-6{,}5$ & 101\,325 & 101\,325\\
-11–20 & 0 & 22\,632,0640 & 22\,632,1\\
-20–32 & 1 & 5\,474,8887 & 5\,474,89\\
-32–47 & 2,8 & 868,0187 & 868,019\\
-47–51 & 0 & 110,9063 & 110,906\\
-51–71 & $-2{,}8$ & 66,9389 & 66,9389\\
-71–84,852 & $-2$ & 3,9564 & 3,95642\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Ở độ chính xác đầy đủ, sai lệch tương đối lớn nhất so với bảy mốc áp suất ghi trong mã dưới $3\cdot10^{-6}$. Miền T10b kết thúc ở 80~km.
-
-\subsection{Điểm gãy của logarit mật độ}\label{sec:mep-tang}
-Gọi $P,T,\rho$ lần lượt là áp suất, nhiệt độ và mật độ. Trong từng tầng, $T$ biến thiên tuyến tính với gradient $L=dT/dH$.
-
-\textbf{Bước 1. Hai phương trình vật lý.} Phương trình thủy tĩnh và phương trình khí lý tưởng là
-\[
- \frac{dP}{dH}=-\rho g_0,\qquad
- \rho=\frac{PM_0}{R^*T}.
-\]
-
-\textbf{Bước 2. Đạo hàm của $\ln\rho$.} Từ hai phương trình trên, $P'/P=-g_0M_0/(R^*T)$. Lấy logarit phương trình thứ hai rồi lấy đạo hàm, ta được
-\begin{equation}\label{eq:rho}
- (\ln\rho)'=\frac{P'}{P}-\frac{T'}{T}
- =-\frac{g_0M_0}{R^*T}-\frac{L}{T}.
-\end{equation}
-
-\textbf{Bước 3. So sánh hai phía của mép tầng.} Tại mép $H_c$, $P$ và $T$ nối liên tục, nên $\rho$ cũng liên tục và số hạng đầu của~\eqref{eq:rho} giống nhau ở hai phía. Chỉ $L$ thay đổi, nên đạo hàm có bước nhảy
-\[
- \boxed{(\ln\rho)'_+(H_c)-(\ln\rho)'_-(H_c)
- =-\frac{L_+-L_-}{T(H_c)}.}
-\]
-Ở 11~km, $L$ đổi từ $-0{,}0065$ sang $0$ K/m và $T=216{,}65$ K. Độ nhảy xấp xỉ $-3{,}00\cdot10^{-5}$ m$^{-1}$. Đồ thị của $\ln\rho$ nhìn như trơn nhưng vẫn gãy tại mọi mép tầng. Một spline toàn miền chỉ có một đạo hàm tại đó, ngay cả khi mép tầng là nút.
-
-\subsection{Đối chiếu biến nội suy}\label{sec:bien-noi-suy}
-Trong Bảng~\ref{tab:bien-noi-suy}, ba cột sai số mật độ dùng tiêu chí tương đối của T10b. Hai cột nhiệt độ dùng sai số tuyệt đối lớn nhất tính bằng K.
-
-\begin{table}[!htb]\centering\small
-\caption{Sai số lớn nhất theo biến nội suy, trên lưới đều $X$.}\label{tab:bien-noi-suy}
-\begin{tabular}{@{}rccccc@{}}
-\toprule
-Bước & Tuyến tính $\rho$ & Spline $\rho$ & Tuyến tính $\ln\rho$ & Tuyến tính $T$ & Spline $T$\\
-\midrule
-4 km & $5{,}47\cdot10^{-2}$ & $1{,}65\cdot10^{-2}$ & $2{,}62\cdot10^{-2}$ & 4,88 & 3,09\\
-2 km & $1{,}43\cdot10^{-2}$ & $9{,}99\cdot10^{-3}$ & $1{,}58\cdot10^{-2}$ & 3,25 & 2,22\\
-1 km & $3{,}48\cdot10^{-3}$ & $3{,}03\cdot10^{-3}$ & $4{,}65\cdot10^{-4}$ & $5{,}68\cdot10^{-14}$ & 0,553\\
-0,5 km & $8{,}73\cdot10^{-4}$ & $1{,}39\cdot10^{-3}$ & $1{,}18\cdot10^{-4}$ & $5{,}68\cdot10^{-14}$ & 0,276\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Khi mọi mép tầng là nút, nội suy tuyến tính tái tạo đúng hàm nhiệt độ tuyến tính từng khúc trong số học chính xác. Hai lưới thưa bỏ sót một số mép nên mất tính chất này.
-
-\section{Tái lập thí nghiệm}\label{sec:repro}
-Các số liệu trong báo cáo lấy từ các bảng đã lưu trong \texttt{code/bang/}. Khi chạy lại, dùng thư mục kết quả riêng để không ghi đè các bảng này.
-
-Mã nguồn nằm trong thư mục \texttt{code/} của \href{https://github.com/vylkdajia/ttkh-noi-suy-ham-so}{kho dự án nhóm 20}. Phiên bản Python và các thư viện ghi ở Phụ lục~\ref{sec:thiet-lap}. Chạy từ thư mục gốc của dự án, chọn một thư mục kết quả mới cho mỗi lần chạy.
-\begin{verbatim}
-python3 code/khi_quyen.py
-OPENBLAS_NUM_THREADS=1 python3 code/thi_nghiem.py --output lan-do-01
-python3 code/minh_hoa_bo_sung.py --output lan-do-01
-\end{verbatim}
-Lệnh đầu in kiểm tra áp suất. Lệnh thứ hai ghi các bảng trong \texttt{lan-do-01/bang/} và hình trong \texttt{lan-do-01/hinh/}. Lệnh cuối vẽ các hình minh họa. Bỏ tùy chọn đầu ra sẽ ghi vào các thư mục mặc định trong \texttt{code/}. Cột thời gian của CSV dùng giây, bảng trong báo cáo dùng mili giây. Bảng~\ref{tab:doi-chieu} ghi nơi kiểm tra từng thí nghiệm.
-
-\begin{table}[!htb]\centering\small
-\caption{Kết quả cần đối chiếu khi chạy lại.}\label{tab:doi-chieu}
-\begin{tabular}{@{}lp{5.4cm}p{7.2cm}@{}}
-\toprule
-Mã & Nơi kiểm tra & Kết quả cần đối chiếu\\
-\midrule
-T0 & Màn hình & Sai lệch với SciPy dưới $10^{-12}$ cho bài thử.\\
-T1 & \texttt{T1.csv} & Cực đại, tích phân và cận trên với sáu nút.\\
-T2, T6 & Chú giải đồ thị & Độ dốc hồi quy trên hàm cosin và trị tuyệt đối.\\
-T3 & \texttt{T3.csv} & Số nút đo được 224, 16, 9 và số nút đủ 224, 23, 10.\\
-T4, T9 & Hình Runge, \texttt{T9.csv} & Phân biệt sai số hàm và chuẩn đa thức nút.\\
-T5 & \texttt{T5.csv} & Hai cột sai số tích phân cho từng hàm, từng cỡ lưới.\\
-T7 & Màn hình và hình T7 & Cực đại toàn miền và trên $[0{,}25;0{,}75]$.\\
-T8 & \texttt{T8.csv} & Đối chiếu xu thế. Thời gian phụ thuộc máy và tải.\\
-T10a & \texttt{T10a.csv} & Ba bậc đo trong tầng đối lưu.\\
-T10b & \texttt{T10b.csv}, \texttt{T10b\_ABC.csv} & Bảng gốc dùng số nút lưới đều. Bảng đối chứng ghi thêm số nút thực của B, C và tỷ số chưa làm tròn.\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Bản lưu \texttt{code/bang/T8.csv} chứa số đo máy ảo, \texttt{T8\_dragon.csv} chứa lần đối chiếu trên Dragon. Mỗi lần chạy chỉ sinh một tệp \texttt{T8.csv} trong thư mục đầu ra đã chọn. Với T10b, kiểm tra $N_B=N_C$, $E_A=E_B$ ở hai lưới mịn và đối chiếu hai cột A, C với bảng gốc ở cùng độ chính xác. Với các sai số gần mức làm tròn, nên so sánh độ lớn thay vì yêu cầu trùng từng chữ số.
-
-\section{Thực nghiệm chi tiết}\label{sec:chi-tiet}
-Phần chính chỉ dùng bốn câu hỏi trọng tâm. Phụ lục này giữ các phép thử phụ, bảng đầy đủ và đồ thị, để người đọc truy ngược được số liệu.
-
-\subsection{Thiết lập, sai số và đối chiếu cài đặt}\label{sec:thiet-lap}
-
-\begin{ychinh}
-Tách kiểm tra chương trình tính đúng đa thức với việc đa thức xấp xỉ đúng hàm. Giữ cùng lưới đánh giá khi so phương pháp, và chỉ gọi bậc đo được là bậc quan sát.
-\end{ychinh}
-
-Lần chạy gốc dùng máy ảo Intel Xeon 2,10~GHz, 4 lõi ảo, RAM 15~GiB, Ubuntu 24.04.5, Python 3.13.18, NumPy 2.5.3, SciPy 1.18.1 và Matplotlib 3.11.2. Lần đối chiếu trên Dragon dùng NixOS, Python 3.14.10, NumPy 2.5.5, SciPy 1.18.1 và Matplotlib 3.11.2, với một luồng OpenBLAS. Mục~\ref{sec:t8} tách riêng thời gian đo trên hai máy.
-
-Nhóm cài đặt cách tạo nút Chebyshev, Lagrange trực tiếp và hai cách tính trọng số barycentric trong \texttt{loi.py}. T0 và T8 kiểm tra các hàm này. T2–T6 dùng bộ đánh giá đa thức \texttt{BarycentricInterpolator} của SciPy~\cite{scipy} với các bộ nút cần khảo sát. Spline dùng \texttt{CubicSpline}, đường gấp khúc dùng \texttt{numpy.interp}. T10a dùng trọng số Chebyshev và hàm đánh giá của nhóm.
-
-\textbf{Hàm thử và tiêu chí đo.} Bảng~\ref{tab:ham-thu} liệt kê các hàm thử.
-
-\begin{table}[!htb]\centering\small
-\caption{Các hàm thử.}\label{tab:ham-thu}
-\begin{tabular}{@{}llp{8.1cm}@{}}
-\toprule
-Hàm & Miền & Câu hỏi thực nghiệm\\
-\midrule
-$\cos(2\pi x)$ & $[0,1]$ & Cận sai số dự đoán số nút và bậc hội tụ ra sao?\\
-$1/(1+25x^2)$ & $[-1,1]$ & Giữ nguyên số nút, đổi vị trí nút có tác dụng gì?\\
-$\tanh(100x-30)$ & $[0,1]$ & Điều gì xảy ra khi hàm biến thiên nhanh gần $0{,}3$?\\
-$|x|$ & $[-1,1]$ & Các bậc hội tụ còn giữ được tại một điểm gãy không?\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Với T1–T6, hàm \texttt{sai\_so} dùng 10\,001 điểm cách đều kể cả hai đầu đoạn. Gọi $\widehat E_\infty$ là cực đại của $|f-g|$ trên lưới này và $\widehat E_1$ là xấp xỉ tích phân~\eqref{eq:norms} bằng quy tắc hình thang. Lưới dùng để vẽ đường cong có thể thưa hơn lưới đánh giá.
-
-\textbf{Ước lượng bậc hội tụ.}
-Nếu $E(h)\approx Ch^p$, ta có $\log E\approx\log C+p\log h$. Với $u_i=\log h_i$ và $v_i=\log\widehat E_i$ ứng với các lần làm mịn lưới, hệ số góc bình phương tối thiểu là
-\[
- \widehat p=\frac{\sum_i(u_i-\bar u)(v_i-\bar v)}{\sum_i(u_i-\bar u)^2}.
-\]
-Ở đây $h_i$ là bước của lưới thứ $i$. Trên đoạn cố định, thay $h_i$ bằng $1/(N_i-1)$ với lưới đều chỉ dịch hoành độ một lượng không đổi. Đồ thị theo $N$ đi xuống khi sai số giảm, còn $\widehat p$ được tính theo bước lưới. Với nút Chebyshev, khi dùng $1/(N-1)$ ở T6, ta đo tốc độ theo số nút. Các điểm chạm mức làm tròn không còn phản ánh riêng sai số xấp xỉ.
-
-\textbf{Đối chiếu cài đặt (T0).}
-Trên 30 nút Chebyshev của hàm Runge, nhóm so sánh tại 201 điểm cách đều. Trên Dragon, độ lệch lớn nhất so với SciPy là $9{,}99\cdot10^{-16}$ cho Lagrange trực tiếp và $6{,}66\cdot10^{-16}$ cho barycentric dùng trọng số tổng quát. Sai lệch này đo mức nhất quán giữa các cách tính cùng đa thức. Khi đánh giá ngay tại 3, 13 và 30 nút Chebyshev, cả Lagrange trực tiếp và hai cách tính trọng số barycentric đều trả đúng dữ liệu nút trong phép kiểm tra bổ sung. Khoảng cách từ đa thức đến hàm gốc được đo ở T4, mục~\ref{sec:positions}.
-
-\subsection{Sáu nút và công thức dung sai (T1, T3)}\label{sec:t1}
-
-\begin{ychinh}
-So cùng sáu nút cho thấy điều kiện nối ảnh hưởng ngay cả khi các giá trị tại nút giống nhau. Sau đó dùng cận sai số để tìm số nút đủ.
-\end{ychinh}
-
-Xét $f(x)=\cos(2\pi x)$ trên $[0,1]$ với $N=6$, $h=1/5$. Hai đạo hàm biên dùng cho spline kẹp đều bằng 0. Do $\norm{f''}=4\pi^2$ và $\norm{f^{(4)}}=16\pi^4$, các cận ở mục~\ref{sec:spline-error} lần lượt bằng $\pi^2/50$ và $\pi^4/3000$ (Bảng~\ref{tab:t1}).
-
-\begin{table}[!htb]\centering\small
-\caption{T1. Sai số và cận với sáu nút.}\label{tab:t1}
+\caption{Tổng kết lý thuyết. Chi phí tra một điểm của ba phương pháp từng khúc là chi phí tìm khoảng chứa $x$; với lưới đều có thể tính trực tiếp chỉ số khoảng.}\label{tab:tongket}
 \begin{tabular}{@{}lccc@{}}
 \toprule
-Phương pháp & $\widehat E_\infty$ & $\widehat E_1$ & Cận của $E_\infty$\\
-\midrule
-Tuyến tính & 0,191 & 0,08185 & 0,1974\\
-Spline tự nhiên & 0,09517 & 0,03127 & –\\
-Spline kẹp & 0,009407 & 0,00356 & 0,03247\\
-\bottomrule
+Phương pháp&Cận của $E_\infty$&Dựng hàm&Tra một điểm\\\midrule
+Tuyến tính từng khúc&$h^2\norm{f''}/8$&$\Oh(1)$&$\Oh(\ln N)$\\
+Spline kẹp&$5h^4\norm{f^{(4)}}/384$&$\Oh(N)$&$\Oh(\ln N)$\\
+Spline tự nhiên&$\Oh(h^2)$&$\Oh(N)$&$\Oh(\ln N)$\\
+Chebyshev, barycentric&\eqref{eq:cheb-bound}&$\Oh(N)$&$\Oh(N)$\\\bottomrule
 \end{tabular}
 \end{table}
 
-Cận tuyến tính chỉ cao hơn số đo khoảng $3\%$, còn cận spline kẹp cao gấp khoảng $3{,}45$ lần. Với spline tự nhiên, Định lý~\ref{dl:natural} cho bậc tiệm cận nhưng chưa cho một hằng số cụ thể để điền vào bảng. Hình~\ref{fig:ba-cach-noi} vẽ ba đường nội suy.
+\section{Thực nghiệm và phân tích}\label{sec:thucnghiem}
+Mỗi thí nghiệm trả lời một câu hỏi rút ra từ phần lý thuyết. Mã trong ngoặc như (T4) là tên thí nghiệm trong chương trình. Mã nguồn và bảng số liệu đầy đủ nằm trong thư mục \texttt{code/} của \href{https://github.com/vylkdajia/ttkh-noi-suy-ham-so}{kho dự án}.
 
-Với $\varepsilon=10^{-4}$, thay $h=1/(N-1)$ vào cận tuyến tính và spline kẹp cho hai điều kiện đủ
-\[
- N\ge1+\frac{\pi}{\sqrt{2\varepsilon}},\qquad
- N\ge1+\left(\frac{5\pi^4}{24\varepsilon}\right)^{1/4}.
-\]
-Làm tròn lên cho 224 và 23 nút. Với Chebyshev, tìm số nguyên nhỏ nhất thỏa $2(\pi/2)^N/N!\le\varepsilon$ cho 10 nút theo mục~\ref{sec:cheb}.
+\subsection{Cách đo}\label{sec:setup}
+Nhóm chọn các hàm biết trước giá trị ở mọi điểm, dựng hàm nội suy rồi lấy sai số lớn nhất trên một lưới kiểm tra dày (từ 4\,001 đến 80\,001 điểm). Bậc hội tụ đo được $\widehat\alpha$ là độ dốc của đồ thị sai số theo bước lưới, vẽ trên hai trục logarit.
 
-\subsection{Vị trí nút (T9)}\label{sec:t9}
+Trước khi đo, nhóm đối chiếu chương trình tự viết với thư viện SciPy~\cite{scipy} trên 30 nút Chebyshev (T0). Kết quả chỉ lệch cỡ $10^{-15}$, tức mức làm tròn của máy.
 
-\begin{ychinh}
-Đo chuẩn đa thức nút để kiểm chứng trực tiếp định lý Chebyshev. So chuẩn $q$ và sai số hàm là hai phép đo khác nhau.
-\end{ychinh}
+\subsection{Đặt nút ở đâu? (T4, T9)}\label{sec:positions}
+\textbf{Câu hỏi.} Giữ nguyên 13 nút, chỉ đổi vị trí thì sai số thay đổi ra sao?
 
-\begin{figure}[!htb]
-\centering\includegraphics[width=.94\textwidth]{T9_q_n1.png}
-\caption{T9. Bên trái, đa thức nút $q_{n+1}(x)$ với 13 nút cách đều và 13 nút Chebyshev. Bên phải, chuẩn cực đại $\norm{q_{n+1}}$ theo số nút và giá trị nhỏ nhất $2^{-n}$ (Định lý~\ref{dl:minimax}).}\label{fig:t9}
-\end{figure}
+\textbf{Cách làm.} Nội suy hàm Runge trên $[-1,1]$ bằng 13 nút cách đều và 13 nút Chebyshev.
 
-\textbf{T9. Đối chiếu đa thức nút.} Trên lưới 4\,001 điểm, với $N=13$, cực đại của $|q_{n+1}|$ lần lượt là $4{,}008\cdot10^{-3}$ và $2{,}441\cdot10^{-4}$. Giá trị sau khớp $2^{1-13}$ vì lưới đo chứa hai đầu mút, nơi đa thức Chebyshev đạt biên độ cực đại. Với $N=2,\ldots,40$ (Hình~\ref{fig:t9}), sai lệch tương đối lớn nhất giữa chuẩn đo được trên nút Chebyshev và $2^{1-N}$ dưới $8\cdot10^{-14}$ trước khi làm tròn số liệu vào CSV.
-
-Tỷ số giữa hai chuẩn đa thức nút khoảng $16{,}4$, khác tỷ số sai số quan sát khoảng 53. Định lý~\ref{dl:minimax} tối ưu một thừa số trong cận. Khi đổi nút, điểm $\eta$ trong công thức phần dư~\eqref{eq:saiso} cũng có thể thay đổi. Vì thế, tỷ số giữa hai cận không quyết định tỷ số giữa hai sai số thực tế.
-
-\subsection{Độ trơn và ảnh hưởng biên (T6, T7)}\label{sec:t6}
-
-\begin{ychinh}
-T6 cho thấy điểm gãy hạ bậc hội tụ; T7 cho thấy dù hàm trơn, điều kiện biên không phù hợp cũng làm sai số sát biên lớn.
-\end{ychinh}
-
-\textbf{T6. Khi điểm gãy nằm giữa hai nút.} Với $f(x)=|x|$ trên $[-1,1]$, nhóm dùng $N$ chẵn. Nếu $N$ lẻ trên lưới đều, 0 là nút và từng nửa đoạn trùng khít với đường thẳng nội suy. Với $N$ chẵn, hai nút giữa là $\pm h/2$. Đường nối chúng có giá trị $h/2$ tại 0 và đúng ở ngoài khoảng giữa, nên $E_\infty=h/2$. Điều này giải thích bậc 1 đo được cho tuyến tính. Bậc đo của spline tự nhiên và Chebyshev lần lượt là $1{,}00$ và $0{,}98$ trên các lưới đã chọn (Hình~\ref{fig:t6}).
-
-\begin{figure}[!htb]
-\centering\includegraphics[width=.55\textwidth]{T6_abs.png}
-\caption{T6. Sai số lớn nhất theo số nút với $f(x)=|x|$, số nút chẵn.}\label{fig:t6}
-\end{figure}
-
-\textbf{T7. Khi hàm trơn nhưng điều kiện biên lệch.} Với 21 nút đều cho hàm cosin, nhóm đo trên 4\,001 điểm (Hình~\ref{fig:t7-main}). Trên $[0{,}25;0{,}75]$, sai số lớn nhất của cả hai spline xấp xỉ $2{,}57\cdot10^{-5}$. Trên toàn đoạn, sai số của spline tự nhiên đạt $4{,}91\cdot10^{-3}$, gấp khoảng 191 lần mức trong miền. Spline kẹp vẫn ở $2{,}57\cdot10^{-5}$. Sự khác biệt tập trung sát biên phù hợp với hệ số suy giảm $2-\sqrt3$ trong Phụ lục~\ref{sec:tat-dan}.
-
-\subsection{Chi phí chi tiết (T8)}\label{sec:t8-day-du}
-
-\begin{ychinh}
-Số liệu ở nhiều cỡ lưới và máy khác nhau cho thấy xu thế thời gian. Không suy ra độ phức tạp tiệm cận chỉ từ hồi quy hữu hạn.
-\end{ychinh}
-
-Trong T8, nhóm chuẩn bị sẵn $N$ nút Chebyshev và giá trị hàm Runge, sau đó đo thời gian dựng hàm và tính tại $m=1\,000$ điểm trên $[-1,1]$. Mỗi cấu hình chạy ba lần và lấy thời gian nhỏ nhất. Lagrange trực tiếp chỉ chạy với $N\le600$. Hai phương pháp từng khúc có thêm chi phí sắp xếp trong thời gian đo. Vì các nút Chebyshev nằm bên trong đoạn, tại hai đầu NumPy dùng giá trị nút gần nhất còn SciPy ngoại suy spline. T8 chỉ so sánh thời gian (Hình~\ref{fig:t8} và Bảng~\ref{tab:t8-day-du}).
-
-\begin{figure}[!htb]
-\centering\includegraphics[width=.56\textwidth]{T8_thoi_gian.png}
-\caption{T8. Lần đo gốc trên máy ảo. Ký hiệu $n$ trên đồ thị gốc là số nút $N$ trong báo cáo.}\label{fig:t8}
+\begin{figure}[!htb]\centering
+\includegraphics[width=.60\linewidth]{T4_runge.png}
+\caption{T4. Cùng 13 nút. Đa thức trên nút cách đều dao động mạnh gần biên, trên nút Chebyshev thì không.}\label{fig:t4}
 \end{figure}
 
 \begin{table}[!htb]\centering\small
-\caption{T8. Thời gian tính bằng mili giây. Các cột cùng $N$ cho thấy mức thay đổi giữa hai môi trường.}\label{tab:t8-day-du}
-\begin{tabular}{@{}lrrr@{}}
+\caption{T4 và T9. So sánh hai cách đặt 13 nút.}\label{tab:t4}
+\begin{tabular}{@{}lcc@{}}
 \toprule
-& \multicolumn{2}{c}{$N=100$} & $N=4\,000$\\
-Phương pháp & Máy ảo & Dragon & Máy ảo\\
-\midrule
-Lagrange trực tiếp & 31,59 & 19,67 & –\\
-Barycentric tổng quát & 0,6148 & 0,4075 & 219,4\\
-Barycentric Chebyshev & 0,5572 & 0,3432 & 28,12\\
-Spline bậc ba & 0,1993 & 0,1350 & 0,4108\\
-Tuyến tính & 0,01257 & 0,008498 & 0,08528\\
-\bottomrule
+Vị trí nút&Sai số lớn nhất&$\norm{q_{13}}$\\\midrule
+Cách đều&3,66&$4{,}0\cdot10^{-3}$\\
+Chebyshev&0,069&$2{,}4\cdot10^{-4}$\\\midrule
+Giảm&khoảng 53 lần&khoảng 16 lần\\\bottomrule
 \end{tabular}
 \end{table}
 
-Tại 100 nút, Lagrange trực tiếp tốn thời gian gấp khoảng $56{,}7$ lần barycentric Chebyshev trên máy ảo và $57{,}3$ lần trên Dragon. Hồi quy năm điểm cuối trên máy ảo cho độ dốc $2{,}01$, $2{,}04$ và $1{,}24$ tương ứng ba hàng đầu. Trên Dragon, các độ dốc là $2{,}04$, $2{,}86$ và $1{,}85$. Chi phí cấp phát ma trận và truy cập bộ nhớ đều nằm trong thời gian đo. Các độ dốc hữu hạn này không xác định được độ phức tạp tiệm cận.
+\textbf{Kết quả.} Chỉ đổi vị trí nút, sai số giảm khoảng 53 lần (Hình~\ref{fig:t4}, Bảng~\ref{tab:t4}). Hai tỷ số trong bảng khác nhau vì nút Chebyshev tối ưu $\norm{q_{n+1}}$, một thừa số trong cận, chứ không trực tiếp tối ưu sai số thật.
+
+\subsection{Tăng số nút và điều kiện biên (T2, T3, T7)}\label{sec:tol}
+\textbf{Câu hỏi.} Thêm nút thì sai số giảm nhanh đến đâu, và điều kiện biên có ảnh hưởng gì?
+
+\textbf{Cách làm.} Nội suy $\cos(2\pi x)$ trên $[0,1]$ và tăng dần số nút. Sau đó tìm số nút đầu tiên đạt sai số $10^{-4}$.
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=.49\linewidth]{T2_hoi_tu_loglog.png}\hfill
+\includegraphics[width=.49\linewidth]{T7_spline_vi_tri.png}
+\caption{Trái (T2): sai số lớn nhất theo số nút, đường càng dốc thì hội tụ càng nhanh. Phải (T7): sai số theo vị trí của hai spline với 21 nút.}\label{fig:t2}
+\end{figure}
+
+\begin{table}[!htb]\centering\small
+\caption{T2 và T3. Bậc hội tụ và số nút cần để đạt sai số $10^{-4}$.}\label{tab:t3}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Phương pháp&Bậc lý thuyết&Bậc đo được&Số nút đo được&Số nút đủ theo cận\\\midrule
+Tuyến tính từng khúc&2&1,97&224&224\\
+Spline tự nhiên&2&2,03&–&–\\
+Spline kẹp&4&4,03&16&23\\
+Chebyshev&–&–&9&10\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Kết quả.}
+\begin{itemize}[nosep,leftmargin=*]
+\item Bậc đo được khớp với lý thuyết (Bảng~\ref{tab:t3}). Nút Chebyshev giảm sai số nhanh nhất, không theo một bậc cố định, và dừng ở cỡ $10^{-15}$ do làm tròn (Hình~\ref{fig:t2}, trái).
+\item Số nút tính từ cận luôn đủ, đôi khi nhiều hơn cần thiết, vì cận xét trường hợp xấu nhất.
+\item Với 21 nút, spline tự nhiên sai $4{,}9\cdot10^{-3}$ ở sát biên nhưng chỉ $2{,}6\cdot10^{-5}$ ở giữa đoạn. Spline kẹp giữ mức $2{,}6\cdot10^{-5}$ trên cả đoạn (Hình~\ref{fig:t2}, phải).
+\end{itemize}
 
 \subsection{Chebyshev hay spline? (T5)}\label{sec:sosanh}
+\textbf{Câu hỏi.} Có phương pháp nào luôn tốt hơn không?
 
-\begin{ychinh}
-Thứ tự giữa các phương pháp còn phụ thuộc hàm và số nút. Với hàm có vùng chuyển tiếp hẹp, đa thức toàn miền cần nhiều nút để mô tả vùng đó.
-\end{ychinh}
+\textbf{Cách làm.} So spline tự nhiên trên nút cách đều với đa thức trên nút Chebyshev, dùng sai số tích phân $\widehat E_1$. Hai hàm thử là hàm Runge và $\tanh(100x-30)$, hàm thứ hai tăng vọt quanh $x=0{,}3$.
 
-T5 so sánh spline tự nhiên trên lưới đều với đa thức tại nút Chebyshev. Nhóm dùng $\widehat E_1$ để đo sai số tích lũy thay vì chỉ xét đỉnh cao nhất. Mỗi hàm được khảo sát ở 29 cỡ lưới từ 4 đến 1\,000 nút (Hình~\ref{fig:t5}).
-
-\begin{figure}[!htb]
-\centering\includegraphics[width=.49\textwidth]{T5_Runge.png}\hfill
-\includegraphics[width=.49\textwidth]{T5_tanh.png}
-\caption{T5. Sai số tích phân với hàm Runge (trái) và hàm có vùng chuyển tiếp hẹp gần $x=0{,}3$ (phải).}\label{fig:t5}
+\begin{figure}[!htb]\centering
+\includegraphics[width=.49\linewidth]{T5_Runge.png}\hfill
+\includegraphics[width=.49\linewidth]{T5_tanh.png}
+\caption{T5. Sai số tích phân theo số nút với hàm Runge (trái) và $\tanh(100x-30)$ (phải).}\label{fig:t5}
 \end{figure}
 
+\textbf{Kết quả.} Không có phương pháp luôn thắng (Hình~\ref{fig:t5}). Khi nhiều nút, Chebyshev tốt hơn: từ khoảng 69 nút với hàm Runge, nhưng phải đến khoảng 385 nút với hàm tanh. Hàm biến thiên càng gắt, một đa thức toàn miền càng cần nhiều nút.
+
+\subsection{Tính nhanh hơn bằng cách nào? (T8)}\label{sec:t8}
+\textbf{Câu hỏi.} Tính trước trọng số tiết kiệm được bao nhiêu thời gian?
+
+\textbf{Cách làm.} Dùng 100 nút Chebyshev và tính đa thức tại 1\,000 điểm bằng ba cách. Mỗi cách chạy ba lần, lấy lần nhanh nhất.
+
 \begin{table}[!htb]\centering\small
-\caption{Các cặp cỡ lưới liên tiếp trong T5 mà thứ tự sai số đổi và Chebyshev tiếp tục có lợi thế ở các cỡ lớn hơn đã đo.}\label{tab:sosanh}
-\begin{tabular}{@{}lrcc@{}}
+\caption{T8. Thời gian tính với 100 nút và 1\,000 điểm.}\label{tab:t8}
+\begin{tabular}{@{}lrr@{}}
 \toprule
-Hàm & $N$ & Spline tự nhiên & Chebyshev\\
-\midrule
-Runge & 57 & $7{,}75\cdot10^{-6}$ & $1{,}00\cdot10^{-5}$\\
-& 69 & $3{,}50\cdot10^{-6}$ & $9{,}23\cdot10^{-7}$\\
-$\tanh(100x-30)$ & 319 & $1{,}14\cdot10^{-6}$ & $2{,}42\cdot10^{-6}$\\
-& 385 & $5{,}08\cdot10^{-7}$ & $3{,}09\cdot10^{-7}$\\
-\bottomrule
+Cách tính&Máy 1 (ms)&Máy 2 (ms)\\\midrule
+Lagrange trực tiếp&31,59&19,67\\
+Barycentric, nút bất kỳ&0,615&0,408\\
+Barycentric, nút Chebyshev&0,557&0,343\\\bottomrule
 \end{tabular}
 \end{table}
 
-Hàm $\tanh(100x-30)$ có đạo hàm đạt 100 tại $x=0{,}3$. Đa thức toàn miền cần tái hiện cả vùng chuyển tiếp hẹp và hai vùng gần hằng. Trong các mẫu T5 của hàm tanh, lợi thế của Chebyshev duy trì từ 385 nút, muộn hơn mốc 69 nút của Runge (Bảng~\ref{tab:sosanh}). Đây là các mốc lấy mẫu, không phải các ngưỡng chính xác. Chẳng hạn ngay tại $N=4$, Chebyshev đã có sai số nhỏ hơn trên hàm tanh, nhưng ở $N=5$ thứ tự lại đảo chiều.
+\textbf{Kết quả.} Trên cả hai máy, barycentric với nút Chebyshev nhanh hơn cách trực tiếp khoảng 57 lần (Bảng~\ref{tab:t8}). Lý do là số phép tính: cách trực tiếp nhân khoảng $100\cdot99\cdot1\,000\approx9{,}9$ triệu thừa số, còn barycentric chỉ cộng $100\cdot1\,000=100$ nghìn số hạng. Con số 57 là của cấu hình này, không phải hằng số chung.
 
-Nếu có thể chọn vị trí lấy mẫu, T3 cho thấy lợi ích của Chebyshev trên hàm cosin. Nếu bảng đã cố định hoặc có ranh giới vật lý rõ ràng, ta cần xét thêm cách ghép các khoảng. Mục~\ref{sec:atm} kiểm tra trực tiếp trường hợp đó.
+\subsection{Ứng dụng: bảng tra mật độ khí quyển (T10)}\label{sec:atm}
+\textbf{Câu hỏi.} Trở lại bài toán ở mục~\ref{sec:bai-toan}: có 81 giá trị mật độ cách nhau 1~km từ 0 đến 80~km, nối chúng thế nào cho chính xác?
 
-\subsection{Khí quyển trong một tầng (T10a)}\label{sec:t10a}
+\textbf{Điều cần chú ý.} Khí quyển chia thành nhiều tầng. Tại mép tầng, nhiệt độ $T$ đổi quy luật tăng giảm, nên $\ln\rho$ vẫn liên tục nhưng độ dốc thay đổi đột ngột (Hình~\ref{fig:mep-tang}, trên). Đây chính là hàm trơn từng khúc ở mục~\ref{sec:tron-tung-khuc}. Nhóm nội suy $\ln\rho$ thay vì $\rho$ vì mật độ giảm rất nhanh theo độ cao.
 
-\begin{ychinh}
-Trong cùng một tầng, hàm mật độ đủ trơn. Ta kiểm tra xem các bậc hội tụ dự đoán từ hàm cosin có còn quan sát được với mô hình thực tế này không.
-\end{ychinh}
+\textbf{Cách làm.} So sánh ba phương án, đều dùng spline not-a-knot (Hình~\ref{fig:mep-tang}, dưới):
+\begin{description}
+\item[A.] Một spline cho cả dải, nút cách đều.
+\item[B.] Một spline cho cả dải, thêm nút tại các mép tầng.
+\item[C.] Cùng các nút của B, nhưng mỗi tầng một spline riêng.
+\end{description}
 
-Trên đoạn 0–11~km, dùng công thức của tầng đối lưu đến tận đầu phải. Đạo hàm biên cho spline kẹp được tính từ~\eqref{eq:rho} với gradient của chính tầng này, kể cả tại 11~km. Nhóm đo sai số tương đối lớn nhất trên 20\,001 điểm cho 16 cỡ lưới (Hình~\ref{fig:t10a}).
-
-\begin{figure}[!htb]
-\centering\includegraphics[width=.58\textwidth]{T10a_tang_doi_luu.png}
-\caption{T10a. Sai số tương đối của mật độ khi toàn bộ miền thuộc một tầng.}\label{fig:t10a}
+\begin{figure}[!htb]\centering
+\includegraphics[width=.86\linewidth]{minh_hoa_mep_tang.png}
+\caption{Trên: nhiệt độ, $\ln\rho$ và đạo hàm của $\ln\rho$ theo độ cao. Dưới: ba phương án với bước 4~km. Chấm trắng là nút thêm tại mép tầng. Ở phương án C, mỗi đoạn màu là một spline.}\label{fig:mep-tang}
 \end{figure}
 
-Các bậc đo được là $1{,}99$ cho tuyến tính, $1{,}97$ cho spline tự nhiên và $3{,}97$ cho spline kẹp. Vì mật độ liên tục và dương trên đoạn đóng, chia sai số tuyệt đối cho mật độ chỉ thay đổi các cận bởi các hệ số hữu hạn độc lập với số nút. Kết quả có thể so sánh với bậc hội tụ của T2.
-
-\subsection{Bảng khí quyển đầy đủ (T10b)}\label{sec:t10b-day-du}
-
-\begin{ychinh}
-A và B khác số nút ở hai lưới thưa. B và C luôn cùng dữ liệu, nên giúp xác định tác dụng của cách chia tầng.
-\end{ychinh}
-
-Bảng~\ref{tab:t10b} ghi sai số ở cả bốn bước lưới, Hình~\ref{fig:abc} vẽ cùng số liệu.
-
 \begin{table}[!htb]\centering\small
-\caption{T10b. Sai số tương đối lớn nhất trên 80\,001 điểm. Tỷ số tính trước khi làm tròn. Bước ghi ở cột đầu là bước của $X$.}\label{tab:t10b}
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}rrrcccc@{}}
+\caption{T10. Sai số tương đối lớn nhất của mật độ.}\label{tab:t10b}
+\begin{tabular}{@{}rrrccc@{}}
 \toprule
-Bước (km) & $N_A$ & $N_{B,C}$ & $E_A$ & $E_B$ & $E_C$ & $E_B/E_C$\\
-\midrule
-4 & 21 & 25 & $1{,}53\cdot10^{-2}$ & $1{,}12\cdot10^{-2}$ & $1{,}04\cdot10^{-4}$ & 108\\
-2 & 41 & 45 & $1{,}02\cdot10^{-2}$ & $2{,}77\cdot10^{-3}$ & $3{,}59\cdot10^{-6}$ & 771\\
-1 & 81 & 81 & $2{,}65\cdot10^{-3}$ & $2{,}65\cdot10^{-3}$ & $5{,}18\cdot10^{-7}$ & 5\,114\\
-0,5 & 161 & 161 & $1{,}30\cdot10^{-3}$ & $1{,}30\cdot10^{-3}$ & $3{,}44\cdot10^{-8}$ & 37\,819\\
-\bottomrule
+Bước (km)&Số nút A&Số nút B, C&A&B&C\\\midrule
+4&21&25&$1{,}5\cdot10^{-2}$&$1{,}1\cdot10^{-2}$&$1{,}0\cdot10^{-4}$\\
+1&81&81&$2{,}6\cdot10^{-3}$&$2{,}6\cdot10^{-3}$&$5{,}2\cdot10^{-7}$\\
+0,5&161&161&$1{,}3\cdot10^{-3}$&$1{,}3\cdot10^{-3}$&$3{,}4\cdot10^{-8}$\\\bottomrule
 \end{tabular}
 \end{table}
 
-\begin{figure}[!htb]
-\centering\includegraphics[width=.62\textwidth]{T10b_ABC.png}
-\caption{T10b. Hai đường A và B trùng nhau ở bước 1 và 0,5 km vì lưới ban đầu đã chứa mọi mép tầng.}\label{fig:abc}
+\begin{figure}[!htb]\centering
+\includegraphics[width=.60\linewidth]{T10b_theo_do_cao.png}
+\caption{T10, bước 1~km. Sai số của một spline toàn dải dồn quanh các mép tầng (nét đứt). Tách spline theo tầng thì các đỉnh này biến mất.}\label{fig:t10b}
 \end{figure}
 
-\textbf{Tách ảnh hưởng của số nút và cách ghép spline.}
+\textbf{Kết quả.} Ở bước 1~km, cả ba phương án có cùng 81 nút và cùng dữ liệu. Tách spline theo tầng làm sai số giảm khoảng 5\,100 lần (Bảng~\ref{tab:t10b}, Hình~\ref{fig:t10b}). Phương án B với 161 nút vẫn kém xa phương án C với 81 nút. Ở đây, nối đúng cách quan trọng hơn thêm dữ liệu.
 
-\textbf{Từ A sang B.} Ở bước 4 và 2~km, bốn độ cao 11, 47, 51, 71~km được thêm vào. Sai số giảm tương ứng $1{,}36$ và $3{,}68$ lần. Vì số lượng và phân bố nút cùng thay đổi, phép so sánh này chưa tách riêng lợi ích của vị trí nút với lợi ích của việc tăng số mẫu.
+Tại độ cao 10,5~km, mật độ theo mô hình là $0{,}3877252$ kg/m$^3$. Một spline toàn dải cho $0{,}3886141$, còn spline theo tầng cho $0{,}3877250$.
 
-\textbf{Từ B sang C.} Tập dữ liệu đầu vào giữ nguyên. Với 81 nút, sai số giảm từ $2{,}65\cdot10^{-3}$ xuống $5{,}18\cdot10^{-7}$. Việc tách miền cho phép đạo hàm một phía thay đổi theo cấu trúc vật lý của từng tầng. Trên lưới thưa, một số tầng chỉ có hai hoặc ba nút và SciPy dùng các trường hợp đặc biệt đã nêu ở mục~\ref{sec:spline-error}.
+\section{Kết luận}\label{sec:conclusion}
+\subsection{Kết quả chính}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Độ chính xác và vị trí nút.} Sai số nội suy đa thức là tích của một thừa số do hàm và một thừa số do vị trí nút. Nút Chebyshev làm nhỏ nhất thừa số thứ hai. Với hàm Runge và 13 nút, sai số giảm khoảng 53 lần.
+\item \textbf{Hội tụ và điều kiện biên.} Tăng số nút cách đều có thể làm đa thức toàn miền phân kỳ. Nội suy từng khúc giữ bậc thấp nên tránh được điều này. Spline kẹp đạt bậc 4, spline tự nhiên chỉ đạt bậc 2 trên cả đoạn do sai số sát biên.
+\item \textbf{Chi phí.} Công thức barycentric giữ nguyên đa thức nhưng giảm chi phí mỗi điểm từ $\Oh(N^2)$ xuống $\Oh(N)$.
+\item \textbf{Bảng tra khí quyển.} Khi hàm có điểm gãy, cần chia miền tại đó. Với cùng 81 giá trị, chia theo tầng làm sai số giảm khoảng 5\,100 lần.
+\end{itemize}
 
-\textbf{Bậc quan sát.} Từ 1 xuống 0,5~km, $\log_2(E(1)/E(0{,}5))$ bằng $1{,}03$ cho B và $3{,}91$ cho C. Hai mức lưới gợi ý sự khác biệt về tốc độ giảm sai số. Chúng chưa chứng minh bậc tiệm cận cho spline not-a-knot.
+\subsection{Tiêu chí lựa chọn phương pháp}\label{sec:choice}
+Bảng~\ref{tab:choice} gợi ý phương án nên thử trước theo thông tin có sẵn.
+
+\begin{table}[!htb]\centering\small
+\caption{Phương án nên thử trước theo tình huống.}\label{tab:choice}
+\begin{tabular}{@{}p{.42\linewidth}p{.53\linewidth}@{}}
+\toprule
+Tình huống&Phương án\\\midrule
+Biết hàm có điểm gãy&Chia miền tại điểm gãy trước, rồi chọn tiếp trong từng miền\\
+Hàm trơn, được chọn vị trí nút&Nút Chebyshev với công thức barycentric\\
+Nút cố định, biết độ dốc ở hai đầu&Spline kẹp\\
+Nút cố định, không biết độ dốc ở hai đầu&Spline not-a-knot hoặc tự nhiên, kiểm tra sai số sát biên\\
+Chỉ cần cách tính đơn giản&Đường gấp khúc, nếu đạt sai số yêu cầu\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Giới hạn của nghiên cứu và hướng phát triển}
+\textbf{Giới hạn.} Sai số đo trên lưới hữu hạn có thể bỏ sót đỉnh hẹp giữa hai điểm kiểm tra. Thời gian chạy phụ thuộc máy. Bảng khí quyển tái tạo mô hình chuẩn, chưa so với số liệu quan trắc.
+
+\textbf{Hướng phát triển.} Có thể thử thêm các đại lượng khác như áp suất, kiểm tra dày hơn quanh các đỉnh sai số, và so sánh khi giữ nguyên tổng số nút nhưng dời một số nút về mép tầng.
 
 \begin{ytuong}
-Trở lại độ cao 10,5~km ở mục~\ref{sec:bai-toan}. Mô hình cho $0{,}387725215$ kg/m$^3$. Nội suy tuyến tính trực tiếp mật độ cho $0{,}388312014$, spline toàn miền của $\ln\rho$ cho $0{,}388614138$, còn spline từng tầng cho $0{,}387725032$ kg/m$^3$. Trên cả lưới kiểm tra, phương án C đạt dung sai tương đối $10^{-6}$ với 81 giá trị. Phương án B vẫn chưa đạt với 161 giá trị.
+Trước khi thêm dữ liệu, hãy xem hàm có trơn trên cả miền không, có được chọn vị trí nút không và cần tra bao nhiêu lần. Ba câu hỏi này dẫn đến phương pháp phù hợp.
 \end{ytuong}
+
+\begin{appendices}
+\section{Hai chứng minh về vị trí nút}\label{sec:phuluc}
+Phụ lục này bổ sung hai chứng minh được nhắc ở phần 2.
+
+\subsection{Tính duy nhất trong định lý cực tiểu}\label{sec:duy-nhat}
+
+\begin{ychinh}
+Khi $\norm{Q}$ đúng bằng $2^{-n}$, hiệu $D$ có thể bằng 0 ở vài đỉnh nên đếm dấu không còn đủ. Ta viết hệ số cao nhất của $D$ thành một tổng các số không âm. Tổng này bằng 0, nên mọi số hạng đều bằng 0.
+\end{ychinh}
+
+Cho $Q$ monic bậc $n+1$ có $\norm{Q}=2^{-n}$ trên $[-1,1]$. Ta chứng minh $Q=\widetilde T_{n+1}$.
+
+\textbf{Bước 1. Dấu của $D$ tại các đỉnh.} Đặt $D=\widetilde T_{n+1}-Q$ và $t_j=\cos(j\pi/(n+1))$ với $0\le j\le n+1$, khi đó $t_0>t_1>\cdots>t_{n+1}$. Như ở Định lý~\ref{dl:minimax}, $D$ có bậc không quá $n$. Vì $|Q(t_j)|\le2^{-n}=|\widetilde T_{n+1}(t_j)|$, mỗi giá trị $D(t_j)$ hoặc bằng 0, hoặc mang dấu $(-1)^j$.
+
+\textbf{Bước 2. Viết $D$ bằng công thức Lagrange.} Lấy $n+2$ đỉnh $t_j$ làm nút. Đa thức nội suy của $D$ qua các nút này là chính $D$, do tính duy nhất:
+\[
+D(t)=\sum_{j=0}^{n+1}D(t_j)\prod_{k\ne j}\frac{t-t_k}{t_j-t_k}.
+\]
+
+\textbf{Bước 3. So sánh hệ số của $t^{n+1}$.} Vế trái có bậc không quá $n$ nên hệ số này bằng 0. Ở vế phải, mỗi tích góp hệ số $1/\prod_{k\ne j}(t_j-t_k)$. Do đó
+\[
+0=\sum_{j=0}^{n+1}\frac{D(t_j)}{\prod_{k\ne j}(t_j-t_k)}.
+\]
+
+\textbf{Bước 4. Mọi số hạng đều không âm.} Hiệu $t_j-t_k$ âm khi $k<j$ và dương khi $k>j$. Mẫu số thứ $j$ có đúng $j$ thừa số âm nên mang dấu $(-1)^j$. Theo Bước 1, tử số bằng 0 hoặc cùng dấu với mẫu số.
+
+\textbf{Bước 5. Kết luận.} Tổng các số không âm bằng 0 thì từng số bằng 0, nên $D(t_j)=0$ với mọi $j$. Đa thức $D$ có $n+2$ nghiệm mà bậc không quá $n$, nên $D=0$ và $Q=\widetilde T_{n+1}$.
+
+\subsection{Phân kỳ trên lưới đều với hàm Runge}\label{sec:runge-phan-ky}
+
+\begin{ychinh}
+Muốn chứng minh phân kỳ, phải chỉ ra sai số thật tăng, không chỉ cận trên tăng. Nhờ hàm Runge là hàm chẵn, sai số viết được chính xác thành một phân số. Xét sai số ở giữa khoảng cuối cùng của lưới. Mỗi lần thêm hai nút, tử số còn khoảng $0{,}54$ lần, mẫu số chỉ còn khoảng $0{,}24$ lần, nên sai số tăng khoảng $2{,}2$ lần.
+\end{ychinh}
+
+Xét $f(x)=1/(1+25x^2)$ và lưới đều gồm $2M+1$ nút $j/M$ với $-M\le j\le M$ trên $[-1,1]$. Khi đó $n=2M$.
+
+\textbf{Bước 1. Đưa về biến $\zeta=x^2$.} Vì $f$ chẵn và lưới đối xứng, $p_n(-x)$ và $p_n(x)$ cùng nội suy một bộ dữ liệu. Theo tính duy nhất, hai đa thức này bằng nhau, nên $p_n$ chỉ chứa lũy thừa chẵn. Viết $p_n(x)=G(\zeta)$, với $G$ có bậc không quá $M$.
+
+\textbf{Bước 2. Tìm công thức chính xác của sai số.} Đặt $\zeta_j=(j/M)^2$ với $0\le j\le M$ và xét đa thức
+\[
+R(\zeta)=1-(1+25\zeta)G(\zeta).
+\]
+Tại mỗi nút, $G(\zeta_j)=1/(1+25\zeta_j)$ nên $R(\zeta_j)=0$. Đa thức $R$ có $M+1$ nghiệm đã biết và bậc không quá $M+1$, do đó
+\[
+R(\zeta)=\kappa\,W(\zeta),\qquad W(\zeta)=\prod_{j=0}^M(\zeta-\zeta_j),
+\]
+với $\kappa$ là một hằng số. Thay $\zeta=-1/25$: vế trái bằng 1, nên $\kappa=1/W(-1/25)$. Số $W(-1/25)$ khác 0 vì mọi $\zeta_j\ge0$. Cuối cùng, $f(x)-p_n(x)=R(\zeta)/(1+25\zeta)$, tức là
+\begin{equation}\label{eq:runge-exact}
+f(x)-p_n(x)=\frac{W(x^2)}{(1+25x^2)\,W(-1/25)}.
+\end{equation}
+
+\textbf{Bước 3. Chọn điểm đo.} Lấy $\xi_M=1-\dfrac1{2M}$, điểm giữa khoảng cuối cùng của lưới. Trong~\eqref{eq:runge-exact}, thừa số $1+25\xi_M^2$ luôn nằm giữa 1 và 26 nên không quyết định tốc độ tăng. Chỉ còn phải so sánh $|W(\xi_M^2)|$ ở tử số với $|W(-1/25)|$ ở mẫu số.
+
+\textbf{Bước 4. Tử số giảm chậm.} Tách $\xi_M^2-(j/M)^2=(\xi_M-j/M)(\xi_M+j/M)$, ta thấy $|W(\xi_M^2)|$ bằng $\xi_M$ nhân với tích khoảng cách từ $\xi_M$ đến mọi nút. Khoảng cách đến nút cuối là $\frac1{2M}$, các khoảng cách còn lại là $\frac{k+1/2}M$ với $0\le k\le2M-1$. Do đó
+\[
+|W(\xi_M^2)|=\xi_M\prod_{j=-M}^M\left|\xi_M-\frac jM\right|
+=\frac{\xi_M}{2M}\cdot\frac{(4M)!}{4^{2M}\,(2M)!\,M^{2M}}.
+\]
+Dùng $\ln(k!)=k\ln k-k+\Oh(\ln k)$, ta được
+\[
+\lim_{M\to\infty}\frac1M\ln|W(\xi_M^2)|=2\ln2-2\approx-0{,}61.
+\]
+Vậy khi $M$ tăng thêm 1, tử số còn khoảng $e^{-0{,}61}\approx0{,}54$ lần.
+
+\textbf{Bước 5. Mẫu số giảm nhanh.} Ta có $|W(-1/25)|=\frac1{25}\prod_{j=1}^M\left(\frac1{25}+\frac{j^2}{M^2}\right)$. Lấy logarit rồi chia cho $M$, ta được một tổng Riemann, nên
+\[
+\lim_{M\to\infty}\frac1M\ln|W(-1/25)|=\int_0^1\ln\left(\frac1{25}+u^2\right)du
+=\ln\frac{26}{25}-2+\frac25\arctan5\approx-1{,}41.
+\]
+Đẳng thức thứ hai thu được bằng tích phân từng phần. Vậy khi $M$ tăng thêm 1, mẫu số còn khoảng $e^{-1{,}41}\approx0{,}24$ lần.
+
+\textbf{Bước 6. So sánh.} Lấy hiệu hai giới hạn:
+\[
+\lim_{M\to\infty}\frac1M\ln|f(\xi_M)-p_{2M}(\xi_M)|\approx-0{,}61+1{,}41=0{,}80>0.
+\]
+Sai số tại $\xi_M$ tăng khoảng $e^{0{,}80}\approx2{,}2$ lần sau mỗi lần thêm hai nút (Hình~\ref{fig:runge-phan-ky}). Sai số lớn nhất trên đoạn không nhỏ hơn sai số tại $\xi_M$, nên cũng tăng không bị chặn. Kết luận này dùng một điểm đo thay đổi theo $M$, không khẳng định đa thức phân kỳ tại mọi điểm cố định.
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=.88\linewidth]{minh_hoa_phan_ky.png}
+\caption{Kiểm tra bằng số. Trái: tử số $|W(\xi_M^2)|$ (xanh) và mẫu số $|W(-1/25)|$ (cam). Phải: sai số $|f(\xi_M)-p_{2M}(\xi_M)|$.}\label{fig:runge-phan-ky}
+\end{figure}
 
 \end{appendices}
 
