@@ -15,10 +15,10 @@ def save(fig,name):
 x=np.linspace(0,2,1001)
 fig,axs=plt.subplots(1,3,figsize=(9.5,2.7))
 for a,z,roots,title in zip(axs,[x*(x-1)*(x-2),3*x*x-6*x+2,6*x-6],[[0,1,2],[1-1/np.sqrt(3),1+1/np.sqrt(3)],[1]],['F: 3 nghiệm','F′: 2 nghiệm','F″: 1 nghiệm']):
-    a.axhline(0,c='gray',lw=.7);a.plot(x,z,c=blue,lw=2.3);a.scatter(roots,[0]*len(roots),c=orange,s=45,zorder=5);a.set_title(title);a.set_xlim(-.06,2.06);a.set_xticks([0,1,2]);a.set_xlabel('t')
+    a.axhline(0,c='gray',lw=.7);a.plot(x,z,c=blue,lw=2.3);a.scatter(roots,[0]*len(roots),c=orange,s=45,zorder=5);a.set_title(title);a.set_xlim(-.06,2.06);a.set_xticks([0,1,2]);a.set_xlabel('u')
 fig.tight_layout();save(fig,'minh_hoa_rolle')
 x=np.linspace(-1,1,1501);fig,axs=plt.subplots(1,2,figsize=(9.5,3.4),gridspec_kw={'width_ratios':[1.2,1]})
-a=axs[0];a.axhspan(-.25,.25,color=green,alpha=.13);a.axhline(0,c='gray',lw=.7);a.axhline(.25,c=green,ls=':');a.axhline(-.25,c=green,ls=':');a.plot(x,x**3-x,c=orange,lw=2,label='Nút đều: x³ − x');a.plot(x,x**3-.75*x,c=blue,lw=2.4,label='Chebyshev: x³ − ¾x');ts=np.array([-1,-.5,.5,1]);a.scatter(ts,ts**3-.75*ts,c=blue,zorder=6);a.scatter([-np.sqrt(3)/2,0,np.sqrt(3)/2],[0]*3,c=green,marker='D',s=30,zorder=7,label='Nút Chebyshev');a.set_ylim(-.51,.51);a.set_xlim(-1.06,1.06);a.set_xticks([-1,-.5,0,.5,1]);a.set_xlabel('x');a.legend(loc='upper center',fontsize=8,frameon=False);a.set_title('Cùng bậc 3, cùng hệ số đầu 1')
+a=axs[0];a.axhspan(-.25,.25,color=green,alpha=.13);a.axhline(0,c='gray',lw=.7);a.axhline(.25,c=green,ls=':');a.axhline(-.25,c=green,ls=':');a.plot(x,x**3-x,c=orange,lw=2,label='Nút đều: t³ − t');a.plot(x,x**3-.75*x,c=blue,lw=2.4,label='Chebyshev: t³ − ¾t');ts=np.array([-1,-.5,.5,1]);a.scatter(ts,ts**3-.75*ts,c=blue,zorder=6);a.scatter([-np.sqrt(3)/2,0,np.sqrt(3)/2],[0]*3,c=green,marker='D',s=30,zorder=7,label='Nút Chebyshev');a.set_ylim(-.51,.51);a.set_xlim(-1.06,1.06);a.set_xticks([-1,-.5,0,.5,1]);a.set_xlabel('t');a.legend(loc='upper center',fontsize=8,frameon=False);a.set_title('Cùng bậc 3, cùng hệ số đầu 1')
 a=axs[1];a.set_aspect('equal');a.axis('off');t=np.linspace(0,np.pi,200);a.plot(np.cos(t),np.sin(t),c=blue,lw=2);a.plot([-1.05,1.05],[0,0],c='gray',lw=1)
 for theta in np.arange(0,181,60)*np.pi/180:a.plot([0,np.cos(theta)],[0,np.sin(theta)],c='#bfc8d0',lw=.8)
 for theta in np.array([30,90,150])*np.pi/180:
