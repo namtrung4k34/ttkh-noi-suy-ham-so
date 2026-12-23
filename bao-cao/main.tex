@@ -890,22 +890,26 @@ Tầng (km) & Gradient (K/km) & $P_b$ tính được (Pa) & $P_b$ đối chiếu
 Ở độ chính xác đầy đủ, sai lệch tương đối lớn nhất so với bảy mốc áp suất ghi trong mã dưới $3\cdot10^{-6}$. Miền T10b kết thúc ở 80~km.
 
 \subsection{Điểm gãy của logarit mật độ}\label{sec:mep-tang}
-Gọi $P,T,\rho$ lần lượt là áp suất, nhiệt độ và mật độ. Trong từng tầng, $T$ biến thiên tuyến tính với gradient $L=dT/dH$. Phương trình thủy tĩnh và phương trình khí lý tưởng cho
+Gọi $P,T,\rho$ lần lượt là áp suất, nhiệt độ và mật độ. Trong từng tầng, $T$ biến thiên tuyến tính với gradient $L=dT/dH$.
+
+\textbf{Bước 1. Hai phương trình vật lý.} Phương trình thủy tĩnh và phương trình khí lý tưởng là
 \[
  \frac{dP}{dH}=-\rho g_0,\qquad
  \rho=\frac{PM_0}{R^*T}.
 \]
-Lấy đạo hàm logarit của phương trình thứ hai rồi thay $P'/P=-g_0M_0/(R^*T)$, ta được
+
+\textbf{Bước 2. Đạo hàm của $\ln\rho$.} Từ hai phương trình trên, $P'/P=-g_0M_0/(R^*T)$. Lấy logarit phương trình thứ hai rồi lấy đạo hàm, ta được
 \begin{equation}\label{eq:rho}
- \frac{\rho'}{\rho}=\frac{d\ln\rho}{dH}
+ (\ln\rho)'=\frac{P'}{P}-\frac{T'}{T}
  =-\frac{g_0M_0}{R^*T}-\frac{L}{T}.
 \end{equation}
-Tại mép $H_c$, $P$ và $T$ nối liên tục, nên $\rho$ cũng liên tục. Lấy hiệu hai đạo hàm một phía cho
+
+\textbf{Bước 3. So sánh hai phía của mép tầng.} Tại mép $H_c$, $P$ và $T$ nối liên tục, nên $\rho$ cũng liên tục và số hạng đầu của~\eqref{eq:rho} giống nhau ở hai phía. Chỉ $L$ thay đổi, nên đạo hàm có bước nhảy
 \[
  \boxed{(\ln\rho)'_+(H_c)-(\ln\rho)'_-(H_c)
  =-\frac{L_+-L_-}{T(H_c)}.}
 \]
-Ở 11~km, $L$ đổi từ $-0{,}0065$ sang $0$ K/m và $T=216{,}65$ K. Độ nhảy xấp xỉ $-3{,}00\cdot10^{-5}$ m$^{-1}$. Lấy logarit vẫn giữ điểm gãy. Một spline toàn miền chỉ có một đạo hàm tại đó, ngay cả khi mép tầng là nút.
+Ở 11~km, $L$ đổi từ $-0{,}0065$ sang $0$ K/m và $T=216{,}65$ K. Độ nhảy xấp xỉ $-3{,}00\cdot10^{-5}$ m$^{-1}$. Đồ thị của $\ln\rho$ nhìn như trơn nhưng vẫn gãy tại mọi mép tầng. Một spline toàn miền chỉ có một đạo hàm tại đó, ngay cả khi mép tầng là nút.
 
 \subsection{Đối chiếu biến nội suy}\label{sec:bien-noi-suy}
 Trong Bảng~\ref{tab:bien-noi-suy}, ba cột sai số mật độ dùng tiêu chí tương đối của T10b. Hai cột nhiệt độ dùng sai số tuyệt đối lớn nhất tính bằng K.
